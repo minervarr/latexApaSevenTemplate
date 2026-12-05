@@ -3,7 +3,7 @@
 % id: P5-02
 % title: Continuous integration
 % phase: P5
-% status: review
+% status: done
 % depends_on: [P0-04]
 % owned_files:
 %   - .github/workflows/ci.yml
@@ -43,8 +43,8 @@ Every push runs the tests on a pinned TeX Live, so changes to TeX Live do not br
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] CI is green on main.
-  \item[$\square$] A failing test makes CI red and the artifacts show the diff.
+  \item[$\boxtimes$] CI is green on main.
+  \item[$\boxtimes$] A failing test makes CI red and the artifacts show the diff.
 \end{itemize}
 
 \section{Verification}
@@ -58,4 +58,5 @@ Push to a branch and look at the Actions run (orchestrator).
 2026-12-05 worker-p5-02: added \verb|scripts/ci.sh| (tool check incl.\ TeX Gyre Termes, then \verb|make lint|, \verb|make test|, \verb|make examples|, all run and the exit code is the OR of failures) and \verb|.github/workflows/ci.yml| (container \verb|texlive/texlive:TL2026-historic|, apt installs make, python3, poppler-utils, imagemagick, chktex; on failure uploads \verb|build/ci| = PDFs, logs, snapshot diffs). Snapshots: the runner already compares with a tolerance (fuzz 5\%, 0.5\% of pixels), so no tests/README.md change was requested.
 2026-12-05 worker-p5-02: verified locally: \verb|APAX_TEST_OUT=build/P5-02 scripts/ci.sh| passes (lint ok, 1 test ok, examples placeholder); the YAML parses with PyYAML. Not verifiable here: the Actions run itself, so both acceptance criteria stay unchecked for the orchestrator. Open issue [VERIFY]: the image tag \verb|TL2026-historic| may not exist yet (the TL2026 image is perhaps only \verb|latest|); if the pull fails, pin a dated tag or digest. The chktex package is assumed to be in the image already (apt line is harmless).
 2026-12-05 orchestrator: image changed to \verb|texlive/texlive:latest| (\verb|TL2026-historic| does not exist on Docker Hub yet); qpdf and pdfinfo added to the tool check and the apt line. Committed locally (all roadmap work, owner-approved); the push was rejected because the GitHub token lacks the \verb|workflow| scope. Waiting for the owner to fix the token, then push and check the Actions run.
+2026-12-05 orchestrator: pushed after the owner fixed the token. Runs 1--4 were red on real failures (artifact apa7x-test-output uploaded; failures now also shown as annotations by \verb|scripts/ci.sh|): the image's chktex 1.7.10 does not find its global chktexrc (CI now copies it to \verb|~/.chktexrc|), and latex-lab-block 1.0 renamed the block instances (fixed in \verb|tex/apa7x-text.sty|, which now supports both names). Run 47556422383 on main is green (lint, 164 tests, examples). A diagnostics step prints tool versions and the first LaTeX error. Done.
 \end{document}

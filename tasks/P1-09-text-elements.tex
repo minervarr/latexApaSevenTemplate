@@ -67,4 +67,5 @@ make test T=text
 2026-12-05 worker-p1-09: Follow-up: the Footnotes page label now uses \verb|\apax@sectionlabel| (TODO removed); each collected note is the superscript number, a space, then the text, as an indented double-spaced paragraph. Goldens checked, not updated (rendering unchanged within tolerance, no snapshot failed).
 
 2026-12-05 orchestrator (review): full make test (63 tests, 0 failed) and make lint pass after the whole wave; module code read and test PDFs checked by eye. Approved.
+2026-12-05 orchestrator (glue, P5-02): block quotes now edit the latex-lab-block instances under both names (0.9: quoteblock-<n>/quotationblock-<n>; 1.0: quote-<n>/quotation-<n>, plus begin-unchained-vspace = 0pt); found by CI on texlive/texlive:latest.
 \end{document}
