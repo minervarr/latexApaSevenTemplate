@@ -1,0 +1,51 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-es.def -- Spanish strings, month names and date pattern.
+% Task: P1-07. Rules: R-LANG-1, R-LANG-2, R-LANG-5, R-TITLE-7 (date), R-REF-7 (y).
+% Verified against the Spanish manual (4.ª ed., task P0-02.1): labels ES 2.7--2.28, parenthetical
+% ampersand ES 8.17 / 9.8 (andcite, nothing overridden in bib), ``s.f.'' ES 9.4, ``Recuperado el .. de'' ES 9.16,
+% no serial comma ES 6.3. Pending: ``Notas a pie de pagina'' (ES 2.13, 2.28), see the Log of P0-02.1.
+\ProvidesFile{apa7x-lang-es.def}[2026/12/05 v0.2.0 apa7x strings (es)]
+\apax@defstr{abstract}{Resumen}
+\apax@defstr{keywords}{Palabras clave}
+\apax@defstr{authornote}{Nota del autor}
+\apax@defstr{table}{Tabla}
+\apax@defstr{figure}{Figura}
+\apax@defstr{note}{Nota}
+\apax@defstr{references}{Referencias}
+\apax@defstr{appendix}{Apéndice}
+\apax@defstr{appendices}{Apéndices}
+\apax@defstr{footnotes}{Notas a pie de página}
+\apax@defstr{and}{y}
+\apax@defstr{andcite}{\&}
+\apax@defstr{chapter}{Capítulo}
+\apax@defstr{contents}{Tabla de contenido}
+\apax@defstr{listoftables}{Lista de tablas}
+\apax@defstr{listoffigures}{Lista de figuras}
+\apax@defstr{page}{Página}
+\apax@defstr{acknowledgments}{Agradecimientos}
+\apax@defstr{dedication}{Dedicatoria}
+\apax@defstr{approval}{Página de aprobación}
+\apax@defstr{correspondence}{La correspondencia referente a este artículo debe dirigirse a}
+\apax@defstr{orcid}{ORCID iD}
+\apax@defstr{introduction}{Introducción}
+\apax@defstr{month-1}{enero}
+\apax@defstr{month-2}{febrero}
+\apax@defstr{month-3}{marzo}
+\apax@defstr{month-4}{abril}
+\apax@defstr{month-5}{mayo}
+\apax@defstr{month-6}{junio}
+\apax@defstr{month-7}{julio}
+\apax@defstr{month-8}{agosto}
+\apax@defstr{month-9}{septiembre}
+\apax@defstr{month-10}{octubre}
+\apax@defstr{month-11}{noviembre}
+\apax@defstr{month-12}{diciembre}
+% Date pattern: #1 day (number), #2 month name, #3 year.
+\NewExpandableDocumentCommand\apax@datepattern{mmm}{#1 de #2 de #3}
+% Serial comma before the final conjunction of a list (P1-08; Spanish has none).
+\apax@defstr{serialcomma}{}
+% biblatex-apa overrides for Spanish (P2-03, R-REF-7, R-REF-9); applied in apa7x-bib.sty.
+\apax@defstr{bib-nodate}{s.f.}
+\apax@defstr{bib-retrieved}{Recuperado}
+\apax@defstr{bib-from}{de}
+\endinput

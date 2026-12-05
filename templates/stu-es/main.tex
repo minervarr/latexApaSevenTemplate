@@ -1,0 +1,65 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{refs.bib}
+
+% Preámbulo: datos de la portada. La clase la imprime con \maketitle.
+% Título: en minúsculas salvo la inicial y los nombres propios.
+\title{Sueño y memoria en estudiantes universitarios}
+% Título corto, solo se usa si activa el encabezado con runninghead=true.
+\shorttitle{Sueño y memoria}
+% Autoría: un \author por persona.
+\author{Ana López}
+% Afiliación: departamento e institución.
+\affiliation{Departamento de Psicología, Universidad de Algún Lugar}
+% Curso, docente y fecha de entrega (trabajos de estudiantes).
+\course{PSI 201: Métodos de investigación}
+\instructor{Dra. Jane Smith}
+\duedate{2026-03-03}
+% Resumen: opcional en trabajos de estudiantes, obligatorio en manuscritos.
+\begin{abstract}
+Escriba aquí el resumen: un párrafo de 150 a 250 palabras que exponga el problema, el método, los resultados principales y la conclusión, sin citas.
+\end{abstract}
+
+\begin{document}
+\maketitle
+% Desde aquí empieza el texto del trabajo.
+% Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
+% El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1).
+% Citas: \parencite{clave} da (Autor, año); \textcite{clave} da Autor (año). Las claves vienen de refs.bib.
+Escriba aquí el párrafo inicial. Indique el tema, por qué importa y qué hace este trabajo.
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, las diferencias entre grupos importan para interpretar los resultados.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
+% Una nota al pie: \footnote{...}. Úsela con moderación.
+Otros trabajos relacionados aparecen en \parencite{garcia2020,fernandez2018}.
+\section{Método}
+\subsection{Participantes}
+Participaron cincuenta estudiantes (\textcite{ortega2019} describe una muestra similar).
+\subsubsection{Procedimiento}
+Describa lo que hicieron los participantes, en el orden en que ocurrió.
+\section{Resultados}
+La Tabla~\ref{tab:res} muestra las medias y la Figura~\ref{fig:res} muestra los mismos datos.
+% Una tabla: necesita título, etiqueta y nota. Se cita con Tabla~\ref{etiqueta}. No use líneas verticales.
+\begin{apatable}{Puntuaciones medias de recuerdo según la condición de sueño}{tab:res}
+  % Encabezado de la columna de la izquierda (l): \stubhead lo centra sobre las entradas alineadas a la izquierda.
+  \begin{tabular}{@{}lCC@{}}\toprule \stubhead{Grupo} & Media & $DE$ \\ \midrule
+    Con sueño & 14.2 & 3.1 \\
+    Sin sueño & 10.8 & 3.6 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Las puntuaciones van de 0 a 20. $DE$ = desviación estándar.}
+\end{apatable}
+% Una figura: título, etiqueta y texto alternativo (el argumento opcional entre corchetes) son obligatorios para la accesibilidad.
+% Describa lo que muestra la figura, no el nombre del archivo.
+\begin{apafigure}{Puntuación media de recuerdo por grupo}{fig:res}[Un degradado de azul a blanco con un cuadrado negro en el centro; sustitúyalo por la descripción de su figura.]
+  \figureimage[width=3in]{figures/sample.png}
+\end{apafigure}
+\section{Discusión}
+Interprete los resultados, indique las limitaciones y sugiera qué hacer después.
+Véase~\ref{app:a} para el cuestionario.
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra y la letra (Apéndice A); no escriba usted la palabra.
+\appendix
+\section{Cuestionario de ejemplo}\label{app:a}
+Ponga aquí el material demasiado largo para el texto (cuestionarios, instrucciones, tablas adicionales).
+\end{document}

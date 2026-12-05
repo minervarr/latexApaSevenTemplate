@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copy to tests/<group>/<name>.expect. One check per line: "type: argument". See tests/guide.tex.
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+pages: 1
+text: Smoke test paragraph.
+# apatest: parindent = 36.135pt ± 0.1pt
+# font: TeXGyreTermes
+# snapshot: page=1

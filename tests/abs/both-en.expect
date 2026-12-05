@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Warning
+tagged: yes
+pages: 3
+text-order: Memory and Attention in Young Adults < Abstract < Keywords: memory, attention < Memory and Attention in Young Adults < Body text starts here
+apatest: textstart = 3
+apatest: abstractwords = 11
+snapshot: page=2
+snapshot: page=3
+font: Italic
+text: Keywords: memory, attention

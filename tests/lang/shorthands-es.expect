@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LANG-1: Spanish babel loaded, Spanish patterns present, shorthands off
+log-no: ^! 
+log-no: Warning
+apatest: lang = spanish
+apatest: lines = 3
+apatest: active = plain
+apatest: tilde = plain
+text: Texto ”a” <b> 1.5.

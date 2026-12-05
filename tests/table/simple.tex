@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-1/2/3/6/15: simple table, number, title, rules, general note, reference.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+As shown in Table~\ref{tab:a}, the groups differ.
+
+\begin{apatable}{Means and Standard Deviations}{tab:a}
+  \begin{tabular}{@{}lCC@{}}
+    \toprule
+    Group & $M$ & $SD$ \\
+    \midrule
+    Control & 3.20 & 0.45 \\
+    Treatment & 4.10 & 0.52 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Scores range from 1 to 5.}
+\end{apatable}
+
+\begin{apatable}{Second Table}{tab:b}
+  \begin{tabular}{@{}lC@{}}
+    \toprule
+    Item & $M$ \\
+    \midrule
+    One & 1.00 \\
+    \bottomrule
+  \end{tabular}
+\end{apatable}
+See Table~\ref{tab:b}.
+\end{document}

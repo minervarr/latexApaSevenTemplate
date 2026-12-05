@@ -1,0 +1,11 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-PAGE-4, R-FIG-3: a long figure title and note are ragged right.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\begin{apafigure}{RAGGEDTITLE alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega alpha beta gamma delta}{fig:n}[A picture.]
+  \figureimage[width=2in]{tests/fig/assets/sample.png}
+  \figurenote{RAGGEDNOTE alpha beta gamma delta epsilon zeta eta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega.}
+\end{apafigure}
+\end{document}

@@ -1,0 +1,49 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-bib.sty -- biblatex-apa configuration and the reference list.
+% Task: P2-03. Rules implemented: R-REF-1 (\printreferences: new page, bold centered label),
+%   R-REF-2 (double spacing, 0.5 in hanging indent), R-REF-3 and R-REF-10 (sorting, done by biblatex-apa),
+%   R-REF-4, R-REF-5, R-REF-6, R-REF-7, R-REF-11, R-REF-12 (formatting by biblatex-apa; only configured here),
+%   R-REF-8 (entries are never reformatted), R-REF-9 (Spanish strings from spanish-apa.lbx; ES 9.4, 9.16 replace ``s. f.'' and ``Consultado'').
+%
+% Public: \printreferences. The user adds \addbibresource{...} in the preamble.
+% Order of the end matter (APA 7 manual 2.17): references, footnotes, tables, figures, appendices.
+\ProvidesPackage{apa7x-bib}[2026/12/05 v0.2.0 apa7x module bib]
+
+% Language mapping: babel gives english/spanish (biblatex language=auto); the APA localization needs an explicit mapping.
+\RequirePackage [ style = apa , backend = biber , sorting = nyt ] { biblatex }
+\DeclareLanguageMapping { english } { english-apa }
+\DeclareLanguageMapping { spanish } { spanish-apa }
+
+% R-REF-7, R-REF-9 (Spanish only). ES 9.8 / 8.17: the ampersand stays in the reference list and in parenthetical
+% citations, and ``y'' is used in narrative citations; this is what biblatex-apa does, so nothing is overridden
+% for the conjunction. Only the strings that differ from the ES manual are replaced (strings come from apa7x-lang-es.def).
+\ExplSyntaxOn
+\str_if_eq:eeT { \apax@opt { lang } } { es }
+  {
+    \ExplSyntaxOff
+    \DefineBibliographyStrings{spanish}{%
+      nodate={\apax@str{bib-nodate}},
+      retrieved={\apax@str{bib-retrieved}},
+      from={\apax@str{bib-from}},
+    }
+    \ExplSyntaxOn
+  }
+\ExplSyntaxOff
+
+% R-REF-2: hanging indent 0.5 in (biblatex-apa default \bibhang) and no extra space between entries;
+% the double spacing comes from the body line spacing (entries are typeset at the document's stretch).
+\setlength { \bibhang } { 0.5in }
+\setlength { \bibitemsep } { 0pt }
+
+\AtBeginDocument{\apax@testlog{bibhang}{\the\bibhang}\apax@testlog{bibitemsep}{\the\bibitemsep}}
+
+% R-REF-1: new page, label bold centered, then the list; then the end matter in APA order.
+\NewDocumentCommand \printreferences { }
+  {
+    \clearpage
+    \apax@sectionlabel{\apax@str{references}}
+    \printbibliography [ heading = none ]
+    \apax@printfootnotes
+    \apax@flushfloats
+  }
+\endinput

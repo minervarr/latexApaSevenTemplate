@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P5-02: lint + tests + examples on a pinned TeX Live.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Pinned by year. Golden PNGs are compared with a pixel tolerance (tests/run.py,
+    # default 0.5 %, fuzz 5 %), so small renderer differences do not fail the build.
+    # TL2026 is the current release, published as `latest` (checked on Docker Hub 2026-12-05;
+    # TL<year>-historic tags appear only after a year is frozen). Switch to TL2026-historic then.
+    container:
+      image: texlive/texlive:latest
+    env:
+      APAX_TEST_OUT: build/ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install helper tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends make python3 poppler-utils imagemagick chktex qpdf
+      - name: Lint, test, examples
+        run: scripts/ci.sh
+      - name: Upload failure artifacts (PDFs, logs, snapshot diffs)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apa7x-test-output
+          path: build/ci
+          if-no-files-found: ignore

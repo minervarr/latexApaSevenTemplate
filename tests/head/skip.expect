@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-has: Package apa7x Warning: Heading level skipped: level 3 follows level 1
+log-has: Package apa7x Warning: The paper must not begin with an introductory section heading

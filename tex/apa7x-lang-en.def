@@ -1,0 +1,45 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-en.def -- English strings, month names and date pattern.
+% Task: P1-07. Rules: R-LANG-1, R-LANG-2, R-LANG-5, R-TITLE-7 (date), R-REF-7 (and).
+% Only this file and apa7x-lang-es.def contain UI words. Keys are read with \apax@str{<key>}.
+\ProvidesFile{apa7x-lang-en.def}[2026/12/05 v0.2.0 apa7x strings (en)]
+\apax@defstr{abstract}{Abstract}
+\apax@defstr{keywords}{Keywords}
+\apax@defstr{authornote}{Author Note}
+\apax@defstr{table}{Table}
+\apax@defstr{figure}{Figure}
+\apax@defstr{note}{Note}
+\apax@defstr{references}{References}
+\apax@defstr{appendix}{Appendix}
+\apax@defstr{appendices}{Appendices}
+\apax@defstr{footnotes}{Footnotes}
+\apax@defstr{and}{and}
+\apax@defstr{andcite}{\&}
+\apax@defstr{chapter}{Chapter}
+\apax@defstr{contents}{Table of Contents}
+\apax@defstr{listoftables}{List of Tables}
+\apax@defstr{listoffigures}{List of Figures}
+\apax@defstr{page}{Page}
+\apax@defstr{acknowledgments}{Acknowledgments}
+\apax@defstr{dedication}{Dedication}
+\apax@defstr{approval}{Approval Page}
+\apax@defstr{correspondence}{Correspondence concerning this article should be addressed to}
+\apax@defstr{orcid}{ORCID iD}
+\apax@defstr{introduction}{Introduction}
+\apax@defstr{month-1}{January}
+\apax@defstr{month-2}{February}
+\apax@defstr{month-3}{March}
+\apax@defstr{month-4}{April}
+\apax@defstr{month-5}{May}
+\apax@defstr{month-6}{June}
+\apax@defstr{month-7}{July}
+\apax@defstr{month-8}{August}
+\apax@defstr{month-9}{September}
+\apax@defstr{month-10}{October}
+\apax@defstr{month-11}{November}
+\apax@defstr{month-12}{December}
+% Date pattern: #1 day (number), #2 month name, #3 year.
+\NewExpandableDocumentCommand\apax@datepattern{mmm}{#2 #1, #3}
+% Serial comma before the final conjunction of a list (P1-08; Spanish has none).
+\apax@defstr{serialcomma}{,}
+\endinput

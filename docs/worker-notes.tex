@@ -1,0 +1,128 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{Worker notes and handoff for the orchestrator}
+\date{2026-12-05}
+
+\begin{document}
+\maketitle
+
+This file is for the orchestrator of the roadmap (see \verb|ROADMAP.tex|, section 6b). It keeps what a new session
+needs: the shared rules that every worker prompt points to, the decisions taken during work, and the open
+follow-ups. It is read as source and never compiled.
+
+\section{Goal}
+End the roadmap: every task in \verb|tasks/| has \verb|status: done| (\verb|make status| shows no \verb|todo|
+or \verb|review|). Commit only when the user asks.
+
+\section{How the orchestrator works}
+\begin{itemize}
+  \item Pick ready tasks with \verb|make status|; run tasks in parallel only when their \verb|owned_files| do not
+    overlap (\verb|make check-roadmap|).
+  \item One worker (Sonnet) per task. The worker prompt names the task file, the owned files, the parallel workers
+    and their files, the test group and a fresh build directory, and says: ``first read \verb|docs/worker-notes.tex|
+    section 4''.
+  \item Review each task yourself: read the diff, run
+    \verb|rm -rf build/orch && APAX_TEST_OUT=build/orch make test| and \verb|make lint|, render the key pages
+    (\verb|pdftoppm -r 40 -png|) and look at them against the rule text. Send the worker back with a numbered list,
+    or set \verb|done| with a Log line \verb|2026-12-05 orchestrator (review): ...|.
+  \item Small glue fixes after review are done by the orchestrator and written in the Log of the task that owns
+    the file.
+  \item A follow-up found in review becomes a new task file (example: \verb|P1-10|, \verb|P0-02.1|); a file taken
+    from a done task is written as \verb|<file> (taken over from <ID>)| in \verb|owned_files|.
+\end{itemize}
+
+\section{Local sources}
+\begin{itemize}
+  \item English APA 7 manual (Markdown):
+    \verb|/home/nerio/docs/booksMarkaneados/PublicationManualoftheAmericanPsychologicalAssociation|\-\verb|TheOfficialGuidetoAPAStyleAmericanPsychologicalAssociation.md|.
+    Headings look like \verb|**2.27 Heading Levels**|.
+  \item Spanish manual, 4.ª ed. (= APA 7):
+    \verb|/home/nerio/docs/booksMarkaneados/ManualdepublicacionesdelaAPAAmericanPsychological|\-\verb|AssociationEditorialElManualModerno.md|.
+\end{itemize}
+
+\section{Shared rules for every worker}
+\begin{itemize}
+  \item Read \verb|AGENTS.md|, the task file, the rule IDs in \verb|docs/spec/apa7-rules.tex|,
+    \verb|docs/spec/architecture.tex| (frozen API) and \verb|tests/guide.tex| (test harness and check types).
+  \item Check APA rules in the local manuals (section 3); never invent a rule.
+  \item Claim the task (\verb|claimed:<name>|) and keep the Log. Log text is LaTeX: escape \verb|_|, \verb|&|,
+    \verb|#|, and wrap macro names in \verb|\verb|.
+  \item Edit only \verb|owned_files| plus the task file; golden PNGs go to \verb|tests/golden/<group>/|. A change
+    in another file is a request in the Log. \verb|docs/api.json| is synced by P4-04: note API changes in the Log.
+  \item New files in \verb|tex/|, \verb|scripts/|, \verb|tests/| start with the SPDX line; module headers list the
+    rule IDs.
+  \item LuaLaTeX only; kernel features first; no manual spacing in templates or examples.
+  \item Tests start with \verb|\DocumentMetadata{lang=..., pdfstandard=ua-2, tagging=on}|, then
+    \verb|\expandafter\def\csname apax@testmode\endcsname{}|, then \verb|\documentclass|. Tests of user-facing
+    behaviour must not use \verb|\makeatletter| (they must reproduce real use). Each rule ID needs a test that
+    fails without the change.
+  \item UI strings only through \verb|\apax@str{key}| (\verb|tex/apa7x-lang-en.def|, \verb|-es.def|). A new key is
+    appended to both files with a small edit. \verb|make lint| runs \verb|scripts/check_ui_strings.py|; a word that
+    is not UI text gets the line comment \verb|% lint-ok: not-ui|; never split words to evade lint.
+  \item Fresh, private build directory per run:
+    \verb|rm -rf build/<ID>; APAX_TEST_OUT=build/<ID> make test|. Never \verb|make clean|.
+  \item Never commit and never run git write commands.
+  \item Done means: criteria checked off, all tests and lint pass, rendered PDFs looked at, Log written,
+    status \verb|review|.
+\end{itemize}
+
+\section{Module map (what later tasks reuse)}
+\begin{description}[style=nextline]
+  \item[apa7x-page.sty] geometry, double spacing (\verb|\linespread| at \verb|\begin{document}|), ragged right
+    with 1fil stretch, page style \verb|apax| and hook \verb|\apax@headerleft|.
+  \item[apa7x-fonts.sty] font chains and \verb|\apax@fontsize|.
+  \item[apa7x-lang*.sty/def] \verb|\apax@str|, \verb|\apax@formatdate|, \verb|\apax@num|, babel, csquotes.
+  \item[apa7x-headings.sty] levels 1--5, \verb|\apax@sectionlabel|, \verb|\apax@headingnumbers|.
+  \item[apa7x-titlepage.sty] \verb|\maketitle|, \verb+\apax@settitlepage{student|professional}+, title page parts.
+  \item[apa7x-header.sty] running head.
+  \item[apa7x-abstract.sty] \verb|abstract|, \verb|\apax@printabstract|, \verb|\apax@starttext|.
+  \item[apa7x-lists.sty] \verb|\seriation|, \verb|seriate|.
+  \item[apa7x-text.sty] block quotes, footnotes (\verb|\apax@printfootnotes|), statistics macros.
+  \item[apa7x-floats.sty] \verb|apatable|, \verb|apatable*|, \verb|apalongtable|, caption/note/queue engine.
+  \item[apa7x-figures.sty] \verb|apafigure|, \verb|\figurenote|, \verb|\figureimage|, \verb|\figuregraphic|.
+  \item[apa7x-bib.sty] biblatex-apa, \verb|\printreferences|.
+  \item[apa7x-appendix.sty] \verb|\appendix| and appendix numbering.
+  \item[apa7x-mode-*.sty] stu, man, jou (two columns, \verb|apafigure*|), long (chapters, front matter, TOC).
+\end{description}
+
+\section{Decisions taken during work}
+\begin{itemize}
+  \item Spanish (P0-02.1, checked in the ES manual): ``\&'' in parenthetical citations and the reference list,
+    ``y'' in narrative citations; ``s.f.''; ``Notas a pie de página''; ``Palabras clave''; decimal point and comma
+    thousands by default in both languages (\verb|decimal=comma| stays an option).
+  \item \verb|latexmkrc| ignores the shared luaotfload cache (\verb|*.luc|) when deciding on reruns.
+  \item \verb|apatable*| is a landscape page, except in \verb|mode=jou| where it spans both columns.
+  \item Footnotes at the page bottom are single spaced at the default size (manual §2.13); end footnotes are
+    double spaced.
+\end{itemize}
+
+\section{Open follow-ups}
+State on 2026-12-05: every task is done except P5-02 (needs the push and an Actions run). What remains open as
+known limits (also in \verb|docs/known-issues.tex|):
+\begin{itemize}
+  \item \verb|mode=jou| uses internal names of other modules; the last two-column page is not balanced.
+  \item Long mode: \verb|\apax@appx@heading| clears only one page, so in two-sided documents later appendices may
+    start on a left page.
+  \item The root \verb|latexmkrc| finds \verb|tex/| only when latexmk runs from the repository root (\verb|-r| from
+    another folder resolves \verb|__FILE__| against the current folder); recipes and starters have their own.
+  \item veraPDF is not installed locally; PDF/UA checks use \verb|pdfinfo|/\verb|qpdf| (\verb|tests/a11y/|).
+  \item Golden snapshots were made with the local TeX Live 2026; if CI (\verb|texlive/texlive:latest|) differs beyond
+    the tolerance, regenerate them in the CI image.
+\end{itemize}
+
+\section{Decisions added at the end}
+\begin{itemize}
+  \item Table-only or figure-only appendix: give the float an empty title (P5-03.5).
+  \item Stub heading: \verb|\stubhead{...}| over an \verb|l| column (P5-03.6).
+  \item Monospace: TeX Gyre Cursor at 10 pt at \verb|\normalsize| (P5-03.4).
+  \item \verb|footnotes=end|: notes of each appendix are printed after that appendix (P5-03.1).
+\end{itemize}
+
+\end{document}

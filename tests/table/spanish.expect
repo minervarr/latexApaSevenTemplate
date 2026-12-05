@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+apatest: caption-table = Tabla 1
+text: Tabla 1
+text: Nota. Nota de prueba.

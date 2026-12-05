@@ -1,0 +1,24 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@jackson2019 \parencite{jackson2019} || \textcite{jackson2019}
+
+@@nodate2 \parencite{nodate2} || \textcite{nodate2}
+
+@@translated2013 \parencite{translated2013} || \textcite{translated2013}
+
+@@hillier2018 \parencite{hillier2018} || \textcite{hillier2018}
+
+@@aron2019 \parencite{aron2019} || \textcite{aron2019}
+
+@@es2020 \parencite{es2020} || \textcite{es2020}
+
+\nocite{jackson2019,nodate2,translated2013,hillier2018,aron2019,es2020}
+\printreferences
+\end{document}

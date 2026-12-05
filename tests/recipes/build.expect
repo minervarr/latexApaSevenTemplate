@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P4-03: every recipe in docs/recipes/ compiles clean (errors, warnings, citations, references, tagging, text).
+log-no: ^! 
+script: python3 tests/recipes/build_recipes.py

@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+% R-EQ-1: displayed equations centered, numbered (n) flush right
+The model is given in Equation~\ref{eq:one}.
+\begin{equation}\label{eq:one}
+  y = a + bx
+\end{equation}
+Text between.
+\begin{equation}
+  z = \frac{x - \mu}{\sigma}
+\end{equation}
+\end{document}

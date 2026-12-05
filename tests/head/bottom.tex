@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-HEAD-7: a heading is never the last line of a page.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\newcounter{apaxl}
+\newcommand\apaxline{\stepcounter{apaxl}\noindent Line \theapaxl\par}
+\newcommand\apaxhead[1]{\edef\apax@w{\write-1{APATEST:#1=\noexpand\thepage}}\apax@w}
+\makeatother
+\begin{document}
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\subsection{Heading At Bottom}\apaxhead{headpage}
+Body text of the section that follows the heading and must stay with it.
+\end{document}

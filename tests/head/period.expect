@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Package apa7x Warning
+text: Is It Safe? Alpha text.
+text: Stop Now! Beta text.
+text: Already Ends. Gamma text.
+text: No Mark. Delta text.
+text: Starred Heading. Epsilon text.
+text: Long Title. Zeta text.
+text: Why Not? Eta text.

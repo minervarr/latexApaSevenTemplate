@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-1..12 (generated from the compiled output; see docs/citations.tex)
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@cuomo2019 (Cuomo, 2019) || Cuomo (2019)
+text: Cuomo, M. (2019). Strategies for managing remote teams. The New York Times. https://www.nytimes.com/2019/04/11/remote.html
+text: @@weir2b (Weir, 2020) || Weir (2020)
+text: Weir, K. (2020, April). Nurturing nature. Monitor on Psychology, Vol. 51, 50.
+text: @@whobad (Organization, 2020) || Organization (2020)
+text: Organization, W. H. (2020). Unprotected group author.
+text: @@yearold (Brown, 2019) || Brown (2019)
+text: Brown, C. (2019). Old style year field. Sage.
+text: @@doibad (Ruiz, 2018) || Ruiz (2018)
+text: Ruiz, P. (2018). A doi written with the full link. Link Journal, 1, 1–2. https://doi.org/https://doi.org/10.1000/xyz123
+text: @@capsbad (Davis, 2017) || Davis (2017)
+text: Davis, D. (2017). The psychology of prejudice in Latin America: From attitudes to social action. Sage.
+text: @@subtypebad (Evans, 2016) || Evans (2016)
+text: Evans, E. (2016). A newspaper article with a subtype [newspaper]. The Daily News. https://www.example.org/news
+text: @@skipped (Pearson, 2015) || Pearson (2015)
+# options skipbib: the entry is cited but absent, the next one follows directly
+text: Unprotected group author. Ruiz, P. (2018).

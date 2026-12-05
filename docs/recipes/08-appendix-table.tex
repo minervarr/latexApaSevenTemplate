@@ -1,0 +1,51 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: an appendix that holds a table (R-APPX-1 to R-APPX-3, R-TABLE-1). \printreferences comes before \appendix.
+% With one appendix it is called "Appendix"; with several they are A, B, ... . The table in Appendix A is
+% numbered A1. Refer to the appendix and the table with \ref, never by typing the words.
+% Appendix B is a table-only appendix (R-APPX-6): give the table an EMPTY title and the appendix label and
+% title take the place of the table number and title ("Appendix B", not "Table B1"); notes, alt text and
+% tagging are kept. An appendix with several tables keeps the titles (Table A1, A2).
+% Build: cd docs/recipes && latexmk 08-appendix-table.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{refs.bib}
+\title{Sleep and Memory in College Students}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Sleep supports learning \parencite{grady2019}. The full item list is in~\ref{app:items}, and Table~\ref{tab:items} gives the wording. The scoring key is in~\ref{app:key}.
+
+\printreferences
+
+\appendix
+\section{Questionnaire Items}\label{app:items}
+The items were adapted from earlier work.
+\begin{apatable}{Wording of the Questionnaire Items}{tab:items}
+  % \stubhead centers the heading of the flush-left (l) column over its entries; without it the heading would sit flush left.
+  \begin{tabular}{@{}lL{3.5in}@{}}
+    \toprule
+    \stubhead{Item} & Wording \\
+    \midrule
+    1 & How many hours did you sleep last night? \\
+    2 & How rested do you feel this morning? \\
+    \bottomrule
+  \end{tabular}
+\end{apatable}
+\section{Scoring Key}\label{app:key}
+\begin{apatable}{}{tab:key}
+  % \stubhead centers the heading of the flush-left (l) column over its entries.
+  \begin{tabular}{@{}lC@{}}
+    \toprule
+    \stubhead{Item} & Points \\
+    \midrule
+    1 & 0--4 \\
+    2 & 0--4 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Higher scores mean more sleep and more rest.}
+\end{apatable}
+\end{document}

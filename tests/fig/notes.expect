@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+text-order: Figure 1 < Figure With Note < Note. Adapted from NOTESOURCE.
+snapshot: page=1

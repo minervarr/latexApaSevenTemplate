@@ -3,7 +3,7 @@
 % id: P5-03
 % title: APA compliance audit
 % phase: P5
-% status: todo
+% status: done
 % depends_on: [P4-01, P5-01]
 % owned_files:
 %   - docs/audit/
@@ -47,8 +47,8 @@ The auditor must be a different agent from the ones that built P1–P3.
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Every rule ID has a result.
-  \item[$\square$] No open failures, or each one has a fix task.
+  \item[$\boxtimes$] Every rule ID has a result.
+  \item[$\boxtimes$] No open failures, or each one has a fix task.
 \end{itemize}
 
 \section{Verification}
@@ -58,5 +58,11 @@ Review of docs/audit/checklist.tex
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
-
+2026-12-05 worker-p5-03: claimed.
+2026-12-05 worker-p5-03: official samples NOT downloaded: \verb|apastyle.apa.org| answers automated requests with a bot-protection page (HTTP 200, HTML, no PDF) for the sample-papers page and for the guessed PDF URLs; nothing was saved in the scratchpad. Used the sample papers printed at the end of chapter 2 of the local English manual (images \verb|000000.jpg|--\verb|000017.jpg|, professional and student paper) and Figures 2.1--2.3 of the Spanish manual. Nothing was copied into the repository.
+2026-12-05 worker-p5-03: built own-text papers in the scratchpad (student and professional, EN and ES), rendered them and compared page by page with the samples; measured with \verb|pdftotext -bbox|, \verb|pdffonts|, \verb|pdfinfo|; also looked at the jou and long starters in \verb|build/examples/|. Ran \verb|APAX_TEST_OUT=build/P5-03 make test|: 138 tests, 0 failed checks.
+2026-12-05 worker-p5-03: wrote \verb|docs/audit/checklist.tex| (136 rules: 120 pass, 6 fail, 10 n.a.). Fix tasks: P5-03.1 (footnotes in appendices lost with footnotes=end), P5-03.2 (Spanish space before the percent sign), P5-03.3 (Spanish ``referente a'' in the author note), P5-03.4 (code font 11.7 pt instead of 10 pt), P5-03.5 (table-only or figure-only appendix), P5-03.6 (centered stub heading). Each quotes the manual section.
+2026-12-05 worker-p5-03: section numbers of \verb|docs/spec/apa7-rules.tex| spot-checked against both manuals (all about 80 distinct references exist with the same topic); no correction needed and \verb|docs/spec/apa7-rules.tex| was not edited.
+2026-12-05 worker-p5-03: verification: \verb|make lint| ok, \verb|make check-roadmap| no problems, \verb|make status| shows the six new tasks as todo with dependency P5-03. Observations without a rule (tagged-PDF TextAlign attribute, table typed inside a paragraph) are at the end of the checklist. Status set to review.
+2026-12-05 orchestrator (review): spot-checked P5-03.3 (ES manual: ``referente a este artículo''), P5-03.5 (\S 2.14: table-only appendix) and P5-03.6 (\S 7.12: center the stub heading) against the manuals: correct. Every rule has a result; every failure has a fix task. Done.
 \end{document}

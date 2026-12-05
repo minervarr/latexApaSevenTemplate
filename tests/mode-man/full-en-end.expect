@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-MODE-2, R-TITLE-8, R-RHEAD-1, R-TABLE-8, R-FIG-6: complete professional manuscript.
+log-no: ^! 
+log-no: Warning
+log-no: Overfull
+tagged: yes
+pages: 7
+apatest: mode = man
+apatest: title-variant = professional
+apatest: man-runninghead = true
+apatest: floats = end
+text: (Grady et al., 2019)
+text: Jackson (2019)
+text: FOOTNOTEMARK text.
+text: Grady, J. S., Her, M., & Moreno, G. (2019)
+text: SLEEP AND MEMORY
+text-order: Sleep and Memory in Adults < Ana Lopez < Department of Psychology < Author Note < Abstract < Keywords: sleep, memory < Method < Participants < Results
+text-order: Results < Discussion < References < Appendix < APPXBODY < Table A1
+text-order: Discussion < References < Table 1 < Figure 1 < Appendix
+snapshot: page=1
+snapshot: page=3

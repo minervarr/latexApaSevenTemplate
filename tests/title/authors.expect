@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-3: five authors, commas and a final "and".
+log-no: ^! 
+apatest: title-authors = 5
+apatest: title-byline = A One, B Two, C Three, D Four, and E Five

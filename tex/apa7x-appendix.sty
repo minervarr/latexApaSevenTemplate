@@ -1,0 +1,85 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-appendix.sty -- appendices.  Owner task: P2-04.
+% Rules implemented: R-APPX-1 (appendices after references, footnotes, tables and figures:
+%   \appendix prints pending end footnotes and queued floats first; warning if \printreferences
+%   comes after \appendix), R-APPX-2 (new page per appendix, "Appendix" for one, "Appendix A",
+%   "Appendix B" for several, in order of appearance), R-APPX-3 (title bold and centered on the
+%   line below the label), R-APPX-4 (tables, figures, equations and footnotes numbered A1, B2;
+%   a sole appendix uses the letter A), R-APPX-5 (headings inside follow R-HEAD-*).
+%   R-APPX-6 (a table-only or figure-only appendix is cited as the appendix): give the float an
+%   EMPTY title, e.g. \begin{apatable}{}{tab:only}; it then prints no number or title lines
+%   (the appendix label and title stand in), keeps notes, alt text and tagging, and \ref to its
+%   label gives "Appendix B" / "Apéndice B".  Several floats in one appendix keep Table D1, D2.
+%
+% Public:  \appendix  then  \section{Title}  once per appendix.
+%   The label and the title form one level-1 heading (so the PDF has a heading tag and a bookmark)
+%   with a line break between them.  \ref{<label>} to an appendix prints the full label
+%   ("Appendix A", or "Appendix" for a sole appendix).
+% Decision (P2-04): headings inside an appendix start again at level 2 (\subsection), because the
+%   appendix label+title is the level-1 heading (manual 2.14: "may contain headings").
+% Sole appendix: the number of appendices is stored in the .aux file (\apax@appx@total), so the
+%   first run uses the previous run's count and a warning asks for a rerun when it changed.
+\ProvidesPackage{apa7x-appendix}[2026/12/05 v0.1.0 apa7x module appendix]
+
+\newcounter{apax@appxcount}
+\newcounter{apax@appxref}
+\renewcommand\theapax@appxref{\apax@appx@labeltext}
+\gdef\apax@appx@total{0}
+\newif\ifapax@appx@started
+\newif\ifapax@appx@refsafter
+\newcommand\apax@appx@letter{}
+
+% label text: "Appendix" alone when the document has a single appendix
+\newcommand\apax@appx@labeltext{%
+  \ifnum\apax@appx@total>1 %
+    \apax@str{appendix}\space\apax@appx@letter
+  \else
+    \apax@str{appendix}%
+  \fi}
+
+% R-APPX-1: warn if the references are printed after an appendix has begun
+\AtBeginDocument{%
+  \AddToHook{cmd/printreferences/before}{%
+    \ifapax@appx@started
+      \PackageWarning{apa7x}{\string\printreferences\space comes after \string\appendix\space (R-APPX-1)}%
+    \fi}}
+
+\newcommand\apax@appx@heading{%
+  \apax@printfootnotes % notes of the previous appendix (R-FOOT-2)
+  \clearpage
+  \stepcounter{apax@appxcount}%
+  \xdef\apax@appx@letter{\Alph{apax@appxcount}}%
+  % numbering of tables, figures, equations and footnotes (R-APPX-4)
+  \apax@floatsetprefix{table}{\apax@appx@letter}%
+  \apax@floatsetprefix{figure}{\apax@appx@letter}%
+  \setcounter{equation}{0}\setcounter{footnote}{0}%
+  \xdef\theequation{\apax@appx@letter\noexpand\arabic{equation}}%
+  \xdef\thefootnote{\apax@appx@letter\noexpand\arabic{footnote}}%
+  \apax@testlog{appendix-label}{\apax@appx@labeltext}}
+% R-APPX-6: called by the float engine for a float with an empty title
+\newcommand\apax@appx@standin[1]{%
+  \ifapax@appx@started\else
+    \PackageWarning{apa7x}{Empty float title outside an appendix (R-APPX-6)}%
+  \fi
+  \apax@testlog{caption-#1}{\apax@appx@labeltext}}
+\NewDocumentCommand\apax@appx@section{o m}{%
+  \apax@appx@heading
+  \refstepcounter{apax@appxref}%
+  \IfNoValueTF{#1}
+    {\apax@appx@section@orig{\apax@appx@labeltext\\#2}}
+    {\apax@appx@section@orig[\apax@appx@labeltext\ #1]{\apax@appx@labeltext\\#2}}%
+  \apax@lastlevel=1\relax}
+
+\renewcommand\appendix{%
+  \apax@printfootnotes
+  \apax@flushfloats
+  \apax@appx@startedtrue
+  \let\apax@appx@section@orig\section
+  \let\section\apax@appx@section}
+
+\AtEndDocument{%
+  \protected@write\@auxout{}{\string\gdef\string\apax@appx@total{\arabic{apax@appxcount}}}%
+  \ifnum\value{apax@appxcount}=\apax@appx@total\else
+    \@latex@warning@no@line{Label(s) may have changed. Rerun to get cross-references right}%
+  \fi}
+\endinput

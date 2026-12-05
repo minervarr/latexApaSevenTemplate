@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-6 with floats=end (deferred floats): the body table is queued, the appendix one stays in its appendix.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=man,lang=en,floats=end]{apa7x}
+\begin{document}
+See Table~\ref{tab:main} and~\ref{tab:only}. BODYMARK
+
+\begin{apatable}{Main Table}{tab:main}
+  \begin{tabular}{ll}\toprule X & Y\\ \bottomrule\end{tabular}
+\end{apatable}
+
+\appendix
+\section{Only a Table}
+\begin{apatable}{}{tab:only}
+  \begin{tabular}{ll}\toprule X & Y\\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}

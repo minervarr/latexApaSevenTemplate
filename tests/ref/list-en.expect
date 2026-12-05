@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-1, R-REF-2, R-REF-3, R-REF-5, R-REF-6, R-REF-7, R-REF-10, R-REF-11, R-REF-12
+log-no: ^! 
+log-no: Warning
+tagged: yes
+pages: 4
+apatest: bibhang = 0.5in ± 0.1pt
+apatest: bibitemsep = 0pt
+snapshot: page=2
+# R-REF-1: label on its own page, after the text
+text-order: (Hillier & Poe, 2018). < References < American Psychological Association. (2020)
+# R-REF-6, R-REF-7: citation forms
+text: (Grady et al., 2019)
+text: (A. Smith & Jones, 2016)
+text: A. Smith and Jones (2016)
+text: (Kim et al., 2017)
+text: Kim et al. (2017)
+text: (Jackson, 2019, p. 12)
+# R-REF-11: same author, several years
+text: (Baker, 2020a, 2020b)
+# R-REF-3, R-REF-10: alphabetical; a/b by title; n.d. and in-press handled
+text-order: American Psychological Association. < Aron, L. < Baker, R. (2020a) < Baker, R. (2020b) < Brown v. Board < Chen, W. < Wang, A. < Zeta, Z.
+# Typical entries as in the APA examples
+text: Jackson, L. M. (2019). The psychology of prejudice: From attitudes to social action (2nd ed.). American Psychological Association. https://doi.org/10.1037/0000168-000
+text: Grady, J. S., Her, M., Moreno, G., Perez, C., & Yelinek, J. (2019). Emotions in storybooks: A comparison of storybooks that represent ethnic and racial groups in the United States. Psychology of Popular Media Culture, 8(3), 207–217. https://doi.org/10.1037/ppm0000185
+text: Harris, L. (2014). Examining influences on first-year college persistence [Doctoral dissertation]. University of Texas at Austin.
+text: Hillier, A., & Poe, E. (Eds.). (2018). Handbook of research methods. Sage.
+text: Aron, L., & Miller, J. (2019). Psychoanalytic perspectives on the self. In G. O. Gabbard & B. E. Litowitz (Eds.), Textbook of psychoanalysis (3rd ed., pp. 45–62). American Psychiatric Association Publishing.
+text: R Core Team. (2021). R: A language and environment for statistical computing (Version 4.1.0). R Foundation for Statistical Computing.
+text: TED. (2018, June 4). The power of vulnerability [Video].
+text: Smith, J. (n.d.). A history of psychology. Academic Press.
+text: Fagan, J. (2019, October 3). Nursing clinical brain. Nursing Education Network. Retrieved January 15, 2020, from https://www.example.org/nursing-brain
+text: OpenAI. (2023). ChatGPT [Large language model] (Mar 14 version).
+# R-REF-5: 21 authors: first 19, ellipsis, last
+text: Quebec, R., Romeo, S., … Tango, U. (2019).
+# R-REF-4, R-REF-12: DOI as link, no label
+text: https://doi.org/10.1000/rp.2019.12

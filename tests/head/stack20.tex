@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-HEAD-7: two stacked headings and their text stay together (20 lines before them).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\newcounter{apaxl}
+\newcommand\apaxline{\stepcounter{apaxl}\noindent Line \theapaxl\par}
+\NewDocumentCommand\apaxhead{m}{\edef\apax@w{\write-1{APATEST:#1=\noexpand\thepage}}\apax@w}
+\makeatother
+\begin{document}
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline
+\section{Stack One\apaxhead{onepage}}
+\subsection{Stack Two\apaxhead{twopage}}
+\noindent Body text after the two stacked headings.\apaxhead{textpage} The body text goes on for a second line, so that the paragraph has exactly two lines on the page.\par
+\end{document}

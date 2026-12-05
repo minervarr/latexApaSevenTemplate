@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-QUOTE-5: Spanish default is curly as well (decision R-QUOTE-5)
+log-no: ^! 
+text: Dijo “esto es ‘anidado’ aquí” hoy.

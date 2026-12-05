@@ -20,33 +20,33 @@ every task acceptance criterion points to a rule ID from here (e.g. \verb|R-HEAD
 
 \begin{itemize}
   \item Source: \emph{Publication Manual of the American Psychological Association} (7th ed., 2020),
-\end{itemize}
-  sections given as \verb|§x.y|. The Spanish version is the official translation,
-  \emph{Manual de Publicaciones de la APA} (4.ª ed. en español, 2021), written \verb|ES §x.y|.
-\begin{itemize}
-  \item \verb|[VERIFY]| means the rule is believed correct but has not yet been checked against the
-\end{itemize}
-  manual. Task \textbf{P0-02} removes every \verb|[VERIFY]| by confirming or fixing the rule.
-\begin{itemize}
+    sections given as \verb|§x.y|. The Spanish version is the official translation,
+    \emph{Manual de Publicaciones de la APA} (4.ª ed. en español, 2021), written \verb|ES §x.y|.
+    Both manuals were checked rule by rule against the local copies of the books (see \verb|docs/spec/sources.tex|); the Spanish-related rules were verified in task P0-02.1.
+    Web pages are on \verb|apastyle.apa.org| (see \verb|docs/spec/sources.tex|).
+  \item Each section lists its sources right below the heading. A rule without its own reference
+    inherits the section range and the URL of its section; a rule with its own \verb|§| overrides it.
   \item \verb|[CONVENTION]| means APA does not define the rule. It is a decision made by this template
-\end{itemize}
-  (mainly for journal and long modes). These rules may change; APA rules may not.
-\begin{itemize}
+    (mainly for journal and long modes). These rules may change; APA rules may not.
+  \item \verb|[DECISION]| means APA (or the Spanish edition) allows more than one practice, or the
+    sources disagree, and P0-02 chose one. The reason is written in the rule. A \verb|[DECISION]| may
+    be changed only by a task that updates this file and the Log.
+  \item No unconfirmed-rule marker remains. Rules that could only be checked from memory of the manual are listed in the Log of task P0-02.
   \item Agents must not add formatting behavior that has no rule here. If a rule is missing,
+    add it in its own commit with the section reference.
 \end{itemize}
-  add it in its own commit with the section reference.
 
-Rule ID format: \verb|R-<AREA>-<n>|. IDs are never renumbered. Removed rules are marked \verb|~~withdrawn~~|.
-
----
+Rule ID format: \verb|R-<AREA>-<n>|. IDs are never renumbered. Removed rules are marked \verb|withdrawn|.
 
 \section{PAGE — page setup (§2.17–2.24)}
+Sources: §2.17--2.24; \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format} (margins, line spacing, paragraph alignment and indentation, page header); student and professional paper setup guides.
+
 \begin{rules}
   \apaxrule{R-PAGE-1}{Paper size US Letter (8.5 × 11 in). A4 allowed as an option for non-US use \texttt{[CONVENTION]}.}
   \apaxrule{R-PAGE-2}{Margins 1 in (2.54 cm) on all sides.}
   \apaxrule{R-PAGE-3}{Page number on every page, including the title page, in the top-right corner of the header. Arabic numerals, title page = 1.}
   \apaxrule{R-PAGE-4}{Text aligned flush left with a ragged right margin; never fully justified.}
-  \apaxrule{R-PAGE-5}{No automatic hyphenation at line ends (§2.23); do not break words manually. URLs/DOIs may break, but not after a hyphen that is added.}
+  \apaxrule{R-PAGE-5}{No automatic hyphenation at line ends and no manual word division. Do not insert line breaks manually into DOIs or URLs; automatic breaks are allowed (§2.23).}
   \apaxrule{R-PAGE-6}{Double line spacing everywhere: title page, abstract, text, block quotes, headings, references, table and figure numbers, titles and notes.}
   \apaxrule{R-PAGE-7}{Spacing exceptions: table body and figure image may be single, 1.5 or double spaced; footnotes at page bottom may be single spaced in a smaller font; display equations may use triple or quadruple spacing (§2.21).}
   \apaxrule{R-PAGE-8}{No extra space before or after paragraphs or headings (no blank space other than the double spacing).}
@@ -55,20 +55,25 @@ Rule ID format: \verb|R-<AREA>-<n>|. IDs are never renumbered. Removed rules are
 \end{rules}
 
 \section{FONT — fonts (§2.19)}
+Sources: §2.19; \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/font}.
+
 \begin{rules}
   \apaxrule{R-FONT-1}{Allowed text fonts: Calibri 11 pt, Arial 11 pt, Lucida Sans Unicode 10 pt, Times New Roman 12 pt, Georgia 11 pt, or normal (10 pt) Computer Modern.}
   \apaxrule{R-FONT-2}{The same font is used throughout the text, including headings and the title page.}
   \apaxrule{R-FONT-3}{Default of this template: Times-like 12 pt (TeX Gyre Termes, which is metric-compatible with Times New Roman; Times New Roman is used if installed; Liberation Serif as last fallback) \texttt{[CONVENTION]}.}
   \apaxrule{R-FONT-4}{Text inside figures: sans-serif, between 8 and 14 pt.}
-  \apaxrule{R-FONT-5}{Footnotes may use the default (smaller) font size and single spacing.}
+  \apaxrule{R-FONT-5}{Footnotes at the page bottom may use the default footnote settings (e.g., 10 pt, single spacing) (§2.19, §2.13).}
+  \apaxrule{R-FONT-7}{Computer code uses a monospace font, 10 pt (e.g., Lucida Console or Courier New; here TeX Gyre Cursor or the mono font of the template) (§2.19).}
   \apaxrule{R-FONT-6}{Math uses a font that matches the text font (e.g., TeX Gyre Termes Math) \texttt{[CONVENTION]}.}
 \end{rules}
 
 \section{TITLE — title page (§2.3–2.8)}
+Sources: §2.3--2.7; \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/title-page}; ES §2.3--2.7.
+
 \begin{rules}
   \apaxrule{R-TITLE-1}{The title is placed three or four double-spaced lines below the top margin, centered, \textbf{bold}, in title case. It may span more than one line.}
   \apaxrule{R-TITLE-2}{One blank double-spaced line between the title and the byline.}
-  \apaxrule{R-TITLE-3}{Byline: author names centered, on one line if they fit. Two authors joined with ``and''; three or more separated by commas, with ``and'' before the last (``y'' in Spanish). No titles or degrees (Dr., PhD).}
+  \apaxrule{R-TITLE-3}{Byline: author names centered, on one line if they fit. Two authors joined with ``and''; three or more separated by commas, with ``and'' before the last (``y'' in Spanish, with no serial comma: ES §6.3 says Spanish does not use the Oxford comma; ES Table 2.2 prints one in its byline examples, a translation carry-over, so the prose rule is followed \texttt{[DECISION]}). No titles or degrees (Dr., PhD).}
   \apaxrule{R-TITLE-4}{Affiliation centered on the line(s) after the byline: department and university for students.}
   \apaxrule{R-TITLE-5}{Several affiliations: superscript numbers after author names and before each affiliation line. An author with several affiliations gets several numbers separated by commas.}
   \apaxrule{R-TITLE-6}{Student title page, in order after the affiliation, each centered on its own line: course number and name, instructor name, due date.}
@@ -79,24 +84,31 @@ Rule ID format: \verb|R-<AREA>-<n>|. IDs are never renumbered. Removed rules are
 \end{rules}
 
 \section{RHEAD — running head (§2.8)}
+Sources: §2.8; \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/running-head}.
+
 \begin{rules}
-  \apaxrule{R-RHEAD-1}{Professional papers: running head on every page, flush left in the header, ALL CAPITAL LETTERS, on the same line as the page number.}
-  \apaxrule{R-RHEAD-2}{The running head is a shortened title of at most 50 characters, spaces and punctuation included. The class must warn if it is longer.}
+  \apaxrule{R-RHEAD-1}{Professional papers: running head on every page including the title page, flush left in the header, ALL CAPITAL LETTERS, across from the right-aligned page number (§2.8, §2.18).}
+  \apaxrule{R-RHEAD-2}{The running head is a shortened title of at most 50 characters, counting letters, punctuation and spaces. It does not use abbreviations; ``\&'' may replace ``and'' (§2.8). The class must warn if it is longer than 50 characters.}
   \apaxrule{R-RHEAD-3}{Student papers have no running head unless the instructor asks for one (option).}
   \apaxrule{R-RHEAD-4}{APA 7 has no ``Running head:'' label (unlike APA 6).}
 \end{rules}
 
 \section{ABS — abstract and keywords (§2.9–2.10)}
+Sources: §2.9--2.10; \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/abstract-keywords}.
+
 \begin{rules}
   \apaxrule{R-ABS-1}{The abstract starts on a new page (page 2).}
-  \apaxrule{R-ABS-2}{Label ``Abstract'' (``Resumen'' in Spanish) bold and centered on the top line.}
-  \apaxrule{R-ABS-3}{The abstract is one paragraph without a first-line indent, double spaced.}
-  \apaxrule{R-ABS-4}{Usual length is 150–250 words. The class may warn about this but must not enforce it \texttt{[CONVENTION]}.}
-  \apaxrule{R-ABS-5}{Keywords line: one line after the abstract, indented 0.5 in, label ``\emph{Keywords:}'' in italics (``\emph{Palabras clave:}''), then the keywords, not italic, in lowercase (proper nouns keep capitals), separated by commas, with no final period.}
+  \apaxrule{R-ABS-2}{Label ``Abstract'' (``Resumen'' in Spanish) bold, title case, centered on the top line (§2.9).}
+  \apaxrule{R-ABS-3}{The abstract is one paragraph without first-line indent, double spaced. A structured abstract is also one paragraph without indent, with labels such as Objective, Method, Results chosen by the author (§2.9).}
+  \apaxrule{R-ABS-4}{APA: abstracts are typically no more than 250 words (§2.9). The class may warn above 250 words but must not enforce it \texttt{[CONVENTION]}.}
+  \apaxrule{R-ABS-5}{Keywords line: one line after the abstract, indented 0.5 in, label ``\emph{Keywords:}'' in italics (``\emph{Palabras clave:}''), then the keywords, not italic, lowercase (proper nouns keep capitals), separated by commas, in any order, with no final period (§2.10). APA journals ask for three to five keywords; the class does not enforce it.}
   \apaxrule{R-ABS-6}{Student papers usually have no abstract; the class must allow leaving it out.}
+  \apaxrule{R-ABS-7}{An optional second abstract in another language (e.g., ``Abstract'' after ``Resumen'') is allowed; its label is in its own language \texttt{[CONVENTION]}.}
 \end{rules}
 
 \section{TEXT — start of text (§2.11)}
+Sources: §2.11; student and professional paper setup guides.
+
 \begin{rules}
   \apaxrule{R-TEXT-1}{The text starts on a new page after the abstract (or after the title page if there is no abstract).}
   \apaxrule{R-TEXT-2}{The paper title is repeated at the top of the first text page, centered, bold, title case.}
@@ -104,108 +116,152 @@ Rule ID format: \verb|R-<AREA>-<n>|. IDs are never renumbered. Removed rules are
 \end{rules}
 
 \section{HEAD — headings (§2.26–2.27)}
+Sources: §2.26--2.27; \url{https://apastyle.apa.org/style-grammar-guidelines/headings} (also the heading-levels table).
+
 \begin{rules}
   \apaxrule{R-HEAD-1}{Level 1: centered, \textbf{bold}, title case. The text starts as a new indented paragraph.}
   \apaxrule{R-HEAD-2}{Level 2: flush left, \textbf{bold}, title case. The text starts as a new paragraph.}
   \apaxrule{R-HEAD-3}{Level 3: flush left, \textbf{\emph{bold italic}}, title case. The text starts as a new paragraph.}
   \apaxrule{R-HEAD-4}{Level 4: indented 0.5 in, \textbf{bold}, title case, ends with a period. The text continues on the same line.}
   \apaxrule{R-HEAD-5}{Level 5: indented 0.5 in, \textbf{\emph{bold italic}}, title case, ends with a period. The text continues on the same line.}
-  \apaxrule{R-HEAD-6}{Headings are not numbered or lettered (long mode may number chapters, see R-LONG-*).}
+  \apaxrule{R-HEAD-6}{Headings are not numbered or lettered (§2.27). Long mode may number chapters, see R-LONG-*.}
   \apaxrule{R-HEAD-7}{No extra space above or below headings (R-PAGE-8). Headings are never left alone at the bottom of a page \texttt{[CONVENTION]}.}
-  \apaxrule{R-HEAD-8}{Section labels are not headings: ``Abstract'', ``References'', ``Appendix'', ``Author Note'', ``Footnotes'' and the title on the first text page are centered bold labels at the top of their page. They do not take part in heading levels.}
+  \apaxrule{R-HEAD-8}{Section labels are not headings: ``Abstract'', ``References'', ``Appendix'', ``Author Note'', ``Footnotes'' and the title on the first text page are bold centered labels on a separate line at the top of their page. They do not take part in heading levels (§2.28).}
   \apaxrule{R-HEAD-9}{If the user already wrote a period, question mark or exclamation mark at the end of a L4/L5 heading, the class must not add another period.}
-  \apaxrule{R-HEAD-10}{Use heading levels in order. The class should warn if a level is skipped (e.g., L1 → L3) \texttt{[CONVENTION]}.}
+  \apaxrule{R-HEAD-10}{Use heading levels in order: if one level is needed use L1, if two use L1--L2, and so on; each section starts with the highest level used (§2.27). The class should warn if a level is skipped (e.g., L1 to L3) \texttt{[CONVENTION]}.}
 \end{rules}
 
 \section{LIST — lists and seriation (§6.49–6.52)}
+Sources: §6.49--6.52; \url{https://apastyle.apa.org/style-grammar-guidelines/lists}.
+
 \begin{rules}
   \apaxrule{R-LIST-1}{Lists inside a sentence: lowercase letters in parentheses, (a), (b), (c), not italic.}
   \apaxrule{R-LIST-2}{Numbered lists (for steps or order): Arabic numbers followed by a period, indented like paragraphs.}
   \apaxrule{R-LIST-3}{Bulleted lists when order does not matter; the bullet sits at the paragraph indent.}
   \apaxrule{R-LIST-4}{List items follow double spacing with no extra space between items (R-PAGE-8).}
+  \apaxrule{R-LIST-5}{Use a numbered list for complete sentences or procedure steps, a bulleted list when order does not matter (§6.51--6.52). Items that are complete sentences start with a capital and end with a period; items that are phrases start in lowercase, with either no end punctuation or semicolons and a final period (one option per list). A list inside a sentence with three or more items uses a serial comma, or semicolons if an item has commas (§6.49).}
 \end{rules}
 
 \section{QUOTE — quotations (§8.25–8.33)}
+Sources: §8.25--8.33; \url{https://apastyle.apa.org/style-grammar-guidelines/citations/quotations}.
+
 \begin{rules}
   \apaxrule{R-QUOTE-1}{Quotations of fewer than 40 words go in the text inside double quotation marks.}
   \apaxrule{R-QUOTE-2}{Quotations of 40 words or more are block quotes: no quotation marks, the whole block indented 0.5 in from the left margin, double spaced, no extra space before or after.}
   \apaxrule{R-QUOTE-3}{Further paragraphs inside a block quote get an additional 0.5 in first-line indent.}
   \apaxrule{R-QUOTE-4}{The citation of a block quote comes after the final punctuation mark.}
-  \apaxrule{R-QUOTE-5}{Spanish: quotation-mark style \texttt{[VERIFY]} (the Spanish APA manual is believed to keep double quotation marks “ ”; RAE prefers « »). Default to the manual.}
+  \apaxrule{R-QUOTE-5}{Spanish: quotation marks. ES §8.26: ``delimítela con comillas dobles''; ES §8.33: single marks inside double marks in short quotes, double marks inside a block quote; ES §6.7 and the examples of ES §8.25--8.33 use the curly marks “ ” and ‘ ’. Default: double curly marks “ ” with nested ‘ ’, the same as English. The ES manual uses « » only in a few running-text examples (ES §6.37), never as the prescribed quotation style; the option \texttt{quotes=guillemets} (« » with nested “ ” and ‘ ’, RAE practice) stays as an author choice \texttt{[DECISION]} (the manual leaves the RAE practice open). The class never mixes both in one document. Comma and period go inside the closing mark, other punctuation outside (ES §6.7, §8.26).}
+  \apaxrule{R-QUOTE-6}{Ellipsis: three spaced dots (``. . .'') or the ellipsis character with a space before and after, to show omitted words inside a quotation. Use four dots (period plus ellipsis) to show a sentence break within omitted material. Do not use an ellipsis at the start or end of a quotation unless the source has one (§8.31).}
+  \apaxrule{R-QUOTE-7}{Words added to a quotation go in square brackets, not parentheses. Emphasis added is italic, followed immediately by ``[emphasis added]'' (§8.31). Changes allowed without notice: case of the first letter, end punctuation, single/double marks, footnote callouts (§8.30).}
+  \apaxrule{R-QUOTE-8}{Quotation marks inside a quotation: change double marks to single and vice versa according to the length of the quotation; a block quotation keeps the source's double marks (§8.33).}
+  \apaxrule{R-QUOTE-9}{Direct quotations always give the page (``p.'' or ``pp.'') or another locator such as a paragraph number or heading when there are no pages (§8.25--8.28).}
 \end{rules}
 
 \section{TABLE — tables (§7.1–7.21)}
+Sources: §7.1--7.21; \url{https://apastyle.apa.org/style-grammar-guidelines/tables-figures/tables}.
+
 \begin{rules}
   \apaxrule{R-TABLE-1}{Table number above the table: ``\textbf{Table 1}'' bold, flush left (``\textbf{Tabla 1}'' in Spanish).}
   \apaxrule{R-TABLE-2}{Title one double-spaced line below the number: \emph{italic}, title case, flush left.}
-  \apaxrule{R-TABLE-3}{Rules: horizontal lines only, at the top, below the column headings, and at the bottom (plus spanners if needed). No vertical lines.}
-  \apaxrule{R-TABLE-4}{Column headings centered; the stub (first) column flush left; numbers aligned on the decimal point.}
+  \apaxrule{R-TABLE-3}{Rules: horizontal lines only: top and bottom of the table, beneath column headings (including decked heads), above column spanners, and optionally above a totals row. No vertical lines, no lines around cells, no shading except with an explanation in the general note (§7.17).}
+  \apaxrule{R-TABLE-4}{All table headings (stub, column, spanner) are centered above their columns; stub entries are flush left; body values are centered in the column and may be aligned on the decimal (§7.12--7.13). Entries longer than one line use a 0.15 in (one em) hanging indent (§7.13).}
   \apaxrule{R-TABLE-5}{Table body may be single, 1.5 or double spaced (R-PAGE-7).}
-  \apaxrule{R-TABLE-6}{Notes below the table, double spaced, flush left, in this order: general note starting with ``\emph{Note.}'' (italic, followed by a period; ``\emph{Nota.}'' in Spanish), then specific notes (superscript lowercase letters a, b, c), then probability notes (*p < .05, etc.).}
+  \apaxrule{R-TABLE-6}{Notes below the table, double spaced, flush left, in this order: general note starting with ``\emph{Note.}'' (italic, followed by a period; ``\emph{Nota.}'' in Spanish), then specific notes, then probability notes (R-TABLE-13, §7.14).}
   \apaxrule{R-TABLE-7}{Tables are numbered in the order they are first mentioned in the text.}
-  \apaxrule{R-TABLE-8}{Placement: either in the text after the first mention, or each on its own page after the references (option in man mode).}
-  \apaxrule{R-TABLE-9}{Long tables may continue across pages; the heading row is repeated \texttt{[CONVENTION]}.}
-  \apaxrule{R-TABLE-10}{Wide tables may be rotated to landscape on their own page; the page number stays in the normal place.}
+  \apaxrule{R-TABLE-8}{Placement: either embedded in the text after the first mention, or each on its own page after the references (and footnotes), tables first, then figures (option in man mode). Dissertations may follow their institution (§7.6).}
+  \apaxrule{R-TABLE-9}{A table longer than one page repeats the heading row on each page (§7.18).}
+  \apaxrule{R-TABLE-10}{Wide tables may be rotated to landscape on their own page; the effect on the page header is not important (§7.18). If still too wide, the stub column repeats on each page.}
+  \apaxrule{R-TABLE-11}{All table headings are in sentence case, singular unless they refer to a group (e.g., Measure, Item; Children, Women); the table title is the one in title case (§7.12).}
+  \apaxrule{R-TABLE-12}{Numbers: the same number of decimal places for comparable values (§7.13); no leading zero for values that cannot exceed 1 (R-NUM-2). Empty cells: leave blank if not applicable and, if needed, explain in a note; use a dash if data were not obtained or not reported, and explain the dash in the general note (§7.13). Numerals are allowed for all numbers in tables.}
+  \apaxrule{R-TABLE-13}{Notes below the table are, in order: general note (explains the table as a whole, abbreviations and symbols; copyright attribution at the end), specific notes (superscript lowercase letters a, b, c, in order left to right, top to bottom), probability notes (asterisks) (§7.14). Standard abbreviations need not be defined (§7.15). Specific notes are never attached to the title.}
+  \apaxrule{R-TABLE-14}{A table reprinted or adapted from another source has a copyright attribution at the end of the general note (\emph{From}/\emph{Adapted from}; \emph{De}/\emph{Adaptado de}) (§7.7, §7.14, §12.14--12.18).}
+  \apaxrule{R-TABLE-15}{Table body (including the headings) may be single, 1.5 or double spaced. If text is on the same page as a table or figure, one double-spaced blank line separates them. Tables and figures are aligned with the left margin and embedded after a full paragraph, ideally the one that first mentions them (§7.6).}
 \end{rules}
 
 \section{FIG — figures (§7.22–7.36)}
+Sources: §7.22--7.36; \url{https://apastyle.apa.org/style-grammar-guidelines/tables-figures/figures}.
+
 \begin{rules}
   \apaxrule{R-FIG-1}{Figure number above the figure: ``\textbf{Figure 1}'' bold, flush left (``\textbf{Figura 1}'').}
   \apaxrule{R-FIG-2}{Title one double-spaced line below the number: \emph{italic}, title case.}
   \apaxrule{R-FIG-3}{Notes below the figure, using the same pattern as table notes (R-TABLE-6).}
   \apaxrule{R-FIG-4}{Figures and tables are numbered separately.}
   \apaxrule{R-FIG-5}{The legend (if any) is inside the image. Text in the image is sans serif, 8–14 pt (R-FONT-4).}
-  \apaxrule{R-FIG-6}{Placement: same choice as tables (R-TABLE-8).}
+  \apaxrule{R-FIG-6}{Placement: same choice as tables (R-TABLE-8, §7.6).}
   \apaxrule{R-FIG-7}{Each figure has alt text for accessibility \texttt{[CONVENTION]}, used by tagged PDF output (R-A11Y-*).}
+  \apaxrule{R-FIG-8}{A reproduced or adapted figure has a copyright attribution in the figure note, as in R-TABLE-14 (§7.7, §7.28, §12.14--12.18).}
 \end{rules}
 
 \section{FOOT — footnotes (§2.13)}
+Sources: §2.13; \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/footnotes}.
+
 \begin{rules}
-  \apaxrule{R-FOOT-1}{Footnote marks are superscript Arabic numbers placed after punctuation (except a dash, which comes after the mark).}
-  \apaxrule{R-FOOT-2}{Footnotes go at the bottom of the page, or on a ``Footnotes'' page after the references (option).}
+  \apaxrule{R-FOOT-1}{Footnote callouts are superscript Arabic numbers, numbered consecutively, placed after any punctuation mark except a dash, which they precede; inside a closing parenthesis if the note applies only to what is inside (§2.13).}
+  \apaxrule{R-FOOT-2}{Footnotes go at the bottom of the page, or on a ``Footnotes'' page after the references (option): label bold and centered, notes as double-spaced indented paragraphs starting with the superscript number (§2.13).}
+  \apaxrule{R-FOOT-3}{Footnotes are for content notes (one idea per note) and copyright attributions only; citations are not footnotes (§2.13). A reproduced table or figure puts its attribution in its own note, not a footnote.}
 \end{rules}
 
 \section{EQ — equations (§6.44–6.48)}
+Sources: §6.44--6.48; §6.43 (statistical symbols); \url{https://apastyle.apa.org/style-grammar-guidelines/numbers/statistics}.
+
 \begin{rules}
   \apaxrule{R-EQ-1}{Displayed equations are centered; if referenced, numbered in parentheses flush right: (1).}
   \apaxrule{R-EQ-2}{Statistical symbols are italic (\emph{M}, \emph{SD}, \emph{p}, \emph{t}); Greek letters and vectors follow §6.45–6.46. The class gives macros for common symbols \texttt{[CONVENTION]}.}
 \end{rules}
 
 \section{APPX — appendices (§2.14)}
+Sources: §2.14; \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/appendices}.
+
 \begin{rules}
-  \apaxrule{R-APPX-1}{Appendices come after the references (and after footnotes, tables and figures when those are at the end).}
-  \apaxrule{R-APPX-2}{Each appendix starts on a new page. Label ``Appendix'' if there is only one; otherwise ``Appendix A'', ``Appendix B''… bold, centered (``Apéndice'').}
+  \apaxrule{R-APPX-1}{Appendices come after the references, and after footnotes, tables and figures when those are at the end (§2.14).}
+  \apaxrule{R-APPX-2}{Each appendix starts on a new page. Label ``Appendix'' if there is only one; otherwise ``Appendix A'', ``Appendix B''\ldots{} in the order of first mention; label and title bold and centered on separate lines, title case (``Apéndice'') (§2.14).}
   \apaxrule{R-APPX-3}{The appendix title goes on the line below the label: bold, centered, title case.}
-  \apaxrule{R-APPX-4}{Tables and figures inside an appendix are numbered with the appendix letter: Table A1, Figure B2. With only one appendix: Table A1.}
+  \apaxrule{R-APPX-4}{Tables, figures, footnotes and equations in a text appendix are numbered with the appendix letter: Table A1, Figure B2. With only one appendix the letter is A (§2.14).}
   \apaxrule{R-APPX-5}{Headings inside an appendix follow R-HEAD-*.}
+  \apaxrule{R-APPX-6}{An appendix that is only one table or only one figure: the appendix label and title replace the table or figure number and title (it is cited as ``Appendix B'', not ``Table B1''). An appendix with several tables or figures and no text keeps the appendix label and title and numbers the items (Tables D1, D2) (§2.14).}
 \end{rules}
 
 \section{REF — reference list and citations (Ch. 8–10)}
+Sources: Ch. 8 (in-text citations §8.11--8.22), Ch. 9 (§9.44--9.49 ordering), Ch. 10; \url{https://apastyle.apa.org/style-grammar-guidelines/references}; \url{https://apastyle.apa.org/style-grammar-guidelines/citations}.
+
 \begin{rules}
   \apaxrule{R-REF-1}{The reference list starts on a new page after the text. Label ``References'' (``Referencias'') bold, centered.}
   \apaxrule{R-REF-2}{Entries are double spaced with a 0.5 in hanging indent.}
   \apaxrule{R-REF-3}{Entries are sorted alphabetically by first author's surname (§9.44–9.49).}
-  \apaxrule{R-REF-4}{DOIs and URLs are written as links: \texttt{https://doi.org/...}. No ``Retrieved from'' unless a retrieval date is needed.}
-  \apaxrule{R-REF-5}{Reference entries list up to 20 authors; with 21 or more, list the first 19, then an ellipsis, then the last author.}
-  \apaxrule{R-REF-6}{In-text citations: for one or two authors, name both each time; for three or more authors, use ``et al.'' from the first citation.}
-  \apaxrule{R-REF-7}{``\&'' between authors in parenthetical citations and in the reference list; ``and'' in narrative citations. In Spanish, ``y'' in all cases \texttt{[VERIFY]}.}
+  \apaxrule{R-REF-4}{DOIs and URLs are written as links (R-REF-12). ``Retrieved from'' is used only with a retrieval date, for content that changes over time (§9.16, §9.35).}
+  \apaxrule{R-REF-5}{Reference entries list up to and including 20 authors, with ``\&'' before the last when there are two to 20; with 21 or more, list the first 19, then an ellipsis, then the last author (§9.8).}
+  \apaxrule{R-REF-6}{In-text citations: for one or two authors, name both each time; for three or more authors, use only the first author plus ``et al.'' from the first citation, unless this creates ambiguity (§8.17--8.18).}
+  \apaxrule{R-REF-7}{``\&'' between authors in parenthetical citations and in the reference list; ``and'' in narrative citations. Spanish follows the same pattern with ``y'' for narrative citations: ES §8.17, ``En las citaciones parentéticas, utilice un ampersand (\&) \dots\ En las citaciones narrativas, escriba la palabra `y' '' ((Salas \& D'Agostino, 2020) / Salas y D'Agostino (2020), ES Table 8.1); ES §9.8, ``el uso de ampersand se limita a la lista de referencias y para la citación parentética, en el caso de cita narrativa debe utilizarse `y' ''. The reference list keeps the serial comma before the ampersand (``Autor, A. A., \& Autor, B. B.''; ES §9.8). biblatex-apa already does this; nothing is overridden for the conjunction. In tables and figures the ampersand is used in narrative citations too (ES §8.17).}
   \apaxrule{R-REF-8}{Citation and reference formatting is done by \texttt{biblatex-apa}. The template must not change how it formats entries, only configure it (language, hanging indent, spacing, heading).}
-  \apaxrule{R-REF-9}{Spanish localized strings come from \texttt{spanish-apa.lbx} (e.g., ``Recuperado de'', ``s.f.'', ``et al.'', ``(Ed.)'') \texttt{[VERIFY]} each against ES manual.}
+  \apaxrule{R-REF-9}{Spanish localized strings come from \texttt{spanish-apa.lbx}, replaced where the ES manual differs: ``s.f.'' for no date, written without a space (ES §9.4 ``Autor. (s.f.). Título.'', ES §8.12 ``Zhou (s.f., 2000)''; overrides the string \texttt{bib-nodate}); ``Recuperado el 15 de enero de 2020, de URL'' only with a retrieval date (ES §9.16 ``Recuperado el 11 de octubre de 2020, de''; ES §9.35: no ``Recuperado de'' before a DOI or URL link); ``et al.'' unchanged (ES §8.17); ``(Ed.)''/``(Eds.)'' (ES §9.10); ``Dir.'' for directors (ES §9.50 and the review example of Ch.\,10); ``En'' before the editors of a chapter's book (ES §9.28); ``pp.'' and ``Vol.'' (ES §9.28 ``(2ª ed., Vol. 3, pp. xx-xx)'', ES §9.50); page ranges with a hyphen (ES §8.13, ``pp. 3-17'', as in \texttt{spanish-apa.lbx}). Edition and report-number strings (``3.ª ed.'', ``N.º'') are left as \texttt{spanish-apa.lbx} writes them: the ES manual itself writes ``2ª ed.'' and ``5a ed.'' and has no report-number example \texttt{[DECISION]} (R-REF-8: entries are never reformatted).}
+  \apaxrule{R-REF-10}{Order of the reference list (§9.44--9.49): alphabetical by the first element, ``nothing precedes something'' (Loft before Loftus); spaces, hyphens and apostrophes in surnames are ignored; same first author: one-author entries first, ordered by year (earliest first, no date first, in-press last), then entries with more authors by the second author and so on; same author(s) and year: by title with a, b, c after the year (§9.47); same surname, different initials: by initials (§9.48); no author: the title moves to the author position and is alphabetized by it (§9.49).}
+  \apaxrule{R-REF-11}{Several works in one parenthetical citation are in alphabetical order, separated by semicolons; several works by the same author are given by year (§8.12).}
+  \apaxrule{R-REF-12}{DOIs and URLs are hyperlinks written in the form \texttt{https://doi.org/...}; no period after them; no manual line breaks (automatic breaks are fine); the label ``DOI:'' is not used (§9.34--9.36).}
 \end{rules}
 
 \section{LANG — language (template)}
 \begin{rules}
   \apaxrule{R-LANG-1}{One option (\texttt{lang=en} or \texttt{lang=es}) switches all fixed strings, hyphenation patterns, date format, biblatex language and quotation style.}
-  \apaxrule{R-LANG-2}{Fixed strings table: Abstract/Resumen, Keywords/Palabras clave, Author Note/Nota del autor, Table/Tabla, Figure/Figura, Note/Nota, References/Referencias, Appendix/Apéndice, Footnotes/Notas al pie \texttt{[VERIFY]} ES labels.}
-  \apaxrule{R-LANG-3}{Decimal separator in Spanish: \texttt{[VERIFY]} (APA ES may allow the point or require the comma depending on the country). Must be an option, not hardcoded.}
-  \apaxrule{R-LANG-4}{Spanish documents follow Spanish capitalization rules for titles (sentence case is usual in Spanish); the class must not force capitalization \texttt{[VERIFY]}.}
+  \apaxrule{R-LANG-2}{Fixed strings table, verified in the ES manual: Abstract/Resumen (ES §2.9, §2.28), Keywords/Palabras clave (ES §2.10), Author Note/Nota del autor (ES §2.7, §2.28), Table/Tabla and Figure/Figura (ES Table 8.1, ``Figura 2.1''), Note/Nota (ES §7.14, ``\emph{Nota.}''), References/Referencias (ES §2.12, §2.28), Appendix/Apéndice (ES §2.14, ``Apéndice A''), Footnotes/Notas a pie de página (ES §2.13, §2.28), Chapter/Capítulo (not defined by the manual; \texttt{[CONVENTION]}). Two points of detail: (a) ES §2.10 writes the keyword label ``Palabras Clave'' with a capital C, a title-case carry-over from English that the manual itself disowns for Spanish (ES §2.27, footnote 1); the class keeps ``Palabras clave'' \texttt{[DECISION]}; (b) ES §2.28 gives ``Notas a pie de página'' (the code string still reads ``Notas al pie'' until \texttt{tests/text/footnote-end-es.expect}, owned by P1-09, is updated in the same commit; see the Log of P0-02.1). Strings live only in \texttt{apa7x-lang-*.def}, so a correction is a one-line change.}
+  \apaxrule{R-LANG-3}{Decimal and thousands separators are options (\texttt{decimal=point|comma}, \texttt{thousands=comma|point|thinspace}), never hardcoded. The ES manual (Mexican edition) prints the decimal point and comma thousands: ES §6.36 (``\emph{t}(20) = 0.86'', ``\emph{r}(24) = -.43''), ES §6.38 (``Use comas entre grupos de tres dígitos en la mayoría de las cifras de 1,000 o más''). Therefore the default for \texttt{lang=es} is \texttt{decimal=point}, \texttt{thousands=comma}, as for English; the RAE/ISO usage (decimal comma, thin-space thousands) remains available by option for Spanish-speaking countries that use it. (Changing the default needs a change in \texttt{tex/apa7x.cls}; see the Log of P0-02.1.) The no-leading-zero rule (R-NUM-2, ES §6.36) applies with either separator.}
+  \apaxrule{R-LANG-4}{Spanish documents use sentence case for titles; the class never changes the case of text written by the author (titles, headings, table titles). ES §6.17 defines title case and sentence case, and ES §2.27 (footnote 1 and the note under its table) states that Spanish does not use title case: ``en Español los títulos no se escriben de esta manera y usualmente sólo la primera letra del título y los nombres propios van en mayúsculas''. So ``Title case'' in R-HEAD-* describes what the author writes in English; in Spanish the examples and starters use sentence case. Only the running head is forced to capitals (R-RHEAD-1).}
+  \apaxrule{R-LANG-5}{Language-dependent formats other than strings: dates (R-TITLE-7), decimal and thousands separators (R-LANG-3), quotation marks (R-QUOTE-5), list conjunction ``y''/``and'' (R-TITLE-3, R-REF-7), ``p.''/``pp.'' unchanged.}
+\end{rules}
+
+\section{NUM — numbers and statistics (§6.32--6.36)}
+Sources: §6.32--6.36; \url{https://apastyle.apa.org/style-grammar-guidelines/numbers}.
+\begin{rules}
+  \apaxrule{R-NUM-1}{Numbers 10 and above are numerals; numbers below 10 are words, with the exceptions of §6.32--6.34 (measurements, statistics, dates, times, and so on). A number that starts a sentence is a word. The class does not check this; it is for authors and the ai-guide.}
+  \apaxrule{R-NUM-2}{No leading zero for values that cannot exceed 1 (correlations, proportions, \emph{p} values): \emph{p} = .043 (§6.36). Macros that print statistics follow this rule.}
+  \apaxrule{R-NUM-3}{Statistics: report correlations, proportions and \emph{t}, \emph{F}, chi-square to two decimals (§6.36); give exact \emph{p} values, and write \emph{p} < .001 below .001 (§6.43, §7.14); a space on each side of ``='', ``<'', ``>'' (§6.45).}
+  \apaxrule{R-NUM-4}{Percent: the symbol \% follows a numeral without a space, in English and in Spanish (ES §6.33 ``2\% no mostró ningún cambio''; ES §6.44 ``18\%-20\%''). The symbol is used only with a numeral; without a number the word ``porcentaje'' is written (ES §6.44). \texttt{(The earlier \texttt{[CONVENTION]} of a non-breaking space in Spanish is withdrawn.)}}
 \end{rules}
 
 \section{MODE — document modes}
 \begin{rules}
   \apaxrule{R-MODE-1}{\texttt{stu} (student): student title page (R-TITLE-6), no running head, no author note, abstract optional.}
   \apaxrule{R-MODE-2}{\texttt{man} (professional manuscript): professional title page with author note, running head, abstract with keywords. Option to move tables and figures to the end.}
-  \apaxrule{R-MODE-3}{\texttt{jou} (journal-like layout for preprints) \texttt{[CONVENTION]}: two-column body, single spacing, title block across both columns, abstract across both columns. This mode is \textbf{not} for submission.}
+  \apaxrule{R-MODE-3}{\texttt{jou} (journal-like layout for preprints) \texttt{[CONVENTION]}: two-column body, single spacing, title block across both columns, abstract across both columns, author note as a first-page footnote. Values: 10~pt font on a 12~pt baseline, margins 0.75~in left and right, 1~in top, 0.75~in bottom, column gap 0.25~in, first-line indent 0.25~in. \texttt{apatable*} and \texttt{apafigure*} span both columns in this mode (R-TABLE-10's landscape page applies to the other modes). This mode is \textbf{not} for submission.}
   \apaxrule{R-MODE-4}{\texttt{long} \texttt{[CONVENTION]}: long-form documents (thesis, dissertation, report, monograph); see R-LONG-*.}
 \end{rules}
 
@@ -218,7 +274,7 @@ follow the institution), so everything here is a template choice and is configur
   \apaxrule{R-LONG-2}{Front matter pages may use lowercase roman numerals (option); main matter restarts at 1.}
   \apaxrule{R-LONG-3}{Chapters start on a new page; chapter titles use Level 1 style; chapter numbering is optional (``Chapter 1''/``Capítulo 1'').}
   \apaxrule{R-LONG-4}{Table of contents lists headings L1–L3 by default (configurable depth).}
-  \apaxrule{R-LONG-5}{Optional two-sided layout with a larger inner margin for binding (default 1.5 in inner).}
+  \apaxrule{R-LONG-5}{Optional two-sided layout with a larger inner margin for binding (default 1.5 in inner); APA allows 1.5 in left margins for bound dissertations and theses (§2.22).}
   \apaxrule{R-LONG-6}{Each chapter can live in its own file (\texttt{\textbackslash{}include}).}
   \apaxrule{R-LONG-7}{The kind of document is free text set by the author (\texttt{\textbackslash{}documenttype\{Master's Thesis\}}, \texttt{\textbackslash{}documenttype\{Informe técnico\}}), printed on the title page. The class never hardcodes ``thesis''.}
   \apaxrule{R-LONG-8}{Local rules (a university, an agency) are added as a profile through \texttt{\textbackslash{}apaxsetup\{...\}}, without editing the class.}

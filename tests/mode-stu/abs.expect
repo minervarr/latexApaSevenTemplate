@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-ABS-6: an abstract given by the student is printed on its own page after the title page.
+log-no: ^! 
+log-no: Warning
+pages: 3
+text-order: March 3, 2026 < Abstract < ABSTRACTMARK < BODYMARK

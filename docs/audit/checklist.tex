@@ -1,0 +1,197 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% P5-03 APA compliance audit: one row per rule ID of docs/spec/apa7-rules.tex. Plain LaTeX, read as source, never compiled.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{APA 7 compliance audit of \texttt{apa7x} (task P5-03)}
+\date{2026-12-05}
+
+\begin{document}
+\maketitle
+
+\section{Result}
+There are 136 rule IDs in \verb|docs/spec/apa7-rules.tex|. Counts: 120 pass, 6 fail, 10 not applicable (content rules for the author, where the class has no behavior). Each fail has a fix task \verb|tasks/P5-03.<n>-*.tex|:
+\begin{description}[style=nextline]
+  \item[P5-03.1] R-FOOT-2: footnote text written inside an appendix is lost with \verb|footnotes=end|.
+  \item[P5-03.2] R-NUM-4: Spanish prints a space before the percent sign.
+  \item[P5-03.3] R-TITLE-9 (Spanish): the author-note sentence differs from the ES manual (``referente a'').
+  \item[P5-03.4] R-FONT-7: code font is about 11.7 pt Latin Modern Mono, the manual says 10 pt monospace.
+  \item[P5-03.5] R-APPX-6: no way to write a table-only or figure-only appendix without a table or figure number.
+  \item[P5-03.6] R-TABLE-4: the stub heading is not centered above the flush-left stub column.
+\end{description}
+All 138 tests of \verb|make test| pass on the audited tree (\verb|APAX_TEST_OUT=build/P5-03 make test|); the audit found these deviations although the tests pass, because the tests did not cover them.
+
+\section{Method and sources}
+\begin{itemize}
+  \item \textbf{Official samples.} The APA sample papers on \verb|apastyle.apa.org| could not be downloaded: the site answers automated requests with a bot-protection page (HTTP 200, no PDF), so no sample was saved. The audit used the two sample papers printed at the end of chapter 2 of the English manual (a professional paper, ``Comparison of Student Evaluations of Teaching\ldots'', and a student paper, ``Guided Imagery and Progressive Muscle Relaxation\ldots''), read as page images from the local Markdown copy of the manual. In the table they are SAMPLE-P and SAMPLE-S. Spanish: Figures 2.1--2.3 of the Spanish manual (title page, author note) and the text of its chapters 2, 6, 7 and 9.
+  \item \textbf{Audit papers} (own text, same structure as the samples, built with \verb|scripts/new-paper.sh| and \verb|latexmk|, kept outside the repository): S-EN student paper (in-text floats, end footnotes, two appendices, long table, levels 1--5, lists), M-EN professional paper (two authors, two affiliations, author note, abstract, keywords, all heading levels, block quote, footnote, table with a spanner, figure, 21-author reference, floats at the end, appendix), S-ES and M-ES (the same in Spanish: three authors, quotations, decimals, ``s.f.'', percent sign, lists).
+  \item \textbf{Starters} built by \verb|make examples|: X-jou-en, X-jou-es, X-long-en, X-long-es (and the stu and man starters).
+  \item \textbf{Measurements} with \verb|pdftotext -bbox-layout| and \verb|-bbox| (positions in pt on a 612 by 792 page), \verb|pdffonts|, \verb|pdfinfo|, rendered pages (\verb|pdftoppm -r 50| to \verb|-r 70|) compared by eye with the sample pages; some probes were small separate documents (code font, equation in an appendix, table-only appendix, footnotes in an appendix, percent sign).
+  \item \textbf{Test column.} The tests are in \verb|tests/<group>/|; the name is the file without extension. A rule is also checked by the tests that name it in their header comment.
+\end{itemize}
+
+\section{Section numbers of the rules spec}
+All section numbers of \verb|docs/spec/apa7-rules.tex| (about 80 distinct \S{} references) were looked up in the headings of both local manuals and all exist, with the same topic. No correction was needed. Details read in the text: \S2.3 (title three or four lines down), \S2.8 (50 characters), \S2.14 (table-only appendix), \S2.19 (sans serif 8--14 pt in figures, code 10 pt), \S2.21 (triple or quadruple spacing before and after equations), \S7.12 (center all table headings), \S7.13 (body spacing). The 0.15 in indent of stub subordination (\S7.13: one em, approximated by 0.15 in) was found and agrees with R-TABLE-4.
+
+\section{Checklist}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.80\linewidth}@{}}
+\toprule
+\textbf{Rule} & \textbf{Result} & \textbf{Evidence (paper, page, measure; tests)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{R-PAGE-1} & pass & pdfinfo of S-EN, M-EN: 612 by 792 pts (letter); tests/page/geometry, geometry-a4. \\
+\texttt{R-PAGE-2} & pass & pdftotext -bbox, M-EN p3: leftmost xMin 72.0, rightmost xMax 540.0, body starts below 72 pt; tests/page/geometry. \\
+\texttt{R-PAGE-3} & pass & Page number at xMax 540.0, y 37.5 on all 9 pages of M-EN incl. p1, and on S-EN p1 (title page = 1); SAMPLE-S p1 same; tests/page/pagenumber. \\
+\texttt{R-PAGE-4} & pass & M-EN p3: line ends between 508 and 539 pt (ragged), no stretched lines; tests/page/ragged. \\
+\texttt{R-PAGE-5} & pass & 0 lines ending in a hyphen in S-EN, M-EN, S-ES, M-ES (pdftotext); long URLs break at slashes only; tests/page/hyphen. \\
+\texttt{R-PAGE-6} & pass & Baseline pitch 27.5 pt for 12 pt text (M-EN p3-4, p1 title page, abstract, references, caption lines 26.6-27.5 pt); same as the 2 times 13.8 pt of SAMPLE-P; tests/page/spacing. \\
+\texttt{R-PAGE-7} & pass & Table body pitch 13.7 pt (single), footnote 10 pt at 12.2 pt pitch (M-EN p3); tests/text/footnote-page, table/spacing. \\
+\texttt{R-PAGE-8} & pass & Heading lines sit on the 27.5 pt grid (M-EN p4: 125.6 then 153.8); list items too (S-EN p2); tests/head/spacing, list/lists. \\
+\texttt{R-PAGE-9} & pass & First lines at x 108 (0.5 in indent), abstract at x 72, reference continuation lines at x 108, headings L1-L3 not indented (M-EN, S-EN); tests/page/spacing. \\
+\texttt{R-PAGE-10} & pass & No widow or orphan seen in the 8 audit pages with a page break inside a paragraph; tests/page/spacing (page fill). \\
+\texttt{R-FONT-1} & pass & Options termes, times, cm, arial, calibri, georgia, lucida; tests/font/default, cm, arial, calibri, georgia, lucida, times. \\
+\texttt{R-FONT-2} & pass & pdffonts M-EN: only TeX Gyre Termes (regular, bold, italic, bold italic) and its math font; headings, title page and running head use the same family. \\
+\texttt{R-FONT-3} & pass & pdffonts M-EN: TeXGyreTermes at 12 pt (27.5 pt double pitch); tests/font/default, allmissing. \\
+\texttt{R-FONT-4} & pass & Class provides the sans-serif figure font (figurefont); TikZ figure text checked in tests/fig/tikz. Text inside raster images is the author's. \\
+\texttt{R-FONT-5} & pass & Footnote 10 pt, single spaced (M-EN p3); tests/font/footnote. \\
+\texttt{R-FONT-7} & \textbf{fail} & Fix task P5-03.4. \verb|\texttt| and verbatim print Latin Modern Mono at about 11.7 pt (10 M = 61.57 pt, 6.16 pt per character; pdffonts LMMono12), manual 2.19 says 10 pt monospace. No test. \\
+\texttt{R-FONT-6} & pass & pdffonts M-EN: TeXGyreTermesMath-Regular embedded; formulas M, SD in table 1 are Termes Math. \\
+\texttt{R-TITLE-1} & pass & M-EN p1: title box top y 180.6 = fourth double-spaced line below the top margin, bold, centered (x 83.9-528.1 on a 72-540 text block); S-EN p1 the same; SAMPLE-P/S title in the upper half; tests/title/student-en. \\
+\texttt{R-TITLE-2} & pass & M-EN p1: title baseline to byline baseline = 55 pt = two double-spaced lines (one blank line); tests/title/student-en. \\
+\texttt{R-TITLE-3} & pass & EN: Ana Lopez and Ben Carter; ES: Ana López, Luis Pérez y Rosa Díaz (S-ES p1); no titles; tests/title/authors, one, one-two, student-es. \\
+\texttt{R-TITLE-4} & pass & Affiliation centered under the byline (M-EN p1, S-EN p1, S-ES p1); tests/title/affil. \\
+\texttt{R-TITLE-5} & pass & M-EN p1: superscript 1 and 2 after the names and before each affiliation line, as in SAMPLE-P; tests/title/affil. \\
+\texttt{R-TITLE-6} & pass & S-EN p1: affiliation, course, instructor, date, one per centered line, in that order (SAMPLE-S the same); tests/title/student-en, student-es. \\
+\texttt{R-TITLE-7} & pass & S-EN: October 1, 2019; S-ES: 1 de octubre de 2019; tests/title/student-es. \\
+\texttt{R-TITLE-8} & pass & M-EN p1: title, byline, affiliations, Author Note in the lower half (label at y 410 of 792); tests/title/professional, mode-man/full-en-end. \\
+\texttt{R-TITLE-9} & \textbf{fail} & English pass (M-EN p1: bold centered label, indented paragraphs, ORCID, change of affiliation, disclosure, correspondence). Spanish wording differs from the ES manual: class prints ``relacionada con'', the manual (2.7, Figures 2.1 and 2.3) prints ``referente a''. Fix task P5-03.3. tests/title/professional, note-empty. \\
+\texttt{R-TITLE-10} & pass & S-EN p1: page number only; M-EN p1: running head and page number only; tests/title/professional, rhead/man. \\
+\texttt{R-RHEAD-1} & pass & M-EN on all 9 pages: ALL CAPS flush left at x 72, page number at x 540, same baseline y 37.5, as SAMPLE-P; M-ES keeps accents (IMAGINERÍA GUIADA); tests/rhead/baseline, man, es. \\
+\texttt{R-RHEAD-2} & pass & 50 characters no warning, 51 characters warns; tests/rhead/len50, len51. \\
+\texttt{R-RHEAD-3} & pass & S-EN and S-ES: no running head; tests/rhead/stu, stu-on, mode-stu/rhead. \\
+\texttt{R-RHEAD-4} & pass & No ``Running head:'' text in M-EN or M-ES (pdftotext); tests/rhead/man. \\
+\texttt{R-ABS-1} & pass & M-EN p2, M-ES p2: abstract alone on page 2; tests/abs/both-en. \\
+\texttt{R-ABS-2} & pass & M-EN p2 ``Abstract'', M-ES p2 ``Resumen'': bold, centered, first line; same as SAMPLE-P p2; tests/abs/both-en, both-es. \\
+\texttt{R-ABS-3} & pass & M-EN p2: one paragraph, xMin 72.0 (no indent), double spaced; tests/abs/both-en. \\
+\texttt{R-ABS-4} & pass & 260-word abstract warns only in draft mode, never blocks; tests/abs/long. \\
+\texttt{R-ABS-5} & pass & M-EN p2: line after the abstract, indent 0.5 in, italic ``Keywords:'', plain lowercase keywords, no final period; M-ES ``Palabras clave:''; tests/abs/both-en, kwdraft. \\
+\texttt{R-ABS-6} & pass & S-EN and S-ES without abstract: text follows the title page on page 2; tests/abs/none, mode-stu/noabs. \\
+\texttt{R-ABS-7} & pass & Second abstract with its own label; tests/abs/both-en, both-es. \\
+\texttt{R-TEXT-1} & pass & M-EN p3, S-EN p2: text starts on a new page after abstract or title page; tests/abs/both-en, none. \\
+\texttt{R-TEXT-2} & pass & M-EN p3, S-EN p2: title repeated, bold, centered, first line; tests/abs/both-en, none. \\
+\texttt{R-TEXT-3} & pass & No ``Introduction'' heading printed; the class warns when one is written; tests/head/skip. \\
+\texttt{R-HEAD-1} & pass & M-EN p5 ``Results'', S-EN p2: centered bold; matches SAMPLE-P p8; tests/head/levels-en, levels-es. \\
+\texttt{R-HEAD-2} & pass & M-EN p4 ``Effects of Format on Response Rates'': flush left bold; tests/head/levels-en. \\
+\texttt{R-HEAD-3} & pass & M-EN p4 ``Evaluating Scores'': flush left bold italic; matches SAMPLE-P p12; tests/head/levels-en. \\
+\texttt{R-HEAD-4} & pass & M-EN p4 ``Heading level four.'': indented 0.5 in, bold, period, text continues on the line; tests/head/levels-en. \\
+\texttt{R-HEAD-5} & pass & M-EN p5 ``Heading level five.'': bold italic, period, run-in; tests/head/levels-en. \\
+\texttt{R-HEAD-6} & pass & No numbers on headings in S-EN, M-EN, S-ES; tests/head/levels-en, levels-es. \\
+\texttt{R-HEAD-7} & pass & No extra space around headings (grid 27.5 pt); heading never last line: tests/head/bottom, spacing. \\
+\texttt{R-HEAD-8} & pass & ``Abstract'', ``References'', ``Appendix'', ``Author Note'', ``Footnotes'', title: bold centered lines at the top of their pages (M-EN, S-EN, M-ES); tests/head/label. \\
+\texttt{R-HEAD-9} & pass & tests/head/period (no second period or mark at the end of an L4 or L5 heading). \\
+\texttt{R-HEAD-10} & pass & tests/head/order, skip (warning on a skipped level, none on correct order). \\
+\texttt{R-LIST-1} & pass & S-EN p2 ``(a) the role ... and (b) ...'' ; S-ES p2 ``(a) ..., (b) ... y (c)'' plain letters; tests/list/seriation, seriation-es. \\
+\texttt{R-LIST-2} & pass & S-EN p2 numbered list ``1.'' indented, 27.5 pt pitch; tests/list/lists. \\
+\texttt{R-LIST-3} & pass & S-EN p2 bulleted list, bullet at the paragraph indent; tests/list/lists. \\
+\texttt{R-LIST-4} & pass & List items on the 27.5 pt grid, no extra space (S-EN p2); tests/list/lists. \\
+\texttt{R-LIST-5} & pass & Seriation: serial comma in EN, ``y'' and no serial comma in ES; the choice of list type and end punctuation is the author's; tests/list/seriation, seriation-es. \\
+\texttt{R-QUOTE-1} & pass & Fewer than 40 words stay inline with marks (39 words test); tests/text/block-nomarks. \\
+\texttt{R-QUOTE-2} & pass & M-EN p4: block quote without marks, x 108, double spaced, no extra space; tests/text/block-indent, block-spacing. \\
+\texttt{R-QUOTE-3} & pass & Second paragraph in a block quote gets a further 0.5 in; tests/text/block-indent. \\
+\texttt{R-QUOTE-4} & pass & Citation after the final punctuation: the author writes it; the example in tests/text/block-indent follows the rule. Class does not move it. \\
+\texttt{R-QUOTE-5} & pass & S-ES p2: curly double marks with nested single marks (“directo”, “citas ‘anidadas’”); guillemets by option; tests/lang/quotes-es, quotes-guil, quotes-en. \\
+\texttt{R-QUOTE-6} & n.a. & Content rule for the author (ellipsis in a quotation); the class has no behavior. Covered by docs/ai-guide.tex (P4-03). \\
+\texttt{R-QUOTE-7} & n.a. & Content rule for the author (brackets, [emphasis added]); no class behavior. \\
+\texttt{R-QUOTE-8} & n.a. & Content rule for the author (nested marks in block quotes); no class behavior for the text itself. \\
+\texttt{R-QUOTE-9} & n.a. & Content rule for the author (page or locator in a direct quotation); biblatex-apa prints the locator given in the citation (M-EN p4 ``(Loftus, 2005, p. 362)''). \\
+\texttt{R-TABLE-1} & pass & M-EN p7, S-EN p3: ``Table 1'' bold flush left; S-ES p3 ``Tabla 1''; tests/table/simple, spanish. \\
+\texttt{R-TABLE-2} & pass & Title italic on the line below the number, flush left (M-EN p7; SAMPLE-P p18); tests/table/simple. \\
+\texttt{R-TABLE-3} & pass & M-EN p7: rules at top, under the spanner, under the column heads and at the bottom; no vertical rules, no shading; tests/table/simple. \\
+\texttt{R-TABLE-4} & \textbf{fail} & Fix task P5-03.6. The stub heading is flush left over a flush-left stub column (``Group'' xMin 72.0 = ``No sleep'' xMin 72.0, S-EN p3); manual 7.12 centers all headings including the stub heading. Column and spanner headings (types C) are centered; body centered; L{w} has the 0.15 in hanging indent. \\
+\texttt{R-TABLE-5} & pass & Body single spaced by default (13.7 pt pitch), 1.5 on request; tests/table/spacing. \\
+\texttt{R-TABLE-6} & pass & M-EN p7: ``Note.'' italic, double spaced, flush left below the table; Spanish ``Nota.''; tests/table/notes, spanish. \\
+\texttt{R-TABLE-7} & pass & Counter steps at each apatable in source order (Tables 1, 2 in S-EN); numbering follows the environment order, the author orders by first mention. \\
+\texttt{R-TABLE-8} & pass & floats=end: M-EN p7 table and p8 figure each on its own page after references; floats=intext: S-EN p3; tests/table/end, mode-man/full-en-end, full-en-intext. \\
+\texttt{R-TABLE-9} & pass & S-EN p4-5: long table repeats ``Item Value Other'' on the second page; tests/table/long. \\
+\texttt{R-TABLE-10} & pass & apatable* sets the table on a rotated page; tests/table/landscape (not rendered in the audit papers). \\
+\texttt{R-TABLE-11} & n.a. & Sentence-case headings are content the author writes; the class does not change case (R-LANG-4). \\
+\texttt{R-TABLE-12} & n.a. & Decimals, empty cells and dashes are content the author writes; macros of R-NUM-2 cover no-leading-zero values. \\
+\texttt{R-TABLE-13} & pass & M-EN p7: general note, then specific note ``a'', then probability note, in that order even if given in another order; tests/table/notes. \\
+\texttt{R-TABLE-14} & n.a. & The attribution is written by the author inside the general note (\verb|\tablenote|); tests/fig/notes shows the same pattern for figures. \\
+\texttt{R-TABLE-15} & pass & S-EN p3: one double-spaced blank line between text and table, table at the left margin; tests/table/spacing. A table typed inside a paragraph (no blank line before \verb|\begin{apatable}|) is placed after the current line; the starters place it after a full paragraph. \\
+\texttt{R-FIG-1} & pass & M-EN p8, S-EN p4: ``Figure 1'' bold flush left; S-ES ``Figura 1''; tests/fig/image, spanish. \\
+\texttt{R-FIG-2} & pass & Italic title one line below the number (M-EN p8); tests/fig/image. \\
+\texttt{R-FIG-3} & pass & M-EN p8 ``Note.'' below the figure, same pattern as tables; tests/fig/notes, tikz. \\
+\texttt{R-FIG-4} & pass & M-EN: Table 1 and Figure 1; S-EN: Tables A1 and B1, Figure B1 numbered separately; tests/fig/mixed. \\
+\texttt{R-FIG-5} & pass & Legend belongs to the image (author); sans-serif figure font for TikZ; tests/fig/image, tikz. \\
+\texttt{R-FIG-6} & pass & floats=end and intext as for tables (M-EN p8, S-EN p4); tests/fig/end. \\
+\texttt{R-FIG-7} & pass & Alt text required: a figure without it warns; tests/a11y/noalt, fig/image. \\
+\texttt{R-FIG-8} & n.a. & The attribution is written by the author in \verb|\figurenote|; tests/fig/notes. \\
+\texttt{R-FOOT-1} & pass & S-ES p2 ``(s.f.).1'': superscript Arabic callout after the period; M-EN p3; consecutive numbering; tests/text/footnote-page. \\
+\texttt{R-FOOT-2} & \textbf{fail} & Fix task P5-03.1. Page-bottom footnotes pass (M-EN p3, S-ES p2). footnotes=end: Footnotes page after the references pass (S-EN p7, M-ES p7; label bold centered, double spaced notes), but a footnote written inside an appendix prints only its callout ``A1''; its text is lost (checked with pdftotext). tests/text/footnote-end, footnote-end-es, footnote-end-auto. \\
+\texttt{R-FOOT-3} & n.a. & Content rule for the author (content notes only, citations are not footnotes). \\
+\texttt{R-EQ-1} & pass & Probe: equation centered with (1) flush right; in an appendix (B1); tests/text/equation. \\
+\texttt{R-EQ-2} & pass & M-EN p5: M = 14.2 (SD = 3.1), p = .043, r = .45 with italic symbols; tests/stats/stats-en, stats-es. \\
+\texttt{R-APPX-1} & pass & M-EN: references p6, tables p7, figures p8, appendix p9; S-EN: references p6, footnotes p7, appendices p8-9; tests/appx/order, late-refs, three. \\
+\texttt{R-APPX-2} & pass & M-EN p9 ``Appendix'' (sole); S-EN p8-9 ``Appendix A'', ``Appendix B''; M-ES ``Apéndice A'', ``Apéndice B''; bold centered, new page each; tests/appx/one, three, spanish. \\
+\texttt{R-APPX-3} & pass & Title on its own line under the label, bold centered (S-EN p8 ``First Appendix Title''); tests/appx/one. \\
+\texttt{R-APPX-4} & pass & S-EN p8-9: Table A1, Table B1, Figure B1; probe: equation (B1); footnote callout A1. (Loss of the note text with footnotes=end is reported in R-FOOT-2.) tests/appx/one, three. \\
+\texttt{R-APPX-5} & pass & S-EN p8: level 2 heading inside Appendix A with L2 format; tests/appx/one. \\
+\texttt{R-APPX-6} & \textbf{fail} & Fix task P5-03.5. A one-table appendix prints the appendix label and title and then ``Table A1'' and its title (probe, pdftotext); manual 2.14 says the appendix label and title take their place. No supported construct for a caption-less table or figure. Several tables keep A1, A2 (pass). \\
+\texttt{R-REF-1} & pass & S-EN p6, M-EN p6: new page after the text, ``References'' bold centered; S-ES ``Referencias''; tests/ref/list-en, list-es. \\
+\texttt{R-REF-2} & pass & M-EN p6: entries on the 27.5 pt grid, continuation lines at x 108 (0.5 in hanging indent); same as SAMPLE-P p16; tests/ref/list-en. \\
+\texttt{R-REF-3} & pass & M-EN p6 and S-EN p6 alphabetical by first author; tests/ref/order. \\
+\texttt{R-REF-4} & pass & S-EN p6: ``Retrieved February 3, 2021, from URL'' only for the entry with a retrieval date; entries with a DOI have no ``Retrieved from''; tests/ref/list-en. \\
+\texttt{R-REF-5} & pass & M-EN p6: 21-author entry lists 19 authors, ellipsis, last author; tests/ref/list-en. \\
+\texttt{R-REF-6} & pass & M-EN p3: (Smith et al., 2012), (Aa et al., 2018), two authors named each time; tests/citations/intext-en, intext-es. \\
+\texttt{R-REF-7} & pass & EN: (Smith \& Jones, 2019) and Jackson (2019); ES: Smith y Jones (2019) narrative, (Smith \& Jones, 2019) parenthetical, \& in the list (S-ES p2, p5); tests/citations/intext-es, ref/list-es. \\
+\texttt{R-REF-8} & pass & tex/apa7x-bib.sty only configures biblatex-apa; the 21-author, no-author and n.d. entries print as biblatex-apa defines them; tests/citations/*. \\
+\texttt{R-REF-9} & pass & S-ES p5: ``(s.f.)'', ``Recuperado el 3 de febrero de 2021, de URL'', ``(2.ª ed.)'', page range with hyphen ``10-20''; tests/ref/list-es, citations/intext-es. \\
+\texttt{R-REF-10} & pass & M-EN p6: Loft before Loftus; Smith P. (2015) before Smith and Jones; 2019a/2019b by title; Smith, Lee and Brown after Smith and Jones (second author Jones before Lee); S-EN p6 no author title ``Guide to sleeping well'' sorted by G between Gomez and Smith; tests/ref/order. \\
+\texttt{R-REF-11} & pass & M-EN p3: (see also Loft, 2005; Loftus, 2005) typed in the opposite order and printed alphabetically; (Smith \& Jones, 2019a, 2019b); tests/citations/intext-en. \\
+\texttt{R-REF-12} & pass & M-EN p6: https://doi.org/... without ``DOI:'' and without final period; URLs wrap automatically; tests/ref/list-en. \\
+\texttt{R-LANG-1} & pass & One option switches strings, hyphenation, date, biblatex language and quotes: S-ES, M-ES, X-*-es; tests/lang/keys-en, keys-es, shorthands-es. \\
+\texttt{R-LANG-2} & pass & M-ES: Resumen, Palabras clave, Nota del autor, Notas a pie de página, Referencias, Apéndice A, Tabla 1, Figura 1, Nota.; X-long-es: Tabla de contenido, Lista de tablas; strings only in apa7x-lang-*.def (make lint); tests/lang/keys-es. \\
+\texttt{R-LANG-3} & pass & S-ES p2: 2.5 and 1,000 by default (decimal point, comma thousands); options by tests/lang/numbers-es, numbers-esdot, numbers-esdefault. \\
+\texttt{R-LANG-4} & pass & S-ES and M-ES: titles and headings keep the sentence case the author wrote; running head forced to capitals; tests/rhead/es. \\
+\texttt{R-LANG-5} & pass & Dates, separators, quotes, ``y'' conjunction, p./pp. checked in S-ES; tests/lang/keys-es. The percent sign is reported in R-NUM-4. \\
+\texttt{R-NUM-1} & n.a. & Content rule for the author; the class does not check it (as the rule says). \\
+\texttt{R-NUM-2} & pass & M-EN p5: p = .043, r = .45 without leading zero; tests/stats/stats-en, stats-es. \\
+\texttt{R-NUM-3} & pass & M-EN p5: p = .043 with spaces around ``=''; \verb|\pval{.0004}| prints p < .001; tests/stats/stats-en. \\
+\texttt{R-NUM-4} & \textbf{fail} & Fix task P5-03.2. Spanish: 45\% prints ``45 \%'' (2 pt gap, pdftotext -bbox: ``45'' xMax 267.06, ``\%'' xMin 269.05, S-ES p2); English prints ``45\%'' in one word. ES 6.33 and 6.44: no space. No test. \\
+\texttt{R-MODE-1} & pass & S-EN, S-ES: student title page, no running head, no author note, no abstract needed; tests/mode-stu/full-en, full-es, authornote. \\
+\texttt{R-MODE-2} & pass & M-EN, M-ES: professional title page, author note, running head, abstract and keywords, floats=end; tests/mode-man/full-en-end, full-es-end. \\
+\texttt{R-MODE-3} & pass & X-jou-en p1: two columns, single spacing, title block and abstract across both columns, author note as footnote, table and figure; tests/mode-jou/full-en-end, full-en-intext, full-es-intext. \\
+\texttt{R-MODE-4} & pass & X-long-en, X-long-es: see R-LONG-*; tests/mode-long/main-en. \\
+\texttt{R-LONG-1} & pass & X-long-en pages i-vii: title, dedication, acknowledgments, abstract, contents, list of tables, list of figures; tests/mode-long/main-en, main-es. \\
+\texttt{R-LONG-2} & pass & X-long-en: roman numerals i-vii, main matter restarts at 1; tests/mode-long/main-en. \\
+\texttt{R-LONG-3} & pass & X-long-en p1-4: chapters on new pages in level 1 style; tests/mode-long/levels, main-en. \\
+\texttt{R-LONG-4} & pass & X-long-en p5: contents list levels 1-3 (Measures) and not the level 4 heading; tests/mode-long/main-en. \\
+\texttt{R-LONG-5} & pass & twoside with a 1.5 in inner margin via the profile example; tests/mode-long/profile. \\
+\texttt{R-LONG-6} & pass & X-long-en built from chapters/*.tex with \verb|\include|; tests/mode-long/main-en. \\
+\texttt{R-LONG-7} & pass & X-long-en p1 ``Technical Report'', X-long-es ``Informe técnico''; nodoctype test; tests/mode-long/nodoctype. \\
+\texttt{R-LONG-8} & pass & tests/mode-long/profile (profile-example.sty through \verb|\apaxsetup|). \\
+\texttt{R-A11Y-1} & pass & pdfinfo M-EN: Title, Author and Keywords set from the document data; tests/a11y/meta-man. \\
+\texttt{R-A11Y-2} & pass & Bookmarks follow the headings; tests/a11y/meta-man, check\_pdf. \\
+\texttt{R-A11Y-3} & pass & pdfinfo: Tagged yes in all audit papers; warning without \verb|\DocumentMetadata|; tagged=false opt-out; tests/a11y/nometa, untagged-optin, meta-man. \\
+\texttt{R-A11Y-4} & pass & DOIs and URLs are links with no colored boxes in the printed pages (M-EN p6); tests/a11y/meta-man. \\
+\end{longtable}
+
+\section{Other observations (no rule fails)}
+\begin{itemize}
+  \item The structure tree of a tagged PDF (M-EN) has a paragraph with \verb|/TextAlign /Justify| although the text is flush left; invisible in print and not an APA rule. Mentioned for P5-01.
+  \item A table or figure typed in the middle of a paragraph is placed after the current line (normal LaTeX); R-TABLE-15 asks for placement after a full paragraph. The starters do it right.
+  \item \verb|\ref| to an appendix prints the word and the letter (``Appendix B''); typing the word again gives ``Appendix Appendix B''. The starters say so.
+  \item In the ES sample (Figure 2.1) the affiliation numbers are not superscript and the byline has a serial comma; the class follows the prose rule (R-TITLE-3 DECISION), so these two points stay as decided.
+\end{itemize}
+
+\end{document}

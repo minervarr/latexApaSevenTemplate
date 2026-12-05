@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-3: one author, no affiliation, nothing else printed.
+log-no: ^! 
+apatest: title-byline = A One
+text: A One

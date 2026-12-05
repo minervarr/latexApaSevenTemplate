@@ -1,0 +1,1175 @@
+{
+  "_comment": [
+    "Schema (checked by scripts/check_api.py and tests/api/):",
+    "options: key, values (list, or a description string), default, modes (where the key exists), example (value used by the test when values is not a list), rules.",
+    "macros / environments / columntypes: name, args, modes (modes in which the item is meant to be used), rules, status (must be 'implemented'), optional note.",
+    "exclusive: true = the item exists ONLY in the listed modes (the test checks it is undefined elsewhere).",
+    "origin: 'latex' = the name is standard LaTeX and is not defined by tex/ (the class only uses or redefines it).",
+    "authornote_keys: keys of \\authornote{key={value},...}.",
+    "Run: python3 scripts/check_api.py (also part of make test T=api)."
+  ],
+  "version": "0.1.0",
+  "options": [
+    {
+      "key": "mode",
+      "values": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "default": "stu",
+      "rules": [
+        "R-MODE-1",
+        "R-MODE-2",
+        "R-MODE-3",
+        "R-MODE-4"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "lang",
+      "values": [
+        "en",
+        "es"
+      ],
+      "default": "en",
+      "rules": [
+        "R-LANG-1"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "font",
+      "values": [
+        "termes",
+        "times",
+        "cm",
+        "arial",
+        "calibri",
+        "georgia",
+        "lucida"
+      ],
+      "default": "termes",
+      "rules": [
+        "R-FONT-1",
+        "R-FONT-3"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "paper",
+      "values": [
+        "letter",
+        "a4"
+      ],
+      "default": "letter",
+      "rules": [
+        "R-PAGE-1"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "floats",
+      "values": [
+        "intext",
+        "end"
+      ],
+      "default": "intext",
+      "rules": [
+        "R-TABLE-8",
+        "R-FIG-6"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "footnotes",
+      "values": [
+        "page",
+        "end"
+      ],
+      "default": "page",
+      "rules": [
+        "R-FOOT-2"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "runninghead",
+      "values": [
+        "true",
+        "false",
+        "auto"
+      ],
+      "default": "mode: false for stu, true otherwise",
+      "rules": [
+        "R-RHEAD-1",
+        "R-RHEAD-3"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "decimal",
+      "values": [
+        "point",
+        "comma",
+        "auto"
+      ],
+      "default": "point",
+      "rules": [
+        "R-LANG-3"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "thousands",
+      "values": [
+        "comma",
+        "point",
+        "thinspace",
+        "auto"
+      ],
+      "default": "comma",
+      "rules": [
+        "R-LANG-3"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "quotes",
+      "values": [
+        "curly",
+        "guillemets"
+      ],
+      "default": "curly",
+      "rules": [
+        "R-QUOTE-5"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "frontnumbers",
+      "values": [
+        "roman",
+        "arabic"
+      ],
+      "default": "roman",
+      "rules": [
+        "R-LONG-2"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "twoside",
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "rules": [
+        "R-LONG-5"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "tagged",
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "true",
+      "rules": [
+        "R-A11Y-3"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "chapternumbers",
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "rules": [
+        "R-LONG-3"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "draft",
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "rules": [],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
+      "key": "chapterstart",
+      "values": [
+        "auto",
+        "any",
+        "right"
+      ],
+      "default": "auto",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-3",
+        "R-LONG-5"
+      ],
+      "note": "auto = chapters start on right pages when twoside=true."
+    },
+    {
+      "key": "tocdepth",
+      "values": "integer",
+      "example": "3",
+      "default": "3",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-4"
+      ]
+    },
+    {
+      "key": "headingnumbers",
+      "values": "integer (secnumdepth; -2 = no numbers)",
+      "example": "2",
+      "default": "-2",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-3"
+      ]
+    },
+    {
+      "key": "innermargin",
+      "values": "dimension",
+      "example": "1.5in",
+      "default": "1.5in",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-5"
+      ],
+      "note": "Inner margin when twoside=true."
+    }
+  ],
+  "macros": [
+    {
+      "name": "\\title",
+      "args": "{title}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-1"
+      ],
+      "status": "implemented",
+      "origin": "latex"
+    },
+    {
+      "name": "\\shorttitle",
+      "args": "{text}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-RHEAD-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\author",
+      "args": "[ids]{name}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-3",
+        "R-TITLE-5"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\affiliation",
+      "args": "[id]{text}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-4",
+        "R-TITLE-5"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\course",
+      "args": "{text}",
+      "modes": [
+        "stu",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-6"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\instructor",
+      "args": "{text}",
+      "modes": [
+        "stu",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-6"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\duedate",
+      "args": "{ISO date}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-7"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\authornote",
+      "args": "{keyval}",
+      "modes": [
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-8"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\keywords",
+      "args": "{list}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-ABS-5"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\documenttype",
+      "args": "{free text}",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-7"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\submissionnote",
+      "args": "{text}",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-1"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\apaxsetup",
+      "args": "{keyval}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-LONG-8"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\maketitle",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-1",
+        "R-TITLE-6",
+        "R-TITLE-8"
+      ],
+      "status": "implemented",
+      "note": "Redefined per mode (stu/man title page, jou title block, long title page)."
+    },
+    {
+      "name": "\\seriation",
+      "args": "{items separated by ;}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-LIST-1"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\tablenote",
+      "args": "[*][label]{text}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-6"
+      ],
+      "status": "implemented",
+      "note": "Starred form \\tablenote*{text} adds a probability note; [label] a specific note; neither a general note."
+    },
+    {
+      "name": "\\figurenote",
+      "args": "{text}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-FIG-3"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\printreferences",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-REF-1"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\frontmatter",
+      "args": "",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-2"
+      ],
+      "status": "implemented",
+      "exclusive": true
+    },
+    {
+      "name": "\\mainmatter",
+      "args": "",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-2"
+      ],
+      "status": "implemented",
+      "exclusive": true
+    },
+    {
+      "name": "\\backmatter",
+      "args": "",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-2"
+      ],
+      "status": "implemented",
+      "exclusive": true
+    },
+    {
+      "name": "\\chapter",
+      "args": "{title}",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-3"
+      ],
+      "status": "implemented",
+      "exclusive": true
+    },
+    {
+      "name": "\\approvalpage",
+      "args": "{text}",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-1"
+      ],
+      "status": "implemented",
+      "exclusive": true
+    },
+    {
+      "name": "\\dedication",
+      "args": "{text}",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-1"
+      ],
+      "status": "implemented",
+      "exclusive": true
+    },
+    {
+      "name": "\\acknowledgments",
+      "args": "{text}",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-1"
+      ],
+      "status": "implemented",
+      "exclusive": true
+    },
+    {
+      "name": "\\tableofcontents",
+      "args": "",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-1"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\listoftables",
+      "args": "",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-1"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\listoffigures",
+      "args": "",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-1"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\stubhead",
+      "args": "{text}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-4"
+      ],
+      "status": "implemented",
+      "note": "First cell of the heading row of a table whose stub column is l: centers the stub heading above the flush-left entries."
+    },
+    {
+      "name": "\\tablenotemark",
+      "args": "{mark}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-6"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\appendix",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-APPX-1",
+        "R-APPX-2"
+      ],
+      "status": "implemented",
+      "origin": "latex",
+      "note": "Redefined; use \\section{Title} once per appendix."
+    },
+    {
+      "name": "\\figureimage",
+      "args": "[includegraphics options]{file}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-FIG-1",
+        "R-FIG-7"
+      ],
+      "status": "implemented",
+      "note": "Inside apafigure; takes alt text from the environment."
+    },
+    {
+      "name": "\\figuregraphic",
+      "args": "{material}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-FIG-7"
+      ],
+      "status": "implemented",
+      "note": "Inside apafigure; tags non-image material (TikZ, pgfplots) as a figure."
+    },
+    {
+      "name": "\\figurefont",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-FIG-5"
+      ],
+      "status": "implemented",
+      "note": "Sans-serif 10 pt for text inside figures."
+    },
+    {
+      "name": "\\statsym",
+      "args": "{symbol}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2",
+        "R-NUM-2"
+      ],
+      "status": "implemented",
+      "note": "Italic statistical symbol in text and math."
+    },
+    {
+      "name": "\\M",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\SD",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\tstat",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\Fstat",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\rstat",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\Nsize",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\nsize",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "\\chisq",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-2"
+      ],
+      "status": "implemented",
+      "note": "Upright Greek chi squared."
+    },
+    {
+      "name": "\\stat",
+      "args": "{value}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-2"
+      ],
+      "status": "implemented",
+      "note": "Value that cannot exceed 1: no leading zero, language decimal mark."
+    },
+    {
+      "name": "\\pval",
+      "args": "{value}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-3"
+      ],
+      "status": "implemented",
+      "note": "p = .043; below .001 prints p < .001."
+    },
+    {
+      "name": "\\chaptermark",
+      "args": "{title}",
+      "modes": [
+        "long"
+      ],
+      "rules": [
+        "R-LONG-3"
+      ],
+      "status": "implemented",
+      "exclusive": true,
+      "note": "No-op mark hook (running heads are not chapter based)."
+    },
+    {
+      "name": "\\apaxlinkcolor",
+      "args": "{color}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-A11Y-4"
+      ],
+      "status": "implemented",
+      "note": "Preamble only. Default none = hidelinks; a color name colors the link text."
+    },
+    {
+      "name": "\\apaxpdfsubject",
+      "args": "{text}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-A11Y-1"
+      ],
+      "status": "implemented",
+      "note": "Preamble only. Optional PDF /Subject."
+    }
+  ],
+  "environments": [
+    {
+      "name": "abstract",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-ABS-1",
+        "R-ABS-2",
+        "R-ABS-3"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "apatable",
+      "args": "{title}{label}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-1",
+        "R-APPX-6"
+      ],
+      "status": "implemented",
+      "note": "Portrait float; with floats=end it is queued after the references. An empty title ({}) in an appendix whose only content is this float makes the appendix label and title stand in for the number and title (R-APPX-6): \\ref gives \"Appendix B\"."
+    },
+    {
+      "name": "apafigure",
+      "args": "{title}{label}[alt text]",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-FIG-1",
+        "R-FIG-7",
+        "R-APPX-6"
+      ],
+      "status": "implemented",
+      "note": "An empty title ({}) in an appendix whose only content is this float makes the appendix label and title stand in for the number and title (R-APPX-6): \\ref gives \"Appendix B\"."
+    },
+    {
+      "name": "apatable*",
+      "args": "{title}{label}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-10",
+        "R-MODE-3",
+        "R-APPX-6"
+      ],
+      "status": "implemented",
+      "note": "Landscape page in stu/man/long; spans both columns in jou. An empty title ({}) in an appendix whose only content is this float makes the appendix label and title stand in for the number and title (R-APPX-6): \\ref gives \"Appendix B\"."
+    },
+    {
+      "name": "apalongtable",
+      "args": "{colspec}{title}{label}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-9",
+        "R-APPX-6"
+      ],
+      "status": "implemented",
+      "note": "longtable body; the head row repeats on each page. An empty title ({}) in an appendix whose only content is this float makes the appendix label and title stand in for the number and title (R-APPX-6): \\ref gives \"Appendix B\"."
+    },
+    {
+      "name": "seriate",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-LIST-1"
+      ],
+      "status": "implemented",
+      "note": "Items separated by \\item; printed as an in-sentence (a) ... (b) ... list."
+    },
+    {
+      "name": "apafigure*",
+      "args": "{title}{label}[alt text]",
+      "modes": [
+        "jou"
+      ],
+      "rules": [
+        "R-MODE-3"
+      ],
+      "status": "implemented",
+      "exclusive": true,
+      "note": "Figure spanning both columns; only in mode=jou."
+    }
+  ],
+  "columntypes": [
+    {
+      "name": "C",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-4"
+      ],
+      "status": "implemented",
+      "note": "Centered column."
+    },
+    {
+      "name": "L",
+      "args": "{width}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TABLE-4"
+      ],
+      "status": "implemented",
+      "note": "Flush-left paragraph column with 0.15 in hanging indent."
+    }
+  ],
+  "authornote_keys": [
+    {
+      "key": "orcid",
+      "modes": [
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-8"
+      ]
+    },
+    {
+      "key": "changes",
+      "modes": [
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-8"
+      ]
+    },
+    {
+      "key": "disclosures",
+      "modes": [
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-8"
+      ]
+    },
+    {
+      "key": "correspondence",
+      "modes": [
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-8"
+      ]
+    }
+  ]
+}

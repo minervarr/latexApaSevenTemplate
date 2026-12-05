@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-3 (y), R-TITLE-7 (date in Spanish).
+log-no: ^! 
+apatest: title-byline = Ana López, Juan Pérez y María Gil
+text: Ana López, Juan Pérez y María Gil
+text: 3 de marzo de 2026
+text-order: Los efectos del sueño en la memoria < Ana López < Departamento < PSI 201 < Dra. Jane Smith < 3 de marzo

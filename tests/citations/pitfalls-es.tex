@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@cuomo2019 \parencite{cuomo2019} || \textcite{cuomo2019}
+
+@@weir2b \parencite{weir2b} || \textcite{weir2b}
+
+@@whobad \parencite{whobad} || \textcite{whobad}
+
+@@yearold \parencite{yearold} || \textcite{yearold}
+
+@@doibad \parencite{doibad} || \textcite{doibad}
+
+@@capsbad \parencite{capsbad} || \textcite{capsbad}
+
+@@subtypebad \parencite{subtypebad} || \textcite{subtypebad}
+
+@@skipped \parencite{skipped} || \textcite{skipped}
+
+\nocite{cuomo2019,weir2b,whobad,yearold,doibad,capsbad,subtypebad,skipped}
+\printreferences
+\end{document}

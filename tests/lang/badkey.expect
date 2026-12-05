@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Unknown key gives an error that names the key
+build: fail
+log-has: Unknown UI string key 'nosuchkey'

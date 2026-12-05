@@ -3,7 +3,7 @@
 % id: P2-03
 % title: biblatex-apa integration and reference list
 % phase: P2
-% status: todo
+% status: done
 % depends_on: [P1-01, P1-07, P1-03]
 % owned_files:
 %   - tex/apa7x-bib.sty
@@ -51,9 +51,9 @@ Also owns \verb|docs/known-issues.tex| (create it).
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Reference list snapshot: hanging indent and double spacing.
-  \item[$\square$] Text checks for 10 typical entries exactly as in the APA examples (EN) and as decided in P0-02 (ES).
-  \item[$\square$] No biber or biblatex warnings for the test file.
+  \item[$\boxtimes$] Reference list snapshot: hanging indent and double spacing.
+  \item[$\boxtimes$] Text checks for 10 typical entries exactly as in the APA examples (EN) and as decided in P0-02 (ES).
+  \item[$\boxtimes$] No biber or biblatex warnings for the test file.
 \end{itemize}
 
 \section{Verification}
@@ -63,5 +63,12 @@ make test T=ref
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p2-03: claimed.
+2026-12-05 worker-p2-03: \verb|tex/apa7x-bib.sty|: biblatex (style=apa, backend=biber), language mappings, \verb|\printreferences| (clearpage, label via \verb|\apax@sectionlabel|, \verb|\printbibliography[heading=none]|, then \verb|\apax@printfootnotes|, \verb|\apax@flushfloats|). Hanging indent 0.5in and \verb|\bibitemsep| 0 are the biblatex-apa defaults (set explicitly); double spacing comes from the body linespread. Logs \verb|bibhang| and \verb|bibitemsep|.
+2026-12-05 worker-p2-03: Spanish (lang=es only): redeclared \verb|finalnamedelim| (bib, biblist, fullcite, parencite) to use ``y'' (R-REF-7), and \verb|\DefineBibliographyStrings{spanish}| for nodate, retrieved, from (R-REF-9). New string keys appended to \verb|tex/apa7x-lang-es.def| only: \verb|bib-and|, \verb|bib-nodate|, \verb|bib-retrieved|, \verb|bib-from|. Note: \verb|\DefineBibliographyStrings| takes a single value, not a long/short pair.
+2026-12-05 worker-p2-03: tests: \verb|tests/ref/list-en|, \verb|list-es|, \verb|order| (references < footnotes < tables, manual 2.17); \verb|tests/ref/refs.bib| has 27 entries (all requested types; the legal case, AI output and video need the workarounds in \verb|docs/known-issues.tex|). Bib path in tests is \verb|tests/ref/refs.bib| because biber runs from the repo root. Golden: \verb|tests/golden/ref/list-en-p2.png|, \verb|list-es-p2.png| (new).
+2026-12-05 worker-p2-03: Verified: \verb|APAX_TEST_OUT=build/P2-03 make test| and \verb|make lint| (see report). No biber or biblatex warnings. Open: Spanish ``y'' comma, page-range hyphen and ``Recuperado'' wording are marked [VERIFY] in known-issues (not confirmed against the printed ES manual). For P4-04: \verb|\printreferences| status planned -> implemented. Request for the P4 starters: \verb|\addbibresource| in the preamble. Biber output goes to the latexmk out dir; no change needed in latexmkrc.
 
+2026-12-05 orchestrator: glue fix in tex/apa7x-page.sty: \verb|\RaggedRightRightskip| set to 0pt plus 1fil (with no hyphenation, the 2em default gave Overfull boxes on long words; new test tests/page/ragged). Goldens of the page and ref groups regenerated on purpose because line breaks changed; checked by eye.
+2026-12-05 orchestrator (review): group tests and make lint pass; code read against the rules; rendered pages checked. Approved.
 \end{document}

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P4-04: api.json and the class agree (drift test, no rule IDs)
+log-no: APAX-API-MISSING
+log-no: ^! 
+log-has: APAX-API-CHECKED: [1-9][0-9]* items, 0 problems
+tagged: yes
+# source <-> api.json drift (both ways), once per run
+script: python3 scripts/check_api.py

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-8, R-TITLE-9, R-TITLE-10: author note in the bottom half, paragraphs in order.
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+apatest: title-variant = professional
+apatest: title-note-lowerhalf = true
+text-order: Working Memory and Attention in Adults < Josiah S. Carberry and Sofia < Department of Psychology < Author Note < orcid.org/0000-0002-1825-0097 < is now at the University of Elsewhere < no known conflict < Correspondence concerning this article should be addressed to Josiah
+text: WORKING MEMORY AND ATTENTION
+snapshot: page=1

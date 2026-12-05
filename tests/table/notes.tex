@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-6, R-TABLE-13: notes written in the wrong order print general, specific, probability.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+Text mentions Table~\ref{tab:n}.
+
+\begin{apatable}{Table With All Note Kinds}{tab:n}
+  \begin{tabular}{@{}lC@{}}
+    \toprule
+    Group & Score \\
+    \midrule
+    Control\tablenotemark{a} & 3.20\tablenotemark{b} \\
+    Treatment & 4.10 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote*{*\emph{p} < .05. **\emph{p} < .01.}
+  \tablenote[b]{Second specific.}
+  \tablenote[a]{First specific.}
+  \tablenote{GENERALTEXT of the table.}
+\end{apatable}
+\end{document}

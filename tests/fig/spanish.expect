@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: caption-figure = Figura 1
+text-order: Figura 1 < Imagen de Prueba < Nota. Nota de prueba.

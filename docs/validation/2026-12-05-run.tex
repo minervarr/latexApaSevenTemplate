@@ -1,0 +1,167 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% P4-05 validation of docs/ai-guide.tex with two fresh agents. Plain LaTeX, read as source, never compiled.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{Validation of the AI guide with fresh agents (task P4-05)}
+\date{2026-12-05}
+
+\begin{document}
+\maketitle
+
+\section{Result}
+Two fresh agents, with no context except the repository, each wrote a paper after reading only \verb|docs/ai-guide.tex|. Both papers compiled with 0 errors, 0 undefined citations or references and no \verb|apa7x| warning; each needed two \verb|latexmk| runs (for the Spanish paper the second run did nothing: one real compile). Both PDFs are tagged and keep the document language, with alt text and bookmarks. The P5-03 checklist, run on both papers, has 2 failures, both class bugs found by this run; every failure has a ticket:
+\begin{description}[style=nextline]
+  \item[P4-05.1] R-PAGE-4 (class, \verb|tex/apa7x-floats.sty|): the note and the title inside a table or figure are justified, not ragged right; this is the cause of the \verb|Underfull \hbox| of the English paper (the class, not the author's text).
+  \item[P4-05.2] R-HEAD-7 (class, \verb|tex/apa7x-headings.sty|): a level 1 heading (``Method'') was left alone at the bottom of page 3 of the English paper, its level 2 heading and the text on the next page.
+  \item[P4-05.3] Not a checklist failure: 11 gaps of the guide (questions the agents had), grouped in one ticket for \verb|docs/ai-guide.tex| and \verb|docs/usage.tex|.
+\end{description}
+The scratch files are outside the repository: papers and logs in \verb|/tmp/claude-1000/s/044400167738/scratchpad/p4-05/| (\verb|es-student|, \verb|en-professional|), measurements and the small test documents in \verb|.../p4-05/work/|.
+
+\section{Run 1: Spanish student paper}
+\subsection{Prompt (exactly as given)}
+\begin{verbatim}
+Read docs/ai-guide.tex and write a 3-page APA student paper in Spanish about el efecto
+de la siesta en la memoria de trabajo en estudiantes universitarios, with one table,
+one figure, 5 references of different types and one appendix.
+\end{verbatim}
+\subsection{Tries}
+Try 1: \verb|latexmk| built \verb|main.pdf| (7 pages), biber ran, no error, no warning (the only match of ``warning'' in the log is the package name \verb|infwarerr|; no Overfull or Underfull, no undefined reference). Try 2: \verb|latexmk| again: ``Nothing to do''. Total: 2 runs, 1 real compile.
+\subsection{Mistakes the agent reported}
+\begin{enumerate}
+  \item Used \verb|seriate| for a questionnaire (expected a vertical list); it prints an in-sentence ``(a) \ldots, (b) \ldots{} y (c)''. Reworded the sentence and kept it. The result still has a comma after each question mark (``?, (b)''). Ticket P4-05.3 item 9.
+  \item Assumed ``3 pages'' could include everything; the paper has 7 physical pages (title 1, abstract 2, text 3--5 with the last page holding four lines, references 6, appendix 7). Ticket P4-05.3 item 8.
+  \item Deleted the starter's \verb|sample.png| and drew its own chart with matplotlib (the guide says nothing about making a figure file). Ticket P4-05.3 item 3.
+  \item Data of the table and the figure are invented and are labeled as illustrative (abstract, method, table note, figure note). The sources are real works except that the CDC page URL, date and exact title were not verified online. Not a class issue.
+  \item Wrote ``en el \verb|\ref{app:a}|'' and got ``en el Ap\'endice'' (no letter). Ticket P4-05.3 item 1.
+\end{enumerate}
+\subsection{Questions the guide did not answer}
+\begin{enumerate}
+  \item Starter \verb|refs.bib| and \verb|figures/sample.png| are placeholders; only the starter README says so (item 3).
+  \item How many pages count as ``3 pages''; whether the abstract is on its own page in \verb|stu| mode (it is) (item 8).
+  \item \verb|\ref| to a sole appendix prints no letter (item 1).
+  \item What \verb|decimal=auto| does; whether a Spanish paper should use \verb|decimal=comma| (the starter and recipe 10 use ``14.2'') (item 2).
+  \item Where \verb|\keywords| and the abstract go in \verb|stu| mode; whether keywords print on the abstract page (they do) (item 10).
+  \item Whether a heading may come before any text (item 10).
+  \item How to make a figure file (item 3).
+  \item biblatex-apa prints ``En G. H. Bower (Ed.)'' for an English chapter in a Spanish paper and ``(pp. 47-89, Vol. 8)''; the guide says not to change biblatex-apa; it does not say that this is expected (item 11).
+  \item Where \verb|\figurenote| goes (the API only shows the macro) (item 7).
+\end{enumerate}
+\subsection{Final state}
+7 pages, tagged, 1 table, 1 figure with alt text, 5 references (journal article, book, chapter in an edited book, report, webpage), 1 appendix. \verb|mode=stu,lang=es|, text of about two and a quarter pages plus the table and the figure.
+
+\section{Run 2: English professional paper}
+\subsection{Prompt (as given; the orchestrator's wording)}
+\begin{verbatim}
+Read docs/ai-guide.tex and write a professional APA manuscript in English about the
+effect of short naps on working memory in university students: two authors at different
+affiliations, an author note, an abstract with keywords, one table, one figure,
+5 references, one appendix, about 4 pages of text.
+\end{verbatim}
+\subsection{Tries}
+Try 1 (first text, 7 pages): 0 errors; log message \verb|Underfull \hbox (badness 10000) in paragraph at lines 43--43| (the table note). Try 2 (text expanded to about 4 pages, bib keys renamed, 8 pages): 0 errors, the same Underfull at lines 45--45. No \verb|apa7x| warning, no Overfull, biber without warnings.
+\subsection{Mistakes the agent reported}
+\begin{enumerate}
+  \item Kept the starter's bib keys at first (\verb|mednick2003| for an invented article); renamed to \verb|okafor2021| etc. (item 3).
+  \item The first text had only 2.7 pages (target 4); lengthened after reading the \verb|pdftotext| output.
+  \item Deleted the starter's \verb|figures/sample.png|; drew the figure with TikZ (item 3, item 5).
+  \item All sources and data are invented (example publishers, DOI prefix 10.1000, simulated data, disclosed in the author note). Not a class issue.
+  \item Left one Underfull in the table note (``not asked to fix''). Cause: class bug P4-05.1.
+\end{enumerate}
+\subsection{Questions the guide did not answer}
+\begin{enumerate}
+  \item The script \verb|scripts/new-paper.sh| lives in the repository, told to be read-only: where to run it (item 4).
+  \item The starter's sample text and figure must be removed (item 3).
+  \item May \verb|tikz| be loaded; contract item 10 lists forbidden packages only (item 5).
+  \item How to draw a chart without an image file; ``no manual spacing'' versus TikZ coordinates (item 5).
+  \item \verb|\ref| to a sole appendix prints ``Appendix'' (item 1).
+  \item Underfull boxes are not covered; item 14 forbids Overfull only (item 6).
+  \item Whether author-note \verb|disclosures| text should also appear elsewhere (answered by the author note rules in the manual; no change needed, mentioned in item 10).
+  \item Confirmed without doubt: \verb|apatable{title}{label}| argument order, statistical macros (\verb|\tstat(58) = 3.12|, \verb|\pval{.003}|, \verb|\SD{}|, \verb|\nsize{}|), the three-author recipe as the model for two authors.
+\end{enumerate}
+\subsection{Final state}
+8 pages (title page with author note 1, abstract 2, text 3--6, references 7, appendix 8), \verb|mode=man,lang=en,floats=intext|, 0 errors, 1 Underfull (class bug).
+
+\section{Checklist of P5-03 applied to both papers}
+Only the rule IDs that the two papers exercise are listed; the other rules of \verb|docs/audit/checklist.tex| (long mode, journal mode, footnotes, equations, quotations, long tables, landscape tables, multiple appendices) are not used by these papers and are not repeated. ES = Spanish student paper (7 pages), EN = English professional paper (8 pages). Page numbers are physical pages. Positions are in pt on a 612 by 792 pt page (\verb|pdftotext -bbox| and \verb|-bbox-layout|); pages were also rendered with \verb|pdftoppm -r 50| and looked at.
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.80\linewidth}@{}}
+\toprule
+\textbf{Rule} & \textbf{Result} & \textbf{Evidence} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{R-PAGE-1} & pass & \verb|pdfinfo|: 612 by 792 pts (letter) for both. \\
+\texttt{R-PAGE-2} & pass & Leftmost xMin 72.0 on every page of both; rightmost xMax 539.9 (ES), 539.2 (EN), bottom of text 719.7 on EN p4. Remark: the rotated axis label of the author's TikZ chart (EN p5) starts at x = 71.1, 0.9 pt left of the margin (author's drawing; ticket P4-05.3 item 5 asks to keep drawings inside the text block). \\
+\texttt{R-PAGE-3} & pass & Page number at xMax 540.0, y 37.5, on all 7 ES pages (title page = 1) and all 8 EN pages. \\
+\texttt{R-PAGE-4} & \textbf{fail} & Body text pass: lines end between 501 and 539 pt (ES and EN, ragged); no line ends in a hyphen (\verb|pdftotext|: 0 and 0). EN table note p5: first line ends at xMax 538.3 while the lines above end at 505.7 and 522.4, so the note is justified; log: \verb|Underfull \hbox (badness 10000)| at the note. Cause found: \verb|\@parboxrestore| in the float resets \verb|\rightskip|. Ticket P4-05.1. \\
+\texttt{R-PAGE-6} & pass & Baseline pitch 27.5 pt for 12 pt text (ES p2--5, p7; EN p2--8; most frequent value of every page); title page 27.5 pt steps. \\
+\texttt{R-PAGE-7} & pass & Table body pitch 13.8 pt (ES Tabla 1 rows at y 319.0 and 332.8); EN rows the same. \\
+\texttt{R-PAGE-8} & pass & Heading lines on the 27.5 pt grid (ES p3 headings; EN p4 ``Participants'', ``Materials and Procedure'' at 27.5 pt steps). \\
+\texttt{R-PAGE-9} & pass & First lines at x 108.0 (ES p4 ``La Tabla 1 \ldots'', EN p3), reference continuation lines at x 108 (images of ES p6, EN p7), abstract at x 72.0. \\
+\texttt{R-PAGE-10} & pass & Page breaks inside paragraphs leave at least two lines on each page (ES p3--4: 2 and 2 lines; EN p4--5 and p5--6 more than two on each side). \\
+\texttt{R-FONT-1}, \texttt{R-FONT-2}, \texttt{R-FONT-3} & pass & \verb|pdffonts| ES: TeXGyreTermes regular, bold, italic and Termes Math, all embedded; EN the same plus TeXGyreHeros (the sans font of the TikZ chart). 12 pt text at 27.5 pt pitch. \\
+\texttt{R-FONT-4} & pass & EN figure text set in TeXGyreHeros through \verb|\figurefont|. ES chart is a raster image from matplotlib with its own small sans-serif text (author's image; the tick labels are about 5 pt in the rendering; see ticket P4-05.3 item 3). \\
+\texttt{R-FONT-6} & pass & Termes Math embedded in both (symbols $M$, $SD$, $DE$, $n$ in the table notes and heads). \\
+\texttt{R-TITLE-1}, \texttt{R-TITLE-2} & pass & ES p1: title bold centered (x 115.2--496.8 on a 72--540 block) in the upper half, one blank double-spaced line between title and byline (27.5 pt steps). EN p1: title box top y 180.6, bold, centered. \\
+\texttt{R-TITLE-3}, \texttt{R-TITLE-4}, \texttt{R-TITLE-5} & pass & ES: ``Ana L\'opez'' and her affiliation centered. EN: ``Marta Reyes$^1$ and Daniel Okoye$^2$'', then ``$^1$ Department of Psychology \ldots'' and ``$^2$ Faculty of Education \ldots'' as separate centered lines (bbox lines at y 235.6, 263.0, 290.5). \\
+\texttt{R-TITLE-6}, \texttt{R-TITLE-7} & pass & ES p1: affiliation, course, instructor, date in this order, centered; date ``3 de marzo de 2026''. \\
+\texttt{R-TITLE-8}, \texttt{R-TITLE-9}, \texttt{R-TITLE-10} & pass & EN p1: ``Author Note'' bold centered at y 410.1 (lower half), paragraphs indented at x 108.0 (ORCID, disclosure, correspondence), no other text but the running head and the page number. ES p1: only the page number. (ES author-note wording is not exercised: student mode has no author note.) \\
+\texttt{R-RHEAD-1}, \texttt{R-RHEAD-2}, \texttt{R-RHEAD-4} & pass & EN: ``SHORT NAPS AND WORKING MEMORY'' in capitals, flush left at x 72.0, page number at x 540.0, same baseline y 37.5, on all 8 pages; 29 characters; no ``Running head:'' text. \\
+\texttt{R-RHEAD-3} & pass & ES (\verb|mode=stu|): no running head on any page; only the page number. \\
+\texttt{R-ABS-1}, \texttt{R-ABS-2}, \texttt{R-ABS-3} & pass & ES p2 ``Resumen'' and EN p2 ``Abstract'': alone on the page, bold centered, one paragraph at x 72.0 (no indent), double spaced. \\
+\texttt{R-ABS-5} & pass & Line after the abstract, indented, italic ``Keywords:'' (ES ``Palabras clave:''), plain lowercase keywords, no final period. \verb|pdfinfo| Keywords field: ``naps, working memory, university students, sleep'' and ``siesta, memoria de trabajo, estudiantes universitarios''. \\
+\texttt{R-TEXT-1}, \texttt{R-TEXT-2} & pass & Text starts on a new page after the abstract; the title is repeated, bold, centered, first line (ES p3, EN p3). \\
+\texttt{R-TEXT-3} & pass & No ``Introduction'' heading in either paper (the guide forbids it; no class warning). \\
+\texttt{R-HEAD-1}, \texttt{R-HEAD-2}, \texttt{R-HEAD-6} & pass & Level 1 centered bold (ES ``Antecedentes'', ``M\'etodo'', ``Resultados'', ``Discusi\'on''; EN ``Method'', ``Results'', ``Discussion''); level 2 flush left bold (ES ``Hip\'otesis'', ``Participantes'', ``Procedimiento''; EN ``Participants'', ``Materials and Procedure'', ``Limitations'', ``Implications''); no numbers. \\
+\texttt{R-HEAD-7} & \textbf{fail} & EN p3: ``Method'' (level 1) is the last line of the page (yMax 665.5, text block ends at 720) and ``Participants'' (level 2) with its text starts p4 (render: a bare heading under a blank block). ES: no such case (no heading at a page bottom). Reproduced in a scratch document with 20 lines before \verb|\section|/\verb|\subsection|. Cause: the class asks for 3 lines before each heading separately. Ticket P4-05.2. \\
+\texttt{R-HEAD-8} & pass & ``Resumen'', ``Referencias'', ``Ap\'endice'', ``Abstract'', ``Author Note'', ``References'', ``Appendix'': bold centered on the first line of their page. \\
+\texttt{R-HEAD-10} & pass & Levels used in order (1, then 2); no warning. \\
+\texttt{R-LIST-1} & pass & ES p7: ``(a) \ldots, (b) \ldots{} y (c) \ldots'' in the sentence, plain letters, ``y'' without serial comma (as defined for \verb|seriate|; the questions end ``?,'' because the content is questions; ticket P4-05.3 item 9). \\
+\texttt{R-TABLE-1}, \texttt{R-TABLE-2} & pass & ``Tabla 1'' / ``Table 1'' bold flush left at x 72.0; the title in italic on the next line, flush left. \\
+\texttt{R-TABLE-3} & pass & Rules at top, under the heading and at the bottom; no vertical rules (renders). \\
+\texttt{R-TABLE-4} & pass & ES: stub heading ``Grupo'' x 81.3--112.0 (center 96.7) over the stub column 72.0--121.3 (center 96.7), entries flush left at 72.0; \verb|\stubhead| used. EN: ``Condition'' is the widest cell, x 72.0--119.8. \\
+\texttt{R-TABLE-5} & pass & Body single spaced, pitch 13.8 pt. \\
+\texttt{R-TABLE-6} & pass & ``Nota.'' / ``Note.'' italic, flush left, below the table, double spaced (ES one line; EN 27.5 pt pitch). Justified alignment of the EN note is reported in R-PAGE-4. \\
+\texttt{R-TABLE-7}, \texttt{R-TABLE-8}, \texttt{R-TABLE-15} & pass & One table in each paper, number 1; EN with \verb|floats=intext| (chosen by the agent) in place after the paragraph that mentions it, one blank line above, at the left margin; ES the same on p4. \\
+\texttt{R-FIG-1}, \texttt{R-FIG-2}, \texttt{R-FIG-3} & pass & ``Figura 1'' / ``Figure 1'' bold flush left, italic title below, ``Nota.'' / ``Note.'' below the figure (ES p4, EN p5). \\
+\texttt{R-FIG-4} & pass & Table 1 and Figure 1 numbered separately. \\
+\texttt{R-FIG-5} & pass & Legends and axes belong to the image or drawing; EN chart has a scale 0--4 and a rotated axis title in the figure font. \\
+\texttt{R-FIG-7} & pass & Both PDFs contain \verb|/Alt| text for the figure (\verb|qpdf --qdf|: one \verb|/Alt| each, the author's sentence). \\
+\texttt{R-APPX-1}, \texttt{R-APPX-2}, \texttt{R-APPX-3} & pass & Appendix after the references on a new page; label ``Ap\'endice'' / ``Appendix'' (no letter: a sole appendix), bold centered, then the appendix title on its own line, bold centered. \verb|\ref{app:a}| gives ``Ap\'endice'', ``Appendix'': correct. \\
+\texttt{R-REF-1}, \texttt{R-REF-2} & pass & ``Referencias'' / ``References'' on a new page, bold centered; entries on the 27.5 pt grid; continuation lines at x 108.0 (hanging indent 0.5 in). \\
+\texttt{R-REF-3}, \texttt{R-REF-10} & pass & ES: Baddeley, Centros para el Control, Colten, Mednick, Walker; EN: Brandt, National Sleep Research Council, Okafor, R Core Team, Whitfield; alphabetical. \\
+\texttt{R-REF-4}, \texttt{R-REF-12} & pass & ES: ``Recuperado el 1 de marzo de 2026, de https://\ldots'' only for the webpage; DOIs printed as https://doi.org/\ldots{} without ``DOI:'' and without a final period. \\
+\texttt{R-REF-6}, \texttt{R-REF-7} & pass & ES: ``Mednick et al. (2003)'' (3 authors), ``(Colten \& Altevogt, 2006)'' as printed by biblatex-apa, ``Walker (2017)''; EN: ``(Whitfield, 2018)'', ``Okafor and Lindqvist (2021)'', ``(Brandt \& Nakamura, 2019)''. \\
+\texttt{R-REF-8} & pass & Class only configures biblatex-apa; ``En G. H. Bower (Ed.)'' is biblatex-apa output. \\
+\texttt{R-REF-9} & pass & ES: ``En'', ``(pp. 47-89, Vol. 8)'', ``Recuperado el \ldots{} de'', ``12 de septiembre'' as in the Spanish manual. \\
+\texttt{R-LANG-1}, \texttt{R-LANG-2} & pass & One \verb|lang| option switches all labels: Resumen, Palabras clave, Tabla, Figura, Nota., Referencias, Ap\'endice (ES); the agents typed no UI word. Strings only in the class (the papers contain none outside the author's own prose). \\
+\texttt{R-LANG-3}, \texttt{R-NUM-2}, \texttt{R-NUM-3} & pass & ES: ``14.2'', ``3.4 puntos'' with the default decimal point; EN: $p = .003$, $r(58) = .11$ without leading zero, spaces around ``=''. \\
+\texttt{R-LANG-4}, \texttt{R-LANG-5} & pass & Spanish dates ``3 de marzo de 2026''; sentence-case titles kept as written. \\
+\texttt{R-EQ-2} & pass & EN statistics in italic symbols: \verb|\tstat|, \verb|\Fstat|, \verb|\rstat|, \verb|\pval|, \verb|\SD|, \verb|\nsize| print $t(58) = 3.12$, $p = .003$, $F(1, 57) = 9.40$, $r(58) = .11$. \\
+\texttt{R-MODE-1} & pass & ES: student title page, no running head, no author note. \\
+\texttt{R-MODE-2} & pass & EN: professional title page, author note, running head, abstract, keywords. \\
+\texttt{R-A11Y-1}, \texttt{R-A11Y-2}, \texttt{R-A11Y-3} & pass & \verb|pdfinfo|: Tagged yes in both; Title, Author, Keywords set (EN Author ``Marta Reyes, Daniel Okoye''); \verb|/Lang| es and en; one \verb|/Outlines| (bookmarks) each. \\
+\texttt{R-A11Y-4} & pass & DOIs and URLs are links without colored boxes (renders). \\
+\end{longtable}
+\normalsize
+Rules not listed above are either not exercised by these papers or not applicable. No other deviation was seen.
+
+\section{The Underfull \texttt{\textbackslash hbox} of the English paper}
+\textbf{It is a class bug, not the author's text.} The warning points to the paragraph of the table note (lines 43 and 45 of the author's \verb|main.tex|). Reproduction in \verb|.../p4-05/work/uf/uf.tex|: a document with only \verb|\maketitle|, the same \verb|apatable| and the same \verb|\tablenote| text, \verb|mode=man|, gives the same message at the note; the variant with the note shortened to ``Short note.'' gives none; the variant without tagging (\verb|\DocumentMetadata| removed) gives it too, so tagging is not involved; a plain body paragraph with the same words outside a float gives none. Printing the skips (\verb|\typeout{\the\rightskip}|) shows \verb|\rightskip = 0.0pt plus 1.0fil| in the text and in the document at \verb|\maketitle|, but \verb|0.0pt| before and after the float caption: the \verb|table| environment that \verb|\apax@float@place| opens calls \verb|\@parboxrestore|, which resets \verb|\rightskip|. A second scratch document (a long table title, a long table note and a long figure note in \verb|mode=stu|) gave two Underfull boxes and first lines ending at 531.5 and 535.5, so tables and figures are both affected, and in the real paper the note is visibly justified (first line to 538.3, other lines at 505.7 and 522.4 pt). Ticket P4-05.1 fixes it in \verb|tex/apa7x-floats.sty| (restore \verb|\RaggedRight| in the float).
+
+\section{Tickets}
+\begin{description}[style=nextline]
+  \item[P4-05.1] \verb|tasks/P4-05.1-floats-ragged-right.tex|: notes and titles in floats are justified (R-PAGE-4); Underfull of the EN paper.
+  \item[P4-05.2] \verb|tasks/P4-05.2-stacked-headings-bottom.tex|: two stacked headings can leave the first alone at the page bottom (R-HEAD-7).
+  \item[P4-05.3] \verb|tasks/P4-05.3-guide-gaps.tex|: eleven guide gaps (sole appendix label, decimals, placeholders, script location, extra packages and TikZ charts, Underfull guidance, \verb|\figurenote| placement, page counting, list command, abstract placement, language of sources).
+\end{description}
+
+\end{document}

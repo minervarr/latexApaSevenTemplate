@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 21 lines, then a level 1 and a level 2 heading and text: all on page 2.
+log-no: ^! 
+apatest: onepage = 2
+apatest: twopage = 2
+apatest: textpage = 2

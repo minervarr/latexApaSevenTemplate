@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: floats = end
+pages: 3
+text: Intro mentions Table 1 and Table 2.
+text-order: MIDDLEMARK < LASTMARK < Table 1 < First < Alpha < Note one. < Table 2 < Second < Beta
+snapshot: page=2

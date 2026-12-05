@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-MODE-1: no author note in student mode (warns, prints nothing).
+log-no: ^! 
+log-has: authornote is ignored in student mode
+pages: 2

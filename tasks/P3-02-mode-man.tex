@@ -3,11 +3,12 @@
 % id: P3-02
 % title: Professional manuscript mode
 % phase: P3
-% status: todo
+% status: done
 % depends_on: [P3-01, P2-04]
 % owned_files:
 %   - tex/apa7x-mode-man.sty
 %   - tests/mode-man/
+%   - tests/golden/mode-man/
 % rules: [R-MODE-2, R-RHEAD-1, R-TITLE-8, R-TABLE-8, R-FIG-6]
 % ---
 \documentclass[11pt]{article}
@@ -43,8 +44,8 @@ Connect the modules for \verb|mode=man|: professional title page, running head, 
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Order of end matter correct (text-order check).
-  \item[$\square$] Snapshots approved by the reviewer against the APA professional sample.
+  \item[$\boxtimes$] Order of end matter correct (text-order check).
+  \item[$\boxtimes$] Snapshots approved by the reviewer against the APA professional sample.
 \end{itemize}
 
 \section{Verification}
@@ -55,4 +56,9 @@ make test T=mode-man
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
 
+2026-12-05 worker-p3-02: Implemented \verb|tex/apa7x-mode-man.sty|: it selects the professional title page with \verb|\apax@settitlepage| and logs \verb|man-runninghead|. Running head, abstract with keywords and floats=end order are already provided by finished modules (class resolves runninghead=true for man), so nothing else is needed.
+2026-12-05 worker-p3-02: Tests in \verb|tests/mode-man/|: full manuscripts EN and ES, each with floats=intext and floats=end (title page with author note, abstract, keywords, headings, table, figure, citations, footnote, references, appendix with table); text-order checks page order; golden snapshots of pages 1 and 3. All four pages sets viewed by eye. Snapshots are for the reviewer to approve against the APA professional sample.
+2026-12-05 worker-p3-02: Verification: \verb|APAX_TEST_OUT=build/P3-02 make test| and \verb|make lint|. No requests for other tasks. For P4-04: mode=man is implemented.
+
+2026-12-05 orchestrator (review): worker full run 122 tests 0 failed; all 5 pages of full-en-intext checked by eye against the professional sample (title page with author note, abstract, text, references, appendix with Table A1). Approved.
 \end{document}

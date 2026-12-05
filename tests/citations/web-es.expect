@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-1..12 (generated from the compiled output; see docs/citations.tex)
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@fagan2019 (Fagan, 2019) || Fagan (2019)
+text: Fagan, J. (2019, 3 de octubre). Nursing clinical brain. Nursing Education Network. Recuperado el 15 de enero de 2020, de https://www.example.org/nursing-brain
+text: @@webpage2020 (National Institute of Mental Health, 2018) || National Institute of Mental Health (2018)
+text: National Institute of Mental Health. (2018, julio). Anxiety disorders. https://www.example.org/anxiety
+text: @@nodateweb (Centers for Disease Control and Prevention, s.f.) || Centers for Disease Control and Prevention (s.f.)
+text: Centers for Disease Control and Prevention. (s.f.). About mental health. Recuperado el 4 de marzo de 2021, de https://www.example.org/about-mh
+text: @@ted2018 (TED, 2018) || TED (2018)
+text: TED. (2018, 4 de junio). The power of vulnerability [Video]. https://www.youtube.com/watch?v=abc123
+text: @@podcast2019 (Vedantam, 2019) || Vedantam (2019)
+text: Vedantam, S. (2019, 6 de mayo). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
+text: @@tweet2019 (Smith, 2019) || Smith (2019)
+text: Smith, J. (2019, 2 de mayo). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
+text: @@song2017 (Sheeran, 2017) || Sheeran (2017)
+text: Sheeran, E. (2017). Shape of you [Song].
+text: @@openai2023 (OpenAI, 2023) || OpenAI (2023)
+text: OpenAI. (2023). ChatGPT [Large language model] (Mar 14 version). https://chat.openai.com/chat
+text: @@merriam2019 (“Self-esteem”, 2019) || “Self-esteem” (2019)
+text: Self-esteem. (2019). En Merriam-Webster’s online dictionary. Recuperado el 2 de mayo de 2019, de https://www.merriam-webster.com/dictionary/self-esteem
+text: @@brown1954 (Brown v. Board of Education, 1954) || Brown v. Board of Education (1954)
+text: Brown v. Board of Education, 347 U.S. 483 (1954).
+text: @@movie2016 (Chazelle, 2016) || Chazelle (2016)
+text: Chazelle, D. (2016). La La Land [Film]. Summit Entertainment.

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P4-03: every public item of docs/api.json and every recipe file is in docs/ai-guide.tex.
+log-no: ^! 
+script: python3 scripts/check_ai_guide.py

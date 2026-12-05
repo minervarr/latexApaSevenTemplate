@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: floats = end
+pages: 2
+text: Intro mentions Figure 1.
+text-order: LASTMARK < Figure 1 < First Figure

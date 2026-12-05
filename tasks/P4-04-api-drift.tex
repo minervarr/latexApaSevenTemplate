@@ -3,11 +3,13 @@
 % id: P4-04
 % title: Keep api.json in sync with the class
 % phase: P4
-% status: todo
+% status: done
 % depends_on: [P3-03, P3-04]
 % owned_files:
 %   - tests/api/
 %   - docs/api.json (taken over from P0-03)
+  - scripts/check_api.py
+  - tests/run.py (new check type script:)
 % rules: []
 % ---
 \documentclass[11pt]{article}
@@ -43,8 +45,8 @@ A test that fails if the class and \verb|docs/api.json| no longer match.
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Adding a public macro without listing it in \verb|api.json| makes \verb|make test| fail.
-  \item[$\square$] Listing a macro in \verb|api.json| that does not exist makes \verb|make test| fail.
+  \item[$\boxtimes$] Adding a public macro without listing it in \verb|api.json| makes \verb|make test| fail.
+  \item[$\boxtimes$] Listing a macro in \verb|api.json| that does not exist makes \verb|make test| fail.
 \end{itemize}
 
 \section{Verification}
@@ -54,5 +56,12 @@ make test T=api
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
-
+2026-12-05 worker-p4-04: claimed.
+2026-12-05 worker-p4-04: \verb|scripts/check_api.py| (new): reads \verb|tex/*.sty|, \verb|tex/apa7x.cls| (comments stripped) and lists public names (no \verb|@|, no \verb|_|) from \verb|\NewDocumentCommand|, \verb|\DeclareDocumentCommand|, \verb|\NewExpandableDocumentCommand|, \verb|\newcommand|, \verb|\DeclareRobustCommand|, \verb|\NewDocumentEnvironment|, \verb|\newenvironment|, \verb|\newcolumntype|, \verb|\apax@long@defpage\name| (long-mode front pages), the class options (\verb|\apax@declare@choice|, \verb|\DeclareKeys[apax]|) and the \verb|\authornote| keys. Both ways: in \verb|tex/| but not in api.json, and in api.json but not defined (a \verb|\renew...| or \verb|\let\name\apax@...| counts as defined; \verb|"origin": "latex"| exempts standard LaTeX names such as \verb|\title|). Also fails when an item's status is not \verb|implemented|. \verb|--tex DIR| / \verb|APAX_API_TEX| and \verb|--api FILE| / \verb|APAX_API_JSON| point it at copies.
+2026-12-05 worker-p4-04: \verb|tests/run.py|: one new check type \verb|script: <command>| (runs from the repo root, non-zero exit fails, last stdout line is the detail). Existing behaviour unchanged. Request for \verb|tests/guide.tex| (owned by another worker this wave): add to its list of check types an item named \texttt{script: <command>} with the text ``Runs the command from the repo root (split like a shell line); fails if it exits non-zero and shows its output. Example: \texttt{script: python3 scripts/check\_api.py}. It runs once per .expect file that lists it, so list it in one test of a group only.''
+2026-12-05 worker-p4-04: \verb|tests/api/|: one test per mode (\verb|mode-stu|, \verb|mode-man|, \verb|mode-jou|, \verb|mode-long|). Shared body \verb|_check.tex| and \verb|_check.lua| (ignored by run.py because of the underscore) load \verb|docs/api.json| with lualibs (\verb|APAX_API_JSON| overrides the path). For the mode being compiled: each macro and environment (begin and end macro) in that mode must exist, each column type must exist, items marked \verb|"exclusive": true| must NOT exist in the other modes (e.g. \verb|apafigure*| only in jou; \verb|\chapter|, \verb|\frontmatter| only in long), every option key except mode and lang is set with \verb|\apaxsetup| using every listed value (or the \verb|example| value), and each \verb|\authornote| key must exist. Drift prints \verb|APAX-API-MISSING: ...| to the log; the .expect files use \verb|log-no: APAX-API-MISSING| and \verb|log-has: APAX-API-CHECKED: N items, 0 problems|; \verb|mode-stu.expect| also runs \verb|script: python3 scripts/check_api.py|, so \verb|make test| and \verb|make test T=api| run the drift script.
+2026-12-05 worker-p4-04: \verb|docs/api.json|: schema documented in a \verb|_comment| field; new field \verb|modes| on options too, \verb|exclusive|, \verb|origin|, \verb|note|, \verb|example|; new sections \verb|columntypes| and \verb|authornote_keys|. All items now \verb|implemented|. Added macros: \verb|\tablenotemark \appendix \figureimage \figuregraphic \figurefont \statsym \M \SD \tstat \Fstat \rstat \Nsize \nsize \chisq \stat \pval \chaptermark \apaxlinkcolor \apaxpdfsubject|; environments: \verb|apatable* apalongtable seriate apafigure*|; column types \verb|C|, \verb|L{w}|; options (long only): \verb|chapterstart tocdepth headingnumbers innermargin|; values \verb|auto| added to \verb|runninghead decimal thousands|; \verb|\authornote| keys \verb|orcid changes disclosures correspondence|. Fixed: \verb|\authornote| modes now man, jou, long (stu ignores it with a warning); \verb|\tablenote| args now \verb|[*][label]{text}|. Removed: \verb|\tablenote*| (not a separate macro; the star is an argument of \verb|\tablenote|). Nothing was removed for being unbuilt: every planned item exists in the source. \verb|apatable*| note: landscape page in stu, man and long, both columns in jou (R-MODE-3, R-TABLE-10).
+2026-12-05 worker-p4-04: proof 1 (undeclared public macro): copy of \verb|tex/| in the scratchpad with \verb|\NewDocumentCommand\dummypublic{m}{#1}| appended to a copied \verb|apa7x-lists.sty|; \verb|APAX_API_TEX=<copy> python3 tests/run.py api| gives FAIL: ``in tex/ but not in api.json [macros]: \dummypublic''. Proof 2 (listed macro that does not exist): copy of api.json with \verb|\nonexistentmacro| added; \verb|APAX_API_JSON=<copy> python3 tests/run.py api| fails all four mode tests with ``APAX-API-MISSING: macro \nonexistentmacro (mode ...)''. No file outside my ownership was edited.
+2026-12-05 worker-p4-04: during the run P5-01 added \verb|\apaxlinkcolor| and \verb|\apaxpdfsubject| to \verb|tex/apa7x-a11y.sty|; the drift check caught them (it also failed while that file was half-edited); they are now listed in api.json. Re-run the check after any later tex/ change.
+2026-12-05 orchestrator (review): the five failures in the worker's full run came from P5-01's half-written module; fresh full run 138/0. Glue fixes: \verb|tests/run.py| \verb|script:| now passes \verb|APAX_TEST_OUT| and \verb|APAX_TEST_PDF| to the command (so \verb|--build-root| works for tests/a11y/check\_pdf.py); the requested \verb|script:| entry was added to \verb|tests/guide.tex|. Done.
 \end{document}

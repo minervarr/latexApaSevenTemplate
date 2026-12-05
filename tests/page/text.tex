@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Acceptance: a page of running text, snapshot and no hyphen at a line end.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\newcommand\apaxlorem{The quick brown fox jumps over the lazy dog while researchers
+measure attention, memory, and learning in several experimental conditions across
+many participants, and every paragraph is long enough to fill several lines.}
+\apaxlorem\ \apaxlorem\ \apaxlorem
+
+\apaxlorem\ \apaxlorem\ \apaxlorem
+
+\apaxlorem\ \apaxlorem\ \apaxlorem
+
+\apaxlorem\ \apaxlorem\ \apaxlorem
+\end{document}

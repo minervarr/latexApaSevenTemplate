@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-has: Class apa7x Warning: Font .Lucida Sans Unicode. \(text\) not found
+apatest: fontsize = 10pt
+apatest: fontbase = 10pt

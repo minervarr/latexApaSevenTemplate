@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LANG-3: English defaults, decimal point and comma thousands
+log-no: ^! 
+log-no: Warning
+apatest: dec = .
+apatest: opt = point/comma
+text: 1,234,567.89
+text: 999
+text: −1,234
+text: 12
+text: 0.5

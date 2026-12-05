@@ -1,0 +1,25 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: seriation inside a sentence (R-LIST-1) and a numbered list of full sentences (R-LIST-2).
+% \seriation{x; y; z} prints "(a) x, (b) y, and (c) z" with the serial comma in English and "y" in Spanish.
+% Build: cd docs/recipes && latexmk 07-seriation.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\title{Steps of the Study}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Participants \seriation{read the instructions; completed the task; answered a questionnaire}.
+
+The same list with an environment: Participants \begin{seriate}\item read the instructions \item completed the task \item answered a questionnaire\end{seriate}.
+
+Each step has its own sentence, so a numbered list is used instead:
+\begin{enumerate}
+  \item The experimenter greeted the participant.
+  \item The participant gave informed consent.
+  \item The task began.
+\end{enumerate}
+\end{document}

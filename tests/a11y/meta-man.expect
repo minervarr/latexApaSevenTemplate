@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-A11Y-1, R-A11Y-2, R-A11Y-3, R-A11Y-4
+log-no: ^! 
+log-no: Warning
+log-no: Overfull
+tagged: yes
+apatest: pdftitle = Sleep and Memory in Adults
+apatest: pdfauthor = Ana Lopez, Ben Ruiz
+apatest: pdfkeywords = sleep, memory
+script: python3 tests/a11y/check_pdf.py meta-man title=Sleep author=Lopez keywords=memory lang=en outlines=yes tagged=yes ua=yes displaytitle=yes

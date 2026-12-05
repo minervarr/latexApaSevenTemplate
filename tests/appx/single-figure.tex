@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-6: a figure-only appendix (empty title) prints no Figure line; alt text and note are kept.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+See~\ref{fig:only}. BODYMARK
+
+\appendix
+\section{First Appendix}
+Text.
+
+\section{Only a Figure}
+\begin{apafigure}{}{fig:only}[Sample image used as alt text.]
+  \figureimage[width=2in]{tests/fig/assets/sample.png}
+  \figurenote{FIGNOTE kept.}
+\end{apafigure}
+\end{document}

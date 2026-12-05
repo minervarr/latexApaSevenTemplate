@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: appendix-label = Appendix C
+apatest: caption-table = Table B2
+apatest: caption-figure = Figure A1
+text: Text cites Table 1 and Appendix A, and Table B1.
+text: See Table B2.
+text: (C1)
+text-order: Footnotes < Main Table < Appendix A < First Appendix < Figure A1 < Appendix B < Table B1 < Table B2 < Appendix C < Third Appendix

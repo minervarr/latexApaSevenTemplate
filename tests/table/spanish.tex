@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-1, R-TABLE-6, R-LANG-1: Spanish labels (Tabla, Nota).
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\begin{document}
+Texto con la Tabla~\ref{tab:es}.
+
+\begin{apatable}{Medias de los Grupos}{tab:es}
+  \begin{tabular}{@{}lC@{}}
+    \toprule
+    Grupo & \emph{M} \\
+    \midrule
+    Control & 3,20 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Nota de prueba.}
+\end{apatable}
+\end{document}

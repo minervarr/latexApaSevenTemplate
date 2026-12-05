@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+apatest: itemsep = 0pt
+apatest: parsep = 0pt
+apatest: topsep = 0pt
+apatest: partopsep = 0pt
+apatest: leftmargin = 60.2pt ± 0.3pt
+text: 1. Step one.
+text: 2. Step two.
+text: 3. Step three.
+text: alpha
+# 6 list lines + 18 plain lines fill page 1 (24 lines): lists add no space.
+apatest: line18 = 1
+apatest: line19 = 2
+pages: 2
+snapshot: page=1

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LONG-8: the example profile only calls \apaxsetup; R-LONG-5: two-sided, 1.25 in inner margin from the profile.
+# R-LONG-3: chapternumbers=true prints "Chapter 1"; chapters start on a right-hand page (chapterstart=right).
+log-no: ^! 
+log-no: Warning
+tagged: yes
+apatest: long-oddmargin = 1.25in ± 0.5pt
+apatest: long-evenmargin = 1in ± 0.5pt
+apatest: long-tocdepth = 2
+text-order: Table of Contents < Chapter 1. First < Inside < Chapter 2. Second
+text-order: Chapter 1 < First < CHAPONEMARK < Inside < Deeper < Chapter 2 < Second < CHAPTWOMARK
+# title i, TOC ii, blank iii, ch.1 on page 1 (odd), blank 2? chapters start on odd pages: 1 (First), 2 blank?, 3 (Second)
+snapshot: page=3

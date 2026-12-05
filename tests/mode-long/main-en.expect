@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-MODE-4, R-LONG-1, R-LONG-2, R-LONG-3, R-LONG-4, R-LONG-6, R-LONG-7: English long document in files (\include).
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+pages: 10
+apatest: mode = long
+apatest: long-doctype = Technical Report
+apatest: long-tocdepth = 3
+# R-LONG-1: front matter order
+text-order: Sleep and Memory < Technical Report < Prepared for the Review Board < Dedication < DEDICMARK < Acknowledgments < ACKMARK < Abstract < ABSMARK < Table of Contents < List of Tables < List of Figures < CHONEMARK
+# R-LONG-4: TOC lists chapters, sections and subsections with dot leaders and page numbers (second run)
+text: Background . . .
+text: Earlier Work . . .
+text: Participants . . .
+text: Method . . .
+text: References . . .
+# list of tables and list of figures entries (second run)
+text: Table 1 Results of the First Test . . .
+text: Figure 1 Sample Figure . . .
+# R-LONG-3: chapters follow each other, Level 1 style, on new pages
+text-order: CHONEMARK < Background text. < Earlier Work < CHTWOMARK < Participants < References
+snapshot: page=1
+snapshot: page=5
+snapshot: page=8

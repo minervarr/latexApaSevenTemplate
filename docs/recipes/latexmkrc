@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# latexmk configuration for the recipes: loads the repository settings (LuaLaTeX + biber, class in ../../tex).
+# Use: cd docs/recipes && latexmk <recipe>.tex   (output goes to build/, or to $APAX_OUT)
+use Cwd qw(abs_path);
+use File::Basename qw(dirname);
+do(dirname(abs_path(__FILE__)) . '/../../latexmkrc');

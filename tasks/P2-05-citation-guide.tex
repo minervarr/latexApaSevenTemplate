@@ -3,11 +3,12 @@
 % id: P2-05
 % title: Citation and reference guide
 % phase: P2
-% status: todo
+% status: done
 % depends_on: [P2-03]
 % owned_files:
 %   - docs/citations.tex
 %   - tests/citations/
+%   - tests/golden/citations/
 % rules: [R-REF-1, R-REF-2, R-REF-3, R-REF-4, R-REF-5, R-REF-6, R-REF-7, R-REF-8, R-REF-9]
 % ---
 \documentclass[11pt]{article}
@@ -49,9 +50,9 @@ Written as a plain \verb|.tex| file (vanilla \verb|article| class). It does not 
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] At least 25 source types, each with \verb|.bib|, citation and reference output in EN and ES.
-  \item[$\square$] Every output shown in the guide is checked by \verb|tests/citations/|.
-  \item[$\square$] The file uses only the vanilla \verb|article| class and standard packages.
+  \item[$\boxtimes$] At least 25 source types, each with \verb|.bib|, citation and reference output in EN and ES.
+  \item[$\boxtimes$] Every output shown in the guide is checked by \verb|tests/citations/|.
+  \item[$\boxtimes$] The file uses only the vanilla \verb|article| class and standard packages.
 \end{itemize}
 
 \section{Verification}
@@ -61,5 +62,9 @@ make test T=citations
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p2-05: claimed.
+2026-12-05 worker-p2-05: wrote \verb|docs/citations.tex| (guide: how it works, citing in the text with 26 forms, 34 source types with the \verb|.bib| entry and EN/ES output, fields people get wrong, known problems, how it is tested) and \verb|tests/citations/| (\verb|guide.bib| with every entry; groups \verb|journal|, \verb|authors|, \verb|books|, \verb|reports|, \verb|web|, \verb|pitfalls|, \verb|intext|, each in \verb|-en| and \verb|-es|, 14 tests). The \verb|.expect| files and the output tables of the guide were generated from the compiled PDFs (pdftotext), so they match the class; every parenthetical, narrative and reference output of the guide is a \verb|text:| check. No snapshots (no golden files).
+2026-12-05 worker-p2-05: limits found, documented in the guide and tested, not fixed (files belong to P2-03): (1) \verb|@suppperiodical| with \verb|volume| prints ``Vol. 51, 50'' (no issue number); (2) \verb|@article| for a newspaper shows only the year; use \verb|@suppperiodical|; (3) \verb|entrysubtype| is printed as ``[newspaper]''; (4) a DOI written with the link is doubled; (5) \verb|@music|, \verb|@letter|, \verb|@artwork|, \verb|@movie| have no driver in biblatex-apa (use \verb|@misc| or \verb|@video| with \verb|titleaddon|). Request for P2-03 / P4-04: add (1)--(5) to \verb|docs/known-issues.tex|. Spanish output in the tests follows the current P0-02.1 state (``s.f.'', hyphen in page ranges, ``\&'' in parenthetical citations); if it changes, re-run the generator or edit the \verb|.expect| lines.
 
+2026-12-05 orchestrator (review): full make test (118 tests, 0 failed) and make lint pass after the wave; work checked against the rules and rendered pages. Approved.
 \end{document}

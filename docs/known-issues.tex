@@ -1,0 +1,82 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Known issues of apa7x and its dependencies. Plain article documentation; never compiled, read it as source.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+\title{apa7x known issues}
+\date{}
+\begin{document}
+\maketitle
+
+\section{biblatex-apa (P2-03)}
+apa7x only configures biblatex-apa (R-REF-8); the points below are limits of the style or of the
+\verb|.bib| data, each with a workaround that does not patch the style.
+
+\begin{description}
+\item[Sentence-case conversion lowers proper nouns.] biblatex-apa converts titles to sentence case.
+  Proper nouns inside a title come out in lower case (for example ``american psychological association'' or
+  ``united states'').
+  \emph{Workaround:} protect them in the \verb|.bib| file with braces, \verb|title = {... the {United States}}|.
+\item[Legal cases.] A \verb|@jurisdiction| entry prints the title, the \verb|citation| list and the year
+  (\emph{Brown v. Board of Education}, 347 U.S. 483 (1954)); the fields \verb|journaltitle|, \verb|volume|
+  and \verb|pages| are ignored by the driver.
+  \emph{Workaround:} write the reporter citation in \verb|citation = {347 U.S. 483}|.
+\item[Medium descriptions.] Descriptions such as [Video] or [Large language model] come from
+  \verb|titleaddon| (or \verb|type|), not from the entry type.
+  \emph{Workaround:} set \verb|titleaddon = {Video}| in the entry. For AI tools the bracket goes after the title and
+  the version stays in parentheses.
+\item[Spanish.] \verb|spanish-apa.lbx| says ``Consultado el \dots\ desde'' and ``s.\,f.''; apa7x overrides, only when
+  \verb|lang=es|, ``s.f.'', ``Recuperado el \dots\ de'' (strings in \verb|apa7x-lang-es.def|, keys \verb|bib-*|),
+  as the Spanish manual prints them (ES \S9.4, \S9.16). The ampersand in parenthetical citations and in the
+  reference list, the comma before it and the hyphen in page ranges are exactly what the Spanish manual shows
+  (ES \S8.17, \S9.8, \S8.13), so they are not overridden. Edition and report-number strings are those of
+  \verb|spanish-apa.lbx| (``3.ª ed.'', ``N.º''); the manual writes ``2ª ed.'' and ``5a ed.''
+  inconsistently and has no report-number example.
+\item[Line breaks inside URLs.] The URL may break after a period or a slash (for example
+  \verb|https://doi.org/10.| at the end of a line). This is allowed by APA (R-REF-12); no manual breaks
+  are inserted.
+\item[Same first author with different given names.] When two authors share a surname, biblatex-apa adds the initial
+  in the citation (A.~Smith and Jones, 2016) as APA 8.19 requires; this is correct, not a bug.
+\item[Database.] The data file must be given with \verb|\addbibresource| in the preamble; relative paths are
+  resolved from the directory where biber runs (the project root for \verb|make test|).
+\item[Magazine article with a volume.] \verb|@suppperiodical| with \verb|volume| prints ``Vol.~51, 50'' instead of
+  ``51(3), 50''. Use \verb|@article| (the list then shows the year only) or accept the output (P2-05, \verb|tests/citations/pitfalls-*|).
+\item[Newspaper written as \texttt{@article}.] Only the year is shown; use \verb|@suppperiodical| for the full date.
+\item[\texttt{entrysubtype}.] The value is printed literally (for example ``[newspaper]''); do not set it.
+\item[DOI given as a link.] Write the DOI as \verb|10.xxxx/...| in the \verb|doi| field; a full \verb|https://doi.org/| link is doubled.
+\item[Missing entry types.] There is no driver for \verb|@music|, \verb|@letter|, \verb|@artwork| or \verb|@movie|; use
+  \verb|@misc| or \verb|@video| with \verb|titleaddon| as shown in \verb|docs/citations.tex|.
+\end{description}
+
+\section{Tagging limits (P5-01)}
+Tagged PDF is on by default and every test is compiled with \verb|\DocumentMetadata{lang=..., pdfstandard=ua-2,
+tagging=on}|. What is known to work and what is not (LuaLaTeX, TeX Live 2026):
+\begin{description}
+\item[\texttt{\textbackslash DocumentMetadata} must come first.] The class cannot switch tagging on itself. Without
+  it (or with \verb|tagging=off|) the class warns once, at the first page, and tells you what to add. Pass the class
+  option \verb|tagged=false| to produce an untagged PDF on purpose.
+\item[Metadata.] Title, authors and keywords are read at the end of the preamble: set \verb|\title|, \verb|\author|
+  and \verb|\keywords| before \verb|\begin{document}| (not after). Macros in the title are reduced to plain text for
+  the PDF (hyperref); write \verb|\texorpdfstring| for special cases. The language of the PDF comes from
+  \verb|\DocumentMetadata{lang=...}|; keep it equal to the class option \verb|lang|.
+\item[Alt text.] Every \verb|apafigure| needs the alt text in its optional argument. Without it the image is marked
+  as an artifact (invisible to screen readers) and the class warns (R-FIG-7). The warning also appears for
+  \verb|\figureimage| and \verb|\figuregraphic| used outside an \verb|apafigure|.
+\item[Decorative content.] Use a plain \verb|\includegraphics[artifact]{...}| for decoration.
+\item[TikZ and pgfplots.] Wrap the drawing in \verb|\figuregraphic|; the kernel does not look inside it, so the alt
+  text must describe the whole chart (or give the data in a table).
+\item[Tables.] Header rows are tagged as header cells only for the standard \verb|tabular|/\verb|longtable| markup
+  the kernel understands; \verb|\multicolumn|/\verb|\multirow| spans and \verb|\rotatebox| content may give
+  veraPDF warnings.
+\item[Mathematics.] Equations get MathML associated files through the kernel (luamml); very unusual macros inside
+  math may be tagged as plain text.
+\item[Links.] Links have no colored boxes (\verb|hidelinks|). \verb|\apaxlinkcolor{blue}| colors the link text
+  instead. A link that breaks over two lines is tagged as one link.
+\item[veraPDF.] Not run by \verb|make test| (the tool is not installed in the default environment); see
+  \verb|tests/guide.tex| for the commands. The PDF/UA-2 result depends on the TeX Live version: re-check after each
+  TeX Live update.
+\end{description}
+
+\end{document}

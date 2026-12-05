@@ -1,0 +1,64 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@one \parencite{jackson2019}
+
+@@two \parencite{two2016}
+
+@@twonarr \textcite{two2016}
+
+@@three \parencite{three2017}
+
+@@threenarr \textcite{three2017}
+
+@@group \parencite{american2020}
+
+@@groupnarr \textcite{american2020}
+
+@@page \parencite[12]{jackson2019}
+
+@@pages \parencite[pp.~3--5]{jackson2019}
+
+@@narrpage \textcite[12]{jackson2019}
+
+@@see \parencite[see][]{jackson2019}
+
+@@seepage \parencite[see][p.~4]{jackson2019}
+
+@@eg \parencite[e.g.,][]{two2016,jackson2019}
+
+@@several \parencite{jackson2019,two2016,grady2019}
+
+@@sameauthor \parencite{baker2020a,baker2020b}
+
+@@samesurname \parencite{two2016,smith2018b}
+
+@@secondary \parencite[Allport, 1937, as cited in][]{nicholson1998}
+
+@@authoronly \citeauthor{jackson2019}
+
+@@yearonly \citeyear{jackson2019}
+
+@@nodate \parencite{nodate2}
+
+@@inpress \parencite{inpress}
+
+@@title \parencite{merriam2019}
+
+@@translated \parencite{translated2013}
+
+@@autocite \autocite{jackson2019}
+
+@@nopar \cite{jackson2019}
+
+@@personal (A. Smith, personal communication, May 1, 2020)
+
+\nocite{jackson2019}
+\printreferences
+\end{document}

@@ -1,0 +1,106 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lists.sty -- lists and seriation.
+% Task: P1-08. Rules implemented: R-LIST-1 (lettered in-sentence lists, \seriation and
+%   the seriate environment), R-LIST-2 (numbered lists: "1." labels), R-LIST-3 (bullets at
+%   the paragraph indent), R-LIST-4 (no extra space between items), R-LIST-5 (serial comma,
+%   semicolons when an item has commas).
+% Packages: none (kernel list parameters; enumitem does not work with tagging on).
+\ProvidesPackage{apa7x-lists}[2026/12/05 v0.1.0 apa7x module lists]
+
+% --- R-LIST-2, R-LIST-3, R-LIST-4 -------------------------------------------
+% enumitem's \setlist has no effect when tagging is on (the kernel then builds the
+% list environments itself), so the standard list parameters are set directly. Labels
+% start at the 0.5 in paragraph indent, left aligned; the text follows the label; no
+% vertical space between items or around the list (the double line spacing remains).
+\setlength\labelsep{0.5em}
+\newlength\apax@labelwidth
+\setlength\apax@labelwidth{0.25in}
+\def\@mklab#1{#1\hfil}
+\setlength\leftmargini{0.5in}
+\addtolength\leftmargini{\apax@labelwidth}
+\addtolength\leftmargini{\labelsep}
+\setlength\leftmarginii{\apax@labelwidth}
+\addtolength\leftmarginii{\labelsep}
+\leftmarginiii=\leftmarginii \leftmarginiv=\leftmarginii
+\leftmarginv=\leftmarginii \leftmarginvi=\leftmarginii
+\def\apax@listparams{%
+  \labelwidth\apax@labelwidth
+  \topsep\z@ \partopsep\z@ \parsep\z@ \itemsep\z@}
+\def\@listI{\leftmargin\leftmargini \apax@listparams}
+\let\@listi\@listI
+\def\@listii{\leftmargin\leftmarginii \apax@listparams}
+\def\@listiii{\leftmargin\leftmarginiii \apax@listparams}
+\def\@listiv{\leftmargin\leftmarginiv \apax@listparams}
+\def\@listv{\leftmargin\leftmarginv \apax@listparams}
+\def\@listvi{\leftmargin\leftmarginvi \apax@listparams}
+\renewcommand\labelenumi{\arabic{enumi}.}
+\renewcommand\labelitemi{\textbullet}
+
+% --- R-LIST-1, R-LIST-5: in-sentence seriation ------------------------------
+\ExplSyntaxOn
+\seq_new:N \l__apax_ser_seq
+\int_new:N \l__apax_ser_int
+\int_new:N \l__apax_ser_n_int
+\bool_new:N \l__apax_ser_comma_bool
+\tl_new:N \l__apax_ser_sep_tl
+\tl_new:N \l__apax_ser_out_tl
+
+% Typeset the items of \l__apax_ser_seq as "(a) x, (b) y, and (c) z".
+\seq_new:N \l__apax_ser_trim_seq
+\cs_new_protected:Npn \__apax_ser_typeset:
+  {
+    \seq_clear:N \l__apax_ser_trim_seq
+    \seq_map_inline:Nn \l__apax_ser_seq
+      {
+        \tl_set:Nn \l__apax_ser_out_tl {##1}
+        \tl_trim_spaces:N \l__apax_ser_out_tl
+        \seq_put_right:NV \l__apax_ser_trim_seq \l__apax_ser_out_tl
+      }
+    \int_set:Nn \l__apax_ser_n_int { \seq_count:N \l__apax_ser_trim_seq }
+    % Semicolons when any item contains a comma (R-LIST-5).
+    \bool_set_false:N \l__apax_ser_comma_bool
+    \seq_map_inline:Nn \l__apax_ser_trim_seq
+      { \tl_if_in:nnT {##1} {,} { \bool_set_true:N \l__apax_ser_comma_bool } }
+    \bool_if:NTF \l__apax_ser_comma_bool
+      { \tl_set:Nn \l__apax_ser_sep_tl {;} }
+      { \tl_set:Nn \l__apax_ser_sep_tl {,} }
+    \int_zero:N \l__apax_ser_int
+    \seq_map_inline:Nn \l__apax_ser_trim_seq
+      {
+        \int_incr:N \l__apax_ser_int
+        \int_compare:nNnT { \l__apax_ser_int } > { 1 }
+          {
+            \int_compare:nNnTF { \l__apax_ser_int } = { \l__apax_ser_n_int }
+              {
+                \int_compare:nNnF { \l__apax_ser_n_int } = { 2 }
+                  {
+                    \bool_if:NTF \l__apax_ser_comma_bool
+                      { ; }
+                      { \apax@str{serialcomma} }
+                  }
+                \space \apax@str{and} \space
+              }
+              { \l__apax_ser_sep_tl \space }
+          }
+        (\int_to_alph:n { \l__apax_ser_int }) \nobreakspace ##1
+      }
+  }
+
+% \seriation{a; b; c}
+\NewDocumentCommand \seriation { m }
+  {
+    \seq_set_split:Nnn \l__apax_ser_seq { ; } {#1}
+    \__apax_ser_typeset:
+  }
+
+% \begin{seriate} first \item second \item third \end{seriate}
+\NewDocumentEnvironment { seriate } { +b }
+  {
+    \seq_set_split:Nnn \l__apax_ser_seq { \item } {#1}
+    % Drop the (empty) text before the first \item.
+    \seq_pop_left:NN \l__apax_ser_seq \l__apax_ser_out_tl
+    \__apax_ser_typeset:
+  }
+  {}
+\ExplSyntaxOff
+\endinput

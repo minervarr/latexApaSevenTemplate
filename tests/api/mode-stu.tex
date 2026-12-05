@@ -1,0 +1,7 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% P4-04: every macro, environment, column type, option and key in docs/api.json exists in mode stu.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\def\apaxapimode{stu}
+\input{tests/api/_check}

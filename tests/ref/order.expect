@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Warning
+pages: 4
+text-order: Body text < References < Two authors on memory < Footnotes < Footnote body. < Table 1 < Tab title < Alpha

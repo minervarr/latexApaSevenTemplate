@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9: Spanish label; empty paragraphs (orcid, changes, disclosures) are left out.
+log-no: ^! 
+text-order: Nota del autor < La correspondencia referente a este artículo debe dirigirse a Ana López
+apatest: title-note-lowerhalf = true

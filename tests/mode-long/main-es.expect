@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LONG-3 (Spanish, "Capítulo 1"), R-LONG-2 (frontnumbers=arabic), R-LONG-4 (tocdepth=1 from \apaxsetup),
+# R-LONG-7 (document type is free text), R-LONG-8, R-LONG-1 (approval page in the preamble order).
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+apatest: long-tocdepth = 1
+apatest: long-doctype = Tesis doctoral
+text-order: Sueño y memoria < Ana López < Universidad de Algún Lugar < Tesis doctoral < Página de aprobación < APPROVMARK < Tabla de contenido < Capítulo 1 < CHONEMARK < Capítulo 2 < CHTWOMARK
+text: Capítulo 1. Introduction
+text: Capítulo 2. Method

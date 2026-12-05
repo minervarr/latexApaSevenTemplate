@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-PAGE-6, R-PAGE-8, R-PAGE-9, R-PAGE-4, R-PAGE-10: spacing, indent, ragged right, page fill.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\newcounter{apaxl}
+\newcommand\apaxline{\stepcounter{apaxl}\noindent Line \theapaxl\edef\apax@w{\write-1{APATEST:line\theapaxl=\noexpand\thepage}}\apax@w\par}
+\makeatother
+\begin{document}
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\makeatletter\apax@testlog{rightskip}{\the\rightskip}\makeatother
+\end{document}

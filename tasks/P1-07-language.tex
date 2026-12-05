@@ -3,7 +3,7 @@
 % id: P1-07
 % title: Language layer and string table
 % phase: P1
-% status: todo
+% status: done
 % depends_on: [P0-04]
 % owned_files:
 %   - tex/apa7x-lang.sty
@@ -48,8 +48,8 @@ One place for all language-dependent things, so the \verb|lang| option switches 
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] No string literal for UI text appears in any other module (grep check added to \verb|make lint|).
-  \item[$\square$] Switching \verb|lang=es| changes every key (test prints all keys).
+  \item[$\boxtimes$] No string literal for UI text appears in any other module (grep check added to \verb|make lint|).
+  \item[$\boxtimes$] Switching \verb|lang=es| changes every key (test prints all keys).
 \end{itemize}
 
 \section{Verification}
@@ -59,5 +59,12 @@ make test T=lang
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p1-07: claimed.
+2026-12-05 worker-p1-07: Implemented \verb|tex/apa7x-lang.sty|: \verb|\apax@defstr|, expandable \verb|\apax@str| (unknown key gives a package error naming the key), \verb|\apax@formatdate{YYYY-MM-DD}| (pattern \verb|\apax@datepattern| defined in each .def), \verb|\apax@decsep|, \verb|\apax@thousep|, \verb|\apax@num{1234.5}| (reads options \verb|decimal| and \verb|thousands|; thousands grouping starts at 4 digits, at 5 digits for thin space [VERIFY RAE practice]). babel: \verb|english| or \verb|spanish| with \verb|es-noshorthands|, \verb|es-nolists|, \verb|es-noindentfirst|, \verb|es-nosectiondot|, \verb|es-nolayout| (\verb|american| gave a babel warning because \verb|\DocumentMetadata| passes \verb|english|). csquotes styles \verb|apax-curly| and \verb|apax-guillemets| chosen by option \verb|quotes| (R-QUOTE-5); punctuation placement and deeper nesting are left to the text module.
+2026-12-05 worker-p1-07: Keys in both .def files: abstract, keywords, authornote, table, figure, note, references, appendix, appendices, footnotes, and, andcite (\verb|\&| in en, y in es; for R-REF-7), chapter, contents, listoftables, listoffigures, page, acknowledgments, dedication, approval, correspondence, orcid, month-1 ... month-12. The strings carry no colon or case change (R-LANG-4); modules add formatting.
+2026-12-05 worker-p1-07: Tests in \verb|tests/lang/|: keys-en, keys-es (every key, dates, decimal mark), numbers-* (four option combinations), quotes-en/es/guil, shorthands-en/es (babel language, hyphenation patterns present via a hyphenated test word, shorthands off), badkey (build fails and names the key). No golden snapshots. Tests need \verb|\makeatletter| to call internal macros.
+2026-12-05 worker-p1-07: Verification: \verb|APAX_TEST_OUT=build/P1-07 python3 tests/run.py -j 1| gives 29 tests, only font/allmissing failing (P1-02 work in progress, not mine); \verb|make lint| ok. With the default parallel runner, builds were flaky (latexmk exit 12 with no TeX error), also in the font group; running with \verb|-j 1| is stable.
+2026-12-05 worker-p1-07: OPEN: acceptance item 1 (grep check in \verb|make lint| for UI strings outside the .def files) needs a change in the Makefile, which this task does not own; request for P0/orchestrator. Other requests: P4-04 should mark \verb|apax@str|, \verb|apax@formatdate|, \verb|apax@num| as implemented; \verb|andcite| is the key for the citation conjunction.
 
+2026-12-05 orchestrator (review): added scripts/check\_ui\_strings.py and hooked it into make lint (glue fix, Makefile lint target); it reads every \verb|\apax@defstr| value and fails on literal use in other modules (checked with a planted file). lang tests pass. Approved.
 \end{document}

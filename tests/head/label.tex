@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-HEAD-8: section label is bold, centered, on its own line, and takes no heading level.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\begin{document}
+\apax@sectionlabel{Author Note}
+Text after the label starts as an indented paragraph.
+\section{Method}
+Text.
+\apax@sectionlabel{References}
+Text after the references label.
+\apax@headingnumbers{3}
+\end{document}

@@ -1,0 +1,10 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+% R-FOOT-1, R-FOOT-2, R-PAGE-7: footnote at the page bottom, single spaced, smaller font
+\makeatletter
+Body text with a note.\footnote{\apax@testlog{fn-baselineskip}{\the\baselineskip}\apax@testlog{fn-fontsize}{\f@size pt}First note text that is long enough to run over more than a single line of the page bottom area so spacing can be seen clearly here.}
+And more body text\footnote{Second note.} follows.
+\end{document}

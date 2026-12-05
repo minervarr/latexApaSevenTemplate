@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LANG-3: ES 6.36 (0.86, -.43) and 6.38 (1,000): decimal point and comma thousands, as the ES manual prints them
+log-no: ^! 
+apatest: opt = point/comma
+text: 1,234,567.89
+text: 1,234

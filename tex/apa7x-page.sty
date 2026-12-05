@@ -1,0 +1,87 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-page.sty -- page geometry, spacing, indentation, hyphenation, default page style.
+% Task: P1-01. Rules implemented: R-PAGE-1 (paper), R-PAGE-2 (margins), R-PAGE-3 (page number
+%   top right, also on page 1), R-PAGE-4 (flush left, ragged right), R-PAGE-5 (no hyphenation),
+%   R-PAGE-6 (double spacing), R-PAGE-8 (no paragraph skip), R-PAGE-9 (0.5 in indent),
+%   R-PAGE-10 (widows and orphans).
+% Packages: geometry, ragged2e.
+\ProvidesPackage{apa7x-page}[2026/12/05 v0.1.0 apa7x module page]
+
+% --- R-PAGE-1, R-PAGE-2: paper and margins ---------------------------------
+% The header sits inside the 1 in top margin (0.5 in from the paper edge).
+\edef\apax@page@paper{\apax@opt{paper}}
+\def\apax@page@a{a4}
+\ifx\apax@page@paper\apax@page@a
+  \RequirePackage[a4paper,margin=1in,headheight=14pt,headsep=22pt,nofoot]{geometry}
+\else
+  \RequirePackage[letterpaper,margin=1in,headheight=14pt,headsep=22pt,nofoot]{geometry}
+\fi
+
+% --- R-PAGE-6: double spacing ----------------------------------------------
+% Word-like double spacing: 2 x 1.15 x font size (27.6 pt for 12 pt). The factor is computed at
+% \begin{document} from the size \apax@fontsize (apa7x-fonts) and the single baseline of
+% \normalsize, so it does not depend on how the font module sets that baseline.
+\ExplSyntaxOn
+\AtBeginDocument
+  {
+    \def \baselinestretch { 1 }
+    \normalsize
+    \dim_compare:nNnT { \baselineskip } > { 0pt }
+      {
+        \exp_args:Nx \linespread
+          { \fp_eval:n { 2.3 * \dim_to_fp:n { \apax@fontsize } / \dim_to_fp:n { \baselineskip } } }
+      }
+    \normalsize
+  }
+\ExplSyntaxOff
+
+% --- R-PAGE-8, R-PAGE-9: no paragraph skip, 0.5 in first-line indent --------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0.5in}
+
+% --- R-PAGE-4: flush left, ragged right, indent kept -------------------------
+\RequirePackage{ragged2e}
+% With hyphenation off, ragged2e's default 2em of right stretch cannot absorb long words, which
+% gave Overfull boxes; a word processor's ragged right has no such limit, so use 1fil.
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\AtBeginDocument{\RaggedRight\setlength{\parindent}{0.5in}}
+
+% --- R-PAGE-5: no hyphenation ----------------------------------------------
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\lefthyphenmin=62
+\righthyphenmin=62
+
+% --- R-PAGE-10: widows and orphans -----------------------------------------
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+% --- R-PAGE-3: page number top right, also on page 1 -------------------------
+% \apax@headerleft is the hook P1-05 fills with the running head.
+\newcommand\apax@headerleft{}
+\newcommand\ps@apax{%
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty
+  \def\@oddhead{\hbox to\textwidth{\apax@headerleft\hfil\thepage}}%
+  \let\@evenhead\@oddhead}
+\let\ps@plain\ps@apax
+\let\ps@headings\ps@apax
+\pagestyle{apax}
+\renewcommand\thepage{\arabic{page}}
+
+% --- Measurements for tests --------------------------------------------------
+\AtBeginDocument{%
+  \apax@testlog{paperwidth}{\the\paperwidth}%
+  \apax@testlog{paperheight}{\the\paperheight}%
+  \apax@testlog{textwidth}{\the\textwidth}%
+  \apax@testlog{textheight}{\the\textheight}%
+  \apax@testlog{margin-left}{\the\dimexpr\oddsidemargin+1in\relax}%
+  \apax@testlog{margin-top}{\the\dimexpr\topmargin+\headheight+\headsep+\voffset+1in\relax}%
+  \apax@testlog{baselineskip}{\the\baselineskip}%
+  \apax@testlog{parindent}{\the\parindent}%
+  \apax@testlog{parskip}{\the\parskip}%
+  \apax@testlog{hyphenpenalty}{\the\hyphenpenalty}%
+  \apax@testlog{widowpenalty}{\the\widowpenalty}%
+  \apax@testlog{clubpenalty}{\the\clubpenalty}}
+\endinput

@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-6: a table-only appendix (empty title) prints no Table line; \ref gives "Appendix B".
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=long,lang=en]{apa7x}
+\begin{document}
+See~\ref{tab:only} and~\ref{app:two}. BODYMARK
+
+\appendix
+\section{First Appendix}
+Text.
+
+\section{Only a Table}\label{app:two}
+\begin{apatable}{}{tab:only}
+  \begin{tabular}{ll}\toprule Item & Text\\ \midrule 1 & Hello\\ \bottomrule\end{tabular}
+  \tablenote{ONLYNOTE kept.}
+\end{apatable}
+\end{document}

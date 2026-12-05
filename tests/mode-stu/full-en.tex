@@ -1,0 +1,32 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/mode-stu/refs.bib}
+\title{Sleep and Memory in College Students}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Sleep matters \parencite{grady2019}. According to \textcite{jackson2019}, groups differ.\footnote{FOOTNOTEMARK text.}
+See Table~\ref{tab:res} and Figure~\ref{fig:one}.
+\section{Method}
+\subsection{Participants}
+Fifty students took part.
+\subsubsection{Procedure}
+They slept.
+\section{Results}
+\begin{apatable}{Results of the Test}{tab:res}
+  \begin{tabular}{@{}lC@{}}\toprule Group & Mean \\ \midrule Sleep & 5.1 \\ \bottomrule\end{tabular}
+  \tablenote{Note text.}
+\end{apatable}
+\begin{apafigure}{Sample Figure}{fig:one}[A blue gradient with a black square.]
+  \figureimage[width=2in]{tests/fig/assets/sample.png}
+\end{apafigure}
+\section{Discussion}
+End of the text ENDMARK.
+\printreferences
+\end{document}

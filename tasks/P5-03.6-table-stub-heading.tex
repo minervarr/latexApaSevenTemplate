@@ -1,0 +1,70 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-03.6
+% title: Table stub heading is not centered above the stub column
+% phase: P5
+% status: done
+% depends_on: [P5-03]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tests/table/ (shared with P2-01)
+% rules: [R-TABLE-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-03.6 --- Table stub heading is not centered above the stub column}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+APA centers every table heading, the stub heading included, above its column; only the stub entries are flush left. The class gives column types \verb|C| (centered) and \verb|L{w}| (flush left) and the starters use a plain \verb|l| column for the stub, so the stub heading is flush left over the column (``Group'' starts at the same x as ``No sleep'').
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/audit/checklist.tex| (row of the rule)
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-TABLE-4
+  \item manual \S7.12 (Table Headings) and \S7.13 (Table Body)
+\end{itemize}
+
+\section{Evidence (from the audit P5-03)}
+Manual \S7.12: ``Center all table headings above their column(s).'' Table checklist: ``Are entries in the left column flush left beneath the centered stub heading?'' Measured in the audit paper \verb|stu-en| page 3 (Table 1): ``Group'' xMin = 72.0 and ``No sleep'' xMin = 72.0, so the heading is not centered over the 38 pt wide stub column. In a column where the heading is the widest cell (``Administration year'' in \verb|man-en| Table 1) the difference is not visible, which is why the starter pictures look right.
+
+\section{Steps}
+\begin{enumerate}
+  \item Give authors a supported way to get a centered stub heading over a flush-left stub column (for example a column type or a macro such as \verb|\stubhead{Group}| that centers its argument in the cell), and use it in the starters' tables (a change to \verb|templates/| needs its own task: list the request in the Log).
+  \item Document the new name in the Log for P4-04 (\verb|docs/api.json|) and P4-03 (\verb|docs/ai-guide.tex|).
+  \item Test in \verb|tests/table/|: the heading is centered over the column (position within a tolerance) while the entries start at the column's left edge.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A stub heading can be centered above a flush-left stub column with a documented construct.
+  \item[$\boxtimes$] The test fails without the change; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P5-03.6; APAX_TEST_OUT=build/P5-03.6 make test T=table
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p5-03-6: Claimed. Chose a documented macro instead of automatic detection of the heading row (a plain \verb|tabular| gives no robust hook: a delimited-argument hack on the first cell would break with \verb|\multicolumn|, braces or nested \verb|&|). Added \verb|\stubhead{text}| in \verb|tex/apa7x-floats.sty| (before the \verb|L| column type), defined as \verb|\hfil #1|: an \verb|l| cell template already ends with \verb|\hfil|, so the leading \verb|\hfil| gives equal stretch on both sides and the heading is centered over the column width (the widest entry), while entries stay flush left; it keeps the \verb|@{}| trimming and works in \verb|tabular| inside \verb|apatable|, \verb|apatable*| and in \verb|apalongtable| (also inside \verb|\endhead|). Use it only in an \verb|l| stub column.
+
+2026-12-05 worker-p5-03-6: API addition for P4-04/P4-03: macro \verb|\stubhead{text}| (modes stu, man, jou, long; rule R-TABLE-4). I added the entry to \verb|docs/api.json| (macros, before \verb|\tablenotemark|) so \verb|check_api.py| passes. P4-03 should mention it in \verb|docs/ai-guide.tex|: write \verb|\stubhead{Group} & Mean & $SD$ \\| as the first heading cell over an \verb|l| stub column.
+
+2026-12-05 worker-p5-03-6: Request for the starters (not edited, \verb|templates/| is not mine): in all six \verb|templates/*/main.tex| change the table heading row from \verb|Group & Mean & $SD$ \\| (\verb|Grupo & Media & $DE$ \\| in Spanish) to \verb|\stubhead{Group} & ...| / \verb|\stubhead{Grupo} & ...| (stu-en, man-en, jou-en, stu-es, man-es, jou-es, line 43/44 each).
+
+2026-12-05 worker-p5-03-6: Tests in \verb|tests/table/|: \verb|stubhead|, \verb|stubhead-land| (apatable*), \verb|stubhead-long| (apalongtable), with \verb|check_stub.py| (pdftotext -bbox via \verb|script:|; heading center within 1 pt of the widest entry's center, entry flush at the left margin, heading starts to its right). Before the macro existed they failed (undefined control sequence). Measured: ``Mid'' 105.2--125.1 pt over ``Interventiongroup'' 72.0--158.3 pt. No golden snapshot changed or updated (no existing test uses the macro).
+
+2026-12-05 worker-p5-03-6: Verification: \verb|make test T=table| 10 tests, 0 failed. Full \verb|make test|: 150 tests, 1 failed check, \verb|recipes/guide| (P4-03 mid-edit, not mine). \verb|make lint|: only \verb|tex/apa7x-fonts.sty:95| spacing in parentheses (P5-03.4 mid-edit); nothing from my files. Status review.
+2026-12-05 orchestrator (review): \verb|\stubhead| approach accepted (robust, no cell parsing); fresh full run 150/0. Starters/recipes/guides get it in the new task P5-03.7. Done.
+\end{document}

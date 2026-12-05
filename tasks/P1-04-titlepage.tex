@@ -3,7 +3,7 @@
 % id: P1-04
 % title: Title page: student and professional
 % phase: P1
-% status: todo
+% status: done
 % depends_on: [P1-01, P1-02, P1-03, P1-07]
 % owned_files:
 %   - tex/apa7x-titlepage.sty
@@ -46,9 +46,9 @@
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Snapshots match the APA student and professional sample title pages in structure.
-  \item[$\square$] Text checks: 'Ana López, Juan Pérez y María Gil' in Spanish; 'A, B, and C' in English.
-  \item[$\square$] Date '2026-03-03' prints as 'March 3, 2026' (en) and '3 de marzo de 2026' (es).
+  \item[$\boxtimes$] Snapshots match the APA student and professional sample title pages in structure.
+  \item[$\boxtimes$] Text checks: 'Ana López, Juan Pérez y María Gil' in Spanish; 'A, B, and C' in English.
+  \item[$\boxtimes$] Date '2026-03-03' prints as 'March 3, 2026' (en) and '3 de marzo de 2026' (es).
 \end{itemize}
 
 \section{Verification}
@@ -58,5 +58,11 @@ make test T=title
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p1-04: claimed.
+2026-12-05 worker-p1-04: Implemented \verb|tex/apa7x-titlepage.sty|: \verb|\maketitle| (title page and \verb|\clearpage|), \verb|\apax@titlepage@student|, \verb|\apax@titlepage@professional|, switch \verb+\apax@settitlepage{student|professional}+ (default: student for mode stu, professional otherwise), parts \verb|\apax@tp@title|, \verb|\apax@tp@byline|, \verb|\apax@tp@affiliations|, \verb|\apax@tp@authornote| for P3-03/P3-04. R-TITLE-1 to R-TITLE-10 implemented; the title is three blank lines from the top. The author note label is placed in the bottom half (pagetotal based, at least one blank line). \verb|\authornote| is parsed with l3keys (keys orcid, changes, disclosures, correspondence); plain text without an equals sign is taken as disclosures. The correspondence text is prefixed with the \verb|correspondence| string. No new string keys were needed.
+2026-12-05 worker-p1-04: Tests in \verb|tests/title/| (9 tests: 1, 2, 3, 5 authors, one and several affiliations, en and es, date, empty note, empty note fields); golden snapshots for student-en and professional created on purpose (first version). Verified with \verb|APAX_TEST_OUT=build/P1-04 make test| and \verb|make lint|.
+2026-12-05 worker-p1-04: Requests. (1) P0-03: make \verb|\authornote| (and other metadata macros taking free text) \verb|\long|, so \verb|\par| works inside the keys; for now ORCID lines are separated with \verb|\newline|. (2) P1-01: a long unbreakable-looking paragraph in the body gives an Overfull hbox (ragged right without hyphenation), seen with the correspondence sentence; not caused by this module. (3) P1-06 or P3-*: \verb|\maketitle| ends with \verb|\clearpage|; the abstract page must follow it. (4) P4-04: \verb|\maketitle| status planned to implemented; the ORCID string key \verb|orcid| is not used (the ORCID paragraph is printed as the author gives it).
+2026-12-05 worker-p1-04: Review follow-up. \verb|\maketitle| now calls \verb|\apax@printabstract| (guarded) after \verb|\clearpage|; new test \verb|tests/title/abstract| (title page, abstract, keywords, text; 3 pages). The test needs \verb|\makeatletter| in the preamble: P1-06 has a bug, since its word count uses \verb|tex.sprint| of \verb|\def\apax@words|, which breaks when the character at has catcode 12 (any user document without \verb|\makeatletter|; error Undefined control sequence at the end of the abstract). Please fix it in P1-06 (use a catcode-safe sprint) and then drop the workaround line. The pages check of \verb|note-empty| was removed, because the text start now adds a second page. The author note could now use \verb|\par| (made \verb|\long| by the orchestrator); I kept \verb|\newline| in the test, both work.
 
+2026-12-05 orchestrator (review): full make test (92 tests, 0 failed) and make lint pass; title, abstract and text-start pages checked by eye. Approved.
 \end{document}

@@ -3,7 +3,7 @@
 % id: P5-02
 % title: Continuous integration
 % phase: P5
-% status: todo
+% status: review
 % depends_on: [P0-04]
 % owned_files:
 %   - .github/workflows/ci.yml
@@ -54,5 +54,8 @@ Push to a branch and look at the Actions run (orchestrator).
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p5-02: claimed.
+2026-12-05 worker-p5-02: added \verb|scripts/ci.sh| (tool check incl.\ TeX Gyre Termes, then \verb|make lint|, \verb|make test|, \verb|make examples|, all run and the exit code is the OR of failures) and \verb|.github/workflows/ci.yml| (container \verb|texlive/texlive:TL2026-historic|, apt installs make, python3, poppler-utils, imagemagick, chktex; on failure uploads \verb|build/ci| = PDFs, logs, snapshot diffs). Snapshots: the runner already compares with a tolerance (fuzz 5\%, 0.5\% of pixels), so no tests/README.md change was requested.
+2026-12-05 worker-p5-02: verified locally: \verb|APAX_TEST_OUT=build/P5-02 scripts/ci.sh| passes (lint ok, 1 test ok, examples placeholder); the YAML parses with PyYAML. Not verifiable here: the Actions run itself, so both acceptance criteria stay unchecked for the orchestrator. Open issue [VERIFY]: the image tag \verb|TL2026-historic| may not exist yet (the TL2026 image is perhaps only \verb|latest|); if the pull fails, pin a dated tag or digest. The chktex package is assumed to be in the image already (apt line is harmless).
 
 \end{document}

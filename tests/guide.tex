@@ -1,0 +1,117 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Test guide (P0-04). Plain article documentation; never compiled, read it as source.
+\documentclass[11pt]{article}
+\begin{document}
+\title{apa7x test harness guide}
+\maketitle
+
+\section{Layout}
+A test is a pair of files in a group folder:
+\begin{verbatim}
+tests/<group>/<name>.tex      the document (compiled with latexmk + LuaLaTeX)
+tests/<group>/<name>.expect   the checks (one per line)
+tests/golden/<group>/<name>-p<N>.png   snapshots (written by --update-golden)
+tests/_template/              copy it to start a new test
+\end{verbatim}
+The group name matches the rule area (\verb|page|, \verb|font|, \verb|title|, \verb|head|, \dots).
+Groups and files whose name starts with an underscore are ignored.
+Output goes to \verb|build/tests/<group>/|. To keep parallel workers apart use another
+root: \verb|APAX_TEST_OUT=build/<task-id> make test| or
+\verb|python3 tests/run.py --build-root build/<task-id>|.
+
+\section{Commands}
+\begin{verbatim}
+make test                              all groups
+make test T=<group>                    one group
+python3 tests/run.py -v <group>        list passing checks too
+python3 tests/run.py --update-golden <group>   rewrite that group's PNGs (only on purpose)
+make lint                              chktex over tex/ templates/ tests/ docs/ tasks/ ROADMAP.tex
+\end{verbatim}
+Exit code is non-zero if any check fails. A failure prints
+\verb|FAIL tests/<group>/<name>.expect:<line>: <the check>| and the reason.
+
+\section{The test document}
+Start from \verb|tests/_template/_template.tex|. The first lines are fixed: accessibility is on
+(R-A11Y-3) and test mode is switched on before the class is loaded; no \verb|\makeatletter| is needed.
+\begin{verbatim}
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+...
+\end{document}
+\end{verbatim}
+In test mode every module can call \verb|\apax@testlog{key}{value}|, which writes the line
+\verb|APATEST:key=value| to the log. Tests read these lines with \verb|apatest:|.
+The runner sets \verb|max_print_line| high so long values are not wrapped.
+
+\section{The .expect format}
+One check per line, \verb|type: argument|. Blank lines and lines starting with \verb|#| are ignored.
+Every test is also required to compile; if latexmk fails, the test fails with the log tail.
+(A test that must fail to compile says \verb|build: fail|; the other checks then read the log.)
+
+\begin{description}
+\item[\texttt{log-no: <regex>}] Fails if the log matches the regular expression (multi-line mode, so
+  \verb|^!| anchors at a line start). Examples: \verb|log-no: Overfull|, \verb|log-no: Warning|,
+  \verb|log-no: ^! |.
+\item[\texttt{log-has: <regex>}] Fails if the log has no match. Example: \verb|log-has: Package apa7x Info|.
+\item[\texttt{apatest: key = value [± tol]}] Reads \verb|APATEST:key=value| from the log. Without a
+  tolerance the value must match exactly (strings) or numerically (numbers). With \verb|± tol| both sides
+  must be numbers with an optional unit (\verb|pt bp in cm mm|), converted to pt.
+  Examples: \verb|apatest: mode = stu|, \verb|apatest: parindent = 36.135pt ± 0.1pt|,
+  \verb|apatest: margin = 1in ± 0.5pt|. If the key is logged several times, one matching line suffices.
+  \verb|+-| may be written instead of \verb|±|.
+\item[\texttt{text: <string>}] The string occurs in \verb|pdftotext -layout| output (whitespace is
+  collapsed). Example: \verb|text: Table 1|.
+\item[\texttt{text-order: A < B < C}] The strings occur in this order in the PDF text.
+  Example: \verb|text-order: Abstract < Keywords|.
+\item[\texttt{pages: N}] The PDF has exactly N pages.
+\item[\texttt{tagged: yes or no}] \verb|pdfinfo| reports \verb|Tagged: yes| (or no). Example: \verb|tagged: yes|.
+\item[\texttt{font: <name>}] The name occurs in \verb|pdffonts| output. Example: \verb|font: TeXGyreTermes|.
+\item[\texttt{snapshot: page=N [max=P]}] Renders page N with \verb|pdftoppm -r 50|, compares it to
+  \verb|tests/golden/<group>/<name>-pN.png| with \verb|compare -metric AE -fuzz 5%|, and fails if more than
+  P percent of the pixels differ (default 0.5). A missing golden file is a failure. Create or refresh it with
+  \verb|--update-golden <group>|, review the PNG, and say in the task Log why the snapshot changed.
+\item[\texttt{script: <command>}] Runs the command from the repo root (split like a shell line); fails if
+  it exits non-zero and shows its output. The command sees \verb|APAX_TEST_OUT| (the build root) and
+  \verb|APAX_TEST_PDF| (this test's PDF). Example: \verb|script: python3 scripts/check_api.py|. It runs once
+  per \verb|.expect| file that lists it, so list a repo-wide check in one test of a group only.
+\item[\texttt{build: ok or fail}] Optional. \verb|fail| inverts the compile check (for error-message tests).
+\end{description}
+
+\section{Example}
+\begin{verbatim}
+# tests/page/margins.expect
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+pages: 2
+apatest: textwidth = 468pt ± 0.5pt
+text-order: Abstract < Keywords
+font: TeXGyreTermes
+snapshot: page=1
+\end{verbatim}
+
+\section{Rules for writers of tests}
+Each rule ID a task implements needs at least one check that fails without the change. Prefer
+\verb|apatest:| for measurements (exact, no font dependence), and \verb|snapshot:| for overall layout.
+Update golden files only on purpose.
+
+\section{Accessibility checks (P5-01)}
+Group \verb|tests/a11y/|. The runner has no PDF-metadata check type, so \verb|tests/a11y/check_pdf.py| is called
+with the \verb|script:| check. It reads \verb|$APAX_TEST_OUT/a11y/<name>.pdf| (default \verb|build/tests|) and
+checks, with \verb|pdfinfo| and \verb|qpdf --json|: \verb|title|, \verb|author|, \verb|keywords| (substring of the
+\verb|pdfinfo| field), \verb|lang| (catalog \verb|/Lang|), \verb|outlines=yes| (bookmarks), \verb|displaytitle=yes|,
+\verb|tagged=yes|, \verb|ua=yes| (XMP has \verb|pdfuaid|). The module also logs
+\verb|APATEST:pdftitle|, \verb|pdfauthor| and \verb|pdfkeywords| for \verb|apatest:|.
+
+\paragraph{veraPDF (PDF/UA-2).} veraPDF is not part of TeX Live; install it from \verb|https://verapdf.org|
+(Arch: AUR package \verb|verapdf|). Then, per PDF:
+\begin{verbatim}
+verapdf --flavour ua2 --format text build/<ID>/a11y/meta-man.pdf
+for f in build/examples/*.pdf; do verapdf --flavour ua2 --format text "$f"; done
+\end{verbatim}
+A passing file prints \verb|PASS|. The check is not part of \verb|make test| because the tool is not installed
+in the default environment; CI may run it when the tool is available.
+
+\end{document}

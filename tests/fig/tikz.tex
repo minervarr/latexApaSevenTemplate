@@ -1,0 +1,16 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-3, R-FIG-5: TikZ figure with sans-serif text and a figure note.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\begin{document}
+\begin{apafigure}{Drawn Figure}{fig:t}[Two boxes joined by an arrow.]
+  \figuregraphic{\figurefont\begin{tikzpicture}
+    \node[draw] (a) {BOXTEXT}; \node[draw,right=1in of a] (b) {Other};
+    \draw[->] (a) -- (b);
+  \end{tikzpicture}} % chktex 31
+  \figurenote{Figure note text.}
+\end{apafigure}
+\end{document}

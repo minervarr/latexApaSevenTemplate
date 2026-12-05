@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: caption-table = Table 1
+apatest: caption-table = Table 2
+apatest: floats = intext
+text: Table 1
+text: Means and Standard Deviations
+text: Note. Scores range from 1 to 5.
+text: See Table 2.
+text: As shown in Table 1,
+text-order: Table 1 < Means and Standard Deviations < Control < Note. < Table 2
+snapshot: page=1

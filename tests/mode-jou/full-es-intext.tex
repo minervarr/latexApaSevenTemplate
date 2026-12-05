@@ -1,0 +1,43 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-MODE-3: journal-style two-column preprint (es, floats=intext).
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=jou,lang=es,floats=intext]{apa7x}
+\addbibresource{tests/mode-jou/refs.bib}
+\title{Sueño y memoria en adultos}
+\shorttitle{Sueño y memoria}
+\author{Ana López}
+\author{Ben Smith}
+\affiliation{Departamento de Psicología, Universidad de Algún Lugar}
+\authornote{orcid={Ana López https://orcid.org/0000-0002-1825-0097}, disclosures={No tenemos conflictos de interés que declarar.}, correspondence={Ana López, Calle Mayor 1. Correo: al@example.org}}
+\keywords{sueño, memoria}
+\begin{abstract}
+El sueño favorece la consolidación de la memoria en adultos.
+\end{abstract}
+\newcommand\filler{Adults who slept longer recalled more words after a delay and showed steadier attention during the afternoon sessions. Adults who slept longer recalled more words after a delay and showed steadier attention during the afternoon sessions. Adults who slept longer recalled more words after a delay and showed steadier attention during the afternoon sessions. Adults who slept longer recalled more words after a delay and showed steadier attention during the afternoon sessions. Adults who slept longer recalled more words after a delay and showed steadier attention during the afternoon sessions. Adults who slept longer recalled more words after a delay and showed steadier attention during the afternoon sessions.}
+\begin{document}
+\maketitle
+Sleep matters \parencite{grady2019}. According to \textcite{jackson2019}, groups differ.\footnote{FOOTNOTEMARK text.}
+See Table~\ref{tab:res} and Figure~\ref{fig:one}. BODYSTART \filler
+\section{Método}
+\subsection{Participantes}
+\filler{} \filler
+\section{Resultados}
+\begin{apatable}{Narrow Results}{tab:res}
+  \begin{tabular}{@{}lC@{}}\toprule Group & Mean \\ \midrule Sleep & 5.1 \\ \bottomrule\end{tabular}
+  \tablenote{Note text.}
+\end{apatable}
+\filler
+\begin{apatable*}{Wide Results Across Both Columns}{tab:wide}
+  \begin{tabular}{@{}lCCCCCCCCCC@{}}\toprule Group & A1 & A2 & A3 & A4 & A5 & A6 & A7 & A8 & A9 & A10 \\ \midrule Sleep & 5.1 & 5.2 & 5.3 & 5.4 & 5.5 & 5.6 & 5.7 & 5.8 & 5.9 & 6.0 \\ \bottomrule\end{tabular}
+  \tablenote{Wide note.}
+\end{apatable*}
+\filler
+\begin{apafigure*}{Wide Figure}{fig:one}[A blue gradient with a black square.]
+  \figureimage[width=5in]{tests/fig/assets/sample.png}
+\end{apafigure*}
+\filler{} \filler
+\section{Discusión}
+End of the text ENDMARK. \filler
+\printreferences
+\end{document}

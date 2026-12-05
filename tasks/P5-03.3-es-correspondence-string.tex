@@ -1,0 +1,63 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-03.3
+% title: Spanish author-note sentence differs from the ES manual
+% phase: P5
+% status: done
+% depends_on: [P5-03]
+% owned_files:
+%   - tex/apa7x-lang-es.def (taken over from P1-07)
+%   - tests/title/ (shared with P1-04)
+% rules: [R-TITLE-9, R-LANG-2]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-03.3 --- Spanish author-note sentence differs from the ES manual}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The Spanish author note prints ``La correspondencia relacionada con este artículo debe dirigirse a''. The ES manual prescribes ``La correspondencia referente a este artículo debe dirigirse a''.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/audit/checklist.tex| (row of the rule)
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-TITLE-9, R-LANG-2
+  \item manual: ES \S2.7 (Nota del autor), fourth paragraph, and Figure 2.3 / Figure 2.1 (both pictures print the sentence)
+\end{itemize}
+
+\section{Evidence (from the audit P5-03)}
+ES \S2.7, contact information: ``La correspondencia referente a este artículo debe dirigirse a [nombre del autor], [dirección postal completa]. Correo electrónico: \ldots''. Both sample figures show ``La correspondencia referente a este artículo debe dirigirse a Kelly M. Lister-Landman\ldots''. The string is \verb|\apax@defstr{correspondence}| in \verb|tex/apa7x-lang-es.def|. Seen in the audit paper \verb|man-es| page 1 and in \verb|build/examples/man-es|.
+
+\section{Steps}
+\begin{enumerate}
+  \item Change the string in \verb|tex/apa7x-lang-es.def| to the manual wording (a one-line change).
+  \item Update \verb|tests/title/professional-es.expect| (its \verb|text-order| line contains the old wording) and any other expectation that does (\verb|grep -rn relacionada tests|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The Spanish author note starts with ``La correspondencia referente a este artículo debe dirigirse a''.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; no other string is touched.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P5-03.3; APAX_TEST_OUT=build/P5-03.3 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p5-03-23: claimed.
+
+2026-12-05 worker-p5-03-23: Manual (ES, line 1831 of the Markdown): ``La correspondencia referente a este artículo debe dirigirse a [nombre del autor], [dirección postal completa]. Correo electrónico: \ldots''. Changed \verb|\apax@defstr{correspondence}| in \verb|tex/apa7x-lang-es.def| (line 28) to ``La correspondencia referente a este artículo debe dirigirse a''. Updated \verb|tests/title/professional-es.expect| (the \verb|text-order| line, R-TITLE-9); it fails against the old string. No other string touched; no goldens changed.
+2026-12-05 orchestrator (review): string matches ES manual \S 2.7; fresh full run 150/0. Done.
+\end{document}

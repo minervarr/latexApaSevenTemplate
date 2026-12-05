@@ -1,0 +1,11 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% P1-02 font test: footnote (R-FONT-5); \footnotesize baselineskip must be sane
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,font=cm]{apa7x}
+\begin{document}
+\makeatletter
+Text\footnote{Note text.} here.
+{\footnotesize\apax@testlog{fn-baselineskip}{\the\baselineskip}}
+{\large\apax@testlog{large-baselineskip}{\the\baselineskip}}
+\end{document}

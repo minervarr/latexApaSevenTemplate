@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-mode-stu.sty -- mode=stu (student paper). Task: P3-01.
+% Rules implemented: R-MODE-1 (student title page R-TITLE-6, no running head, no author
+%   note, abstract optional), R-RHEAD-3 (no running head unless runninghead=true),
+%   R-ABS-6 (abstract only when the author gives one).
+%
+% This module only wires switches of finished modules; it prints nothing itself:
+%   - title page: \apax@settitlepage{student} (apa7x-titlepage). The author note is not
+%     part of the student page, so \authornote is ignored in this mode.
+%   - running head: the class resolves runninghead=auto to false for mode=stu, and
+%     apa7x-header leaves the header hook empty; runninghead=true switches it on.
+%   - abstract: apa7x-abstract prints the abstract page only if an abstract environment
+%     was given, so nothing is needed here.
+\ProvidesPackage{apa7x-mode-stu}[2026/12/05 v0.2.0 apa7x module mode-stu]
+
+\apax@settitlepage{student}
+\gdef\apax@authornote{}
+\RenewDocumentCommand \authornote { +m } { \ClassWarning{apa7x}{\string\authornote\space is ignored in student mode (R-MODE-1)} }
+
+\apax@testlog{stu-runninghead}{\apax@opt{runninghead}}
+\endinput

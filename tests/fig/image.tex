@@ -1,0 +1,12 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-1, R-FIG-2, R-FIG-5, R-FIG-7: image figure, number above, italic title, alt text.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+See Figure~\ref{fig:a}.
+
+\begin{apafigure}{Sample Image Figure}{fig:a}[A blue gradient with a black square.]
+  \figureimage[width=3in]{tests/fig/assets/sample.png}
+\end{apafigure}
+\end{document}

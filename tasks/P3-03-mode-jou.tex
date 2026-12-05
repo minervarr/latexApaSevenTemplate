@@ -3,7 +3,7 @@
 % id: P3-03
 % title: Journal-style two-column mode
 % phase: P3
-% status: todo
+% status: done
 % depends_on: [P3-02]
 % owned_files:
 %   - tex/apa7x-mode-jou.sty
@@ -45,8 +45,8 @@ A typeset look for preprints: two columns, single spacing, title block and abstr
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Two-column body, the title block spans the page width.
-  \item[$\square$] Wide table and figure span both columns.
+  \item[$\boxtimes$] Two-column body, the title block spans the page width.
+  \item[$\boxtimes$] Wide table and figure span both columns.
 \end{itemize}
 
 \section{Verification}
@@ -56,5 +56,11 @@ make test T=mode-jou
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p3-03: claimed.
+2026-12-05 worker-p3-03: Implemented \verb|tex/apa7x-mode-jou.sty| (R-MODE-3): 10 pt font (resets \verb|\apax@fontsize| and \verb|\g__apax_baseline_dim| of apa7x-fonts), single spacing (\verb|\linespread{1}| in an \verb|\AtBeginDocument| hook after apa7x-page; \verb|\apax@docstretch| and float separations recomputed), margins 0.75 in left/right, 1 in top, 0.75 in bottom, \verb|\columnsep| 0.25 in, indent 0.25 in. \verb|\maketitle| is redefined: \verb|\twocolumn[title, byline, affiliations, abstract, keywords]| across the page, author note as an unnumbered first-page footnote (uses \verb|\@footnotetext| even with footnotes=end), no title page, no repeated title, no abstract page. The abstract environment must come before \verb|\maketitle|.
+2026-12-05 worker-p3-03: Per-mode meaning of starred floats (decision of the orchestrator): in jou \verb|apatable*| and the new \verb|apafigure*| are \verb|table*|/\verb|figure*| floats ([!t]) spanning both columns; in other modes \verb|apatable*| stays a landscape page and \verb|apafigure*| does not exist. With floats=end the flush runs after \verb|\onecolumn| so starred floats keep their width. Documented in the module header and R-MODE-3. Request for P2-02/P4-04: if \verb|apafigure*| should exist in all modes, apa7x-figures.sty must provide it; P4-04 should record the per-mode meaning in api.json/ai-guide.
+2026-12-05 worker-p3-03: Uses private names of other modules (\verb|\l__apax_an_*_tl| from titlepage, \verb|\g__apax_float_defer_bool| from floats, \verb|\g__apax_baseline_dim| from fonts); if those are renamed, this module breaks.
+2026-12-05 worker-p3-03: Tests: \verb|tests/mode-jou/full-{en,es}-intext| and \verb|full-en-end|; goldens created on purpose (new group) in \verb|tests/golden/mode-jou/|. Verified: \verb|python3 tests/run.py --build-root build/P3-03 mode-jou| passes; rendered pages viewed. Open: widow/orphan handling of the last two-column page is plain LaTeX balancing (not balanced).
 
+2026-12-05 orchestrator (review): full suite per group passes, \verb|make lint| ok; pages 1--2 of full-en-intext viewed: title block across the page, two-column body, wide table and figure span both columns. Last page not balanced (known, in worker notes). Done.
 \end{document}

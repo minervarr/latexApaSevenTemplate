@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Warning
+pages: 3
+text: EFFECTS OF SLEEP ON MEMORY
+text-order: EFFECTS OF SLEEP ON MEMORY < First page text. < EFFECTS OF SLEEP ON MEMORY < Second page text. < EFFECTS OF SLEEP ON MEMORY < Third page text.
+text-order: First page text. < 2 < Second page text. < 3 < Third page text.
+apatest: rhead-length = 26
+snapshot: page=1
+log-no: Running head:

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-MODE-1, R-RHEAD-3: complete student paper, Spanish.
+log-no: ^! 
+log-no: Warning
+log-no: Overfull
+tagged: yes
+apatest: mode = stu
+apatest: title-variant = student
+apatest: stu-runninghead = false
+text-order: Sueño y memoria en estudiantes universitarios < Ana López < Departamento de Psicología < PSI 201: Métodos de investigación < Dra. Jane Smith < 3 de marzo de 2026
+text-order: 3 de marzo de 2026 < Método < Participantes < Resultados < Tabla 1 < Figura 1 < Discusión < Referencias
+text: (Grady et al., 2019)
+text: Jackson (2019)
+text: FOOTNOTEMARK text.
+text: Grady, J. S., Her, M., & Moreno, G. (2019)
+text: Jackson, L. M. (2019)

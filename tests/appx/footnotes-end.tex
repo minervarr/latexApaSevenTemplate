@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FOOT-2, R-APPX-4: with footnotes=end the notes of each appendix are printed (A1, B1), not lost.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,footnotes=end]{apa7x}
+\begin{document}
+Body text.\footnote{Body note text.}
+\appendix
+\section{First}
+Alpha text.\footnote{Alpha note text.}
+\section{Second}
+Beta text.\footnote{Beta note text.}
+\end{document}

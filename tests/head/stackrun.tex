@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-HEAD-7: headings and their text stay together (22 lines before them).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\newcounter{apaxl}
+\newcommand\apaxline{\stepcounter{apaxl}\noindent Line \theapaxl\par}
+\NewDocumentCommand\apaxhead{m}{\edef\apax@w{\write-1{APATEST:#1=\noexpand\thepage}}\apax@w}
+\makeatother
+\begin{document}
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline
+\subsection{Stack Two\apaxhead{twopage}}
+\paragraph{Run In\apaxhead{runpage}} Body text after the headings.\apaxhead{textpage} The body text goes on for a second line, so that the paragraph has exactly two lines on the page.\par
+\end{document}

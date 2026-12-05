@@ -1,0 +1,243 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-mode-long.sty -- mode=long (theses, dissertations, reports, monographs). Task: P3-04.
+% Rules implemented: R-MODE-4 (long mode), R-LONG-1 (front matter order), R-LONG-2 (front matter
+%   numbering, main matter restarts at 1), R-LONG-3 (chapters on a new page, Level 1 style, optional
+%   "Chapter 1"), R-LONG-4 (TOC depth, default L1-L3), R-LONG-5 (two-sided layout, 1.5 in inner
+%   margin), R-LONG-6 (chapters in files with \include), R-LONG-7 (\documenttype and
+%   \submissionnote are free text, printed only when given), R-LONG-8 (settings through \apaxsetup).
+%
+% Heading levels in long mode (the book-like \chapter is built here on top of article):
+%     \chapter = Level 1 (centered), \section = Level 2, \subsection = Level 3,
+%     \subsubsection = Level 4 (run-in), \paragraph = Level 5 (run-in); \subparagraph is an error.
+%   After \appendix the appendix title is the Level 1 heading again (as in the other modes) and
+%   \subsection ... \subparagraph shift back to Levels 2 ... 5 (apa7x-appendix).
+%
+% Public: \maketitle (title page with \documenttype and \submissionnote), \frontmatter, \mainmatter,
+%   \backmatter, \chapter, \approvalpage, \dedication, \acknowledgments (in the body they print at
+%   once; in the preamble they are printed by \maketitle, in this order), abstract (printed where it
+%   is written, or after those pages when given in the preamble), \tableofcontents, \listoftables,
+%   \listoffigures.  The document starts in front matter; the first unstarred \chapter starts the
+%   main matter by itself if \mainmatter was not called.  The references are listed in the table
+%   of contents as a chapter-level entry.
+% Keys of \apaxsetup (besides frontnumbers, chapternumbers, twoside of the class):
+%   tocdepth=<n> (default 3 = chapters, sections, subsections), headingnumbers=<n> (levels
+%   numbered, default 0), chapterstart=auto|any|right (auto: right-hand page when twoside),
+%   innermargin=<dim> (default 1.5in, used when twoside).
+\ProvidesPackage{apa7x-mode-long}[2026/12/05 v0.2.0 apa7x module mode-long]
+
+\providecommand\apax@documenttype{}
+\providecommand\apax@submissionnote{}
+\def\apax@long@true{true}
+
+% --- Keys (R-LONG-8) ----------------------------------------------------------
+\ExplSyntaxOn
+\apax@declare@choice { chapterstart } { auto, any, right } { auto }
+\ExplSyntaxOff
+\newcommand\apax@long@inner{1.5in}
+\DeclareKeys[apax]{
+  chapterstart .code = \apax@set@choice{chapterstart}{#1},
+  tocdepth     .code = \setcounter{tocdepth}{#1},
+  headingnumbers .code = \apax@headingnumbers{#1},
+  innermargin  .store = \apax@long@inner,
+}
+\setcounter{tocdepth}{3}
+
+% --- Two-sided layout (R-LONG-5) -------------------------------------------------
+\AtBeginDocument{%
+  \edef\apax@long@two{\apax@opt{twoside}}%
+  \ifx\apax@long@two\apax@long@true
+    \@twosidetrue
+    \geometry{twoside,inner=\apax@long@inner,outer=1in}%
+  \fi
+  \apax@testlog{long-oddmargin}{\the\dimexpr\oddsidemargin+1in\relax}%
+  \apax@testlog{long-evenmargin}{\the\dimexpr\evensidemargin+1in\relax}%
+  \apax@testlog{long-textwidth}{\the\textwidth}}
+
+% --- Chapter breaks (R-LONG-3, R-LONG-5) ---------------------------------------------
+\ExplSyntaxOn
+\prg_new_conditional:Npnn \apax_long_right: { p, T, F, TF }
+  {
+    \bool_lazy_or:nnTF
+      { \str_if_eq_p:ee { \apax@opt{chapterstart} } { right } }
+      {
+        \bool_lazy_and_p:nn
+          { \str_if_eq_p:ee { \apax@opt{chapterstart} } { auto } }
+          { \str_if_eq_p:ee { \apax@opt{twoside} } { true } }
+      }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\cs_new_protected:Npn \apax@long@chapterbreak
+  {
+    \clearpage
+    \apax_long_right:T
+      { \int_if_odd:nF { \value{page} } { \thispagestyle{empty} \null \clearpage } }
+  }
+\ExplSyntaxOff
+
+% --- Front, main and back matter (R-LONG-2) ----------------------------------------------
+\newif\ifapax@long@main
+\newif\ifapax@long@body
+\newcommand\apax@long@numbering[1]{%
+  \edef\apax@long@fmt{#1}\expandafter\pagenumbering\expandafter{\apax@long@fmt}}
+\AtBeginDocument{\apax@long@numbering{\apax@opt{frontnumbers}}\global\apax@long@bodytrue}
+\newcommand\frontmatter{\clearpage\global\apax@long@mainfalse
+  \apax@long@numbering{\apax@opt{frontnumbers}}}
+\newcommand\mainmatter{\apax@long@chapterbreak\global\apax@long@maintrue
+  \apax@long@numbering{arabic}}
+\newcommand\backmatter{\clearpage\global\apax@long@maintrue}
+
+% --- Headings: chapter = Level 1 (R-LONG-3) -------------------------------------------------
+% Introduction chapters are normal in long documents: only the skipped-level check stays.
+\RenewDocumentCommand\apax@checklevel{m m}{%
+  \ifnum#1>\numexpr\apax@lastlevel+1\relax
+    \PackageWarning{apa7x}{Heading level skipped: level #1 follows level \the\apax@lastlevel}%
+  \fi
+  \apax@lastlevel=#1\relax}
+\newcounter{chapter}
+\newcommand\chaptermark[1]{}
+\@addtoreset{section}{chapter}
+\renewcommand\thechapter{\arabic{chapter}}
+\renewcommand\thesection{\thechapter.\arabic{section}}
+\newcommand\apax@long@chstyle{\apax@headstyle\centering}
+\newcommand\l@chapter{\@dottedtocline{1}{0pt}{1.5em}}
+\renewcommand\l@section{\@dottedtocline{2}{0.5in}{2.3em}}
+\renewcommand\l@subsection{\@dottedtocline{3}{1in}{3em}}
+\renewcommand\l@subsubsection{\@dottedtocline{4}{1.5in}{3.5em}}
+\renewcommand\l@paragraph{\@dottedtocline{5}{2in}{4em}}
+
+% TOC entry text from heading text: "\\" becomes ". ".
+\newcommand\apax@long@tocline[1]{%
+  \begingroup\def\\{.\space}\protected@xdef\apax@long@tmp{#1}\endgroup
+  \addcontentsline{toc}{chapter}{\apax@long@tmp}}
+
+\newcommand\apax@long@ensuremain{\ifapax@long@main\else\mainmatter\fi}
+\NewDocumentCommand\apax@long@chapter{s o m}{%
+  \IfBooleanF{#1}{\apax@long@ensuremain}%
+  \apax@long@chapterbreak
+  \IfBooleanTF{#1}
+    { \apax@levelcmd{1}{chapter}{\apax@long@chstyle}{0pt}{1sp}*{#3} }
+    {
+      
+      \edef\apax@long@cn{\apax@opt{chapternumbers}}%
+      \ifx\apax@long@cn\apax@long@true
+        \refstepcounter{chapter}%
+        \apax@levelcmd{1}{chapter}{\apax@long@chstyle}{0pt}{1sp}*{\apax@str{chapter}~\thechapter\\#3}%
+        \apax@long@tocline{\apax@str{chapter}~\thechapter\\\IfNoValueTF{#2}{#3}{#2}}%
+      \else
+        \IfNoValueTF{#2}
+          { \apax@levelcmd{1}{chapter}{\apax@long@chstyle}{0pt}{1sp}{#3} }
+          { \apax@levelcmd{1}{chapter}{\apax@long@chstyle}{0pt}{1sp}[#2]{#3} }
+      \fi
+    }}
+
+% The kernel's tagging code redefines \chapter at the end of the class (hook class/after), so the
+% real command is installed at \begin{document}.
+\AtBeginDocument{\let\chapter\apax@long@chapter}
+
+% Levels below the chapter
+\newcommand\apax@long@hsec{\apax@levelcmd{2}{section}{\apax@headstyle\RaggedRight}{0pt}{1sp}}
+\newcommand\apax@long@hsub{\apax@levelcmd{3}{subsection}{\apax@headstyle\itshape\RaggedRight}{0pt}{1sp}} % chktex 6
+\newcommand\apax@long@hsubsub{\apax@runincmd{4}{subsubsection}{\apax@headstyle}}
+\newcommand\apax@long@hpar{\apax@runincmd{5}{paragraph}{\apax@headstyle\itshape}} % chktex 6
+\let\section\apax@long@hsec
+\let\subsection\apax@long@hsub
+\let\subsubsection\apax@long@hsubsub
+\let\paragraph\apax@long@hpar
+\renewcommand\subparagraph{\ClassError{apa7x}{\string\subparagraph\space is not available in long mode}%
+  {Long mode has five levels: \string\chapter, \string\section, \string\subsection, \string\subsubsection, \string\paragraph.}}
+
+% Appendix titles are chapter-level headings; headings inside shift one level back.
+\NewDocumentCommand\apax@long@appxtitle{o m}{%
+  \apax@levelcmd{1}{chapter}{\apax@long@chstyle}{0pt}{1sp}*{#2}%
+  \apax@long@tocline{\IfNoValueTF{#1}{#2}{#1}}}
+\AtBeginDocument{%
+  \AddToHook{cmd/appendix/after}{%
+    \apax@long@chapterbreak
+    \let\apax@appx@section@orig\apax@long@appxtitle
+    \let\subsection\apax@long@hsec
+    \let\subsubsection\apax@long@hsub
+    \let\paragraph\apax@long@hsubsub
+    \let\subparagraph\apax@long@hpar}%
+  \AddToHook{cmd/printreferences/before}{%
+    \apax@long@chapterbreak
+    \apax@long@tocline{\apax@str{references}}}}
+
+% --- Title page (R-LONG-7) -------------------------------------------------------------------
+\newcommand\apax@long@line[1]{\par\begingroup\normalfont\normalsize\centering\parindent\z@ #1\par\endgroup}
+\newcommand\apax@long@optline[1]{\ifx#1\@empty\else\apax@long@line{#1}\fi}
+\newcommand\apax@long@titlepage{%
+  \thispagestyle{apax}%
+  \vspace*{3\baselineskip}%
+  \apax@tp@title
+  \apax@tp@byline
+  \apax@tp@affiliations
+  \ifx\apax@documenttype\@empty\ifx\apax@submissionnote\@empty\else\vskip\baselineskip\fi
+  \else\vskip\baselineskip\fi
+  \apax@long@optline\apax@documenttype
+  \apax@long@optline\apax@submissionnote
+  \apax@long@optline\apax@course
+  \apax@long@optline\apax@instructor
+  \ifx\apax@duedate\@empty\else
+    \edef\apax@long@date{\expandafter\apax@formatdate\expandafter{\apax@duedate}}%
+    \apax@long@line{\apax@long@date}%
+  \fi
+  \apax@tp@authornote}
+
+% --- Front matter pages (R-LONG-1) ---------------------------------------------------------------
+\newcommand\apax@long@frontpage[2]{%
+  \clearpage\apax@sectionlabel{\apax@str{#1}}\begingroup#2\par\endgroup}
+\newcommand\apax@long@defpage[3]{% #1 command, #2 string key, #3 text style
+  \expandafter\gdef\csname apax@long@pend@#2\endcsname{}%
+  \NewDocumentCommand#1{+m}{%
+    \ifapax@long@body
+      \apax@long@frontpage{#2}{#3##1}%
+    \else
+      \expandafter\gdef\csname apax@long@pend@#2\endcsname{\apax@long@frontpage{#2}{#3##1}}%
+    \fi}}
+\apax@long@defpage\approvalpage{approval}{}
+\apax@long@defpage\dedication{dedication}{\centering}
+\apax@long@defpage\acknowledgments{acknowledgments}{}
+
+% abstract: printed where written; in the preamble it waits for \maketitle
+\newif\ifapax@long@abstractdone
+\RenewDocumentEnvironment{abstract}{+b}{%
+  \gdef\apax@abstracttext{#1}%
+  \global\apax@hasabstracttrue
+  \apax@abstractcheck
+  \ifapax@long@body\apax@long@printabstract\fi}{}
+\newcommand\apax@long@printabstract{%
+  \ifapax@long@abstractdone\else
+    \global\apax@long@abstractdonetrue
+    \apax@typesetabstract
+  \fi}
+\global\apax@textstartedtrue
+
+\RenewDocumentCommand\maketitle{}{%
+  \begingroup
+    \apax@testlog{long-doctype}{\ifx\apax@documenttype\@empty none\else\apax@documenttype\fi}%
+    \apax@long@titlepage
+  \endgroup
+  \apax@long@pend@approval
+  \apax@long@pend@dedication
+  \apax@long@pend@acknowledgments
+  \ifapax@hasabstract\apax@long@printabstract\fi
+  \clearpage}
+
+% --- Tables of contents (R-LONG-4) ------------------------------------------------------------------
+\newcommand\apax@long@listpage[2]{\clearpage\apax@sectionlabel{\apax@str{#1}}\@starttoc{#2}}
+\renewcommand\tableofcontents{\apax@long@listpage{contents}{toc}}
+\renewcommand\listoftables{\apax@long@listpage{listoftables}{lot}}
+\renewcommand\listoffigures{\apax@long@listpage{listoffigures}{lof}}
+\renewcommand\l@table{\@dottedtocline{1}{0pt}{1in}}
+\renewcommand\l@figure{\@dottedtocline{1}{0pt}{1in}}
+\AddToHook{apax/floatcaption/after}{%
+  \def\apax@long@t{table}\def\apax@long@f{figure}%
+  \ifx\apax@floattype\apax@long@t
+    \addcontentsline{lot}{table}{\protect\numberline{\apax@str{table}\nobreakspace\thetable}\apax@floattitle}%
+  \fi
+  \ifx\apax@floattype\apax@long@f
+    \addcontentsline{lof}{figure}{\protect\numberline{\apax@str{figure}\nobreakspace\thefigure}\apax@floattitle}%
+  \fi}
+
+\AtBeginDocument{\apax@testlog{long-tocdepth}{\the\c@tocdepth}}
+\endinput

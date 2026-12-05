@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-2/3/4/5: a sole appendix is labelled "Appendix", tables are A1, title on its own line.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+Body text mentions~\ref{app:one}. BODYMARK
+
+\appendix
+\section{Survey Items}\label{app:one}
+Appendix text with Table~\ref{tab:a}.
+
+\subsection{Sub Heading}
+More text.
+
+\begin{apatable}{Item Wording}{tab:a}
+  \begin{tabular}{ll}\toprule Item & Text\\ \midrule 1 & Hello\\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}

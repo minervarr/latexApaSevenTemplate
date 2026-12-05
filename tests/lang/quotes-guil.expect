@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-QUOTE-5: quotes=guillemets gives « » with nested “ ”
+log-no: ^! 
+log-no: Warning
+text: Dijo «esto es “anidado” aquí» hoy.

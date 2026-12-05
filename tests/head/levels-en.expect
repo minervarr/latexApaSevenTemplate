@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+log-no: Warning
+tagged: yes
+pages: 1
+text: Centered Bold Title Case Heading
+text: Indented Bold Title Case Heading. Text begins on the same line
+text: Indented Bold Italic Title Case Heading. Text begins on the same line
+text-order: Centered Bold < Flush Left Bold Title < Flush Left Bold Italic < Indented Bold Title
+apatest: secnumdepth = -2
+snapshot: page=1

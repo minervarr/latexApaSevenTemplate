@@ -3,7 +3,7 @@
 % id: P0-04
 % title: Test harness, lint and golden snapshots
 % phase: P0
-% status: todo
+% status: done
 % depends_on: [P0-01, P0-03]
 % owned_files:
 %   - tests/run.py
@@ -60,11 +60,11 @@ Give every later task a way to prove its rules. Tests must catch wrong formattin
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] \verb|make test| runs the smoke group and passes.
-  \item[$\square$] A test that is broken on purpose (wrong expected value) makes \verb|make test| fail with a clear message naming the file and the check.
-  \item[$\square$] Snapshot comparison works and \verb|--update-golden| writes PNGs.
-  \item[$\square$] Tagged smoke build passes.
-  \item[$\square$] tests/guide.tex explains every check type with an example.
+  \item[$\boxtimes$] \verb|make test| runs the smoke group and passes.
+  \item[$\boxtimes$] A test that is broken on purpose (wrong expected value) makes \verb|make test| fail with a clear message naming the file and the check.
+  \item[$\boxtimes$] Snapshot comparison works and \verb|--update-golden| writes PNGs.
+  \item[$\boxtimes$] Tagged smoke build passes.
+  \item[$\boxtimes$] tests/guide.tex explains every check type with an example.
 \end{itemize}
 
 \section{Verification}
@@ -74,5 +74,10 @@ make test && make lint
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p0-04: claimed, starting work.
+2026-12-05 worker-p0-04: Done. Created \verb|tests/run.py| (stdlib only; checks \verb|log-no|, \verb|log-has|, \verb|apatest| with unit and tolerance, \verb|text|, \verb|text-order|, \verb|pages|, \verb|tagged|, \verb|font|, \verb|snapshot|, \verb|build: fail|; tests run in parallel with \verb|-j|; build root from \verb|--build-root| or env \verb|APAX\_TEST\_OUT|, default \verb|build/tests|), \verb|tests/guide.tex|, \verb|tests/\_template/|, group \verb|tests/smoke/| (sandbox: log clean, APATEST mode and lang, text, 1 page, Tagged: yes, snapshot) with golden \verb|tests/golden/smoke/sandbox-p1.png|, \verb|.chktexrc|, and the \verb|test| and \verb|lint| targets of the Makefile.
+2026-12-05 worker-p0-04: Verified: \verb|make test \&\& make lint| passes. A scratch group with wrong expectations (removed afterwards) failed with the file, line and check named and a reason for each; a broken \verb|.tex| was reported by latexmk log tail and by lint; an unknown group exits 2. \verb|--update-golden smoke| wrote the PNG and the snapshot check then passed (0.00\% differ).
+2026-12-05 worker-p0-04: Notes. The runner compiles from the repo root (latexmk run from \verb|tests/<group>| did not find the class through \verb|latexmkrc|). \verb|.chktexrc| disables cosmetic warnings 1, 8, 11, 12, 13, 14, 26, 32, 36, 38, 39 (reasons in the file; 14 is a false positive when a verbatim argument starts with a percent sign); all existing files lint clean with that set. Smoke tagged build passes with this TeX Live, so \verb|docs/known-issues.tex| was not needed. The sandbox font is still Latin Modern (fonts module is a stub), so no \verb|font:| check is in smoke.
 
+2026-12-05 orchestrator (review): make test (smoke 8 checks ok) and make lint pass; a scratch group with wrong expectations failed with file:line messages and exit 2. Approved. P0 exit gate met.
 \end{document}

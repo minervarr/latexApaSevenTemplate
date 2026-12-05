@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+# csquotes measures the quote in a zero-width box, so Overfull is not checked here
+tagged: yes
+apatest: blockquote-leftmargin = 0.5in +- 0.5pt
+text: (Smith, 2020, p. 5)
+text-order: Researchers have < word44 < Closing text after the quote. < Block opens here
+snapshot: page=1

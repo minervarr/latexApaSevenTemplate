@@ -3,7 +3,7 @@
 % id: P1-06
 % title: Abstract and keywords page
 % phase: P1
-% status: todo
+% status: done
 % depends_on: [P1-01, P1-03, P1-07]
 % owned_files:
 %   - tex/apa7x-abstract.sty
@@ -46,8 +46,8 @@
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Without an abstract, the text starts on page 2 with the title repeated.
-  \item[$\square$] Keywords line text check: '\emph{Keywords:} memory, attention' (italic font check via pdffonts or snapshot).
+  \item[$\boxtimes$] Without an abstract, the text starts on page 2 with the title repeated.
+  \item[$\boxtimes$] Keywords line text check: '\emph{Keywords:} memory, attention' (italic font check via pdffonts or snapshot).
 \end{itemize}
 
 \section{Verification}
@@ -57,5 +57,11 @@ make test T=abs
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p1-06: claimed.
+2026-12-05 worker-p1-06: implemented \verb|tex/apa7x-abstract.sty|. Hook for P1-04: \verb|\maketitle| must call \verb|\apax@printabstract| at the end of the title page, in vertical mode. It prints the abstract page if one is stored (preamble abstract) and then calls \verb|\apax@starttext| (new page, title repeated by \verb|\apax@sectionlabel|, R-TEXT-1/2). With no stored abstract it looks ahead over spaces and paragraph breaks: if the next thing is \verb|\begin{abstract}| the abstract is typeset there and the text starts at \verb|\end{abstract}|; otherwise the text starts at once. So the abstract may sit in the preamble or after \verb|\maketitle|. \verb|\apax@starttext| is idempotent (runs once). The title label is skipped if no \verb|\title| was given. R-ABS-6: no abstract means no page.
+2026-12-05 worker-p1-06: word count with Lua (\verb|apatest abstractwords|); in \verb|draft=true| warn only above 250 words (R-ABS-4 says warn above 250, never enforce; the task text said outside 150--250, I followed the rule and did not warn for short abstracts). Draft-only warning for a keyword that starts with a capital (R-ABS-5, may be a proper noun). No new string keys; no API change needed (abstract env status planned to implemented, for P4-04).
+2026-12-05 worker-p1-06: tests in \verb|tests/abs/| (both-en, both-es, none, nokw, body, long, kwdraft) use \verb|\apax@printabstract| directly after a stand-in title page line because \verb|\maketitle| is P1-04's; once P1-04 lands they could be switched to \verb|\maketitle|. Goldens both-en-p2/p3 created on purpose (new tests). Verified: \verb|APAX_TEST_OUT=build/P1-06 make test| and \verb|make lint|; looked at the rendered pages.
+2026-12-05 worker-p1-06: review fix. The word count set its result with \verb|tex.sprint| of a macro name containing \verb|@|, which failed when \verb|@| is not a letter (user documents). Now it uses \verb|token.set_macro|, independent of catcodes. Removed \verb|\makeatletter| from all of \verb|tests/abs/| and switched them to the real \verb|\maketitle| (P1-04 has landed): \verb|both-en| and \verb|both-es| have the abstract in the preamble, \verb|body| has it in the body. No golden PNG changed. Verified with a fresh \verb|build/P1-06b|. Note for P1-04: \verb|tests/title/abstract.tex| no longer needs its \verb|\makeatletter| workaround (not edited by me).
 
+2026-12-05 orchestrator (review): full make test (92 tests, 0 failed) and make lint pass; title, abstract and text-start pages checked by eye. Approved.
 \end{document}

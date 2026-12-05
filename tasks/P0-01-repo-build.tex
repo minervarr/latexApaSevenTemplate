@@ -3,7 +3,7 @@
 % id: P0-01
 % title: Repository layout and build system
 % phase: P0
-% status: todo
+% status: done
 % depends_on: []
 % owned_files:
 %   - Makefile
@@ -49,10 +49,10 @@ Make the repo buildable: one command compiles a LuaLaTeX document that uses the 
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] \verb|make build| produces \verb|build/sandbox.pdf| with exit code 0.
-  \item[$\square$] \verb|make clean| removes \verb|build/| completely.
-  \item[$\square$] \verb|APAX_OUT=build/P0-01 make build| writes into \verb|build/P0-01/|.
-  \item[$\square$] \verb|make status| still works.
+  \item[$\boxtimes$] \verb|make build| produces \verb|build/sandbox.pdf| with exit code 0.
+  \item[$\boxtimes$] \verb|make clean| removes \verb|build/| completely.
+  \item[$\boxtimes$] \verb|APAX_OUT=build/P0-01 make build| writes into \verb|build/P0-01/|.
+  \item[$\boxtimes$] \verb|make status| still works.
 \end{itemize}
 
 \section{Verification}
@@ -62,5 +62,9 @@ make clean && make build && ls build/sandbox.pdf
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p0-01: claimed.
+2026-12-05 worker-p0-01: added latexmkrc (lualatex, biber, out_dir from APAX_OUT, TEXINPUTS=<repo>/tex//), scripts/build.sh, .gitignore, tex/.gitkeep, examples/sandbox.tex; Makefile got build, clean and placeholder test/lint/examples (status/ready/check-roadmap unchanged, SPDX line added at top). Verified: make clean \&\& make build gives build/sandbox.pdf (rc 0); APAX\_OUT=build/P0-01 make build writes build/P0-01/sandbox.pdf; make clean removes build/; make status works.
+2026-12-05 worker-p0-01: open issues: templates/ and tests/ not created (not in owned\_files; git does not track empty dirs; P0-04/P4-01 create them). latexmk prints 'Using bibtex' on the sandbox (no bib, harmless; biber is chosen once a .bcf exists).
 
+2026-12-05 orchestrator (review): re-ran make clean, make build, APAX\_OUT=build/P0-01 make build, make status; all pass. Approved.
 \end{document}

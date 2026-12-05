@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Task board for the apa7x roadmap.
 
 Reads the comment header of every tasks/*.tex file ("% key: value" lines between "% ---" markers) and prints:

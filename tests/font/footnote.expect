@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+text: Note text.
+apatest: fn-baselineskip = 0pt ± 50pt
+apatest: large-baselineskip = 0pt ± 50pt

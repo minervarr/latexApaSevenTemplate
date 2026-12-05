@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 3 heading lines + 21 text lines fill page 1 (24 lines); line 22 starts page 2.
+log-no: ^! 
+apatest: line21 = 1
+apatest: line22 = 2
+pages: 2

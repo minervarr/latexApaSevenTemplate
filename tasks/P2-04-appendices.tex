@@ -3,11 +3,12 @@
 % id: P2-04
 % title: Appendices
 % phase: P2
-% status: todo
+% status: done
 % depends_on: [P2-01, P2-02, P1-03]
 % owned_files:
 %   - tex/apa7x-appendix.sty
 %   - tests/appx/
+  - tests/golden/appx/
 % rules: [R-APPX-1, R-APPX-2, R-APPX-3, R-APPX-4, R-APPX-5]
 % ---
 \documentclass[11pt]{article}
@@ -45,8 +46,8 @@
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] One appendix → label 'Appendix'; two or more → 'Appendix A', 'Appendix B'.
-  \item[$\square$] \verb|\ref| to a table inside appendix B gives 'B1'.
+  \item[$\boxtimes$] One appendix → label 'Appendix'; two or more → 'Appendix A', 'Appendix B'.
+  \item[$\boxtimes$] \verb|\ref| to a table inside appendix B gives 'B1'.
 \end{itemize}
 
 \section{Verification}
@@ -56,5 +57,10 @@ make test T=appx
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p2-04: claimed.
+2026-12-05 worker-p2-04: implemented \verb|tex/apa7x-appendix.sty|. \verb|\appendix| prints pending end footnotes and flushes queued floats (R-APPX-1), then \verb|\section| becomes one level-1 heading ``label \verb|\\| title'' on a new page (R-APPX-2/3; one heading so the PDF gets a tag and bookmark). Label is ``Appendix'' for a sole appendix, ``Appendix A'' etc. otherwise; the count is stored in the aux (\verb|\apax@appx@total|) and a rerun warning is given when it changes. Tables, figures, equations and footnotes are numbered A1, B2 (R-APPX-4; footnote marks too, as the manual says). Headings inside: \verb|\subsection| is L2 (the appendix heading is L1) (R-APPX-5). \verb|\ref| to an appendix prints the full label (``Appendix A''), so write \verb|see~\ref{app:x}|, not \verb|Appendix~\ref|. Warning if \verb|\printreferences| comes after \verb|\appendix| (hook on the command, no change to the bib module).
+2026-12-05 worker-p2-04: R-APPX-6 (table-only or figure-only appendix cited as the appendix) is not automated: the author writes the appendix without a caption environment, or uses several \verb|apatable| for Tables D1, D2. No new language strings. For P4-04: \verb|\appendix| is now implemented; \verb|\section[short]{title}| supported, starred form is not.
+2026-12-05 worker-p2-04: tests in \verb|tests/appx| (one, three, spanish, order, late-refs); golden \verb|one-p2.png| created on purpose (first snapshot). Verification: \verb|APAX_TEST_OUT=build/P2-04 make test T=appx| all ok; full \verb|make test| had 2 failures outside my files (tests/lang keys-es andcite, tests/mode-stu full-es: other workers in progress); \verb|make lint| fails only on tests/citations/intext-*.tex (P2-05).
 
+2026-12-05 orchestrator (review): full make test (118 tests, 0 failed) and make lint pass after the wave; work checked against the rules and rendered pages. Approved.
 \end{document}

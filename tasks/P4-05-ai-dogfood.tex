@@ -3,10 +3,11 @@
 % id: P4-05
 % title: Validate the AI guide with a fresh agent
 % phase: P4
-% status: todo
+% status: done
 % depends_on: [P4-03, P4-04]
 % owned_files:
 %   - docs/validation/
+%   - tasks/P4-05.<n>-*.tex (new ticket files)
 % rules: []
 % ---
 \documentclass[11pt]{article}
@@ -43,8 +44,8 @@ Prove that the documentation is enough: an agent that only reads the guide write
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Both papers compile within 2 tries.
-  \item[$\square$] The P5-03 audit checklist passes for both papers, or tickets exist for every failure.
+  \item[$\boxtimes$] Both papers compile within 2 tries.
+  \item[$\boxtimes$] The P5-03 audit checklist passes for both papers, or tickets exist for every failure.
 \end{itemize}
 
 \section{Verification}
@@ -54,5 +55,9 @@ Review of docs/validation/*.tex
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
-
+2026-12-05 worker-p4-05: Claimed. The two dogfood runs were done by the orchestrator with fresh agents; I did not rerun them. Papers and run logs: \verb|/tmp/claude-1000/s/044400167738/scratchpad/p4-05/{es-student,en-professional}|.
+2026-12-05 worker-p4-05: Wrote \verb|docs/validation/2026-12-05-run.tex| (prompts, tries, mistakes, questions, final states, rule-by-rule checklist of both papers with bbox, pdffonts, pdfinfo, qpdf and rendered-page evidence, the Underfull analysis, tickets). Both papers: 2 tries, 0 errors. Checklist: all applicable rules pass except R-PAGE-4 (EN) and R-HEAD-7 (EN), both class bugs.
+2026-12-05 worker-p4-05: Underfull \verb|\hbox| in the EN table note is a class bug, not the author's text. Reproduced in \verb|.../p4-05/work/uf/|: \verb|\@parboxrestore| inside the \verb|table|/\verb|figure| float resets \verb|\rightskip| to 0pt, so notes and titles in floats are justified and a multi-line note gets an Underfull first line (tables and figures).
+2026-12-05 worker-p4-05: Tickets: P4-05.1 (floats not ragged right, \verb|tex/apa7x-floats.sty|, tests/table and tests/fig), P4-05.2 (stacked headings can leave level 1 alone at the page bottom, \verb|tex/apa7x-headings.sty|, tests/head; reproduced with 20 lines before the headings), P4-05.3 (11 gaps of \verb|docs/ai-guide.tex| and \verb|docs/usage.tex|; each verified missing in the guide first, usage.tex already answers items 1, 2 and the TikZ part of 5). \verb|make check-roadmap|: no problems; \verb|make status| lists the three tickets; \verb|make lint|: ok. No file outside \verb|docs/validation/|, the new tickets and this task file was changed.
+2026-12-05 orchestrator (review): the two runs were started by the orchestrator (fresh Sonnet agents, prompt only); both RUN-LOGs read: 2 tries each, 0 errors. Validation file and three tickets read; the Underfull cause (\verb|\@parboxrestore| resets \verb|\rightskip| in floats) is plausible and reproduced. Done.
 \end{document}

@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-5, R-TABLE-15: the table body is single spaced by default, 1.5 on request;
+% the float gap is one double-spaced line.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\begin{document}
+\apax@testlog{intextsep}{\the\intextsep}
+\apax@testlog{double-baseline}{\the\baselineskip}
+\begin{apatable}{Spacing}{tab:sp}
+  \apax@testlog{body-baseline-single}{\the\baselineskip}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+\end{apatable}
+\renewcommand\apax@tablespacing{1.5}
+\begin{apatable}{Spacing}{tab:sp2}
+  \apax@testlog{body-baseline-onehalf}{\the\baselineskip}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}

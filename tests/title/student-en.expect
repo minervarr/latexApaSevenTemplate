@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-1..7: student page; byline "A, B, and C"; date; one affiliation = no superscripts.
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+pages: 2
+apatest: title-variant = student
+apatest: title-byline = Ana Lopez, Juan Perez, and Maria Gil
+apatest: title-superscripts = 0
+text-order: The Effects of Sleep on Memory < Ana Lopez, Juan Perez, and Maria Gil < Department of Psychology < PSY 201: Research Methods < Dr. Jane Smith < March 3, 2026
+snapshot: page=1

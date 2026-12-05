@@ -1,0 +1,182 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-fonts.sty -- text font, size, math font and fallback chain.
+% Owner task: P1-02.
+% Rules implemented: R-FONT-1 (allowed fonts and sizes), R-FONT-2 (one font throughout),
+%   R-FONT-3 (Times-like 12 pt default), R-FONT-5 (footnote size), R-FONT-6 (matching math font),
+%   R-FONT-7 (monospace code at 10 pt: \texttt and verbatim).
+%
+% Public results (read by other modules):
+%   \apax@fontsize   the base text size as a length text, e.g. 12pt (P1-01 uses it for line spacing)
+%   \apax@fontname   the family actually selected for text
+%   \apax@mathfontname the family actually selected for math
+% A missing font never raises an error: a class warning is issued and the next font of the
+% chain is used. Test hook: define \apax@fonts@absent (comma list of family names) before
+% \documentclass (via \csname, since @ is not a letter there) to make those fonts behave as missing.
+\ProvidesPackage{apa7x-fonts}[2026/12/05 v0.1.0 apa7x module fonts]
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+
+\ExplSyntaxOn
+
+% Existence test; honours the test hook \apax@fonts@absent.
+\bool_new:N \l__apax_font_absent_bool
+\cs_new_protected:Npn \apax_font_exists:nTF #1 #2 #3
+  {
+    \bool_set_false:N \l__apax_font_absent_bool
+    \cs_if_exist:NT \apax@fonts@absent
+      {
+        \clist_map_inline:Nn \apax@fonts@absent
+          { \str_if_eq:nnT {##1} {#1} { \bool_set_true:N \l__apax_font_absent_bool } }
+      }
+    \bool_if:NTF \l__apax_font_absent_bool
+      {#3}
+      { \IfFontExistsTF {#1} {#2} {#3} }
+  }
+
+% \apax_font_find:nN {chain} <tl>: first existing family of the chain, or empty.
+\cs_new_protected:Npn \apax_font_find:nN #1 #2
+  {
+    \tl_clear:N #2
+    \clist_map_inline:nn {#1}
+      {
+        \tl_if_empty:NT #2
+          { \apax_font_exists:nTF {##1} { \tl_set:Nn #2 {##1} } { } }
+      }
+  }
+
+\tl_new:N \l__apax_font_found_tl
+\tl_new:N \l__apax_font_first_tl
+\fp_new:N \l__apax_mono_scale_fp
+\tl_new:N \apax@monofontname
+
+% Warn when the first (requested) family of a chain was not the one found.
+\cs_new_protected:Npn \apax_font_report:nnn #1 #2 #3
+  {
+    \tl_set:Nx \l__apax_font_first_tl { \clist_item:nn {#1} { 1 } }
+    \tl_if_empty:NTF \l__apax_font_found_tl
+      {
+        \ClassWarning { apa7x }
+          { Font~'\l__apax_font_first_tl'~(#3)~and~its~fallbacks~were~not~found;~
+            keeping~the~default~font. }
+      }
+      {
+        \str_if_eq:eeF { \l__apax_font_found_tl } { \l__apax_font_first_tl }
+          {
+            \ClassWarning { apa7x }
+              { Font~'\l__apax_font_first_tl'~(#3)~not~found;~using~
+                '\l__apax_font_found_tl'~instead. }
+          }
+      }
+  }
+
+% Chains per option: text chain, size, math chain, sans chain.
+\cs_new_protected:Npn \apax_fonts_setup:nnnn #1 #2 #3 #4
+  {
+    % --- text font (R-FONT-1, R-FONT-2: one family for everything) ---
+    \apax_font_find:nN {#1} \l__apax_font_found_tl
+    \apax_font_report:nnn {#1} { } { text }
+    \tl_if_empty:NF \l__apax_font_found_tl
+      {
+        \exp_args:NV \setmainfont \l__apax_font_found_tl [ Ligatures = TeX ]
+        \tl_gset_eq:NN \apax@fontname \l__apax_font_found_tl
+      }
+    % --- sans family (figure text, R-FONT-4 consumers) ---
+    \apax_font_find:nN { TeX~Gyre~Heros , Liberation~Sans , Latin~Modern~Sans } \l__apax_font_found_tl
+    \tl_if_empty:NF \l__apax_font_found_tl
+      { \exp_args:NV \setsansfont \l__apax_font_found_tl [ Ligatures = TeX ] }
+    % --- monospace family (R-FONT-7): 10 pt at \normalsize, whatever the base size ---
+    % The family is scaled by 10pt/base (mode=jou has a 10 pt base set later by its module).
+    \apax_font_find:nN { TeX~Gyre~Cursor , Courier~New , Liberation~Mono , Latin~Modern~Mono } \l__apax_font_found_tl
+    \apax_font_report:nnn { TeX~Gyre~Cursor , Courier~New } { } { monospace }
+    \tl_if_empty:NF \l__apax_font_found_tl
+      {
+        \str_if_eq:eeTF { \apax@opt{mode} } { jou }
+          { \fp_set:Nn \l__apax_mono_scale_fp { 1 } }
+          { \fp_set:Nn \l__apax_mono_scale_fp { 10 / (\dim_to_fp:n { #2 } / \dim_to_fp:n { 1pt}) } }
+        \tl_set:Nx \l_tmpa_tl
+          { \exp_not:N \setmonofont { \l__apax_font_found_tl }
+            [ Scale = \fp_to_decimal:N \l__apax_mono_scale_fp ] }
+        \l_tmpa_tl
+        \tl_gset_eq:NN \apax@monofontname \l__apax_font_found_tl
+      }
+    % --- math font (R-FONT-6) ---
+    \apax_font_find:nN {#3} \l__apax_font_found_tl
+    \apax_font_report:nnn {#3} { } { math }
+    \tl_if_empty:NF \l__apax_font_found_tl
+      {
+        \exp_args:NV \setmathfont \l__apax_font_found_tl
+        \tl_gset_eq:NN \apax@mathfontname \l__apax_font_found_tl
+      }
+    % --- size (R-FONT-1) ---
+    \tl_gset:Nn \apax@fontsize {#2}
+  }
+
+\tl_new:N \apax@fontname
+\tl_new:N \apax@mathfontname
+\tl_gset:Nn \apax@fontname { Latin~Modern~Roman }
+\tl_gset:Nn \apax@mathfontname { Latin~Modern~Math }
+\tl_new:N \apax@fontsize
+
+\str_case:enF { \apax@opt{font} }
+  {
+    { termes }
+      { \apax_fonts_setup:nnnn
+          { TeX~Gyre~Termes , Liberation~Serif , Latin~Modern~Roman } { 12pt }
+          { TeX~Gyre~Termes~Math , Latin~Modern~Math } { } }
+    { times }
+      { \apax_fonts_setup:nnnn
+          { Times~New~Roman , TeX~Gyre~Termes , Liberation~Serif , Latin~Modern~Roman } { 12pt }
+          { TeX~Gyre~Termes~Math , Latin~Modern~Math } { } }
+    { cm }
+      { \apax_fonts_setup:nnnn
+          { Latin~Modern~Roman } { 10pt }
+          { Latin~Modern~Math } { } }
+    { arial }
+      { \apax_fonts_setup:nnnn
+          { Arial , TeX~Gyre~Heros , Liberation~Sans , Latin~Modern~Roman } { 11pt }
+          { Latin~Modern~Math } { } }
+    { calibri }
+      { \apax_fonts_setup:nnnn
+          { Calibri , Carlito , TeX~Gyre~Heros , Liberation~Sans , Latin~Modern~Roman } { 11pt }
+          { Latin~Modern~Math } { } }
+    { georgia }
+      { \apax_fonts_setup:nnnn
+          { Georgia , Gelasio , TeX~Gyre~Termes , Liberation~Serif , Latin~Modern~Roman } { 11pt }
+          { TeX~Gyre~Termes~Math , Latin~Modern~Math } { } }
+    { lucida }
+      { \apax_fonts_setup:nnnn
+          { Lucida~Sans~Unicode , DejaVu~Sans , TeX~Gyre~Heros , Liberation~Sans , Latin~Modern~Roman } { 10pt }
+          { Latin~Modern~Math } { } }
+  }
+  { \tl_gset:Nn \apax@fontsize { 12pt } }
+
+% Base size: \normalsize follows \apax@fontsize with a 1.2 baseline (single spacing; the
+% APA line spacing is applied by apa7x-page on top of it). Display skips scale with it.
+\dim_new:N \g__apax_baseline_dim
+\dim_gset:Nn \g__apax_baseline_dim { \fp_to_dim:n { 1.2 * (\apax@fontsize) } }
+\RenewDocumentCommand \normalsize { }
+  {
+    \@setfontsize \normalsize { \apax@fontsize } { \dim_use:N \g__apax_baseline_dim }
+    \abovedisplayskip \apax@fontsize plus 3pt minus 7pt \relax
+    \belowdisplayskip \abovedisplayskip
+    \abovedisplayshortskip \c_zero_dim plus 3pt \relax
+    \belowdisplayshortskip 7pt plus 3pt minus 4pt \relax
+    \let \@listi \@listI
+  }
+
+% R-FONT-5: footnotes keep the 10 pt default; with a 10 pt base use 8 pt.
+\dim_compare:nNnT { \apax@fontsize } < { 10.5pt }
+  { \RenewDocumentCommand \footnotesize { }
+      { \@setfontsize \footnotesize { 8pt } { 9.5pt } } }
+\ExplSyntaxOff
+
+\normalsize
+\apax@testlog{font}{\apax@opt{font}}
+\apax@testlog{fontname}{\apax@fontname}
+\apax@testlog{monofontname}{\apax@monofontname}
+\apax@testlog{mathfontname}{\apax@mathfontname}
+\apax@testlog{fontsize}{\apax@fontsize}
+\apax@testlog{fontbase}{\f@size pt}
+{\def\baselinestretch{1}\normalsize\apax@testlog{normal-baselineskip}{\the\baselineskip}}
+\normalsize
+\endinput

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Smoke: sandbox compiles, tagged PDF, test hook logs, one golden snapshot.
+log-no: Overfull
+log-no: ^! 
+apatest: mode = stu
+apatest: lang = en
+text: Smoke test paragraph.
+pages: 1
+tagged: yes
+snapshot: page=1

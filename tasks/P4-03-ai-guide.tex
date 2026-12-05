@@ -3,7 +3,7 @@
 % id: P4-03
 % title: ai-guide.tex: guide for agents that write papers
 % phase: P4
-% status: todo
+% status: done
 % depends_on: [P4-01, P2-05]
 % owned_files:
 %   - docs/ai-guide.tex
@@ -51,8 +51,8 @@ Also owns \verb|tests/recipes/|.
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Every recipe compiles (add \verb|tests/recipes/| that compiles each one; this task owns that folder).
-  \item[$\square$] Every public item in \verb|api.json| appears in the guide (script check).
+  \item[$\boxtimes$] Every recipe compiles (add \verb|tests/recipes/| that compiles each one; this task owns that folder).
+  \item[$\boxtimes$] Every public item in \verb|api.json| appears in the guide (script check).
 \end{itemize}
 
 \section{Verification}
@@ -62,5 +62,9 @@ make test T=recipes
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
-
+2026-12-05 worker-p4-03: claimed and finished. Added \verb|docs/ai-guide.tex| (Contract of 13 rules, decide-the-mode flowchart, build steps, citing pointer to \verb|docs/citations.tex|, recipe index, API reference generated from \verb|docs/api.json| (78 items), errors-and-fixes table with the real class messages), \verb|docs/recipes/| (12 recipes, \verb|refs.bib| with the 15 source types, \verb|sample.png| made with ImageMagick, a \verb|latexmkrc| that loads the repository one) and \verb|tests/recipes/| (\verb|build| compiles every recipe through \verb|build_recipes.py|, \verb|guide| runs \verb|scripts/check_ai_guide.py|).
+2026-12-05 worker-p4-03: finding (not fixed, root \verb|latexmkrc| is not mine): \verb|latexmk -r /abs/latexmkrc| only finds the class when the current directory is the repository root, because \verb|abs_path(__FILE__)| is the cwd when latexmk evaluates a \verb|-r| file. The recipes avoid it with their own \verb|docs/recipes/latexmkrc| that uses \verb|do| on the root file.
+2026-12-05 worker-p4-03: findings from the recipes: TikZ inside \verb|\figuregraphic| compiles with tagging on and no warning; in \verb|mode=long| \verb|\ref| to a chapter is empty unless \verb|chapternumbers=true| (documented in the guide); nothing else needed a class change. The recipes use their own folder as working directory, so \verb|refs.bib| and \verb|sample.png| need no path.
+2026-12-05 worker-p4-03: verified with \verb|make test T=recipes| (2 tests, 0 failed), full run and \verb|make lint| (see the report to the orchestrator). The guide is not compiled; \verb|chktex| passes.
+2026-12-05 orchestrator (review): guide top (contract, mode flowchart) read; recipes group passes in a fresh full run (150/0), \verb|make lint| ok. Glue: added the \verb|\stubhead| entry (new from P5-03.6) to the API reference. The latexmkrc \verb|-r| path issue is noted; the recipes use their own latexmkrc. Done.
 \end{document}

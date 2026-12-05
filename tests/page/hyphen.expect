@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+
+apatest: hyphenpenalty = 10000
+apatest: rightskip = 0.0pt plus 1.0fil
+text: telecommunications

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LANG-1, R-LANG-2, R-LANG-5: every key in English
+log-no: ^! 
+log-no: Overfull
+log-no: Warning
+tagged: yes
+apatest: abstract = Abstract
+apatest: keywords = Keywords
+apatest: authornote = Author Note
+apatest: table = Table
+apatest: figure = Figure
+apatest: note = Note
+apatest: references = References
+apatest: appendix = Appendix
+apatest: appendices = Appendices
+apatest: footnotes = Footnotes
+apatest: and = and
+apatest: chapter = Chapter
+apatest: contents = Table of Contents
+apatest: listoftables = List of Tables
+apatest: listoffigures = List of Figures
+apatest: page = Page
+apatest: acknowledgments = Acknowledgments
+apatest: dedication = Dedication
+apatest: orcid = ORCID iD
+apatest: date = March 3, 2026
+apatest: date2 = December 25, 2026
+apatest: decsep = .
+apatest: lang-name = english

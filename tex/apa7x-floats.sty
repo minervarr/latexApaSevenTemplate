@@ -1,0 +1,214 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-floats.sty -- shared float caption/note engine + tables.  Owner task: P2-01.
+% Rules implemented: R-TABLE-1 (number line, bold), R-TABLE-2 (italic title below),
+%   R-TABLE-3 (booktabs rules only), R-TABLE-4 (column types C and L{w}, flush-left stub),
+%   R-TABLE-5 (\apax@tablespacing), R-TABLE-6 (notes below, double spaced, flush left, ordered),
+%   R-TABLE-7 (numbering in order of appearance), R-TABLE-8 (floats=intext|end),
+%   R-TABLE-9 (apalongtable repeats the head), R-TABLE-10 (apatable* landscape),
+%   R-TABLE-13 (general -> specific -> probability), R-APPX-6 (empty title, see above), R-TABLE-15 (blank double-spaced line
+%   around tables, left aligned).  R-TABLE-11, -12 and -14 are content rules (the author writes
+%   sentence-case headings, decimals and the "From"/"Adapted from" attribution in \tablenote).
+%
+% Public (frozen, architecture 3.3):
+%   \begin{apatable}{title}{label} body \tablenote... \end{apatable}
+%   \tablenote{general}  \tablenote[a]{specific}  \tablenote*{probability}
+% Additions of this module (not in the frozen API yet, see the task Log):
+%   \begin{apatable*}{title}{label}              landscape page (pdflscape), R-TABLE-10
+%   an EMPTY title ({}) in apatable, apatable*, apalongtable and apafigure: the float is the only
+%        content of an appendix; no number/title lines are printed, \ref{label} gives "Appendix B"
+%        (R-APPX-6, see apa7x-appendix.sty)
+%   \stubhead{text}                             centered stub heading over an l (stub) column, R-TABLE-4
+%   \begin{apalongtable}{cols}{title}{label}     longtable; end the head rows with \endhead (R-TABLE-9)
+%   \tablenotemark{a}                            superscript mark for the table body
+%   column types C (centered) and L{width} (flush left, 0.15in hanging indent)
+%
+% ---- Internal engine, reused by P2-02 (figures) and P2-04 (appendices) ----------------------
+%  Types.  "type" is the LaTeX counter / float name (table, figure).  Strings come from
+%  \apax@str{<type>} and \apax@str{note}.
+%  Numbering.  \apax@float@defcounter{type}   makes \the<type> = <prefix><arabic>.
+%     \apax@floatsetprefix{type}{prefix}      sets the prefix (e.g. A) and resets the counter, so
+%     appendices call \apax@floatsetprefix{table}{A} to get Table A1, A2 ... (empty prefix = 1, 2 ...).
+%  Caption.  \apax@floatcaption{type}{title}  steps the counter, prints the bold number line and the
+%     italic title line (both flush left, document line spacing, no page break between them), then
+%     runs the hook apax/floatcaption/after (macros \apax@floattype and \apax@floattitle are set;
+%     use it for list-of-tables entries).  \apax@float@dolabel{label} then adds \label.
+%  Notes.  \apax@notes@reset; \apax@note@add{general|specific|prob}{label}{text};
+%     \apax@notes@print prints general note ("Note."), then the specific notes run together in one
+%     paragraph, then the probability notes, whatever the order they were added (manual 7.14).
+%     Storage is global, so notes added inside table cells survive.  \figurenote = general kind.
+%  Typesetting.  \apax@float@typeset{type}{title}{label}{content}  caption + content (spacing group
+%     \apax@float@spacing) + notes.  \apax@float@place{type}{mode}{code} places that code:
+%     mode float (LaTeX float, [!htbp]), page (in place, as a block), long (same as page),
+%     landscape (own rotated page).  With floats=end the code is queued per type instead.
+%  Flush.  \apax@flushfloats  typesets the queued tables, then the figures, each on its own page
+%     (R-TABLE-8, R-APPX-1).  Run automatically at the end of the document; P2-04 (or the
+%     bibliography) should call it after the references and before the first appendix.  After the
+%     flush, floats are typeset in place (so appendix tables stay in their appendix).
+%  Spacing.  \apax@tablespacing is 1, 1.5 or 2 (times single spacing); default 1.
+\ProvidesPackage{apa7x-floats}[2026/12/05 v0.1.0 apa7x module floats]
+
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\RequirePackage{pdflscape}
+\ExplSyntaxOn
+
+% --- Numbering with prefix (appendix tables A1, ...) ------------------------------------------
+\newcommand\apax@float@defcounter[1]{%
+  \expandafter\providecommand\csname apax@floatprefix@#1\endcsname{}%
+  \expandafter\renewcommand\csname the#1\endcsname{%
+    \csname apax@floatprefix@#1\endcsname\arabic{#1}}}
+\newcommand\apax@floatsetprefix[2]{%
+  \expandafter\gdef\csname apax@floatprefix@#1\endcsname{#2}%
+  \setcounter{#1}{0}}
+\apax@float@defcounter{table}
+\apax@float@defcounter{figure}
+
+% --- Spacing ------------------------------------------------------------------------------------
+\newcommand\apax@tablespacing{1}
+\AtBeginDocument{%
+  \edef\apax@docstretch{\baselinestretch}%
+  \setlength\intextsep{\baselineskip}%
+  \setlength\floatsep{\baselineskip}%
+  \setlength\textfloatsep{\baselineskip}%
+  \setlength\dblfloatsep{\baselineskip}%
+  \setlength\dbltextfloatsep{\baselineskip}%
+  \setlength\LTpre{0pt}\setlength\LTpost{0pt}%
+  \setlength\LTleft{0pt}\setlength\LTright{\fill}}
+\newcommand\apax@float@spacing{%
+  \edef\baselinestretch{\fp_eval:n{\apax@tablespacing/2*\apax@docstretch}}%
+  \normalsize
+  \setlength\abovetopsep{0.5\baselineskip}\setlength\belowbottomsep{0.5\baselineskip}}
+
+% --- Caption --------------------------------------------------------------------------------------
+\NewHook{apax/floatcaption/after}
+\NewDocumentCommand\apax@floatcaption{m m}{%
+  \par
+  \refstepcounter{#1}%
+  \gdef\apax@floattype{#1}\gdef\apax@floattitle{#2}%
+  \noindent\textbf{\apax@str{#1}\nobreakspace\csname the#1\endcsname}\par\nobreak
+  \noindent\textit{#2}\par\nobreak
+  \UseHook{apax/floatcaption/after}%
+  \apax@testlog{caption-#1}{\apax@str{#1}~\csname the#1\endcsname}}
+\NewDocumentCommand\apax@float@dolabel{m}{%
+  \tl_if_blank:nF{#1}{\label{#1}}}
+
+% --- Notes ------------------------------------------------------------------------------------------
+\tl_new:N \g__apax_note_general_tl
+\seq_new:N \g__apax_note_specific_seq
+\tl_new:N \g__apax_note_prob_tl
+\newcommand\apax@notes@reset{%
+  \tl_gclear:N \g__apax_note_general_tl
+  \seq_gclear:N \g__apax_note_specific_seq
+  \tl_gclear:N \g__apax_note_prob_tl}
+\NewDocumentCommand\apax@note@add{m m +m}{%
+  \str_case:nnF {#1}
+    {
+      {general}  { \tl_gput_right:Nn \g__apax_note_general_tl  { #3 ~ } }
+      {specific} { \seq_gput_right:Nn \g__apax_note_specific_seq { {#2} {#3} } }
+      {prob}     { \tl_gput_right:Nn \g__apax_note_prob_tl     { #3 ~ } }
+    }
+    { \msg_error:nnn { apax } { bad-note-kind } {#1} }}
+\msg_new:nnn { apax } { bad-note-kind } { Unknown~note~kind~'#1'. }
+\cs_new:Npn \__apax_note_label:nn #1#2 {#1}
+\cs_new_protected:Npn \__apax_note_show:n #1 { \__apax_note_show:nn #1 }
+\cs_new_protected:Npn \__apax_note_show:nn #1#2 { \textsuperscript{#1} ~ #2 ~ }
+% specific notes are sorted by label (a, b, c), so they print in order whatever order was written
+\newcommand\apax@notes@print{%
+  \tl_if_empty:NF \g__apax_note_general_tl
+    { \noindent\textit{\apax@str{note}.}~\g__apax_note_general_tl\par }%
+  \seq_if_empty:NF \g__apax_note_specific_seq
+    {
+      \seq_gsort:Nn \g__apax_note_specific_seq
+        {
+          \str_compare:eNeTF { \__apax_note_label:nn ##1 } > { \__apax_note_label:nn ##2 }
+            { \sort_return_swapped: } { \sort_return_same: }
+        }
+      \noindent\seq_map_function:NN \g__apax_note_specific_seq \__apax_note_show:n\par
+    }%
+  \tl_if_empty:NF \g__apax_note_prob_tl
+    { \noindent\g__apax_note_prob_tl\par }%
+  \apax@notes@reset}
+\NewDocumentCommand\tablenote{s o +m}{%
+  \IfBooleanTF{#1}
+    { \apax@note@add{prob}{}{#3} }
+    { \IfNoValueTF{#2}
+        { \apax@note@add{general}{}{#3} }
+        { \apax@note@add{specific}{#2}{#3} } }}
+\NewDocumentCommand\tablenotemark{m}{\textsuperscript{\,#1}}
+
+% --- Typeset one float (caption, body, notes) -------------------------------------------------------
+\NewDocumentCommand\apax@float@typeset{m m m +m}{%
+  \begingroup
+    % R-PAGE-4: \@parboxrestore (float environments) zeroes \rightskip; restore the class's ragged right
+    \dim_set:Nn \l_tmpa_dim {\parindent}\RaggedRight\dim_set:Nn \parindent {\l_tmpa_dim}%
+    \apax@notes@reset
+    \tl_if_blank:nTF {#2}
+      {
+        % R-APPX-6: an empty title makes the appendix label and title stand in for the caption
+        \apax@appx@standin{#1}%
+        \tl_if_blank:nF {#3} { \begingroup\def\@currentlabel{\apax@appx@labeltext}\label{#3}\endgroup }%
+      }
+      {
+        \apax@floatcaption{#1}{#2}%
+        \apax@float@dolabel{#3}%
+      }%
+    \begingroup\apax@float@spacing #4\par\endgroup
+    \apax@notes@print
+  \endgroup}
+
+% --- Placement: in place or deferred ------------------------------------------------------------------
+\bool_new:N \g__apax_float_defer_bool
+\str_if_eq:eeT { \apax@opt{floats} } { end } { \bool_gset_true:N \g__apax_float_defer_bool }
+\tl_new:N \g__apax_queue_table_tl
+\tl_new:N \g__apax_queue_figure_tl
+\newcommand\apax@float@gap{\par\addvspace{\intextsep}}
+% \apax@float@wrap{mode}{code}: how a mode shows its code once we are in place.
+\NewDocumentCommand\apax@float@wrap{m +m}{%
+  \str_case:nnF {#1}
+    {
+      {landscape} { \clearpage\begin{landscape}#2\end{landscape} }
+    }
+    { #2 }}
+\NewDocumentCommand\apax@float@place{m m +m}{%
+  \bool_if:NTF \g__apax_float_defer_bool
+    { \tl_gput_right:cn { g__apax_queue_#1_tl } { \clearpage\apax@float@wrap{#2}{#3} } }
+    {
+      \str_case:nnF {#2}
+        {
+          {float}     { \begin{#1}[!htbp]#3\end{#1} }
+          {landscape} { \apax@float@wrap{landscape}{#3} }
+        }
+        { \apax@float@gap #3\apax@float@gap }
+    }}
+\newcommand\apax@flushfloats{%
+  \bool_if:NT \g__apax_float_defer_bool
+    {
+      \bool_gset_false:N \g__apax_float_defer_bool
+      \tl_use:N \g__apax_queue_table_tl
+      \tl_gclear:N \g__apax_queue_table_tl
+      \tl_use:N \g__apax_queue_figure_tl
+      \tl_gclear:N \g__apax_queue_figure_tl
+      \clearpage
+    }}
+\AtEndDocument{\apax@flushfloats}
+
+% --- Column types and rules ---------------------------------------------------------------------------
+\newcolumntype{C}{>{\centering\arraybackslash}c}
+% \stubhead{text}: centers the stub heading above a flush-left stub column (R-TABLE-4, manual 7.12).
+% In an l cell the template ends with \hfil; a leading \hfil gives equal stretch on both sides.
+\NewDocumentCommand\stubhead{+m}{\hfil #1}
+\newcolumntype{L}[1]{>{\RaggedRight\hangindent=0.15in\hangafter=1\relax}p{#1}}
+
+% --- Environments --------------------------------------------------------------------------------------
+\NewDocumentEnvironment{apatable}{m m +b}
+  { \apax@float@place{table}{float}{\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
+\NewDocumentEnvironment{apatable*}{m m +b}
+  { \apax@float@place{table}{landscape}{\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
+\NewDocumentEnvironment{apalongtable}{m m m +b}
+  { \apax@float@place{table}{long}
+      {\apax@float@typeset{table}{#2}{#3}{\begin{longtable}{#1}#4\end{longtable}}} }{}
+
+\apax@testlog{floats}{\apax@opt{floats}}
+\ExplSyntaxOff
+\endinput

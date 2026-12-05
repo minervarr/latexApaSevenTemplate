@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: appendix-label = Apéndice B
+apatest: caption-table = Tabla A1
+text-order: Apéndice A < Primer Anexo < Tabla A1 < Apéndice B < Segundo Anexo

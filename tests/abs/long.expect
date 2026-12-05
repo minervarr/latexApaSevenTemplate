@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-has: Package apa7x Warning: The abstract has 260 words
+apatest: abstractwords = 260

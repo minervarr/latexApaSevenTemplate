@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Shared body of the api tests (P4-04). \apaxapimode must be defined before this file is input.
+\ExplSyntaxOn
+\NewDocumentCommand \apaxapiakey { m }
+  { \keys_if_exist:nnF { apax / authornote } {#1}
+      { \iow_log:e { APAX-API-MISSING:~authornote~key~#1 } } }
+\NewDocumentCommand \apaxapifinish { m m }
+  { \iow_log:e { APAX-API-CHECKED:~#1~items,~#2~problems } }
+\ExplSyntaxOff
+\begin{document}
+API check for mode \apaxapimode.
+\directlua{dofile("tests/api/_check.lua")}
+\end{document}

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-A11Y-3: tagged=false gives no warning
+log-no: Warning: Tagged PDF
+log-no: ^! 
+tagged: no

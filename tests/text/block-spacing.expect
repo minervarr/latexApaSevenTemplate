@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+text-order: First paragraph < Second paragraph
+apatest: blockquote-leftmargin = 0.5in +- 0.5pt
+apatest: baselineskip-after = 27.6pt +- 0.5pt
+snapshot: page=1

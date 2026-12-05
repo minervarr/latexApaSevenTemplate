@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-A11Y-3: warning when tagging is not active
+log-has: Package apax Warning: Tagged PDF
+log-has: DocumentMetadata\{lang=en
+tagged: no

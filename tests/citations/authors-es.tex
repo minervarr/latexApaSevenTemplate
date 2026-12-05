@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@two2016 \parencite{two2016} || \textcite{two2016}
+
+@@three2017 \parencite{three2017} || \textcite{three2017}
+
+@@wang2019 \parencite{wang2019} || \textcite{wang2019}
+
+@@who2020 \parencite{who2020} || \textcite{who2020}
+
+@@american2020 \parencite{american2020} || \textcite{american2020}
+
+@@baker2020a \parencite{baker2020a} || \textcite{baker2020a}
+
+@@baker2020b \parencite{baker2020b} || \textcite{baker2020b}
+
+\nocite{two2016,three2017,wang2019,who2020,american2020,baker2020a,baker2020b}
+\printreferences
+\end{document}

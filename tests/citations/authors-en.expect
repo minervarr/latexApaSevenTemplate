@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-1..12 (generated from the compiled output; see docs/citations.tex)
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@two2016 (Smith & Jones, 2016) || Smith and Jones (2016)
+text: Smith, A., & Jones, B. (2016). Two authors on memory. Memory Journal, 3, 5–15.
+text: @@three2017 (Kim et al., 2017) || Kim et al. (2017)
+text: Kim, S., Lee, M., & Park, J. (2017). Three authors on learning. Learning Journal, 4, 25–35.
+text: @@wang2019 (Wang et al., 2019) || Wang et al. (2019)
+text: Wang, A., Alpha, B., Bravo, C., Charlie, D., Delta, E., Echo, F., Foxtrot, G., Golf, H., Hotel, I., India, J., Juliet, K., Kilo, L., Lima, M., Mike, N., November, O., Oscar, P., Papa, Q., Quebec, R., Romeo, S., … Tango, U. (2019). A large collaboration on measurement. Nature Reviews, 12, 1–20. https://doi.org/10.1038/nr12345
+text: @@who2020 (World Health Organization, 2021) || World Health Organization (2021)
+text: World Health Organization. (2021). Mental health atlas 2020. World Health Organization. https://www.example.org/atlas
+text: @@american2020 (American Psychological Association, 2020) || American Psychological Association (2020)
+text: American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.).
+text: @@baker2020a (Baker, 2020a) || Baker (2020a)
+text: Baker, R. (2020a). Alpha findings in sleep research. Sleep Science, 5, 1–9.
+text: @@baker2020b (Baker, 2020b) || Baker (2020b)
+text: Baker, R. (2020b). Beta findings in sleep research. Sleep Science, 6, 10–19.

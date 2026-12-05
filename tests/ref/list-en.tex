@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/ref/refs.bib}
+\begin{document}
+% R-REF-1..12: citation forms and the whole list (every entry type)
+Text \parencite{grady2019}; \parencite{two2016}; \textcite{two2016}; \parencite{three2017};
+\textcite{three2017}; \parencite[12]{jackson2019}; \parencite{baker2020a,baker2020b};
+\parencite{wang2019}; \parencite{american2020}; \parencite{hillier2018}.
+\nocite{*}
+\printreferences
+\end{document}

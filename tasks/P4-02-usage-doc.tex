@@ -3,7 +3,7 @@
 % id: P4-02
 % title: Human user guide
 % phase: P4
-% status: todo
+% status: done
 % depends_on: [P4-01]
 % owned_files:
 %   - docs/usage.tex
@@ -43,7 +43,7 @@ A short guide for people: install, start a paper, common tasks.
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Someone who did not take part can make a student paper by following only README.md and docs/usage.tex (the reviewer tests this).
+  \item[$\boxtimes$] Someone who did not take part can make a student paper by following only README.md and docs/usage.tex (the reviewer tests this).
 \end{itemize}
 
 \section{Verification}
@@ -53,5 +53,10 @@ Reviewer follows the quickstart in a temp folder.
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
-
+\begin{itemize}
+\item 2026-12-05 worker-p4-02: claimed; wrote \verb|README.md| and \verb|docs/usage.tex| (requirements, starter, build and \verb|APAX_OUT|, options table copied from \verb|docs/api.json|, tasks with examples from the starters and tests, long mode and the \verb|\include| output-folder issue, journal notes, accessibility, troubleshooting, Spanish quickstart). \verb|make install| is mentioned only as ``if installed in TEXMFHOME''.
+\item 2026-12-05 worker-p4-02: tested following only the two files: \verb|scripts/new-paper.sh stu en| into a fresh folder under the scratchpad, added a heading, a citation, a table, statistics macros and a seriation, ran \verb|latexmk|: PDF built, 0 errors, 0 undefined citations, no warnings. Also checked the long-mode claim: with \verb|lualatex| by hand and no \verb|build/chapters| the run stops with ``I can't write on file chapters/01-introduction.aux''. \verb|make lint| passes.
+\item 2026-12-05 worker-p4-02: open for P4-04/P5-03: the options table in usage.tex is a copy of api.json (re-sync if options change); \verb|\figurefont|, \verb|\statsym| and \verb|\tablenotemark| are described from api.json notes only.
+\end{itemize}
+2026-12-05 orchestrator (review): followed README.md quickstart with \verb|scripts/new-paper.sh man es| into a scratch folder outside the repo; latexmk built 6 tagged pages, 0 undefined. usage.tex read: examples match api.json and the starters. Done.
 \end{document}

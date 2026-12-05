@@ -1,0 +1,11 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\begin{document}
+\apax@testlog{id}{\the\language}
+\setbox0\vbox{\hsize=40pt \parindent=0pt \hyphenpenalty=0 \pretolerance=-1 \tolerance=10000 \hbadness=10000 \hfuzz=100pt internationalization\par\xdef\apaxlines{\the\prevgraf}}
+\apax@testlog{lines}{\apaxlines}
+Text.
+\end{document}

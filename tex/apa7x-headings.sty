@@ -1,0 +1,146 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-headings.sty -- APA heading levels 1-5 and section labels.
+% Task: P1-03. Rules implemented: R-HEAD-1 ... R-HEAD-5 (levels 1-5), R-HEAD-6 (no numbers),
+%   R-HEAD-7 (no extra space, never alone at page bottom), R-HEAD-8 (section labels),
+%   R-HEAD-9 (no second period), R-HEAD-10 (warning on skipped level), R-TEXT-3 (no
+%   "Introduction" heading: warning).
+% Packages: needspace.
+%
+% Mapping: \section = L1, \subsection = L2, \subsubsection = L3, \paragraph = L4,
+%   \subparagraph = L5. Starred and unstarred forms look the same; the unstarred ones still
+%   write the table of contents and the bookmarks.
+%
+% Internal API:
+%   \apax@sectionlabel{text}   bold centered label on its own line, not a heading level
+%                              (used by abstract, references, appendix, author note,
+%                              footnotes; R-HEAD-8). The next paragraph is indented.
+%   \apax@headingnumbers{N}    numbering hook for long mode: sets secnumdepth to N
+%                              (default: -2 = nothing is numbered).
+\ProvidesPackage{apa7x-headings}[2026/12/05 v0.2.0 apa7x module headings]
+\RequirePackage{needspace}
+
+% --- R-HEAD-6: no numbering; hook for long mode -----------------------------
+\newcommand\apax@headingnumbers[1]{\setcounter{secnumdepth}{#1}}
+\apax@headingnumbers{-2}
+
+% --- R-HEAD-10 and R-TEXT-3: checks -----------------------------------------
+\newcount\apax@lastlevel
+\apax@lastlevel=1 % the title acts as a de facto level 1 heading (2.27)
+\ExplSyntaxOn
+\str_new:N \l__apax_head_str
+\str_new:N \l__apax_head_intro_str
+\NewDocumentCommand \apax@checklevel { m m }
+  {
+    \int_compare:nNnT {#1} > { \apax@lastlevel + 1 }
+      {
+        \PackageWarning { apa7x }
+          { Heading~level~skipped:~level~#1~follows~level~\int_use:N\apax@lastlevel }
+      }
+    \apax@lastlevel = #1 \scan_stop:
+    \int_compare:nNnT {#1} = { 1 }
+      {
+        \str_set:Nn \l__apax_head_str {#2}
+        \str_set:Ne \l__apax_head_intro_str { \apax@str { introduction } }
+        \str_if_eq:NNT \l__apax_head_str \l__apax_head_intro_str
+          {
+            \PackageWarning { apa7x }
+              { The~paper~must~not~begin~with~an~introductory~section~heading~(R-TEXT-3) }
+          }
+      }
+  }
+% R-HEAD-9: add a period unless the title already ends in . ? or ! (closing braces are
+% looked through, so \emph{Why?} counts as ending in ?). Result in \l__apax_head_title_tl.
+\tl_new:N \l__apax_head_title_tl
+\str_new:N \l__apax_head_tmp_str
+\str_new:N \l__apax_head_last_str
+\NewDocumentCommand \apax@runintitle { m }
+  {
+    \tl_set:Nn \l__apax_head_title_tl {#1}
+    \str_set:Nn \l__apax_head_tmp_str {#1}
+    \bool_while_do:nn
+      {
+        \int_compare_p:nNn { \str_count:N \l__apax_head_tmp_str } > { 0 } &&
+        \str_if_eq_p:ee { \str_item:Nn \l__apax_head_tmp_str { -1 } } { \c_right_brace_str }
+      }
+      { \str_set:Ne \l__apax_head_tmp_str { \str_range:Nnn \l__apax_head_tmp_str { 1 } { -2 } } }
+    \str_set:Ne \l__apax_head_last_str { \str_item:Nn \l__apax_head_tmp_str { -1 } }
+    \bool_if:nF
+      {
+        \int_compare_p:nNn { \str_count:N \l__apax_head_tmp_str } = { 0 } ||
+        \str_if_eq_p:Vn \l__apax_head_last_str { . } || \str_if_eq_p:Vn \l__apax_head_last_str { ? } || \str_if_eq_p:Vn \l__apax_head_last_str { ! }
+      }
+      { \tl_put_right:Nn \l__apax_head_title_tl { . } }
+  }
+\ExplSyntaxOff
+
+% --- R-HEAD-1 ... R-HEAD-5, R-HEAD-7: the five levels -----------------------------
+% Style: bold (L3 and L5 also italic), no size change, no space before or after (R-PAGE-8).
+% L1: centered. L2, L3: flush left. L4, L5: run-in, indented 0.5 in, text continues on the
+% same line (a negative afterskip makes \@startsection run the heading in; levels 1-3 use a
+% 1sp afterskip because \@startsection runs in only when it is not positive).
+\newcommand\apax@headstyle{\normalfont\normalsize\bfseries}
+\renewcommand\section{\apax@levelcmd{1}{section}{\apax@headstyle\centering}{0pt}{1sp}}
+\renewcommand\subsection{\apax@levelcmd{2}{subsection}{\apax@headstyle\RaggedRight}{0pt}{1sp}}
+\renewcommand\subsubsection{\apax@levelcmd{3}{subsubsection}{\apax@headstyle\itshape\RaggedRight}{0pt}{1sp}} % chktex 6
+\renewcommand\paragraph{\apax@runincmd{4}{paragraph}{\apax@headstyle}}
+\renewcommand\subparagraph{\apax@runincmd{5}{subparagraph}{\apax@headstyle\itshape}} % chktex 6
+
+% Keep a heading with the lines after it (R-HEAD-7). #1 = lines needed (the heading and its text).
+% A heading that directly follows another heading (\if@nobreak is still true: no text paragraph
+% has started since the previous heading) is already glued to it by \@startsection and by the
+% club penalty of the text paragraph, so only the first heading of a stack asks for room: if
+% the stack and its two text lines do not fit, TeX breaks before the first heading. Asking again
+% would break between the headings and leave the first one alone at the page bottom.
+\newcommand\apax@keepwithnext[1]{%
+  \if@nobreak\else\Needspace*{#1\baselineskip}\fi}
+
+% Levels 1-3: #1 level, #2 name, #3 style, then star, optional short title, title.
+% The heading is kept with at least two lines of text (\Needspace*, R-HEAD-7).
+\NewDocumentCommand \apax@levelcmd { m m m m m s o m }
+  {
+    \apax@checklevel{#1}{#8}
+    \apax@keepwithnext{3}
+    \IfBooleanTF{#6}
+      { \@startsection{#2}{#1}{0pt}{#4}{#5}{#3}*{#8} }
+      { \IfNoValueTF{#7}
+          { \@startsection{#2}{#1}{0pt}{#4}{#5}{#3}{#8} }
+          { \@startsection{#2}{#1}{0pt}{#4}{#5}{#3}[#7]{#8} } }
+  }
+
+% Levels 4-5 (run-in): #1 level, #2 name, #3 style, then star, optional short title, title.
+\ExplSyntaxOn
+\cs_new:Npn \apax@startrun:nnnnn #1 #2 #3 #4 #5
+  { \@startsection {#1} {#2} {0.5in} {0pt} {-0.25em} {#3} #4 {#5} }
+\cs_generate_variant:Nn \apax@startrun:nnnnn { nnnnV }
+\NewDocumentCommand \apax@runincmd { m m m s o m }
+  {
+    \apax@checklevel {#1} {#6}
+    \apax@runintitle {#6}
+    \apax@keepwithnext { 2 }
+    \IfBooleanTF {#4}
+      { \apax@startrun:nnnnV {#2} {#1} {#3} { * } \l__apax_head_title_tl }
+      {
+        \IfNoValueTF {#5}
+          { \apax@startrun:nnnnV {#2} {#1} {#3} { } \l__apax_head_title_tl }
+          { \apax@startrun:nnnnV {#2} {#1} {#3} { [#5] } \l__apax_head_title_tl }
+      }
+  }
+\ExplSyntaxOff
+
+% --- R-HEAD-8: section labels (not headings) -------------------------------
+% Bold, centered, own line. The following paragraph is indented and the label is not left
+% alone at the bottom of a page.
+\newcommand\apax@sectionlabel[1]{%
+  \par
+  \Needspace*{3\baselineskip}%
+  \begingroup
+    \normalfont\normalsize\bfseries\centering #1\par
+  \endgroup
+  \nobreak
+  \@afterindenttrue
+  \@afterheading}
+
+% --- Measurements for tests --------------------------------------------------
+\AtBeginDocument{%
+  \apax@testlog{secnumdepth}{\the\c@secnumdepth}}
+\endinput

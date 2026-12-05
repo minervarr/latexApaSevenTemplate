@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-has: Class apa7x Warning: Font .Times New Roman. \(text\) not found; using .TeX Gyre Termes.
+apatest: fontname = TeX Gyre Termes
+apatest: fontsize = 12pt
+font: TeXGyreTermes

@@ -3,7 +3,7 @@
 % id: P4-01
 % title: Ready-to-write starter templates
 % phase: P4
-% status: todo
+% status: done
 % depends_on: [P3-01, P3-02, P3-03, P3-04]
 % owned_files:
 %   - templates/
@@ -45,8 +45,8 @@ Eight starters (4 modes × 2 languages) that a user copies and starts writing in
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] \verb|make examples| builds all eight with zero errors and zero undefined citations/references.
-  \item[$\square$] No manual spacing commands in any starter (lint check).
+  \item[$\boxtimes$] \verb|make examples| builds all eight with zero errors and zero undefined citations/references.
+  \item[$\boxtimes$] No manual spacing commands in any starter (lint check).
 \end{itemize}
 
 \section{Verification}
@@ -56,5 +56,12 @@ make examples
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
-
+2026-12-05 worker-p4-01: claimed.
+2026-12-05 worker-p4-01: created \verb|templates/<mode>-<lang>/| for stu, man, jou, long in en and es: \verb|main.tex|, \verb|refs.bib| (5 entries: article, book, chapter, report, online), \verb|latexmkrc|, \verb|figures/sample.png|, \verb|README.tex|; the long starters also have \verb|chapters/01-introduction.tex|, \verb|02-method.tex|, \verb|03-results.tex| (\verb|\include|). Starters were generated once with a throw-away script; they are plain files now and are edited by hand.
+2026-12-05 worker-p4-01: \verb|latexmkrc| of a starter: \verb|@default_files = ('main.tex')| (otherwise latexmk also builds \verb|README.tex|), class found in \verb|../../tex| through \verb|ensure_path|, output \verb|$ENV{APAX_OUT}| or \verb|build|, luc cache ignored; the long starters create \verb|$out_dir/chapters| in Perl so \verb|\include| works (solves the \verb|\include| build-directory issue without \verb|\directlua| in \verb|main.tex|).
+2026-12-05 worker-p4-01: \verb|make examples| builds each starter into \verb|build/examples/<mode>-<lang>/| and fails on a latexmk error or on ``There were undefined'', ``Citation .* undefined'', ``Reference .* undefined'', ``Empty bibliography'' in the logs. \verb|scripts/new-paper.sh <mode> <lang> <dir>| copies a starter, rewrites the class path in \verb|latexmkrc| to the absolute \verb|<repo>/tex|, refuses an existing folder.
+2026-12-05 worker-p4-01: design choices: no ``Introduction'' heading in stu, man, jou (R-TEXT-3 warns); the appendix is cited with \verb|\ref| alone because it prints the word (``Appendix A''). Every figure has alt text. No manual spacing in any starter (grep checked). Closes the open follow-up ``P3-01 full student paper has no appendix'': every starter has one.
+2026-12-05 worker-p4-01: verified: \verb|make examples| ok for all 8 (see the orchestrator report for numbers), \verb|make test| and \verb|make lint| results in the report; new-paper.sh tested into a folder under the scratchpad and built there (also checked: refuses an existing folder); pages 1--6 of each starter rendered and looked at.
+2026-12-05 worker-p4-01: open issue (class, not owned): every starter prints one hyperref warning ``Token not allowed in a PDF string, removing \verb|\\|'' at the first appendix \verb|\section| (tex/apa7x-appendix.sty, bookmark text of the appendix heading contains a line break). Harmless, but a request for the appendix module.
+2026-12-05 orchestrator (review): with no worker running, \verb|make examples| builds all eight (0 undefined, 0 warnings in the main logs; the appendix bookmark warning is gone since P5-01), full suite 138/0 in a fresh \verb|build/orch|, \verb|make lint| ok. Pages of stu-es, man-en, jou-es, long-en viewed. Done.
 \end{document}

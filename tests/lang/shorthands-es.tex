@@ -1,0 +1,14 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\makeatletter
+\begin{document}
+\apax@testlog{lang}{\languagename}
+\apax@testlog{id}{\the\language}
+\setbox0\vbox{\hsize=40pt \parindent=0pt \hyphenpenalty=0 \pretolerance=-1 \tolerance=10000 \hbadness=10000 \hfuzz=100pt internacionalización\par\xdef\apaxlines{\the\prevgraf}}
+\apax@testlog{lines}{\apaxlines}
+\apax@testlog{active}{\ifnum\catcode`\"=\active active\else plain\fi}
+\apax@testlog{tilde}{\ifnum\catcode`\<=\active active\else plain\fi}
+Texto "a" <b> 1.5. % chktex 18
+\end{document}

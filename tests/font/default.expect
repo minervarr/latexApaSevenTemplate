@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Warning
+tagged: yes
+font: TeXGyreTermes
+font: TeXGyreTermesMath
+apatest: fontname = TeX Gyre Termes
+apatest: mathfontname = TeX Gyre Termes Math
+apatest: fontsize = 12pt
+apatest: fontbase = 12pt
+apatest: normal-baselineskip = 14.4pt ± 0.1pt
+text: Font sample paragraph.
+snapshot: page=1

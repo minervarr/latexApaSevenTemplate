@@ -1,0 +1,35 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=long,lang=en]{apa7x}
+\title{Sleep and Memory}
+\author{Ana Lopez}
+\affiliation{University of Somewhere}
+\documenttype{Technical Report}
+\submissionnote{Prepared for the Review Board}
+\duedate{2026-03-03}
+% Test only: \include writes tests/mode-long/chapters/ch1.aux below the output folder, which
+% latexmk does not create. Make it before the document starts.
+\directlua{
+  local out = os.getenv('APAX_OUT') or 'build'
+  local cwd = lfs.currentdir() .. '/'
+  if string.sub(out, 1, string.len(cwd)) == cwd then out = string.sub(out, string.len(cwd) + 1) end
+  local dir = out
+  for part in string.gmatch('tests/mode-long/chapters', '[^/]+') do
+    dir = dir .. '/' .. part
+    lfs.mkdir(dir)
+  end}
+\begin{document}
+\maketitle
+\dedication{DEDICMARK}
+\acknowledgments{ACKMARK thanks.}
+\begin{abstract}
+ABSMARK summary.
+\end{abstract}
+\tableofcontents
+\listoftables
+\listoffigures
+\include{tests/mode-long/chapters/ch1}
+\include{tests/mode-long/chapters/ch2}
+\printreferences
+\end{document}

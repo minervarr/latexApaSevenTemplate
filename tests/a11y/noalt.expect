@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-FIG-7
+log-has: Package apax Warning: A figure image has no alt text
+log-no: ^! 
+tagged: yes

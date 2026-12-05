@@ -1,0 +1,16 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es,decimal=comma]{apa7x}
+\makeatletter
+\begin{document}
+% R-EQ-2, R-NUM-2, R-NUM-3
+Result: \M\ = 3.5, \SD\ = 1.2, \tstat(177) = 3.51, \Fstat(2, 177) = 6.30, \rstat\ = \stat{0.45}, \Nsize\ = 120, \nsize\ = 30.
+
+Exact: \pval{0.043}; below: \pval{.0004}; edge: \pval{.001}; no zero: \pval{.5}.
+
+Math: $\M + \SD$ and \chisq.
+\apax@testlog{nolead}{\apax@nolead{0.043}}
+\apax@testlog{nolead-kept}{\apax@nolead{1.5}}
+\apax@testlog{decsep}{\apax@decsep}
+\end{document}

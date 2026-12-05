@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-PAGE-4, R-TABLE-6: a long table title and a long note are ragged right, not justified.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\begin{apatable}{RAGGEDTITLE alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega alpha beta gamma delta}{tab:r}
+  \begin{tabular}{@{}lCC@{}}
+    \toprule
+    Group & Mean & $SD$ \\
+    \midrule
+    A & 3.20 & 0.45 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{RAGGEDNOTE alpha beta gamma delta epsilon zeta eta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega.}
+\end{apatable}
+\end{document}

@@ -1,0 +1,10 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,footnotes=end]{apa7x}
+\begin{document}
+% R-FOOT-2: footnotes=end gives a Footnotes page after the text
+Body text with a note.\footnote{First collected note.} More text\footnote{Second collected note.} here.
+
+\makeatletter\apax@printfootnotes
+\end{document}

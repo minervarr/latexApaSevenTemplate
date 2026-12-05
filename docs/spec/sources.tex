@@ -1,0 +1,54 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{Sources used for the APA 7 rules spec}
+\date{}
+
+\begin{document}
+\maketitle
+These are the sources behind \verb|docs/spec/apa7-rules.tex|. Rule IDs are \verb|R-<AREA>-<n>|.
+
+\section{Primary sources}
+\begin{itemize}
+  \item \emph{Publication Manual of the American Psychological Association}, 7th ed. (2020). Cited as \verb|§x.y|.
+  \item \emph{Manual de Publicaciones de la American Psychological Association}, 4.ª ed. en español (Editorial El Manual Moderno, 2021). Cited as \verb|ES §x.y|.
+\end{itemize}
+
+\section{Local copy used for verification}
+\begin{itemize}
+  \item The English 7th edition of the manual is available locally as Markdown at \verb|/home/nerio/docs/booksMarkaneados/PublicationManualoftheAmericanPsychologicalAssociationTheOfficialGuidetoAPAStyleAmericanPsychologicalAssociation.md| (outside the repository, not committed). Section headings are lines like \verb|**2.27 Heading Levels**|; search them with \verb|grep -n '^\*\*7\.12 '|. Workers should use it to check any rule or \verb|§| reference before changing the spec.
+  \item The Spanish edition (4.ª ed. en español, Editorial El Manual Moderno) is available locally as Markdown at \verb|/home/nerio/docs/booksMarkaneados/ManualdepublicacionesdelaAPAAmericanPsychologicalAssociationEditorialElManualModerno.md| (outside the repository, not committed). Headings are lines like \verb|### 6.36 Fracciones decimales|; search them with \verb|grep -n '^### 6\.36 '|. Every Spanish rule of the spec cites it as \verb|ES §x.y|; it was used for task P0-02.1. The edition is the Mexican one: it prints the decimal point and comma thousands (ES §6.36, §6.38).
+\end{itemize}
+
+\section{APA Style website (apastyle.apa.org)}
+\begin{itemize}
+  \item Paper format: \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format} (title page, running head, font, margins, line spacing, paragraph alignment and indentation, page header, footnotes, appendices).
+  \item Abstract and keywords: \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/abstract-keywords}
+  \item Headings: \url{https://apastyle.apa.org/style-grammar-guidelines/headings}
+  \item Tables and figures: \url{https://apastyle.apa.org/style-grammar-guidelines/tables-figures}
+  \item Quotations: \url{https://apastyle.apa.org/style-grammar-guidelines/citations/quotations}
+  \item Citations and references: \url{https://apastyle.apa.org/style-grammar-guidelines/citations}, \url{https://apastyle.apa.org/style-grammar-guidelines/references}
+  \item Numbers and statistics: \url{https://apastyle.apa.org/style-grammar-guidelines/numbers}
+  \item Lists: \url{https://apastyle.apa.org/style-grammar-guidelines/lists}
+  \item Student paper setup guide and professional paper setup guide (PDF), and the sample papers: \url{https://apastyle.apa.org/style-grammar-guidelines/paper-format/sample-papers}
+\end{itemize}
+
+\section{Other sources}
+\begin{itemize}
+  \item \texttt{biblatex-apa} manual (CTAN), for the reference formatting that the template does not change (R-REF-8), and \texttt{spanish-apa.lbx} for Spanish strings.
+  \item RAE, \emph{Ortografía de la lengua española} (2010) and \emph{Diccionario panhispánico de dudas}, as secondary sources for Spanish typography (decimal separator, quotation marks, abbreviations such as ``s.\,f.'') where the ES manual says nothing. Used only for \verb|[DECISION]| rules.
+\end{itemize}
+
+\section{Notes on use}
+\begin{itemize}
+  \item The APA sample papers and setup-guide PDFs are used \textbf{for local comparison only}. They are copyrighted and are \textbf{not committed} to this repository. Keep them outside the working tree or under an ignored folder.
+  \item URLs above are the page paths as known when the spec was written; the APA site may move pages. The \verb|§| references are the stable ones.
+  \item The Spanish rules, first written without the Spanish edition at hand (Log of \verb|tasks/P0-02-verify-rules.tex|), were verified against it in \verb|tasks/P0-02.1-spanish-verify.tex|.
+\end{itemize}
+\end{document}

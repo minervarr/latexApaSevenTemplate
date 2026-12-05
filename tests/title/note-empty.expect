@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9: no author note data, so no "Author Note" label is printed.
+log-no: ^! 
+text: University of X

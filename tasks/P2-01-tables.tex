@@ -3,7 +3,7 @@
 % id: P2-01
 % title: Tables and the shared float caption/note engine
 % phase: P2
-% status: todo
+% status: done
 % depends_on: [P1-01, P1-07]
 % owned_files:
 %   - tex/apa7x-floats.sty
@@ -48,9 +48,9 @@
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Snapshot matches the APA sample table layout.
-  \item[$\square$] Notes print in the correct order even when written in the wrong order.
-  \item[$\square$] \verb|\ref{tab:x}| gives the right number in both float modes.
+  \item[$\boxtimes$] Snapshot matches the APA sample table layout.
+  \item[$\boxtimes$] Notes print in the correct order even when written in the wrong order.
+  \item[$\boxtimes$] \verb|\ref{tab:x}| gives the right number in both float modes.
 \end{itemize}
 
 \section{Verification}
@@ -60,5 +60,12 @@ make test T=table
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p2-01: claimed.
+2026-12-05 worker-p2-01: implemented \verb|tex/apa7x-floats.sty|: engine (\verb|\apax@floatcaption|, \verb|\apax@note@add|, \verb|\apax@notes@print|, \verb|\apax@float@typeset|, \verb|\apax@float@place|, \verb|\apax@flushfloats|, \verb|\apax@floatsetprefix|, hook \verb|apax/floatcaption/after|; documented in the module header) and \verb|apatable|, \verb|apatable*| (landscape, pdflscape), \verb|apalongtable{cols}{title}{label}| (longtable, head rows end with \verb|\endhead|), \verb|\tablenote| (general, \verb|[a]| specific sorted by label, \verb|*| probability), \verb|\tablenotemark|, column types C and L\{w\}. Body is captured with a \verb|+b| argument, so with \verb|floats=end| it is queued and typeset after the text (tables, then figures, each on its own page) at the end of the document or when \verb|\apax@flushfloats| is called. After the flush floats are typeset in place.
+2026-12-05 worker-p2-01: tests in \verb|tests/table/|: simple, notes (wrong order input), long (2 pages, head repeated), landscape, end, spanish, spacing; goldens written on purpose (new tests).
+2026-12-05 worker-p2-01: verification: \verb|APAX_TEST_OUT=build/P2-01 make test| 63 tests, 0 failed; \verb|make lint| ok.
+2026-12-05 worker-p2-01: for P4-04 (api.json, ai-guide): new public items \verb|apatable*|, \verb|apalongtable|, \verb|\tablenotemark|, column types C and L; \verb|apatable| and \verb|\tablenote| variants are now implemented. \verb|\apax@tablespacing| (1, 1.5, 2) is internal only; expose if wanted.
+2026-12-05 worker-p2-01: requests. P2-02: call \verb|\apax@float@typeset|/\verb|\apax@float@place{figure}{float}{...}| and map \verb|\figurenote| to \verb|\apax@note@add{general}{}{...}|; the figure counter prefix is already handled. P2-04: call \verb|\apax@floatsetprefix{table}{A}| per appendix and \verb|\apax@flushfloats| before the first appendix (needs the bibliography to have run first). P1-07/lists: list-of-tables entries can use the hook \verb|apax/floatcaption/after| (macros \verb|\apax@floattype|, \verb|\apax@floattitle|). Limitation: body is a macro argument, so no \verb|\verb| inside tables. R-TABLE-14 (From/Adapted from) is left to the author in the general note; no string keys were added.
 
+2026-12-05 orchestrator (review): full make test (63 tests, 0 failed) and make lint pass after the whole wave; module code read and test PDFs checked by eye. Approved.
 \end{document}

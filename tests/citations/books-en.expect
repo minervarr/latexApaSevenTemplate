@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-1..12 (generated from the compiled output; see docs/citations.tex)
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@jackson2019 (Jackson, 2019) || Jackson (2019)
+text: Jackson, L. M. (2019). The psychology of prejudice: From attitudes to social action (2nd ed.). American Psychological Association. https://doi.org/10.1037/0000168-000
+text: @@nodate2 (Smith, n.d.) || Smith (n.d.)
+text: Smith, J. (n.d.). A history of psychology. Academic Press.
+text: @@translated2013 (Freud, 1900/2010) || Freud (1900/2010)
+text: Freud, S. (2010). The interpretation of dreams (J. Strachey, Trans.). Basic Books. (Original work published 1900)
+text: @@hillier2018 (Hillier & Poe, 2018) || Hillier and Poe (2018)
+text: Hillier, A., & Poe, E. (Eds.). (2018). Handbook of research methods. Sage.
+text: @@aron2019 (Aron & Miller, 2019) || Aron and Miller (2019)
+text: Aron, L., & Miller, J. (2019). Psychoanalytic perspectives on the self. In G. O. Gabbard & B. E. Litowitz (Eds.), Textbook of psychoanalysis (3rd ed., pp. 45–62). American Psychiatric Association Publishing.
+text: @@es2020 (Rodríguez, 2020) || Rodríguez (2020)
+text: Rodríguez, C. (2020). Psicología del desarrollo (3rd ed.). Editorial Universitaria.

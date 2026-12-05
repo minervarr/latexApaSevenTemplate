@@ -1,0 +1,37 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: a table with a general note, specific notes and a probability note (R-TABLE-1 to R-TABLE-6).
+% Build: cd docs/recipes && latexmk 01-table-notes.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{refs.bib}
+\title{Sleep and Memory in College Students}
+\shorttitle{Sleep and memory}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Table~\ref{tab:means} shows the mean recall scores, as in earlier work \parencite{grady2019}.
+
+% Title in Title Case, no vertical rules, no manual spacing. The notes go inside the environment, in any
+% order; the class prints general, then specific, then probability notes.
+\begin{apatable}{Mean Recall Scores by Sleep Condition}{tab:means}
+  % \stubhead centers the heading of the flush-left (l) column over its entries; without it the heading would sit flush left.
+  \begin{tabular}{@{}lCC@{}}
+    \toprule
+    \stubhead{Group} & $M$ & $SD$ \\
+    \midrule
+    Sleep\tablenotemark{a} & 14.2 & 3.1 \\
+    No sleep\tablenotemark{b} & 10.8** & 3.6 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Scores range from 0 to 20. $M$ = mean; $SD$ = standard deviation.}
+  \tablenote[a]{Eight hours in bed.}
+  \tablenote[b]{Awake all night.}
+  \tablenote*{**$p$ < .01.}
+\end{apatable}
+
+\printreferences
+\end{document}

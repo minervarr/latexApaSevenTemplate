@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-1..12 (generated from the compiled output; see docs/citations.tex)
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@grady2019 (Grady et al., 2019) || Grady et al. (2019)
+text: Grady, J. S., Her, M., Moreno, G., Perez, C., & Yelinek, J. (2019). Emotions in storybooks: A comparison of storybooks that represent ethnic and racial groups in the United States. Psychology of Popular Media Culture, 8(3), 207–217. https://doi.org/10.1037/ppm0000185
+text: @@nourl2018 (Lopez, 2018) || Lopez (2018)
+text: Lopez, R. (2018). Sleep and memory in older adults. Aging Research Letters, 7(1), 12–30.
+text: @@es2019 (García & López, 2019) || García and López (2019)
+text: García, M., & López, J. (2019). Resiliencia en adolescentes. Revista de Psicología, 12(2), 100–115. https://doi.org/10.1000/rp.2019.12
+text: @@inpress (Zeta, in press) || Zeta (in press)
+text: Zeta, Z. (in press). Forthcoming work. Future Journal.
+text: @@cuomo2b (Cuomo, 2019) || Cuomo (2019)
+text: Cuomo, M. (2019, April 11). Strategies for managing remote teams. The New York Times. https://www.nytimes.com/2019/04/11/remote.html

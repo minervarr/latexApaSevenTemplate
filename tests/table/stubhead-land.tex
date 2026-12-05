@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-4: stub heading centered over a flush-left stub column (apatable, apatable*, apalongtable).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\begin{apatable*}{Stub Heading}{tab:s}
+  \begin{tabular}{@{}lCC@{}}
+    \toprule
+    \stubhead{Mid} & Mean & $SD$ \\
+    \midrule
+    Interventiongroup & 3.20 & 0.45 \\
+    Short & 4.10 & 0.52 \\
+    \bottomrule
+  \end{tabular}
+\end{apatable*}
+\end{document}

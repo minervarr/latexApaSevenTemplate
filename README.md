@@ -1,30 +1,39 @@
-# latexApaSevenTemplate — `apa7x`
+# apa7x
 
-A LuaLaTeX class for **APA 7th edition** papers, made to be ready to write in, and documented so that
-AI agents can use it correctly.
+A LuaLaTeX class for papers in APA 7th edition style, in English and Spanish. Four modes: student paper
+(`stu`), professional manuscript (`man`), journal-style two columns (`jou`) and long documents with
+chapters (`long`: theses, dissertations, reports). Tagged (accessible) PDF is on by default.
 
-- Docs: plain `.tex` files, meant to be read as source
-- License: AGPL-3.0-or-later
-- Modes: student paper, professional manuscript, journal-style preprint, long-form (thesis, dissertation, report)
-- Languages: English and Spanish (`lang=en|es`)
-- References: `biblatex-apa` + biber
-- Build: `latexmk` with LuaLaTeX
+## Requirements
 
-> **Status: in development.** The work follows [`ROADMAP.tex`](ROADMAP.tex). Run `make status` to see progress.
+- TeX Live 2026 or newer with `lualatex` (no pdfLaTeX or XeLaTeX)
+- `biber` and `latexmk`
+- TeX Gyre Termes (comes with TeX Live; it replaces Times New Roman)
 
-## For contributors and agents
-| File | What it is |
-|------|------------|
-| [`AGENTS.md`](AGENTS.md) | Rules for every agent: roles, task lifecycle, file ownership, definition of done |
-| [`ROADMAP.tex`](ROADMAP.tex) | Phases, task index, dependency waves, orchestrator playbook, risks |
-| [`tasks/`](tasks/) | One file per task, with its status, owned files, steps and acceptance criteria |
-| [`docs/spec/apa7-rules.tex`](docs/spec/apa7-rules.tex) | The APA 7 rules with IDs (source of truth for tests) |
-| [`docs/spec/architecture.tex`](docs/spec/architecture.tex) | Class design and public API |
+## Quickstart
 
 ```sh
-make status          # task board
-make ready           # tasks that can start now
-make check-roadmap   # unknown deps, cycles, overlapping file ownership
+scripts/new-paper.sh stu en ~/papers/my-paper
+cd ~/papers/my-paper
+latexmk
 ```
 
-The quickstart for writing papers will be added in task P4-02.
+The PDF is `build/main.pdf`. Modes: `stu`, `man`, `jou`, `long`; languages: `en`, `es`.
+Edit `main.tex` (its comments say what to write where) and replace the sample entries in `refs.bib`.
+
+To use the class without the repository path, install it into your `TEXMFHOME` with `make install`
+(`make uninstall` removes it; `make dist` writes a zip to `build/dist/`).
+
+## Documentation
+
+All documentation is plain `.tex`, written to be read as source.
+
+- [`docs/usage.tex`](docs/usage.tex): user guide (start, options, tables, figures, long mode, troubleshooting, Spanish quickstart)
+- [`docs/citations.tex`](docs/citations.tex): citation guide with code and output for each case
+- [`docs/ai-guide.tex`](docs/ai-guide.tex): guide for AI assistants that write papers with the class
+- [`docs/known-issues.tex`](docs/known-issues.tex): known limits
+- [`ROADMAP.tex`](ROADMAP.tex), [`AGENTS.md`](AGENTS.md): project plan and rules for contributors
+
+## License
+
+AGPL-3.0-or-later.

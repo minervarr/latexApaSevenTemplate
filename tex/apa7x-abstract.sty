@@ -1,0 +1,129 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-abstract.sty -- abstract page, keywords line, start of the text.
+% Rules: R-ABS-1 (new page), R-ABS-2 (centered bold label), R-ABS-3 (one paragraph, no
+%   indent), R-ABS-4 (word count; draft-mode warning above 250 words, never enforced),
+%   R-ABS-5 (keywords line), R-ABS-6 (abstract optional), R-TEXT-1 (text on a new page),
+%   R-TEXT-2 (title repeated, centered, bold).
+%
+% Internal API:
+%   abstract environment    in the preamble or the body. Before \apax@printabstract has run
+%                           it only stores the text; after it, it prints the abstract page.
+%   \apax@printabstract     called by \maketitle (P1-04) after the title page. Prints the
+%                           abstract page if an abstract was stored, then arms the start of
+%                           the text.
+%   \apax@starttext         new page, title repeated as a label (R-TEXT-2). Runs by itself
+%                           once, before the first paragraph or heading that follows the
+%                           title page / abstract; mode modules may call it explicitly.
+\ProvidesPackage{apa7x-abstract}[2026/12/05 v0.2.0 apa7x module abstract]
+
+\let\apax@abstract@notitle\@title
+\newif\ifapax@titledone
+\newif\ifapax@textstarted
+
+% --- Word count (R-ABS-4) ----------------------------------------------------
+\newcommand\apax@wordcount[1]{%
+  \directlua{
+    local s = token.get_macro('apax@abstracttext') or ''
+    s = s:gsub(string.char(92) .. '[a-zA-Z@]+', ' ')
+    s = s:gsub('[' .. string.char(123, 125, 126) .. ']', ' ')
+    local n = 0
+    for _ in s:gmatch('[^ ]+') do n = n + 1 end
+    token.set_macro('apax@words', tostring(n))
+  }}
+\ExplSyntaxOn
+\cs_new_protected:Npn \apax_abstract_check:
+  {
+    \apax@wordcount { }
+    \apax@testlog { abstractwords } { \apax@words }
+    \str_if_eq:eeT { \apax@opt{draft} } { true }
+      {
+        \int_compare:nNnT { \apax@words } > { 250 }
+          {
+            \PackageWarning { apa7x }
+              { The~ abstract~ has~ \apax@words\space words;~ APA~ suggests~ at~ most~ 250 }
+          }
+      }
+  }
+% Draft mode only: a keyword starting with a capital may be a proper noun (R-ABS-5).
+\seq_new:N \l__apax_kw_seq
+\cs_new_protected:Npn \apax_keywords_check:
+  {
+    \str_if_eq:eeT { \apax@opt{draft} } { true }
+      {
+        \seq_set_split:NnV \l__apax_kw_seq { , } \apax@keywords
+        \seq_map_inline:Nn \l__apax_kw_seq
+          {
+            \tl_set:Nn \l_tmpa_tl { ##1 }
+            \tl_trim_spaces:N \l_tmpa_tl
+            \tl_if_empty:NF \l_tmpa_tl
+              {
+                \tl_set:Ne \l_tmpb_tl { \tl_head:N \l_tmpa_tl }
+                \tl_set:Ne \l_tmpc_tl { \text_lowercase:n { \l_tmpb_tl } }
+                \str_if_eq:NNF \l_tmpb_tl \l_tmpc_tl
+                  {
+                    \PackageWarning { apa7x }
+                      { Keyword~ ``\l_tmpa_tl''~ starts~ with~ a~ capital;~ keep~ it~ only~ for~ proper~ nouns }
+                  }
+              }
+          }
+      }
+  }
+\cs_gset_eq:NN \apax@abstractcheck \apax_abstract_check:
+\cs_gset_eq:NN \apax@keywordscheck \apax_keywords_check:
+\ExplSyntaxOff
+
+% --- The abstract page (R-ABS-1, -2, -3, -5) ---------------------------------
+\providecommand\apax@abstracttext{}
+\newif\ifapax@hasabstract
+\newcommand\apax@typesetabstract{%
+  \clearpage
+  \apax@sectionlabel{\apax@str{abstract}}%
+  \noindent\apax@abstracttext\par
+  \@ifundefined{apax@keywords}{}{%
+    \apax@keywordscheck
+    \indent\textit{\apax@str{keywords}:} \apax@keywords\par}%
+}
+
+\RenewDocumentEnvironment{abstract}{+b}{%
+  \gdef\apax@abstracttext{#1}%
+  \global\apax@hasabstracttrue
+  \apax@abstractcheck
+  \ifapax@titledone \apax@typesetabstract \fi}{%
+  \ifapax@titledone \apax@starttext \fi}
+
+% \maketitle ends the title page (P1-04 calls this). Without a stored abstract, look ahead
+% over spaces and paragraph breaks: an abstract written in the body after \maketitle must
+% come before the text starts (R-ABS-1, R-TEXT-1).
+\newcommand\apax@printabstract{%
+  \global\apax@titledonetrue
+  \ifapax@hasabstract
+    \apax@typesetabstract
+    \apax@starttext
+  \else
+    \expandafter\apax@look
+  \fi}
+\expandafter\let\expandafter\apax@begincs\csname begin\endcsname
+\def\apax@look{\futurelet\apax@next\apax@look@}
+\def\apax@look@{%
+  \let\apax@do\apax@starttext
+  \ifx\apax@next\par \let\apax@do\apax@lookeat \fi
+  \ifx\apax@next\@sptoken \let\apax@do\apax@lookeat \fi
+  \ifx\apax@next\apax@begincs \let\apax@do\apax@lookbegin \fi
+  \apax@do}
+\def\apax@lookeat{\afterassignment\apax@look \let\apax@skip= }
+\def\apax@lookbegin#1#2{%
+  \def\apax@envname{#2}\def\apax@abstractname{abstract}%
+  \ifx\apax@envname\apax@abstractname\else \apax@starttext \fi
+  #1{#2}}
+
+% --- Start of the text (R-TEXT-1, R-TEXT-2) ---------------------------------
+\newcommand\apax@starttext{%
+  \ifapax@textstarted\else
+    \global\apax@textstartedtrue
+    \clearpage
+    \ifx\@title\apax@abstract@notitle\else
+      \apax@sectionlabel{\@title}%
+    \fi
+    \apax@testlog{textstart}{\the\c@page}%
+  \fi}
+\endinput

@@ -1,0 +1,239 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-titlepage.sty -- APA title page, student and professional versions, and \maketitle.
+% Task: P1-04. Rules implemented: R-TITLE-1 (title, bold, centered, 3 blank lines from the top),
+%   R-TITLE-2 (one blank line before the byline), R-TITLE-3 (byline: "A and B", "A, B, and C";
+%   "y" in Spanish via the string table), R-TITLE-4 (centered affiliation lines),
+%   R-TITLE-5 (superscript numbers only when there are several affiliations),
+%   R-TITLE-6 (student: course, instructor, due date), R-TITLE-7 (date per language),
+%   R-TITLE-8 (professional: author note in the bottom half), R-TITLE-9 (author note paragraphs
+%   in order, empty ones left out), R-TITLE-10 (page style apax only: page number, running
+%   head when on).
+% Packages: none (kernel only).
+%
+% Reads the metadata stored by the class: \g_apax_authors_seq (items {ids}{name}),
+% \g_apax_affiliations_seq (items {id}{text}), \@title, \apax@course, \apax@instructor,
+% \apax@duedate, \apax@authornote (key list: orcid, changes, disclosures, correspondence).
+%
+% Interface for the mode modules (P3-*):
+%   \apax@settitlepage{student|professional}  choose the variant used by \maketitle.
+%                              Default: student for mode=stu, professional otherwise.
+%   \apax@titlepage@student    the student page body (no page break).
+%   \apax@titlepage@professional   the professional page body.
+%   Parts, to compose other layouts (long, journal): \apax@tp@title, \apax@tp@byline,
+%   \apax@tp@affiliations, \apax@tp@authornote.
+\ProvidesPackage{apa7x-titlepage}[2026/12/05 v0.2.0 apa7x module titlepage]
+
+\providecommand\apax@course{}
+\providecommand\apax@instructor{}
+\providecommand\apax@duedate{}
+\providecommand\apax@authornote{}
+
+\ExplSyntaxOn
+
+% --- Variant switch ------------------------------------------------------------
+\tl_new:N \g__apax_tp_variant_tl
+\tl_gset:Nx \g__apax_tp_variant_tl
+  { \str_if_eq:eeTF { \apax@opt{mode} } { stu } { student } { professional } }
+\msg_new:nnn { apax } { bad-titlepage }
+  { Unknown~title~page~variant~'#1'.~Use~'student'~or~'professional'. }
+\NewDocumentCommand \apax@settitlepage { m }
+  {
+    \str_case:nnF {#1}
+      {
+        { student }      { \tl_gset:Nn \g__apax_tp_variant_tl { student } }
+        { professional } { \tl_gset:Nn \g__apax_tp_variant_tl { professional } }
+      }
+      { \msg_error:nnn { apax } { bad-titlepage } {#1} }
+  }
+
+% --- Byline (R-TITLE-3, R-TITLE-5) ---------------------------------------------
+\tl_new:N \l__apax_tp_byline_tl
+\tl_new:N \l__apax_tp_plain_tl
+\int_new:N \l__apax_tp_n_int
+\int_new:N \l__apax_tp_i_int
+\int_new:N \l__apax_tp_sup_int
+\bool_new:N \l__apax_tp_super_bool
+
+\cs_new_protected:Npn \__apax_tp_author:nn #1#2
+  {
+    \int_incr:N \l__apax_tp_i_int
+    \int_compare:nNnF { \l__apax_tp_i_int } = { 1 }
+      {
+        \int_compare:nNnTF { \l__apax_tp_n_int } = { 2 }
+          { \tl_put_right:Nx \l__apax_tp_sep_tl { ~ \apax@str{and} ~ } }
+          {
+            \int_compare:nNnTF { \l__apax_tp_i_int } = { \l__apax_tp_n_int }
+              { \tl_put_right:Nx \l__apax_tp_sep_tl { \apax@str{serialcomma} ~ \apax@str{and} ~ } }
+              { \tl_put_right:Nn \l__apax_tp_sep_tl { ,~ } }
+          }
+        \tl_put_right:NV \l__apax_tp_byline_tl \l__apax_tp_sep_tl
+        \tl_put_right:NV \l__apax_tp_plain_tl \l__apax_tp_sep_tl
+      }
+    \tl_put_right:Nn \l__apax_tp_byline_tl {#2}
+    \tl_put_right:Nn \l__apax_tp_plain_tl {#2}
+    \bool_lazy_and:nnT { \l__apax_tp_super_bool } { ! \tl_if_empty_p:n {#1} }
+      {
+        \int_incr:N \l__apax_tp_sup_int
+        \tl_put_right:Nn \l__apax_tp_byline_tl { \textsuperscript {#1} }
+      }
+  }
+\tl_new:N \l__apax_tp_sep_tl
+
+\cs_new_protected:Npn \__apax_tp_build_byline:
+  {
+    \tl_clear:N \l__apax_tp_byline_tl
+    \tl_clear:N \l__apax_tp_plain_tl
+    \int_zero:N \l__apax_tp_i_int
+    \int_zero:N \l__apax_tp_sup_int
+    \int_set:Nn \l__apax_tp_n_int { \seq_count:N \g_apax_authors_seq }
+    \bool_set:Nn \l__apax_tp_super_bool
+      { \int_compare_p:nNn { \seq_count:N \g_apax_affiliations_seq } > { 1 } }
+    \seq_map_inline:Nn \g_apax_authors_seq
+      {
+        \tl_clear:N \l__apax_tp_sep_tl
+        \__apax_tp_author:nn ##1
+      }
+  }
+
+% --- Parts ------------------------------------------------------------------------
+\cs_new_protected:Npn \__apax_tp_line:n #1
+  { \par \begingroup \normalfont \normalsize \centering \parindent \z@ #1 \par \endgroup }
+
+% R-TITLE-1, R-TITLE-2: title bold and centered, then one blank line.
+\NewDocumentCommand \apax@tp@title { }
+  {
+    \par
+    \begingroup \normalfont \normalsize \bfseries \centering \parindent \z@
+      \@title \par
+    \endgroup
+    \vskip \baselineskip
+  }
+
+\NewDocumentCommand \apax@tp@byline { }
+  {
+    \__apax_tp_build_byline:
+    \apax@testlog { title-authors } { \int_use:N \l__apax_tp_n_int }
+    \apax@testlog { title-byline } { \l__apax_tp_plain_tl }
+    \apax@testlog { title-superscripts } { \int_use:N \l__apax_tp_sup_int }
+    \tl_if_empty:NF \l__apax_tp_byline_tl
+      { \exp_args:NV \__apax_tp_line:n \l__apax_tp_byline_tl }
+  }
+
+% R-TITLE-4, R-TITLE-5: one centered line per affiliation, numbered if several.
+\cs_new_protected:Npn \__apax_tp_aff:nn #1#2
+  {
+    \bool_lazy_and:nnTF { \l__apax_tp_super_bool } { ! \tl_if_empty_p:n {#1} }
+      { \__apax_tp_line:n { \textsuperscript {#1} #2 } }
+      { \__apax_tp_line:n {#2} }
+  }
+\NewDocumentCommand \apax@tp@affiliations { }
+  {
+    \bool_set:Nn \l__apax_tp_super_bool
+      { \int_compare_p:nNn { \seq_count:N \g_apax_affiliations_seq } > { 1 } }
+    \seq_map_inline:Nn \g_apax_affiliations_seq { \__apax_tp_aff:nn ##1 }
+  }
+
+% R-TITLE-7: due date in the format of the language (ISO input).
+\tl_new:N \l__apax_tp_date_tl
+\cs_new_protected:Npn \__apax_tp_optional:N #1
+  { \tl_if_empty:NF #1 { \__apax_tp_line:n {#1} } }
+
+% --- Author note (R-TITLE-9) ------------------------------------------------------
+\tl_new:N \l__apax_an_orcid_tl
+\tl_new:N \l__apax_an_changes_tl
+\tl_new:N \l__apax_an_disclosures_tl
+\tl_new:N \l__apax_an_correspondence_tl
+\keys_define:nn { apax / authornote }
+  {
+    orcid          .tl_set:N = \l__apax_an_orcid_tl ,
+    changes        .tl_set:N = \l__apax_an_changes_tl ,
+    disclosures    .tl_set:N = \l__apax_an_disclosures_tl ,
+    correspondence .tl_set:N = \l__apax_an_correspondence_tl ,
+  }
+\ExplSyntaxOff
+% Test probe: is the label in the bottom half? (savepos and write both run at shipout)
+\newcommand\apax@tp@noteprobe{%
+  \ifdefined\apax@testmode
+    \savepos
+    \write\m@ne{APATEST:title-note-lowerhalf=\directlua{%
+      tex.sprint(((tex.dimen.paperheight - \the\lastypos) >=
+        tex.dimen.paperheight / 2 - 65536) and 'true' or 'false')}}%
+  \fi}
+\ExplSyntaxOn
+\NewDocumentCommand \apax@tp@authornote { }
+  {
+    \tl_clear:N \l__apax_an_orcid_tl
+    \tl_clear:N \l__apax_an_changes_tl
+    \tl_clear:N \l__apax_an_disclosures_tl
+    \tl_clear:N \l__apax_an_correspondence_tl
+    \tl_if_in:NnTF \apax@authornote { = }
+      { \keys_set:nV { apax / authornote } \apax@authornote }
+      { \tl_set_eq:NN \l__apax_an_disclosures_tl \apax@authornote }
+    \tl_if_empty:NF \l__apax_an_correspondence_tl
+      {
+        \tl_set:Nx \l__apax_an_correspondence_tl
+          { \apax@str{correspondence} ~ \exp_not:V \l__apax_an_correspondence_tl }
+      }
+    \bool_lazy_any:nT
+      {
+        { ! \tl_if_empty_p:N \l__apax_an_orcid_tl }
+        { ! \tl_if_empty_p:N \l__apax_an_changes_tl }
+        { ! \tl_if_empty_p:N \l__apax_an_disclosures_tl }
+        { ! \tl_if_empty_p:N \l__apax_an_correspondence_tl }
+      }
+      {
+        % R-TITLE-8: the label starts in the bottom half (at least one blank line below the affiliation).
+        \par
+        \dim_set:Nn \l_tmpa_dim { \textheight / 2 - \pagetotal }
+        \dim_compare:nNnTF { \l_tmpa_dim } > { \baselineskip }
+          { \vskip \l_tmpa_dim }
+          { \vskip \baselineskip }
+        \apax@tp@noteprobe
+        \apax@sectionlabel { \apax@str{authornote} }
+        \tl_if_empty:NF \l__apax_an_orcid_tl { \l__apax_an_orcid_tl \par }
+        \tl_if_empty:NF \l__apax_an_changes_tl { \l__apax_an_changes_tl \par }
+        \tl_if_empty:NF \l__apax_an_disclosures_tl { \l__apax_an_disclosures_tl \par }
+        \tl_if_empty:NF \l__apax_an_correspondence_tl { \l__apax_an_correspondence_tl \par }
+      }
+  }
+
+% --- Variants ----------------------------------------------------------------------
+\cs_new_protected:Npn \__apax_tp_top:
+  {
+    \thispagestyle { apax }
+    \vspace* { 3 \baselineskip }
+    \apax@tp@title
+    \apax@tp@byline
+    \apax@tp@affiliations
+  }
+
+\NewDocumentCommand \apax@titlepage@student { }
+  {
+    \__apax_tp_top:
+    \__apax_tp_optional:N \apax@course
+    \__apax_tp_optional:N \apax@instructor
+    \tl_if_empty:NF \apax@duedate
+      {
+        \tl_set:Nx \l__apax_tp_date_tl { \exp_args:NV \apax@formatdate \apax@duedate }
+        \__apax_tp_line:n { \l__apax_tp_date_tl }
+      }
+  }
+
+\NewDocumentCommand \apax@titlepage@professional { }
+  {
+    \__apax_tp_top:
+    \apax@tp@authornote
+  }
+
+% --- \maketitle ----------------------------------------------------------------------
+\RenewDocumentCommand \maketitle { }
+  {
+    \begingroup
+      \apax@testlog { title-variant } { \g__apax_tp_variant_tl }
+      \use:c { apax@titlepage@ \g__apax_tp_variant_tl }
+    \endgroup
+    \clearpage
+    \ifdefined \apax@printabstract \expandafter \apax@printabstract \fi
+  }
+\ExplSyntaxOff
+\endinput

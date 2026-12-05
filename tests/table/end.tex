@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-8: floats=end moves tables after the references, each on its own page;
+% \ref is right in both float modes (second run resolves the number).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,floats=end]{apa7x}
+\begin{document}
+Intro mentions Table~\ref{tab:one} and Table~\ref{tab:two}.
+
+\begin{apatable}{First}{tab:one}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+  \tablenote{Note one.}
+\end{apatable}
+Middle text MIDDLEMARK.
+
+\begin{apatable}{Second}{tab:two}
+  \begin{tabular}{@{}l@{}}\toprule Beta \\ \bottomrule\end{tabular}
+\end{apatable}
+Last text LASTMARK.
+\end{document}

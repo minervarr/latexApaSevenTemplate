@@ -1,0 +1,22 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@grady2019 \parencite{grady2019} || \textcite{grady2019}
+
+@@nourl2018 \parencite{nourl2018} || \textcite{nourl2018}
+
+@@es2019 \parencite{es2019} || \textcite{es2019}
+
+@@inpress \parencite{inpress} || \textcite{inpress}
+
+@@cuomo2b \parencite{cuomo2b} || \textcite{cuomo2b}
+
+\nocite{grady2019,nourl2018,es2019,inpress,cuomo2b}
+\printreferences
+\end{document}

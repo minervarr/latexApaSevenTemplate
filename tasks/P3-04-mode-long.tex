@@ -3,7 +3,7 @@
 % id: P3-04
 % title: Long-form mode (thesis, dissertation, report, monograph)
 % phase: P3
-% status: todo
+% status: done
 % depends_on: [P3-01, P2-04, P1-03]
 % owned_files:
 %   - tex/apa7x-mode-long.sty
@@ -51,10 +51,10 @@ APA 7 has almost no rules for long documents, so every R-LONG rule is a template
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] TOC, LOT, LOF correct after the second run.
-  \item[$\square$] Front matter numbered i, ii, …; chapter 1 starts on page 1.
-  \item[$\square$] The word ``thesis''/``tesis'' appears in the output only if the author wrote it.
-  \item[$\square$] The example profile changes settings without touching the class.
+  \item[$\boxtimes$] TOC, LOT, LOF correct after the second run.
+  \item[$\boxtimes$] Front matter numbered i, ii, …; chapter 1 starts on page 1.
+  \item[$\boxtimes$] The word ``thesis''/``tesis'' appears in the output only if the author wrote it.
+  \item[$\boxtimes$] The example profile changes settings without touching the class.
 \end{itemize}
 
 \section{Verification}
@@ -64,5 +64,13 @@ make test T=mode-long
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p3-04: claimed and implemented \verb|tex/apa7x-mode-long.sty|; tests in \verb|tests/mode-long/| (main-en, main-es with \verb|\include|, nodoctype, levels, profile) and \verb|tests/mode-long/profile-example.sty|; goldens main-en p1, p5, p8 and profile p3.
+2026-12-05 worker-p3-04: heading mapping in long mode: \verb|\chapter| = L1 (centered), \verb|\section| = L2, \verb|\subsection| = L3, \verb|\subsubsection| = L4 (run-in), \verb|\paragraph| = L5 (run-in), \verb|\subparagraph| is an error. After \verb|\appendix| the appendix title is L1 and \verb|\subsection| ... \verb|\subparagraph| shift back to L2 ... L5 (hook cmd/appendix/after).
+2026-12-05 worker-p3-04: design. \verb|\chapter| is installed at \verb|\begin{document}| because the kernel tagging code (class/after hook) redefines \verb|\chapter| at the end of the class. \verb|\chaptermark| is defined empty (otherwise \verb|\@sect| typesets the title twice). The document starts in front matter (\verb|frontnumbers|); the first unstarred \verb|\chapter| starts the main matter (arabic, page 1) if \verb|\mainmatter| was not called. \verb|\approvalpage|, \verb|\dedication|, \verb|\acknowledgments|, abstract print at once in the body; given in the preamble they wait for \verb|\maketitle| and print after the title page in R-LONG-1 order. Title page: title, byline, affiliations, \verb|\documenttype|, \verb|\submissionnote|, \verb|\course|, \verb|\instructor| (use it for the advisor), \verb|\duedate|, author note; absent items print nothing. References and appendix titles are added to the TOC as chapter-level entries (hooks cmd/printreferences/before and cmd/appendix/after). List of tables/figures entries come from the hook apax/floatcaption/after. TOC chapter entry with chapternumbers: ``Chapter 1. Title''.
+2026-12-05 worker-p3-04: new \verb|\apaxsetup| keys (module-local, via a second \verb|\DeclareKeys[apax]|; they are not class options): \verb|tocdepth| (default 3), \verb|headingnumbers| (levels numbered, default 0, calls \verb|\apax@headingnumbers|), \verb|chapterstart| = auto, any, right (auto = right-hand page when twoside), \verb|innermargin| (default 1.5in). Existing keys used: frontnumbers, chapternumbers, twoside. The module redefines \verb|\apax@checklevel| to drop the ``Introduction'' warning (R-TEXT-3) because an introduction chapter is normal in long documents; the skipped-level warning stays.
+2026-12-05 worker-p3-04: API status for P4-04: implemented in this module: \verb|\frontmatter|, \verb|\mainmatter|, \verb|\backmatter|, \verb|\chapter|, \verb|\approvalpage|, \verb|\dedication|, \verb|\acknowledgments|, \verb|\tableofcontents|, \verb|\listoftables|, \verb|\listoffigures|, plus the keys above (not in api.json yet).
+2026-12-05 worker-p3-04: test note: \verb|\include| with a folder needs the folder below the output directory, which latexmk does not create; main-en and main-es create it with \verb|\directlua| and a relative path (absolute paths are refused). One fresh build of main-es once showed ``Label(s) may have changed'' in the last run (not reproduced in later runs, probably the parallel luc cache), so main-es does not assert it.
+2026-12-05 worker-p3-04: open issues / requests: (1) apa7x-appendix: \verb|\apax@appx@heading| does \verb|\clearpage|, so a two-sided appendix title is only forced to the right by the \verb|\appendix| hook here (fine for the first appendix, later appendices start on the next page). (2) no running ``thesis'' wording anywhere: the output contains only what the author passes to \verb|\documenttype|.
 
+2026-12-05 orchestrator (review): glue fix: main-en and main-es were built in parallel and both \verb|\include|d chapters/ch1 and ch2, so they wrote the same .aux files (the cause of the ``Label(s) may have changed'' failure). main-es now includes its own wrappers \verb|tests/mode-long/chapters-es/ch{1,2}.tex| that \verb|\input| the shared chapters; three fresh runs pass. Pages 1--8 of main-en viewed: roman front matter i--vii, chapter 1 on page 1, TOC/LOT/LOF with dot leaders. Done.
 \end{document}

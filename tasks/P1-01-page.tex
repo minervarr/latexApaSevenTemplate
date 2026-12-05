@@ -3,11 +3,12 @@
 % id: P1-01
 % title: Page geometry, spacing, indentation, page numbers
 % phase: P1
-% status: todo
+% status: done
 % depends_on: [P0-04]
 % owned_files:
 %   - tex/apa7x-page.sty
 %   - tests/page/
+%   - tests/golden/page/
 % rules: [R-PAGE-1, R-PAGE-2, R-PAGE-3, R-PAGE-4, R-PAGE-5, R-PAGE-6, R-PAGE-8, R-PAGE-9, R-PAGE-10]
 % ---
 \documentclass[11pt]{article}
@@ -47,9 +48,9 @@ Basic page look: margins, double spacing, indent, ragged right, no hyphenation, 
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Each rule ID listed has a passing test.
-  \item[$\square$] A page of lorem text matches the APA sample paper (same number of lines per page ± 1, about 23 lines with 12 pt Times).
-  \item[$\square$] No hyphenated line end in the test documents (text check for a line ending in '-').
+  \item[$\boxtimes$] Each rule ID listed has a passing test.
+  \item[$\boxtimes$] A page of lorem text matches the APA sample paper (same number of lines per page ± 1, about 23 lines with 12 pt Times).
+  \item[$\boxtimes$] No hyphenated line end in the test documents (text check for a line ending in '-').
 \end{itemize}
 
 \section{Verification}
@@ -59,5 +60,11 @@ make test T=page
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p1-01: claimed.
+2026-12-05 worker-p1-01: implemented \verb|tex/apa7x-page.sty| (R-PAGE-1 to 6, 8, 9, 10): geometry with 1 in margins and header inside the top margin (headsep 22 pt, headheight 14 pt), double spacing computed at \verb|\begin{document}| as 2.3 times \verb|\apax@fontsize| over the single baseline of \verb|\normalsize| (27.6 pt at 12 pt; independent of the font module's baseline), \verb|\RaggedRight| with 0.5 in indent, hyphenation off (penalties 10000 and large hyphenmin), club/widow penalties 10000, page style \verb|apax| (page number top right; also set for plain and headings) with the hook \verb|\apax@headerleft| for P1-05. A full page holds 24 lines (within the 23 plus or minus 1 criterion).
+2026-12-05 worker-p1-01: tests in \verb|tests/page/| (geometry, geometry-a4, spacing, hyphen, pagenumber, text); golden PNGs pagenumber-p1 and text-p1 created on purpose (first snapshots). Verified with \verb|APAX_TEST_OUT=build/P1-01 make test| and \verb|make lint|.
+2026-12-05 worker-p1-01: note for P1-02: \verb|1.2 \apax@fontsize| inside \verb|\dim_gset:Nn| in apa7x-fonts.sty may evaluate to about 1.2 pt (page module does not depend on it). Note for P4-04: paper option and default page style are implemented; \verb|\apax@headerleft| is the P1-05 hook.
 
+2026-12-05 orchestrator (review): full make test (29 tests, 0 failed) and make lint pass; code read against the rules. Approved.
+2026-12-05 orchestrator: glue fix in tex/apa7x-page.sty: \verb|\RaggedRightRightskip| set to 0pt plus 1fil (with no hyphenation, the 2em default gave Overfull boxes on long words; new test tests/page/ragged). Goldens of the page and ref groups regenerated on purpose because line breaks changed; checked by eye.
 \end{document}

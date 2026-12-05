@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# \maketitle calls \apax@printabstract: title page, then the abstract page with keywords, then the text.
+log-no: ^! 
+pages: 3
+text-order: Title With Abstract < University of X < Abstract < This is the abstract text. < Keywords: memory, attention < Body text.

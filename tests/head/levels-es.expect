@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+log-no: Warning
+tagged: yes
+pages: 1
+text: Criterios de inclusión. El texto continúa en la misma línea.
+text: Criterios de exclusión. El texto continúa en la misma línea.
+snapshot: page=1

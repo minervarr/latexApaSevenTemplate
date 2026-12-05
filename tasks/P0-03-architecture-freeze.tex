@@ -3,7 +3,7 @@
 % id: P0-03
 % title: Class skeleton and public API freeze
 % phase: P0
-% status: todo
+% status: done
 % depends_on: [P0-01, P0-02]
 % owned_files:
 %   - tex/apa7x.cls
@@ -50,19 +50,28 @@ Create the class entry point, all module stubs, and freeze the public API so tha
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] \verb|make build| compiles the sandbox with the new class.
-  \item[$\square$] Each option rejects bad values with a readable error (e.g., \verb|mode=foo|).
-  \item[$\square$] Compiling with pdflatex fails with the message 'apa7x requires LuaLaTeX'.
-  \item[$\square$] Every module file exists and is loaded; \verb|api.json| is valid JSON (\verb|python3 -m json.tool|).
-  \item[$\square$] architecture.tex says FROZEN.
+  \item[$\boxtimes$] \verb|make build| compiles the sandbox with the new class.
+  \item[$\boxtimes$] Each option rejects bad values with a readable error (e.g., \verb|mode=foo|).
+  \item[$\boxtimes$] Compiling with pdflatex fails with the message 'apa7x requires LuaLaTeX'.
+  \item[$\boxtimes$] Every module file exists and is loaded; \verb|api.json| is valid JSON (\verb|python3 -m json.tool|).
+  \item[$\boxtimes$] architecture.tex says FROZEN.
 \end{itemize}
 
 \section{Verification}
 \begin{verbatim}
-make build && python3 -m json.tool docs/api.json >/dev/null && pdflatex -interaction=nonstopmode examples/sandbox.tex | grep -q 'requires LuaLaTeX'
+make build && python3 -m json.tool docs/api.json >/dev/null && TEXINPUTS=$PWD/tex//: pdflatex -interaction=nonstopmode examples/sandbox.tex | grep -q 'requires LuaLaTeX'
 \end{verbatim}
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p0-03: claimed task.
+2026-12-05 worker-p0-03: Done. Created tex/apa7x.cls (LuaLaTeX check, \texttt{\textbackslash{}DeclareKeys}/\texttt{\textbackslash{}ProcessKeyOptions} with choice validation and an unknown-key error, \texttt{\textbackslash{}apaxsetup}, metadata storage macros, \texttt{\textbackslash{}apax@testmode}/\texttt{\textbackslash{}apax@testlog}, base class article 12pt), 18 module stubs and 2 lang .def stubs, docs/api.json, examples/sandbox.tex, and set architecture.tex to FROZEN.
+2026-12-05 worker-p0-03: Options added to architecture 3.1 because verified rules require them: \texttt{quotes=curly|guillemets} (R-QUOTE-5), \texttt{thousands=comma|point|thinspace} (R-LANG-3), \texttt{frontnumbers=roman|arabic} (R-LONG-2); \texttt{decimal} and \texttt{runninghead} defaults now documented as depending on lang and mode (resolved internally from \texttt{auto}).
+2026-12-05 worker-p0-03: Design notes: only the mode file of the chosen mode is loaded (so apa7x-mode-<other>.sty are not loaded in a given run; checked each mode separately); the class itself inputs apa7x-lang-<lang>.def right after apa7x-lang.sty (P1-07 may move this into apa7x-lang.sty and then remove the line from the class via a new task, or just leave it, double input is harmless). pdfstandard=ua-2 works on this TeX Live, so the sandbox uses it. Test hook: define \texttt{\textbackslash{}apax@testmode} before \texttt{\textbackslash{}documentclass} (with \texttt{\textbackslash{}makeatletter}); the class logs APATEST:mode and APATEST:lang.
+2026-12-05 worker-p0-03: Verified: make build OK (ua-2, no errors); json.tool OK; pdflatex on the sandbox prints 'apa7x requires LuaLaTeX' (only when TEXINPUTS includes tex//, since the class is not installed; without it pdflatex says apa7x.cls not found and the verification grep fails); every option rejects a bad value (15 options + unknown key) with a readable message; all four modes and both languages compile.
+2026-12-05 worker-p0-03: Open issues: R-A11Y-3 warning when \texttt{\textbackslash{}DocumentMetadata} is missing is not implemented (P5-01). The verification line needs TEXINPUTS for pdflatex. make status works.
 
+2026-12-05 worker-p0-03: Fix after review: \texttt{\textbackslash{}author} and \texttt{\textbackslash{}affiliation} were defined after \texttt{\textbackslash{}ExplSyntaxOff}; moved inside the \texttt{\textbackslash{}ExplSyntaxOn} block (all other expl3 names were already inside). Scratch test using every storage macro plus \texttt{\textbackslash{}apaxsetup\{quotes=guillemets\}} under ua-2 compiles with 0 errors. Verification block now sets TEXINPUTS for pdflatex.
+
+2026-12-05 orchestrator (review): first review found \verb|\author|/\verb|\affiliation| defined outside ExplSyntaxOn (fixed). Re-ran make build, json check, pdflatex error, metadata scratch doc: all pass. Approved.
 \end{document}

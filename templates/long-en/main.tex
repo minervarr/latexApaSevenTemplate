@@ -1,0 +1,44 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+% Preamble: title page data. The class prints it with \maketitle.
+% Title: Title Case, bold, on the title page.
+\title{Sleep and Memory in College Students}
+% Author(s): one \author per person.
+\author{Ana Lopez}
+% Affiliation: department and institution.
+\affiliation{Department of Psychology, University of Somewhere}
+% Kind of document: free text (Doctoral Dissertation, Master's Thesis, Technical Report...).
+\documenttype{Technical Report}
+% Any extra line for the title page: submission statement, degree, committee...
+\submissionnote{Prepared for the Review Board}
+\duedate{2026-03-03}
+% Abstract: optional in student papers, required in manuscripts.
+
+\begin{document}
+\maketitle
+% Front matter, in this order: dedication, acknowledgments, abstract, contents and lists.
+\dedication{For everyone who sleeps well.}
+\acknowledgments{Thank the people and institutions that helped you.}
+\begin{abstract}
+Write the abstract here: one paragraph of 150 to 250 words that states the problem, the method, the main results and the conclusion, without citations.
+\end{abstract}
+\tableofcontents
+\listoftables
+\listoffigures
+
+% One file per chapter, in chapters/. \include starts each chapter on a new page.
+\include{chapters/01-introduction}
+\include{chapters/02-method}
+\include{chapters/03-results}
+
+% The reference list, built by biber from refs.bib. Keep it before the appendices.
+\printreferences
+
+% Appendices: \appendix, then one \section per appendix. \ref{label} prints the word and the letter (Appendix A), so do not type the word yourself.
+\appendix
+\section{Sample Questionnaire}\label{app:a}
+Put material that is too long for the chapters here.
+\end{document}

@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: a block quotation of 40 words or more (R-QUOTE-2 to R-QUOTE-4). \blockquote takes the citation in
+% brackets and the text in braces; the class removes the quotation marks and indents the block.
+% A shorter quotation stays in the paragraph: \textquote{...} with the citation after it.
+% Build: cd docs/recipes && latexmk 06-block-quote.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\title{Quoting a Source}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Researchers have studied how people talk to themselves:
+
+\blockquote[Smith, 2020, p. 5]{Self-talk is a pervasive feature of everyday thought. People rehearse arguments, plan their day, and comment on their own mistakes, often without noticing that they do so. The content of this inner speech shapes mood, motivation, and the way that later events are remembered by the person.}
+
+The text continues here, without a first-line indent, after the block.
+\end{document}

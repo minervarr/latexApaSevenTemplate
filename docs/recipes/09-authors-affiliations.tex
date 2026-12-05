@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: several authors, several affiliations and an author note, mode=man (R-TITLE-3 to R-TITLE-5, R-TITLE-8).
+% \author[ids]{name} links an author to one or more affiliations; \affiliation[id]{text} defines each one.
+% \authornote takes ORCID iDs, changes of affiliation, disclosures and the correspondence line.
+% Build: cd docs/recipes && latexmk 09-authors-affiliations.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=man,lang=en]{apa7x}
+\title{Sleep and Memory in College Students}
+\shorttitle{Sleep and memory}
+\author[1,2]{Ana Lopez}
+\author[2]{Ben Ortega}
+\author[1]{Carla Diaz}
+\affiliation[1]{Department of Psychology, University of Somewhere}
+\affiliation[2]{Faculty of Education, Another University}
+\authornote{orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097}, changes={Carla Diaz is now at the Institute of Sleep Research.}, disclosures={We have no known conflict of interest to disclose.}, correspondence={Ana Lopez, Department of Psychology, University of Somewhere. Email: ana@example.org}}
+\keywords{sleep, memory, students}
+\begin{abstract}
+This abstract has one paragraph of 150 to 250 words in a real manuscript. It states the problem, the method, the main results and the conclusion, without citations.
+\end{abstract}
+\begin{document}
+\maketitle
+The text starts here, without an Introduction heading.
+\end{document}

@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-1: references, then end footnotes, then queued tables, then appendices (in this order);
+% a warning is given when \printreferences comes after \appendix.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,floats=end]{apa7x}
+\addbibresource{tests/ref/refs.bib}
+\begin{document}
+Text \parencite{grady2019}. See~\ref{app:o}.
+
+\begin{apatable}{Queued Table}{tab:q}
+  \begin{tabular}{ll}\toprule X & Y\\ \bottomrule\end{tabular}
+\end{apatable}
+\printreferences
+\appendix
+\section{Only Appendix}\label{app:o}
+Appendix body.
+\end{document}

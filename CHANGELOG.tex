@@ -1,0 +1,80 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{apa7x changelog}
+\date{}
+
+\begin{document}
+\maketitle
+
+All notable changes to apa7x are listed here. The format follows Keep a Changelog
+(\url{https://keepachangelog.com}); versions follow Semantic Versioning. This file is read as source and is
+never compiled.
+
+\section*{Unreleased}
+\subsection*{Added}
+\begin{itemize}
+  \item \verb|make install|, \verb|make uninstall| and \verb|make dist| (P5-04).
+\end{itemize}
+\subsection*{Changed}
+\begin{itemize}
+  \item Appendix, table and figure modules: single float per appendix and table stub heading fixes
+    (P5-03.5, P5-03.6); API files synced with the new options (P5-03.7).
+\end{itemize}
+\subsection*{Fixed}
+\begin{itemize}
+  \item Nothing yet.
+\end{itemize}
+
+\section*{0.9.0 --- 2026-12-05}
+First release candidate. The class is feature complete for the four modes, in English and Spanish;
+the remaining work is dogfooding by real authors (P4-05) and the open items in \verb|docs/known-issues.tex|.
+
+\subsection*{Added}
+\begin{itemize}
+  \item \textbf{Foundation (P0).} Repository and build (\verb|make build|, \verb|clean|, \verb|status|), the
+    verified APA 7 rule set in \verb|docs/spec/apa7-rules.tex| (English and Spanish, with the sources list), the frozen
+    architecture and public API (\verb|docs/spec/architecture.tex|, \verb|docs/api.json|), and the test harness
+    (\verb|make test|, \verb|make lint|) with golden snapshots.
+  \item \textbf{Core modules (P1).} Page layout, fonts, headings levels 1--5, title page, running head and page
+    numbers, abstract and keywords, language handling (English and Spanish), lists, text elements (quotations,
+    footnotes, numbers) and statistical macros.
+  \item \textbf{Floats and back matter (P2).} Tables, figures, references through biblatex-apa (configured, never
+    reformatted), appendices, and the citation guide in \verb|docs/citations.tex|.
+  \item \textbf{Modes (P3).} \verb|mode=stu| (student), \verb|mode=man| (professional manuscript),
+    \verb|mode=jou| (journal) and \verb|mode=long| (theses, dissertations and reports).
+  \item \textbf{Starters and documentation (P4).} Ready-to-edit starters in \verb|templates/| for every mode and
+    language, \verb|scripts/new-paper.sh|, the usage manual \verb|docs/usage.tex|, the guide for AI authors
+    \verb|docs/ai-guide.tex| with recipes, and the API drift checks (\verb|scripts/check_api.py|,
+    \verb|scripts/check_ai_guide.py|).
+  \item \textbf{Accessibility (P5-01).} Tagged PDF by default (\verb|\DocumentMetadata| with \verb|tagging=on|,
+    PDF/UA-2), alternative text checks and the \verb|apa7x-a11y| module.
+  \item \textbf{Quality (P5-02, P5-03).} Continuous integration (\verb|scripts/ci.sh|, GitHub workflow), a UI-string
+    lint (\verb|scripts/check_ui_strings.py|) and the APA compliance audit in \verb|docs/audit/|.
+  \item \textbf{Release (P5-04).} Version line, SPDX notices on every source file, this changelog.
+\end{itemize}
+
+\subsection*{Changed}
+\begin{itemize}
+  \item Audit follow-ups (P5-03.1 to P5-03.4): appendix footnotes, Spanish percent spacing, Spanish
+    correspondence string and code font adjustments.
+\end{itemize}
+
+\subsection*{Fixed}
+\begin{itemize}
+  \item Audit findings found by the APA compliance audit were fixed in the P5-03.x tasks listed above.
+\end{itemize}
+
+\section*{0.1.0 --- 2026-12-05}
+\subsection*{Added}
+\begin{itemize}
+  \item Initial skeleton of the class (\verb|tex/apa7x.cls|) and the roadmap baseline.
+\end{itemize}
+
+\end{document}

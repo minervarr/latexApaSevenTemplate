@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-HEAD-9: no second period or mark at the end of a level 4/5 heading; period added otherwise.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\section{Results}
+\subsection{Sub}
+\subsubsection{Subsub}
+\paragraph{Is It Safe?}Alpha text.
+\paragraph{Stop Now!}Beta text.
+\paragraph{Already Ends.}Gamma text.
+\paragraph{No Mark}Delta text.
+\paragraph*{Starred Heading}Epsilon text.
+\paragraph[Short Title]{Long Title}Zeta text.
+\subparagraph{Why \emph{Not?}}Eta text.
+\end{document}

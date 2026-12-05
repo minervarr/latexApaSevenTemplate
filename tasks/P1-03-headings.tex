@@ -3,7 +3,7 @@
 % id: P1-03
 % title: Heading levels 1–5 and section labels
 % phase: P1
-% status: todo
+% status: done
 % depends_on: [P1-01]
 % owned_files:
 %   - tex/apa7x-headings.sty
@@ -48,9 +48,9 @@
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Snapshot matches the APA 'Format for the Five Levels of Heading' example.
-  \item[$\square$] No vertical space difference between a heading line and a text line (\verb|APATEST| measurement).
-  \item[$\square$] Skipped level gives a warning in the log.
+  \item[$\boxtimes$] Snapshot matches the APA 'Format for the Five Levels of Heading' example.
+  \item[$\boxtimes$] No vertical space difference between a heading line and a text line (\verb|APATEST| measurement).
+  \item[$\boxtimes$] Skipped level gives a warning in the log.
 \end{itemize}
 
 \section{Verification}
@@ -60,5 +60,10 @@ make test T=head
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p1-03: claimed.
+2026-12-05 worker-p1-03: Implemented \verb|tex/apa7x-headings.sty| on top of \verb|\@startsection|: L1 centered, L2/L3 flush left, L4/L5 run-in (0.5 in, negative afterskip). Levels 1--3 use a 1sp afterskip because \verb|\@startsection| runs in whenever the afterskip is not positive. Unnumbered via \verb|\apax@headingnumbers{-2}| (hook for long mode); unstarred forms still write TOC and bookmarks. \verb|\Needspace*| keeps a heading with 2--3 lines (R-HEAD-7). R-HEAD-9 period logic looks through closing braces (so \verb|\emph{Why?}| gets no period). R-HEAD-10 warning (\verb|Package apa7x Warning: Heading level skipped|), counter starts at 1 because the title acts as level 1. R-TEXT-3 is a warning for a level 1 heading equal to the localized word.
+2026-12-05 worker-p1-03: Added the string key \verb|introduction| to both \verb|apa7x-lang-en.def| and \verb|apa7x-lang-es.def| (append-only). \verb|\apax@sectionlabel| is documented in the module header; it does not add a PDF heading tag (a11y tagging of labels, if wanted, belongs to P5/a11y task).
+2026-12-05 worker-p1-03: Tests in \verb|tests/head/| (levels-en/es, period, skip, order, spacing, bottom, label); goldens created on purpose (new). Verification: \verb|python3 tests/run.py --build-root build/P1-03 head| 8 tests ok; \verb|make lint| shows nothing for my files. Full \verb|make test| had only P2-01 in-progress table golden failures (not mine). Status API: \verb|\section|...\verb|\subparagraph| planned -> implemented (for P4-04).
 
+2026-12-05 orchestrator (review): full make test (63 tests, 0 failed) and make lint pass after the whole wave; module code read and test PDFs checked by eye. Approved.
 \end{document}

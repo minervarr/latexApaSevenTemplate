@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: caption-figure = Appendix B
+apatest: figure-alt = Sample image used as alt text.
+text: See Appendix B.
+text-order: Appendix B < Only a Figure < FIGNOTE
+script: python3 tests/appx/absent.py "Figure B1"

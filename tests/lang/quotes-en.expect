@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-QUOTE-5: curly quotes, nested single curly
+log-no: ^! 
+log-no: Warning
+text: He said “this is ‘nested’ text” today.

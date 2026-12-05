@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-NUM-4, R-LANG-5: no space before the percent sign in Spanish (ES 6.33, 6.44)
+log-no: ^! 
+text: 45% y 18%-20% fin.

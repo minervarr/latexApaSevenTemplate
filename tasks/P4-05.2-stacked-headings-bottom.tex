@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-05.2
+% title: A level 1 heading can be left alone at the page bottom before a level 2 heading
+% phase: P4
+% status: done
+% depends_on: [P4-05]
+% owned_files:
+%   - tex/apa7x-headings.sty (taken over from P1-03)
+%   - tests/head/ (shared with P1-03)
+% rules: [R-HEAD-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-05.2 --- A level 1 heading can be left alone at the page bottom before a level 2 heading}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Two stacked headings (a level 1 heading directly followed by a level 2 heading, or level 2 then 3) must not be split from their text at a page break. R-HEAD-7: a heading is never left alone at the bottom of a page. Today the class keeps \emph{each} heading with two lines of text separately, so the first heading can stay at the page bottom while the second heading and the text move to the next page.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/validation/2026-12-05-run.tex| (this finding)
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-HEAD-7
+  \item \verb|tex/apa7x-headings.sty| (\verb|\apax@levelcmd|, which calls \verb|\Needspace*{3\baselineskip}| before every heading) and \verb|tests/head/bottom.tex|
+\end{itemize}
+
+\section{Evidence (from P4-05)}
+English professional paper, page 3: ``Method'' (level 1) is the last line of the page (bbox yMax 665.5 of a 720 pt text block) and its level 2 heading ``Participants'' and the text start page 4. In the repository's own test \verb|tests/head/bottom| only one heading is at the bottom, so the case was not covered. Reproduction (\verb|mode=stu|, \verb|lang=en|): 20 one-line paragraphs after \verb|\maketitle|, then \verb|\section{Method}| and \verb|\subsection{Participants}| and one paragraph: page 2 ends with ``Method'' and page 3 starts with ``Participants'' (with 21 and 22 lines both headings move together, so the failure depends on the position). Cause: \verb|\Needspace*{3\baselineskip}| before ``Method'' sees room for three lines (the heading and two more); the second \verb|\Needspace*{3\baselineskip}| before ``Participants'' then fails and moves only the second heading.
+
+\section{Steps}
+\begin{enumerate}
+  \item Make the space needed by a heading count the headings that follow it directly (for example, give \verb|\apax@levelcmd| a way to know that the next token is another heading, or make the level 1 heading call \verb|\Needspace*| for its own line plus the second heading plus two text lines when a heading follows; or glue the headings with \verb|\nobreak| and apply \verb|\Needspace*| once for the stack). Choose the simplest robust method; do not add manual spacing.
+  \item The same fix applies to the run-in levels 4 and 5 (they need only two lines) and to \verb|mode=long| (\verb|\chapter| then \verb|\section|), if the same defect exists there.
+  \item Tests in \verb|tests/head/|: two stacked headings at the page bottom at 19, 20, 21 and 22 preceding lines (page of the first heading equals the page of the second and of the text; \verb|apatest| markers like \verb|tests/head/bottom.tex|). The test with 20 lines must fail before the change.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A heading is never the last line of a page, also when it is directly followed by another heading.
+  \item[$\boxtimes$] New tests fail without the change; \verb|make test| and \verb|make lint| pass; golden snapshots unchanged (or the Log says why).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P4-05.2; APAX_TEST_OUT=build/P4-05.2 make test T=head
+APAX_TEST_OUT=build/P4-05.2 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p4-05-2: Real cause: every heading called \verb|\Needspace*| itself; \verb|\Needspace| forces a \verb|\break|, so the second heading of a stack broke away from the first (which was already glued to it by \verb|\@startsection| through \verb|\if@nobreak|). Fix in \verb|tex/apa7x-headings.sty|: new \verb|\apax@keepwithnext{N}| calls \verb|\Needspace*| only when \verb|\if@nobreak| is false (the heading is not directly after another heading); used by \verb|\apax@levelcmd| and \verb|\apax@runincmd|. TeX then can only break before the first heading, and the club/widow penalties keep the text with the last one. Long mode uses the same two commands, so it is covered (not edited; \verb|apa7x-mode-long.sty| unchanged).
+2026-12-05 worker-p4-05-2: Tests: \verb|tests/head/stack20|, \verb|stack21|, \verb|stack22|, \verb|stack23| (L1+L2+2-line paragraph after 20--23 lines), \verb|stack3| (L1+L2+L3), \verb|stackrun| (L2+run-in L4). Markers are written inside the heading title (a whatsit after a heading creates a legal break and would hide the bug). With the old macro, stack21 and stack3 fail; with the fix all pass. Page capacity is 24 lines, so the failing case is 21, not 20 as in the task text.
+2026-12-05 worker-p4-05-2: Verification: \verb|APAX_TEST_OUT=build/P4-05.2 make test|: 164 tests, 0 failed checks; \verb|make examples|: ok; \verb|make lint|: ok. No golden snapshot updated.
+2026-12-05 orchestrator (review): cause and fix read (\verb|\Needspace| only when \verb|\if@nobreak| is false). Fresh full run 164/0; the EN dogfood paper rebuilt: ``Method'' now opens page 4 with ``Participants''. Done.
+\end{document}

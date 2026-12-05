@@ -1,0 +1,36 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\NewDocumentCommand\logkey{m}{\apax@testlog{#1}{\apax@str{#1}}}
+\begin{document}
+\apax@testlog{lang-name}{\languagename}
+\apax@testlog{lang-id}{\the\language}
+\apax@testlog{date}{\apax@formatdate{2026-03-03}}
+\apax@testlog{date2}{\apax@formatdate{2026-12-25}}
+\apax@testlog{decsep}{\apax@decsep}
+\logkey{abstract}
+\logkey{keywords}
+\logkey{authornote}
+\logkey{table}
+\logkey{figure}
+\logkey{note}
+\logkey{references}
+\logkey{appendix}
+\logkey{appendices}
+\logkey{footnotes}
+\logkey{and}
+\logkey{andcite}
+\logkey{chapter}
+\logkey{contents}
+\logkey{listoftables}
+\logkey{listoffigures}
+\logkey{page}
+\logkey{acknowledgments}
+\logkey{dedication}
+\logkey{approval}
+\logkey{correspondence}
+\logkey{orcid}
+Smoke test paragraph.
+\end{document}

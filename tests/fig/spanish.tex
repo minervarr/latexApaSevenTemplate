@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-1, R-LANG-1: Spanish label (Figura, Nota).
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\begin{document}
+Texto con la Figura~\ref{fig:es}.
+
+\begin{apafigure}{Imagen de Prueba}{fig:es}[Un degradado azul.]
+  \figureimage[width=2in]{tests/fig/assets/sample.png}
+  \figurenote{Nota de prueba.}
+\end{apafigure}
+\end{document}

@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-05.1
+% title: Notes and titles inside tables and figures are not ragged right (Underfull hbox)
+% phase: P4
+% status: done
+% depends_on: [P4-05]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tests/table/ (shared with P2-01)
+%   - tests/fig/ (shared with P2-02)
+% rules: [R-PAGE-4, R-TABLE-6, R-FIG-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-05.1 --- Notes and titles inside tables and figures are not ragged right (Underfull hbox)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Text inside \verb|apatable|, \verb|apatable*| and \verb|apafigure| (the table or figure title, the note, the specific and probability notes) must be flush left and ragged right like all the other text (R-PAGE-4). Today it is set justified with no stretch, so a note that needs more than one line has a first line stretched to the margin and LuaLaTeX prints \verb|Underfull \hbox (badness 10000)|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/validation/2026-12-05-run.tex| (this finding)
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-PAGE-4, R-TABLE-6, R-FIG-3
+  \item \verb|tex/apa7x-floats.sty| (\verb|\apax@float@typeset|, \verb|\apax@float@place|, \verb|\apax@notes@print|) and \verb|tex/apa7x-page.sty| line 47 (\verb|\RaggedRight| at \verb|\begin{document}|)
+\end{itemize}
+
+\section{Evidence (from P4-05)}
+The English professional paper of the dogfood run had \verb|Underfull \hbox (badness 10000) in paragraph at lines 43--43| (its table note). The author's text is not the cause. A document with the same table (class only, no author macros besides \verb|\tablenote|) gives the same message, and a one-line note gives none. Cause found by printing \verb|\the\rightskip|: it is \verb|0.0pt plus 1.0fil| in the body text, \verb|0.0pt| inside the float. The in-place float is a LaTeX \verb|table| or \verb|figure| environment, and \verb|\@parboxrestore| there resets \verb|\rightskip| (and \verb|\@rightskip|) to zero, so \verb|\RaggedRight| from \verb|apa7x-page.sty| no longer holds. Measured with \verb|pdftotext -bbox-layout| (page 5 of the paper): the note's first line ends at xMax 538.3 (the text block ends at 540.0), the body lines above end at 505.7 and 522.4, so the note is justified. A scratch document with a long table note and a long figure note (\verb|mode=stu|, two lines each) printed 2 Underfull warnings; the first note lines end at xMax 531.5 and 535.5. One-line notes (the Spanish paper) are not affected, which is why the starters and the tests did not show it.
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|\apax@float@typeset|, after \verb|\begingroup|, restore the ragged right setting that \verb|\@parboxrestore| removed (\verb|\RaggedRight|, keeping the document \verb|\parindent|), so the caption, the body paragraphs and the notes are ragged right. Check that the table body (\verb|tabular|, \verb|longtable|, \verb|L{w}| columns) and the figure image are not changed.
+  \item Also check the floats placed with \verb|floats=end| and in \verb|apatable*| (landscape) and \verb|apalongtable|, and the figure note in \verb|mode=jou|.
+  \item Tests: in \verb|tests/table/| and \verb|tests/fig/|, a long title and a long note (several lines) with \verb|log-no: Underfull| and a \verb|script:| check in the style of \verb|tests/table/check_stub.py| (\verb|pdftotext -bbox-layout|: the first line of the note ends at least 5 pt before the right margin and at the natural width, not at 540.0). The tests must fail before the change.
+  \item Run the complete \verb|make test| and look at one rendered table page and one figure page.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Notes and titles inside tables and figures are ragged right in all modes; no \verb|Underfull \hbox| from a long note.
+  \item[$\boxtimes$] New tests fail without the change; \verb|make test| and \verb|make lint| pass. If a golden image changed, the Log says why.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P4-05.1; APAX_TEST_OUT=build/P4-05.1 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+2026-12-05 worker-p4-05-1: claimed and finished. Fix in \verb|tex/apa7x-floats.sty|, \verb|\apax@float@typeset|: after \verb|\begingroup| it calls \verb|\RaggedRight| (same 1fil setting as \verb|apa7x-page.sty|) and restores \verb|\parindent|, so every float path (in place, float, landscape, longtable, \verb|floats=end|, \verb|mode=jou| calls) is covered; \verb|apa7x-figures.sty| was not touched. New tests \verb|tests/table/ragged| and \verb|tests/fig/ragged| (long title and long note, \verb|log-no: Underfull|); both fail without the fix and pass with it. A bbox script check was dropped: without the fix the lines are not stretched (they stay at natural width), so only the Underfull warning differs. No golden changed. Verified: \verb|make test| 164 tests, the only failures are 7 checks in \verb|tests/head/| (stack3, stack18, stack19, stack21; parallel task P4-05.2 in progress); \verb|make lint| ok; \verb|make examples| ok.
+2026-12-05 orchestrator (review): fresh full run 164/0, examples and lint ok; the EN dogfood paper rebuilt with the class has 0 Underfull/Overfull. Done.
+\end{document}

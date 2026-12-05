@@ -1,0 +1,135 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% The 15 most common source types in biblatex-apa format (R-REF-1 to R-REF-12).
+% Group authors need double braces. Protect proper nouns in titles with braces. DOI without the https://doi.org/ prefix.
+% Dates are ISO (date = {YYYY-MM-DD}). Media types come from titleaddon. See docs/citations.tex for the printed output.
+
+% 1. Journal article with DOI
+@article{grady2019,
+  author = {Grady, Jessica S. and Her, Marcus and Moreno, Gina and Perez, Carlos and Yelinek, Jennifer},
+  title = {Emotions in storybooks: A comparison of storybooks that represent ethnic and racial groups in the {United States}},
+  journaltitle = {Psychology of Popular Media Culture},
+  date = {2019}, volume = {8}, number = {3}, pages = {207--217},
+  doi = {10.1037/ppm0000185},
+}
+
+% 2. Book (2nd edition, DOI)
+@book{jackson2019,
+  author = {Jackson, Lydia M.},
+  title = {The psychology of prejudice: From attitudes to social action},
+  edition = {2}, publisher = {American Psychological Association},
+  date = {2019}, doi = {10.1037/0000168-000},
+}
+
+% 3. Chapter in an edited book
+@incollection{aron2019,
+  author = {Aron, Lewis and Miller, Jeremy},
+  editor = {Gabbard, Glen O. and Litowitz, Bonnie E.},
+  title = {Psychoanalytic perspectives on the self},
+  booktitle = {Textbook of psychoanalysis},
+  edition = {3}, publisher = {American Psychiatric Association Publishing},
+  date = {2019}, pages = {45--62},
+}
+
+% 4. Edited book
+@collection{hillier2018,
+  editor = {Hillier, Alan and Poe, Ed},
+  title = {Handbook of research methods},
+  publisher = {Sage}, date = {2018},
+}
+
+% 5. Report by individual authors
+@report{kessler2018,
+  author = {Kessler, Ronald C. and Smith, Anna},
+  title = {Mental health in the workplace},
+  type = {Technical report}, number = {18-04},
+  institution = {National Institute of Mental Health},
+  date = {2018}, url = {https://www.example.org/report-1804},
+}
+
+% 6. Government report (group author)
+@report{nimh2020,
+  author = {{National Institute of Mental Health}},
+  title = {Sleep and mental health: A review of the evidence},
+  type = {Technical report}, number = {20-4567},
+  institution = {U.S. Department of Health and Human Services},
+  date = {2020}, url = {https://www.example.org/nimh-sleep},
+}
+
+% 7. Webpage on a website, with retrieval date
+@online{fagan2019,
+  author = {Fagan, Jenny},
+  title = {Nursing clinical brain},
+  organization = {Nursing Education Network},
+  date = {2019-10-03},
+  url = {https://www.example.org/nursing-brain},
+  urldate = {2020-01-15},
+}
+
+% 8. Doctoral dissertation
+@thesis{harris2014,
+  author = {Harris, Linda},
+  title = {Examining influences on first-year college persistence},
+  type = {Doctoral dissertation},
+  institution = {University of Texas at Austin},
+  date = {2014},
+}
+
+% 9. Conference paper in proceedings
+@inproceedings{mueller2017,
+  author = {Mueller, Pam and Oppenheimer, Daniel},
+  title = {Taking notes in class: The pen and the keyboard},
+  booktitle = {Proceedings of the annual meeting of the Cognitive Science Society},
+  date = {2017}, pages = {1123--1128},
+}
+
+% 10. Newspaper or magazine article
+@suppperiodical{cuomo2b,
+  author = {Cuomo, Maria},
+  title = {Strategies for managing remote teams},
+  journaltitle = {The New York Times},
+  date = {2019-04-11},
+  url = {https://www.nytimes.com/2019/04/11/remote.html},
+}
+
+% 11. Dataset
+@dataset{pew2020,
+  author = {{Pew Research Center}},
+  title = {American trends panel wave 64},
+  date = {2020}, publisher = {Pew Research Center},
+  url = {https://www.pewresearch.org/dataset64},
+}
+
+% 12. Software
+@software{rcore2021,
+  author = {{R Core Team}},
+  title = {R: A language and environment for statistical computing},
+  version = {4.1.0},
+  publisher = {R Foundation for Statistical Computing},
+  date = {2021}, url = {https://www.R-project.org/},
+}
+
+% 13. Video
+@video{ted2018,
+  author = {{TED}},
+  title = {The power of vulnerability},
+  date = {2018-06-04}, titleaddon = {Video},
+  organization = {YouTube},
+  url = {https://www.youtube.com/watch?v=abc123},
+}
+
+% 14. Entry in a reference work (dictionary)
+@inreference{merriam2019,
+  title = {Self-esteem},
+  booktitle = {{Merriam-Webster's} online dictionary},
+  date = {2019},
+  url = {https://www.merriam-webster.com/dictionary/self-esteem},
+  urldate = {2019-05-02},
+}
+
+% 15. Preprint
+@online{chen2020preprint,
+  author = {Chen, Wei and Li, Xin},
+  title = {Neural correlates of attention},
+  date = {2020-05-12}, organization = {PsyArXiv},
+  doi = {10.31234/osf.io/abcde}, pubstate = {preprint},
+}

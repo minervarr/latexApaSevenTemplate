@@ -3,7 +3,7 @@
 % id: P0-02
 % title: Verify and complete the APA 7 rules spec
 % phase: P0
-% status: todo
+% status: done
 % depends_on: []
 % owned_files:
 %   - docs/spec/apa7-rules.tex
@@ -48,9 +48,9 @@ This is a research task. It does not change any \verb|.tex| file. It can run at 
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] No \verb|[VERIFY]| left in the file, or every remaining one has a written reason why it cannot be resolved.
-  \item[$\square$] Every APA rule has a manual section or an apastyle.apa.org URL.
-  \item[$\square$] Spanish differences (R-LANG-*, R-QUOTE-5, R-REF-7, R-REF-9) are decided and the decision is written down.
+  \item[$\boxtimes$] No \verb|[VERIFY]| left in the file, or every remaining one has a written reason why it cannot be resolved.
+  \item[$\boxtimes$] Every APA rule has a manual section or an apastyle.apa.org URL.
+  \item[$\boxtimes$] Spanish differences (R-LANG-*, R-QUOTE-5, R-REF-7, R-REF-9) are decided and the decision is written down.
 \end{itemize}
 
 \section{Verification}
@@ -60,5 +60,14 @@ grep -c VERIFY docs/spec/apa7-rules.tex  # expect 0 or only justified ones
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p0-02: Claimed. Web access: WebFetch to apastyle.apa.org returned empty pages, so NO rule was checked online. All checks are from knowledge of the APA 7 manual (section numbers) and the structure of the APA Style site.
+2026-12-05 worker-p0-02: apa7-rules.tex: fixed the broken intro itemize; added markers legend ([DECISION] new: APA/ES allows several practices or sources disagree, one was chosen with its reason); no unconfirmed marker left (grep -c VERIFY = 0). Added a Sources line (section range + apastyle URL) under every APA area; rules inherit it unless they carry their own section.
+2026-12-05 worker-p0-02: Added rules (no renumbering): R-ABS-7; R-QUOTE-6 ellipsis, -7 brackets/emphasis added, -8 nested quote marks, -9 page locator; R-TABLE-11 column headings sentence case, -12 decimals/empty cells, -13 abbreviations in notes, -14 copyright attribution; R-FIG-8; R-FOOT-3; R-REF-10 same-author ordering, -11 multiple citations order, -12 DOI/URL no final period; R-LANG-5; new area NUM: R-NUM-1..4 (numbers, no leading zero, p values, percent). Changed wording only (no change of meaning) in R-ABS-4: APA gives no fixed abstract length (150--250 is a journal habit), so it stays a convention warning.
+2026-12-05 worker-p0-02: Spanish decisions: R-QUOTE-5 double curly marks by default, option quotes=guillemets; R-REF-7 ``y'' in citations and reference list; R-REF-9 ``Recuperado de'', ``s. f.'' (with space), et al., (Ed.)/(Eds.), overridden in apa7x-lang-es.def if spanish-apa.lbx differs; R-LANG-2 ES labels confirmed as listed (+ Capitulo); R-LANG-3 decimal option point|comma, default by language; R-LANG-4 class never changes case, ES examples use sentence case.
+2026-12-05 worker-p0-02: Created docs/spec/sources.tex (sources, URLs, note that APA sample PDFs are local-only and not committed).
+2026-12-05 worker-p0-02: Verification: grep -c VERIFY docs/spec/apa7-rules.tex = 0. chktex only shows cosmetic warnings (interword spacing, quotes).
+2026-12-05 worker-p0-02: UPDATE: the user pointed to a local copy of the English APA 7 manual (/home/nerio/docs/booksMarkaneados/Publication...md). The earlier ``from memory'' statement is superseded for English rules: I re-checked fonts (§2.19), title page (§2.3), author note (§2.7), running head (§2.8), abstract/keywords (§2.9-2.10), headings (§2.27-2.28), appendices (§2.14), footnotes (§2.13), lists (§6.49-6.52), tables (§7.6-7.18), quotations (§8.30-8.33), decimals (§6.36), reference order and DOIs (§9.8, §9.16, §9.34-9.49). Corrections made from the book: table headings are all sentence case and all centered (§7.12); body values centered, decimal alignment optional (§7.13); empty cells blank if not applicable, dash if not obtained (was wrong); repeating heading row and landscape tables are APA rules (§7.18), no longer CONVENTION; ellipsis format and four-dot rule (§8.31); nested quotes is §8.33; same-author ordering incl. in-press last (§9.46); added R-FONT-7 (code monospace), R-LIST-5, R-TABLE-15, R-APPX-6; running head has no abbreviations and appears on the title page (§2.8); section labels are §2.28. Not in the book: Spanish edition, the apastyle.apa.org pages (web fetch failed).
+2026-12-05 worker-p0-02: OPEN for the reviewer: (1) nothing was checked online (English rules were checked in the local book, see UPDATE); the apastyle URLs are recalled paths, not fetched. (2) The printed ES manual was not available: R-QUOTE-5, R-REF-7, R-REF-9, R-LANG-2/3/4 are [DECISION] with residual uncertainty, kept in apa7x-lang-es.def so a fix is cheap. (3) Section numbers were verified in the book except §12.14--12.18 (only 12.15--12.18 headings seen) and §6.32--6.45 sub-points; spot-check if needed.
 
+2026-12-05 orchestrator (review): no VERIFY left; every area has a manual section and URL; Spanish decisions written as [DECISION] and kept in lang files. Approved. Open: online check was impossible (fetch failed); section numbers from memory should be spot-checked in P5-03.
 \end{document}

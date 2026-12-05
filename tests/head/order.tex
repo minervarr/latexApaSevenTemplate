@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-HEAD-10: levels in order give no warning, also when going back up and after a level 2 start.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\subsection{Subsection of the Introduction}
+Text.
+\section{Method}
+\subsection{Participants}
+\subsubsection{Sample}
+\paragraph{Detail}Text.
+\subsection{Procedure}
+Text.
+\end{document}

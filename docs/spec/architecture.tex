@@ -13,8 +13,7 @@
 \begin{document}
 \maketitle
 \begin{quote}
-Status: \textbf{DRAFT PROPOSAL}. Task \textbf{P0-03} reviews this file, changes it if needed, and
-marks it \textbf{FROZEN}. After that, the public API (section 3) only changes through a new
+Status: \textbf{FROZEN} (P0-03, 2026-12-05). After this point, the public API (section 3) only changes through a new
 roadmap task. Internal names (section 4) may change freely.
 \end{quote}
 
@@ -47,21 +46,29 @@ tex/                         # everything that is "installed" (put on TEXINPUTS)
   apa7x-figures.sty          # figures, alt text                       (P2-02)
   apa7x-bib.sty              # biblatex-apa configuration              (P2-03)
   apa7x-appendix.sty         # appendices, A1 numbering                (P2-04)
-  apa7x-mode-stu.sty         # (P3-01)
+  apa7x-mode-stu.sty         # (P3-01)   only the file of the chosen mode is loaded
   apa7x-mode-man.sty         # (P3-02)
   apa7x-mode-jou.sty         # (P3-03)
-  apa7x-mode-long.sty        # thesis, dissertation, report…  (P3-04)
+  apa7x-mode-long.sty        # long-form documents (P3-04)
   apa7x-a11y.sty             # metadata, bookmarks, tagging            (P5-01)
 templates/<mode>-<lang>/     # starters that users copy (P4-01)
 tests/<group>/               # test documents + expectations (P0-04)
 docs/                        # spec, guides, api.json
 \end{verbatim}
-Each module is created \textbf{empty (a stub)} by P0-03 and loaded by \verb|apa7x.cls| from the start.
+Each module is created \textbf{empty (a stub)} by P0-03 and loaded by \verb|apa7x.cls| from the start,
+in this fixed order: lang (then \verb|apa7x-lang-<lang>.def|), page, fonts, headings, titlepage, header,
+abstract, lists, text, floats, figures, bib, appendix, the mode file, a11y.
 That way parallel tasks only edit their own module and never \verb|apa7x.cls|.
 
 Starters find the class through \verb|latexmkrc| (\verb|ensure_path('TEXINPUTS', '<repo>/tex//')|), so
 nothing needs to be installed into the user's TEXMF tree. An optional \verb|make install| copies
 \verb|tex/| into \verb|$(kpsewhich -var-value TEXMFHOME)/tex/latex/apa7x/|.
+
+\subsection*{Metadata storage}
+\verb|\title|, \verb|\author[ids]{..}|, \verb|\affiliation[id]{..}|, \verb|\shorttitle|, \verb|\course|, \verb|\instructor|,
+\verb|\duedate|, \verb|\authornote|, \verb|\keywords|, \verb|\documenttype| and \verb|\submissionnote| only
+\emph{store} their arguments in \verb|\apax@...| macros (authors and affiliations in the sequences
+\verb|\g_apax_authors_seq| and \verb|\g_apax_affiliations_seq|, items \verb|{ids}{text}|). Printing is done by P1-04.
 
 \section{3. Public API (what authors and AI agents may use)}
 
@@ -77,14 +84,21 @@ nothing needs to be installed into the user's TEXMF tree. An optional \verb|make
 \texttt{paper} & \texttt{letter}, \texttt{a4} & \texttt{letter} & R-PAGE-1 \\
 \texttt{floats} & \texttt{intext}, \texttt{end} & \texttt{intext} & R-TABLE-8, R-FIG-6 \\
 \texttt{footnotes} & \texttt{page}, \texttt{end} & \texttt{page} & R-FOOT-2 \\
-\texttt{runninghead} & \texttt{true}, \texttt{false} & depends on mode & R-RHEAD-3 \\
-\texttt{decimal} & \texttt{point}, \texttt{comma} & \texttt{point} & R-LANG-3 \\
+\texttt{runninghead} & \texttt{true}, \texttt{false} & \texttt{false} for \texttt{stu}, \texttt{true} otherwise & R-RHEAD-1/3 \\
+\texttt{decimal} & \texttt{point}, \texttt{comma} & \texttt{point} (both languages; ES §6.36, changed in P0-02.1) & R-LANG-3 \\
+\texttt{thousands} & \texttt{comma}, \texttt{point}, \texttt{thinspace} & \texttt{comma} (both languages; ES §6.38, changed in P0-02.1) & R-LANG-3 \\
+\texttt{quotes} & \texttt{curly}, \texttt{guillemets} & \texttt{curly} & R-QUOTE-5 \\
+\texttt{frontnumbers} & \texttt{roman}, \texttt{arabic} & \texttt{roman} (\texttt{long} only) & R-LONG-2 \\
 \texttt{twoside} & \texttt{true}, \texttt{false} & \texttt{false} & R-LONG-5 \\
 \texttt{tagged} & \texttt{true}, \texttt{false} & \texttt{true} & R-A11Y-3 \\
 \texttt{chapternumbers} & \texttt{true}, \texttt{false} & \texttt{false} & R-LONG-3 \\
 \texttt{draft} & \texttt{true}, \texttt{false} & \texttt{false} & shows overfull boxes and a ``DRAFT'' mark \\
 \bottomrule
 \end{longtable}
+Boolean keys (\texttt{runninghead}, \texttt{twoside}, \texttt{tagged}, \texttt{chapternumbers}, \texttt{draft}) may be
+written without a value (\texttt{draft} means \texttt{draft=true}). Any other value, and any unknown key, stops with a
+readable error. The resolved value of a key is read with \verb|\apax@opt{<key>}|. The same keys are accepted by
+\verb|\apaxsetup| (section 3.3).
 
 \subsection{3.2 Metadata (preamble)}
 \begin{verbatim}
@@ -125,6 +139,11 @@ Intro text...                            % title is repeated automatically (R-TE
 \end{verbatim}
 Long-mode extras (R-LONG-*): \verb|\documenttype{Master's Thesis}| (free text, printed on the title page), \verb|\submissionnote{...}|, \verb|\frontmatter|, \verb|\mainmatter|, \verb|\backmatter|, \verb|\chapter|, \verb|\approvalpage{...}|,
 \verb|\dedication{...}|, \verb|\acknowledgments{...}|, \verb|\tableofcontents|, \verb|\listoftables|, \verb|\listoffigures|.
+
+Statistics symbols (R-EQ-2, R-NUM-2, R-NUM-3; added by P1-10, module \verb|apa7x-text|): \verb|\M|, \verb|\SD|, \verb|\tstat|, \verb|\Fstat|,
+\verb|\rstat|, \verb|\Nsize|, \verb|\nsize| print the italic symbols (text and math); \verb|\statsym{x}| prints any other italic symbol;
+\verb|\chisq| prints upright $\chi^2$; \verb|\pval{.043}| prints \emph{p} = .043 and \verb|\pval{.0004}| prints \emph{p} < .001;
+\verb|\stat{0.45}| prints .45 (no leading zero). The decimal mark follows the \texttt{decimal} option. \verb|\N| is not defined on purpose (it is often user-defined).
 
 Settings for a local profile (e.g., a university's rules) go through \verb|\apaxsetup{key=value,...}|, so a profile is a small \verb|.sty| file that calls \verb|\apaxsetup|; it never edits the class.
 

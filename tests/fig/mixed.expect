@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+text-order: Table 1 < Figure 1 < Table 2 < Figure 2
+text: Refs: Table 2, Figure 2.
+apatest: figure-alt = none

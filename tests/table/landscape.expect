@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+pages: 3
+text: Wide note.
+text-order: Before the table. < A Wide Table < After Table 1.

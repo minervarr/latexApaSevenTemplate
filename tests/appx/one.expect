@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+pages: 2
+apatest: appendix-label = Appendix
+apatest: caption-table = Table A1
+text: Body text mentions Appendix.
+text-order: BODYMARK < Appendix < Survey Items < Sub Heading < Table A1 < Item Wording
+snapshot: page=2

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+apatest: intextsep = 27.6pt ± 0.3pt
+apatest: double-baseline = 27.6pt ± 0.3pt
+apatest: body-baseline-single = 13.8pt ± 0.3pt
+apatest: body-baseline-onehalf = 20.7pt ± 0.3pt

@@ -1,0 +1,12 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{tests/ref/refs.bib}
+\begin{document}
+% R-REF-7, R-REF-9: Spanish conjunction and strings
+Texto \parencite{es2019}; \textcite{es2019}; \parencite{es2020}; \parencite{three2017};
+\parencite{two2016}; \parencite{fagan2019}; \parencite{kessler2018}.
+\nocite{es2019,es2020,three2017,two2016,fagan2019,kessler2018,nodate2,hillier2018,aron2019,wang2019}
+\printreferences
+\end{document}

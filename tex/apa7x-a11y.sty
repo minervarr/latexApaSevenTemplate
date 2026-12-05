@@ -1,0 +1,99 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-a11y.sty -- accessibility: PDF metadata, bookmarks, links, tagging check.
+% Owner task: P5-01.
+% Rules: R-A11Y-1 (PDF metadata: title, author, language, keywords), R-A11Y-2 (bookmarks follow the
+%   headings), R-A11Y-3 (tagged PDF on by default; warn when \DocumentMetadata is missing),
+%   R-A11Y-4 (clickable links without colored boxes), R-FIG-7 (alt text warning).
+%
+% Loaded last by the class.  Public keys/commands:
+%   class option tagged=true|false   false silences the missing-\DocumentMetadata warning.
+%   \apaxlinkcolor{<color>}   default none = hidelinks; a color name colors the link text instead.
+%   \apaxpdfsubject{...}      optional PDF /Subject.
+% The metadata is read at \begin{document} (title, authors and keywords are given in the preamble).
+\ProvidesPackage{apa7x-a11y}[2026/12/05 v0.2.0 apa7x module a11y]
+
+% --- hyperref: one load, no colored boxes --------------------------------
+\RequirePackage[hidelinks,unicode,bookmarksnumbered=false,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\RequirePackage{bookmark}
+% A forced line break in a heading (appendix label and title) becomes a space in bookmarks.
+\pdfstringdefDisableCommands{\let\\\space}
+
+\ExplSyntaxOn
+\msg_new:nnn { apax } { no-metadata }
+  { Tagged~PDF~(PDF/UA)~is~not~active.~Put~
+    \string\DocumentMetadata{lang=en,~pdfstandard=ua-2,~tagging=on}~before~\string\documentclass~
+    (use~lang=es~for~Spanish)~or~pass~the~class~option~tagged=false~to~silence~this~warning. }
+\msg_new:nnn { apax } { no-alt }
+  { A~figure~image~has~no~alt~text~(R-FIG-7).~Give~it~as~the~optional~third~argument~of~the~apafigure~environment. }
+
+% The keys of \apaxsetup are fixed by the class, so the extra settings are preamble commands.
+\tl_new:N \g__apax_ally_linkcolor_tl
+\tl_new:N \g__apax_ally_subject_tl
+\tl_gset:Nn \g__apax_ally_linkcolor_tl { none }
+\NewDocumentCommand \apaxlinkcolor { m } { \tl_gset:Nn \g__apax_ally_linkcolor_tl {#1} }
+\NewDocumentCommand \apaxpdfsubject { m } { \tl_gset:Nn \g__apax_ally_subject_tl {#1} }
+
+% Metadata is read at the end of the preamble.
+\AddToHook { begindocument / end } { \__apax_ally_metadata: }
+
+% Check once that the PDF is tagged.  The kernel switches tagging on late in \begin{document}
+% (after our begindocument/end code), so the test runs before the first page is shipped out.
+\AddToHookNext { shipout / before }
+  {
+    \tag_if_active:TF
+      {
+        \str_if_eq:eeF { \apax@opt { tagged } } { true }
+          { \apax@testlog { tagged-option } { false } }
+      }
+      {
+        \str_if_eq:eeT { \apax@opt { tagged } } { true }
+          { \msg_warning:nn { apax } { no-metadata } }
+      }
+  }
+
+\tl_new:N \l__apax_ally_authors_tl
+\cs_new_protected:Npn \__apax_ally_metadata:
+  {
+    \tl_clear:N \l__apax_ally_authors_tl
+    \seq_map_inline:Nn \g_apax_authors_seq
+      {
+        \tl_if_empty:NF \l__apax_ally_authors_tl
+          { \tl_put_right:Nn \l__apax_ally_authors_tl { ,~ } }
+        \tl_put_right:Nx \l__apax_ally_authors_tl { \exp_not:n { \__apax_ally_name:nn ##1 } }
+      }
+    \cs_if_exist:NT \@title
+      {
+        \hypersetup { pdftitle = { \@title } }
+        \apax@testlog { pdftitle } { \@title }
+      }
+    \tl_if_empty:NF \l__apax_ally_authors_tl
+      {
+        \hypersetup { pdfauthor = { \l__apax_ally_authors_tl } }
+        \apax@testlog { pdfauthor } { \l__apax_ally_authors_tl }
+      }
+    \cs_if_exist:NT \apax@keywords
+      {
+        \hypersetup { pdfkeywords = { \apax@keywords } }
+        \apax@testlog { pdfkeywords } { \apax@keywords }
+      }
+    \tl_if_empty:NF \g__apax_ally_subject_tl
+      { \hypersetup { pdfsubject = { \g__apax_ally_subject_tl } } }
+    \str_if_eq:VnF \g__apax_ally_linkcolor_tl { none }
+      { \hypersetup { hidelinks = false, colorlinks = true, allcolors = { \g__apax_ally_linkcolor_tl } } }
+  }
+\cs_new:Npn \__apax_ally_name:nn #1 #2 { #2 }
+
+% R-FIG-7: warn when an image or graphic sits in a figure without alt text.  The figures module
+% keeps the alt text of the current apafigure in \g__apax_figure_alt_tl.
+\cs_if_exist:NT \figureimage
+  {
+    \AddToHook { cmd / figureimage / before }
+      { \tl_if_empty:NT \g__apax_figure_alt_tl { \msg_warning:nn { apax } { no-alt } } }
+  }
+\cs_if_exist:NT \figuregraphic
+  {
+    \AddToHook { cmd / figuregraphic / before }
+      { \tl_if_empty:NT \g__apax_figure_alt_tl { \msg_warning:nn { apax } { no-alt } } }
+  }
+\ExplSyntaxOff
+\endinput

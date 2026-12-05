@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: a figure drawn with TikZ (R-FIG-5, R-FIG-7). tikz works with tagging on when the drawing is wrapped in
+% \figuregraphic; the kernel cannot look inside it, so the alt text must describe the whole drawing.
+% \figurefont gives the sans-serif 10 pt text that APA asks for inside figures.
+% Build: cd docs/recipes && latexmk 05-figure-tikz.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\title{Model of the Study}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Figure~\ref{fig:tikz} shows the model.
+
+\begin{apafigure}{Conceptual Model of Sleep and Memory}{fig:tikz}[Two boxes joined by an arrow: the box on the left, Sleep, points to the box on the right, Memory.]
+  \figuregraphic{\figurefont\begin{tikzpicture}
+    \node[draw] (a) {Sleep};
+    \node[draw,right=1in of a] (b) {Memory};
+    \draw[->] (a) -- (b);
+  \end{tikzpicture}} % chktex 31
+  \figurenote{Arrows show the expected direction of the effect.}
+\end{apafigure}
+\end{document}

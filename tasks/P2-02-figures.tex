@@ -3,7 +3,7 @@
 % id: P2-02
 % title: Figures
 % phase: P2
-% status: todo
+% status: done
 % depends_on: [P2-01]
 % owned_files:
 %   - tex/apa7x-figures.sty
@@ -46,8 +46,8 @@
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Snapshot matches the APA sample figure layout.
-  \item[$\square$] Tables and figures numbered separately in a mixed document.
+  \item[$\boxtimes$] Snapshot matches the APA sample figure layout.
+  \item[$\boxtimes$] Tables and figures numbered separately in a mixed document.
 \end{itemize}
 
 \section{Verification}
@@ -57,5 +57,9 @@ make test T=fig
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p2-02: Claimed and implemented \verb|tex/apa7x-figures.sty| on top of the P2-01 engine (no change to apa7x-floats.sty). \verb|apafigure|\{title\}\{label\}[alt] (R-FIG-1, -2, -4, -6), \verb|\figurenote| = general note (R-FIG-3), \verb|\figureimage| (includegraphics with alt of the figure, or artifact if none; R-FIG-7), \verb|\figuregraphic| (tagged Figure structure with alt for TikZ/pgfplots), \verb|\figurefont| = \verb|\apax@figurefont| (sans serif 10 pt, R-FIG-5).
+2026-12-05 worker-p2-02: Tests in tests/fig (image, tikz, notes, end, spanish, mixed); golden images image-p1 and notes-p1 created on purpose. Alt text checked in the PDF with qpdf (\verb|/Alt| present for image and TikZ figures).
+2026-12-05 worker-p2-02: For P4-04: \verb|apafigure| and \verb|\figurenote| are now implemented; new public additions \verb|\figureimage|, \verb|\figuregraphic|, \verb|\figurefont| are not in api.json. Open: R-FIG-5 font size is only a default hook; not enforced inside images.
 
+2026-12-05 orchestrator (review): group tests and make lint pass; code read against the rules; rendered pages checked. Approved.
 \end{document}

@@ -1,0 +1,117 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang.sty -- language layer: string table, babel, csquotes, dates, numbers.
+% Task: P1-07. Rules: R-LANG-1 (one option switches everything), R-LANG-2 (string table),
+%   R-LANG-3 (decimal and thousands separators), R-LANG-4 (no case forcing: nothing here
+%   changes the case of author text), R-LANG-5 (dates, conjunctions), R-QUOTE-5 (quotation marks), R-NUM-4 (no space before %).
+%
+% Public (internal API, used by every other module):
+%   \apax@str{<key>}               expandable; the string of the current language.
+%                                  An unknown key raises an error that names the key.
+%   \apax@defstr{<key>}{<text>}    defines a string (used only in apa7x-lang-<lang>.def).
+%   \apax@formatdate{YYYY-MM-DD}   expandable; date in the language's usual format.
+%   \apax@decsep, \apax@thousep    the decimal mark and the thousands separator (options
+%                                  decimal=, thousands=); \apax@num{1234.5} formats a number.
+% The class loads apa7x-lang-<lang>.def right after this file; the .def defines the strings,
+% the month names (keys month-1 ... month-12) and the date pattern \apax@datepattern.
+\ProvidesPackage{apa7x-lang}[2026/12/05 v0.2.0 apa7x module lang]
+
+% --- String table ---------------------------------------------------------
+\ExplSyntaxOn
+\msg_new:nnn { apax } { unknown-string }
+  { Unknown~UI~string~key~'#1'.~Add~it~to~apa7x-lang-*.def. }
+
+\NewDocumentCommand \apax@defstr { m m } { \tl_gset:cn { g_apax_str_ #1 _tl } {#2} }
+
+\NewExpandableDocumentCommand \apax@str { m }
+  {
+    \tl_if_exist:cTF { g_apax_str_ #1 _tl }
+      { \tl_use:c { g_apax_str_ #1 _tl } }
+      { \msg_expandable_error:nnn { apax } { unknown-string } {#1} }
+  }
+
+% --- Dates (R-TITLE-7, R-LANG-5) ------------------------------------------
+% \apax@datepattern{<day>}{<month name>}{<year>} comes from the .def file.
+\cs_new:Npn \__apax_date:w #1 - #2 - #3 \q_stop
+  { \apax@datepattern { \int_eval:n {#3} } { \apax@str { month- \int_eval:n {#2} } } {#1} }
+\NewExpandableDocumentCommand \apax@formatdate { m }
+  { \__apax_date:w #1 \q_stop }
+
+% --- Numbers (R-LANG-3) ---------------------------------------------------
+\NewExpandableDocumentCommand \apax@decsep { }
+  { \str_if_eq:eeTF { \apax@opt { decimal } } { comma } { , } { . } }
+\NewExpandableDocumentCommand \apax@thousep { }
+  {
+    \str_case:enF { \apax@opt { thousands } }
+      { { comma } { , } { point } { . } { thinspace } { \, } }
+      { , }
+  }
+\tl_new:N \g__apax_num_tl
+\int_new:N \l__apax_len_int
+\int_new:N \l__apax_min_int
+% Digits of the integer part are grouped by three. Four-digit numbers are grouped
+% with comma and point; a thin space starts at five digits (RAE practice) [VERIFY].
+\NewDocumentCommand \apax@num { m }
+  {
+    \tl_gclear:N \g__apax_num_tl
+    \__apax_num:w #1 . \q_nil . \q_stop
+    \tl_use:N \g__apax_num_tl
+  }
+\cs_new_protected:Npn \__apax_num:w #1 . #2 . #3 \q_stop
+  {
+    \__apax_num_int:n {#1}
+    \quark_if_nil:nF {#2}
+      { \tl_gput_right:Ne \g__apax_num_tl { \apax@decsep #2 } }
+  }
+\cs_new_protected:Npn \__apax_num_int:n #1
+  {
+    \str_if_eq:eeTF { \str_item:nn {#1} { 1 } } { - }
+      {
+        \tl_gput_right:Nn \g__apax_num_tl { \textminus }
+        \__apax_num_digits:e { \str_tail:n {#1} }
+      }
+      { \__apax_num_digits:e {#1} }
+  }
+\cs_new_protected:Npn \__apax_num_digits:n #1
+  {
+    \int_set:Nn \l__apax_len_int { \str_count:n {#1} }
+    \str_if_eq:eeTF { \apax@opt { thousands } } { thinspace }
+      { \int_set:Nn \l__apax_min_int { 5 } }
+      { \int_set:Nn \l__apax_min_int { 4 } }
+    \int_step_inline:nn { \l__apax_len_int }
+      {
+        \tl_gput_right:Ne \g__apax_num_tl { \str_item:nn {#1} { ##1 } }
+        \bool_if:nT
+          {
+            \int_compare_p:nNn { \l__apax_len_int } > { \l__apax_min_int - 1 } &&
+            \int_compare_p:nNn { \l__apax_len_int - ##1 } > { 0 } &&
+            \int_compare_p:nNn { \int_mod:nn { \l__apax_len_int - ##1 } { 3 } } = { 0 }
+          }
+          { \tl_gput_right:Nn \g__apax_num_tl { \apax@thousep } }
+      }
+  }
+\cs_generate_variant:Nn \__apax_num_digits:n { e }
+
+% --- babel (R-LANG-1) -----------------------------------------------------
+% Spanish: shorthands, list and section layout changes are off (they break LaTeX code and
+% the APA layout); the decimal mark is controlled by the option, not by babel.
+\str_if_eq:eeTF { \apax@opt { lang } } { es }
+  {
+    \RequirePackage [ spanish , es-noshorthands , es-nolists , es-noindentfirst ,
+                      es-nosectiondot , es-nolayout ] { babel }
+  }
+  { \RequirePackage [ english ] { babel } }
+% babel-spanish puts a thin space before \% (RAE practice); the APA Spanish manual writes the
+% sign without a space (ES 6.33, 6.44; R-NUM-4). babel's own switch removes only that space.
+\cs_if_exist:NT \spanishplainpercent { \spanishplainpercent }
+
+% --- csquotes (R-QUOTE-5) -------------------------------------------------
+% Curly “ ” with nested ‘ ’ by default (also in Spanish); quotes=guillemets gives « »
+% with nested “ ” (csquotes alternates outer and inner marks at deeper levels).
+\RequirePackage { csquotes }
+\DeclareQuoteStyle { apax-curly }
+  { “ } { ” } { ‘ } { ’ }
+\DeclareQuoteStyle { apax-guillemets }
+  { « } { » } { “ } { ” }
+\ExecuteQuoteOptions { style = apax- \apax@opt { quotes } }
+\ExplSyntaxOff
+\endinput

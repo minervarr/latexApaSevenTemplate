@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LANG-3: RAE variant, chosen explicitly: decimal comma and thin space thousands (from 5 digits).
+# The ES manual itself (6.36, 6.38) uses decimal point and comma thousands: see numbers-esdot.
+log-no: ^! 
+log-no: Warning
+apatest: dec = ,
+apatest: opt = comma/thinspace
+text: 1 234 567,89
+text: 1234
+text: 12 345
+text: 0,5

@@ -3,12 +3,12 @@
 % id: P5-04
 % title: Versioning, license notices, changelog, install
 % phase: P5
-% status: todo
+% status: done
 % depends_on: [P4-02, P4-03]
 % owned_files:
-%   - LICENSE (only the additional permission, see steps)
+%   - LICENSE (only the additional permission, see steps; skipped by owner decision)
 %   - CHANGELOG.tex
-%   - Makefile (install target only)
+%   - Makefile (install, uninstall, dist targets only)
 %   - tex/apa7x.cls (version line only)
 % rules: []
 % ---
@@ -47,7 +47,7 @@ Make the project ready to release and to install in a user's TEXMF tree.
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] \verb|make install| then compiling a starter outside the repo (without the latexmkrc path) works.
+  \item[$\boxtimes$] \verb|make install| then compiling a starter outside the repo (without the latexmkrc path) works.
 \end{itemize}
 
 \section{Verification}
@@ -57,5 +57,12 @@ make install && (cd /tmp && cp -r <repo>/templates/stu-en t && cd t && latexmk -
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
-
+2026-12-05 worker-p5-04: claimed; finished.
+2026-12-05 worker-p5-04: step 1 (SPDX): files lacking the line were \verb|scripts/roadmap_status.py| and, under \verb|tests/|, all \verb|*.expect| files of groups recipes, api, table, fig (and a few others) plus \verb|tests/citations/guide.bib| and \verb|tests/ref/refs.bib|. Added the line as a hash comment in \verb|.py| (after the shebang) and \verb|.expect| files and as a percent comment in \verb|.bib| files. Every file in \verb|tex/| already had it. Request for P5-03.5/P5-03.7 owner: the files \verb|tests/appx/*.expect| (spanish, one, order, late-refs, three) still lack the line (\verb|# SPDX-License-Identifier: AGPL-3.0-or-later| as first line); I did not touch them because \verb|tests/appx/| is owned by another worker.
+2026-12-05 worker-p5-04: step 2 (AGPL section 7 additional permission): skipped by owner decision (2026-12-05); \verb|LICENSE| unchanged and no wording drafted.
+2026-12-05 worker-p5-04: step 3: \verb|CHANGELOG.tex| created (Keep a Changelog, Unreleased and 0.9.0 and 0.1.0). Version set to \verb|v0.9.0| (date 2026/12/05) in \verb|\ProvidesClass|, not 1.0.0: P4-05 (dogfooding), P5-03.5 and P5-03.7 are still open and \verb|docs/known-issues.tex| lists limits, so it is a release candidate.
+2026-12-05 worker-p5-04: step 4: Makefile targets \verb|install|, \verb|uninstall| (\verb|TEXMFHOME| from \verb|kpsewhich|, overridable, to \verb|\$(TEXMFHOME)/tex/lualatex/apa7x|) and \verb|dist| (\verb|build/dist/apa7x.zip|: tex files, README.md, LICENSE, CHANGELOG.tex, docs, templates). Other targets unchanged.
+2026-12-05 worker-p5-04: verified: \verb|make install TEXMFHOME=<tmp>| then a copy of \verb|templates/stu-en| with the \verb|ensure_path| lines removed built with \verb|latexmk| using only that TEXMFHOME; \verb|main.fls| lists the class under the temporary texmf and no path of the repository. \verb|make uninstall| removed the folder. \verb|make dist| gives a zip with 119 entries. \verb|make lint| ok.
+2026-12-05 worker-p5-04: request (README.md and \verb|docs/usage.tex|, not owned): mention \verb|make install| / \verb|make uninstall| (installs into \verb|$TEXMFHOME/tex/lualatex/apa7x|, no root) and \verb|make dist|; then the starters work outside the repository without the latexmkrc path.
+2026-12-05 orchestrator (review): Makefile install/uninstall/dist and CHANGELOG.tex read; version v0.9.0 accepted; install test into a scratch TEXMFHOME documented in the Log; \S 7 permission skipped by owner decision. README.md got the install paragraph (glue, orchestrator); usage.tex got it in P5-03.7. Fresh full run 156/0. Done.
 \end{document}

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+text-order: Figure 1 < Drawn Figure < BOXTEXT < Note. Figure note text.

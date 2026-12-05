@@ -1,0 +1,34 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@fagan2019 \parencite{fagan2019} || \textcite{fagan2019}
+
+@@webpage2020 \parencite{webpage2020} || \textcite{webpage2020}
+
+@@nodateweb \parencite{nodateweb} || \textcite{nodateweb}
+
+@@ted2018 \parencite{ted2018} || \textcite{ted2018}
+
+@@podcast2019 \parencite{podcast2019} || \textcite{podcast2019}
+
+@@tweet2019 \parencite{tweet2019} || \textcite{tweet2019}
+
+@@song2017 \parencite{song2017} || \textcite{song2017}
+
+@@openai2023 \parencite{openai2023} || \textcite{openai2023}
+
+@@merriam2019 \parencite{merriam2019} || \textcite{merriam2019}
+
+@@brown1954 \parencite{brown1954} || \textcite{brown1954}
+
+@@movie2016 \parencite{movie2016} || \textcite{movie2016}
+
+\nocite{fagan2019,webpage2020,nodateweb,ted2018,podcast2019,tweet2019,song2017,openai2023,merriam2019,brown1954,movie2016}
+\printreferences
+\end{document}

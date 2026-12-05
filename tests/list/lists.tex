@@ -1,0 +1,27 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-LIST-2, R-LIST-3, R-LIST-4: numbered and bulleted lists, zero extra space.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\newcounter{apaxl}
+\newcommand\apaxline{\stepcounter{apaxl}\noindent Line \theapaxl\edef\apax@w{\write-1{APATEST:line\theapaxl=\noexpand\thepage}}\apax@w\par}
+\newcommand\apaxlog{\apax@testlog{itemsep}{\the\itemsep}\apax@testlog{parsep}{\the\parsep}\apax@testlog{topsep}{\the\topsep}\apax@testlog{partopsep}{\the\partopsep}\apax@testlog{leftmargin}{\the\leftmargin}\apax@testlog{labelwidth}{\the\labelwidth}}
+\makeatother
+\begin{document}
+\apaxline
+\begin{enumerate}
+\item Step one.\makeatletter\apaxlog\makeatother
+\item Step two.
+\item Step three.
+\end{enumerate}
+\apaxline
+\begin{itemize}
+\item alpha
+\item beta
+\item gamma
+\end{itemize}
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\apaxline\apaxline\apaxline\apaxline\apaxline\apaxline
+\end{document}

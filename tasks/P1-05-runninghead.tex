@@ -3,7 +3,7 @@
 % id: P1-05
 % title: Running head and page styles
 % phase: P1
-% status: todo
+% status: done
 % depends_on: [P1-01]
 % owned_files:
 %   - tex/apa7x-header.sty
@@ -46,8 +46,8 @@ Header with the running head (flush left, ALL CAPS) and page number (right) when
 
 \section{Acceptance criteria}
 \begin{itemize}
-  \item[$\square$] Header text and page number are on the same baseline (\verb|APATEST|).
-  \item[$\square$] 51-character short title → warning in the log; 50 → no warning.
+  \item[$\boxtimes$] Header text and page number are on the same baseline (\verb|APATEST|).
+  \item[$\boxtimes$] 51-character short title → warning in the log; 50 → no warning.
 \end{itemize}
 
 \section{Verification}
@@ -57,5 +57,10 @@ make test T=rhead
 
 \section{Log}
 % Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p1-05: Claimed.
+2026-12-05 worker-p1-05: Implemented \verb|tex/apa7x-header.sty|: \verb|\apax@headerleft| set to \verb|\MakeUppercase{\apax@shorttitle}| when \verb|runninghead| resolves to true (default resolved in the class: true in man/jou, false in stu/long); no ``Running head:'' label; length check with \verb|utf8.len| at \verb|\AtBeginDocument| warns above 50 characters (\verb|Class apa7x Warning|); logs \verb|rhead-length|. The module redefines \verb|\ps@apax| (same layout as in apa7x-page, plus test-only probes that log \verb|rhead-baseline-delta|, the difference of the \verb|\savepos| y positions of the running head and the page number) because the probe needs to wrap the page number. Layout is unchanged from P1-01.
+2026-12-05 worker-p1-05: Tests in \verb|tests/rhead/|: man (pages 1-3, no label, snapshot), stu, stu-on, man-off, len50, len51, es (accents), baseline. Golden \verb|man-p1.png| created on purpose (first snapshot). \verb|APAX_TEST_OUT=build/P1-05 make test| and \verb|make lint| pass.
+2026-12-05 worker-p1-05: Note for P4-04: \verb|\shorttitle| and option \verb|runninghead| are now implemented. Warning is emitted only when the running head is active; if the user gives no \verb|\shorttitle| while it is active, the head is empty (no warning).
 
+2026-12-05 orchestrator (review): full make test (63 tests, 0 failed) and make lint pass after the whole wave; module code read and test PDFs checked by eye. Approved.
 \end{document}

@@ -1,0 +1,962 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Citation and reference guide for apa7x (task P2-05; rules R-REF-1 to R-REF-12).
+% Plain article documentation: it is never compiled, read it as source.
+% Every output shown here is checked by the tests in tests/citations/ (see the last section),
+% and was copied from a real compile of those tests (LuaLaTeX, biblatex-apa, biber).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+\title{apa7x: citing and reference guide}
+\date{}
+\begin{document}
+\maketitle
+
+\section{How it works}
+apa7x does not format citations itself: \verb|biblatex-apa| does (R-REF-8). The class only configures it
+(language, hanging indent, spacing, heading, sorting). You write three things:
+\begin{verbatim}
+\documentclass[mode=stu,lang=en]{apa7x}   % lang=es for Spanish
+\addbibresource{references.bib}           % in the preamble
+...
+Text \parencite{grady2019}.               % in the text
+...
+\printreferences                          % where the reference list goes
+\end{verbatim}
+\verb|\printreferences| starts a new page, writes the bold centered label (``References'' or ``Referencias'')
+and prints the list, double spaced with a 0.5 in hanging indent, sorted as APA 7 requires
+(R-REF-1, R-REF-2, R-REF-3, R-REF-10). Only sources that were cited appear in the list; use
+\verb|\nocite{key}| to list a source without citing it, and \verb|\nocite{*}| to list the whole \verb|.bib| file.
+Run \verb|biber| after \verb|latexmk| notices it (the project's \verb|latexmkrc| does this).
+
+The language of the strings (``n.d.'', ``Retrieved'', ``In'', ``Eds.'', month names, ``and'') follows
+the class option \verb|lang|. The Spanish strings are defined in \verb|tex/apa7x-lang-es.def| (keys
+\verb|bib-*|) and in \verb|spanish-apa.lbx|. What you type inside a citation (the text before the citation
+such as ``see'', and the words of a personal communication) is not translated; write it in the language of your paper.
+
+All outputs below are shown in this form: the \verb|.bib| entry, then for English (EN) and Spanish (ES) the
+parenthetical citation (\verb|\parencite|), the narrative citation (\verb|\textcite|) and the reference list entry.
+The Spanish tables come from the same \verb|.bib| entry compiled with \verb|lang=es|.
+
+\section{Citing in the text}
+All examples are in \verb|tests/citations/intext-en.tex| and \verb|intext-es.tex|. They use the sources of the
+reference section below. Each line shows the code, the EN output and the ES output.
+
+\subsection*{One author (R-REF-6)}
+\begin{verbatim}
+code:    \parencite{jackson2019}
+EN:      (Jackson, 2019)
+ES:      (Jackson, 2019)
+\end{verbatim}
+\subsection*{Two authors: both names every time, ``\&'' in parentheses (R-REF-6, R-REF-7)}
+\begin{verbatim}
+code:    \parencite{two2016}
+EN:      (A. Smith & Jones, 2016)
+ES:      (A. Smith & Jones, 2016)
+\end{verbatim}
+\subsection*{Two authors, narrative: ``and'' in English, ``y'' in Spanish (R-REF-7)}
+\begin{verbatim}
+code:    \textcite{two2016}
+EN:      A. Smith and Jones (2016)
+ES:      A. Smith y Jones (2016)
+\end{verbatim}
+\subsection*{Three or more authors: first author and ``et al.'' from the first citation (R-REF-6)}
+\begin{verbatim}
+code:    \parencite{three2017}
+EN:      (Kim et al., 2017)
+ES:      (Kim et al., 2017)
+\end{verbatim}
+\subsection*{Three or more authors, narrative}
+\begin{verbatim}
+code:    \textcite{three2017}
+EN:      Kim et al. (2017)
+ES:      Kim et al. (2017)
+\end{verbatim}
+\subsection*{Group author, written out (the \verb|.bib| field is in double braces)}
+\begin{verbatim}
+code:    \parencite{american2020}
+EN:      (American Psychological Association, 2020)
+ES:      (American Psychological Association, 2020)
+\end{verbatim}
+\subsection*{Group author, narrative}
+\begin{verbatim}
+code:    \textcite{american2020}
+EN:      American Psychological Association (2020)
+ES:      American Psychological Association (2020)
+\end{verbatim}
+\subsection*{A page: the optional argument alone is the locator (``p.'')}
+\begin{verbatim}
+code:    \parencite[12]{jackson2019}
+EN:      (Jackson, 2019, p. 12)
+ES:      (Jackson, 2019, p. 12)
+\end{verbatim}
+\subsection*{A page range: write the label yourself (``pp.~3--5'')}
+\begin{verbatim}
+code:    \parencite[pp.~3--5]{jackson2019}
+EN:      (Jackson, 2019, pp. 3–5)
+ES:      (Jackson, 2019, pp. 3–5)
+\end{verbatim}
+\subsection*{Narrative citation with a page}
+\begin{verbatim}
+code:    \textcite[12]{jackson2019}
+EN:      Jackson (2019, p. 12)
+ES:      Jackson (2019, p. 12)
+\end{verbatim}
+\subsection*{Text before the citation: first optional argument, second one empty}
+\begin{verbatim}
+EN code: \parencite[see][]{jackson2019}
+ES code: \parencite[véase][]{jackson2019}
+EN:      (see Jackson, 2019)
+ES:      (véase Jackson, 2019)
+\end{verbatim}
+\subsection*{Text before and a page after: both optional arguments}
+\begin{verbatim}
+EN code: \parencite[see][p.~4]{jackson2019}
+ES code: \parencite[véase][p.~4]{jackson2019}
+EN:      (see Jackson, 2019, p. 4)
+ES:      (véase Jackson, 2019, p. 4)
+\end{verbatim}
+\subsection*{Text before several sources}
+\begin{verbatim}
+EN code: \parencite[e.g.,][]{two2016,jackson2019}
+ES code: \parencite[por ejemplo,][]{two2016,jackson2019}
+EN:      (e.g., Jackson, 2019; A. Smith & Jones, 2016)
+ES:      (por ejemplo, Jackson, 2019; A. Smith & Jones, 2016)
+\end{verbatim}
+\subsection*{Several sources: one citation, sorted alphabetically, separated by semicolons (R-REF-11)}
+\begin{verbatim}
+code:    \parencite{jackson2019,two2016,grady2019}
+EN:      (Grady et al., 2019; Jackson, 2019; A. Smith & Jones, 2016)
+ES:      (Grady et al., 2019; Jackson, 2019; A. Smith & Jones, 2016)
+\end{verbatim}
+\subsection*{Same author, several works: sorted by year; a, b, \dots\ are added by title when the year is equal (R-REF-10, R-REF-11)}
+\begin{verbatim}
+code:    \parencite{baker2020a,baker2020b}
+EN:      (Baker, 2020a, 2020b)
+ES:      (Baker, 2020a, 2020b)
+\end{verbatim}
+\subsection*{Authors with the same surname: the initial is added to tell them apart (\S 8.19)}
+\begin{verbatim}
+code:    \parencite{two2016,smith2018b}
+EN:      (A. Smith & Jones, 2016; A. Smith & Lee, 2018)
+ES:      (A. Smith & Jones, 2016; A. Smith & Lee, 2018)
+\end{verbatim}
+\subsection*{Secondary source: write the primary source and the words yourself; only the secondary source goes in the \verb|.bib| file (\S 8.6)}
+\begin{verbatim}
+EN code: \parencite[Allport, 1937, as cited in][]{nicholson1998}
+ES code: \parencite[Allport, 1937, citado en][]{nicholson1998}
+EN:      (Allport, 1937, as cited in Nicholson, 1998)
+ES:      (Allport, 1937, citado en Nicholson, 1998)
+\end{verbatim}
+\subsection*{Only the author}
+\begin{verbatim}
+code:    \citeauthor{jackson2019}
+EN:      Jackson
+ES:      Jackson
+\end{verbatim}
+\subsection*{Only the year}
+\begin{verbatim}
+code:    \citeyear{jackson2019}
+EN:      2019
+ES:      2019
+\end{verbatim}
+\subsection*{No date (\verb|pubstate = {nodate}| in the \verb|.bib| entry)}
+\begin{verbatim}
+code:    \parencite{nodate2}
+EN:      (J. Smith, n.d.)
+ES:      (J. Smith, s.f.)
+\end{verbatim}
+\subsection*{In press (\verb|pubstate = {inpress}|)}
+\begin{verbatim}
+code:    \parencite{inpress}
+EN:      (Zeta, in press)
+ES:      (Zeta, en prensa)
+\end{verbatim}
+\subsection*{No author: the title takes the author position}
+\begin{verbatim}
+code:    \parencite{merriam2019}
+EN:      (“Self-esteem”, 2019)
+ES:      (“Self-esteem”, 2019)
+\end{verbatim}
+\subsection*{Translated and reissued work: original year / reissue year}
+\begin{verbatim}
+code:    \parencite{translated2013}
+EN:      (Freud, 1900/2010)
+ES:      (Freud, 1900/2010)
+\end{verbatim}
+\subsection*{\verb|\autocite| behaves as \verb|\parencite|}
+\begin{verbatim}
+code:    \autocite{jackson2019}
+EN:      (Jackson, 2019)
+ES:      (Jackson, 2019)
+\end{verbatim}
+\subsection*{\verb|\cite| gives the citation without parentheses}
+\begin{verbatim}
+code:    \cite{jackson2019}
+EN:      Jackson, 2019
+ES:      Jackson, 2019
+\end{verbatim}
+\subsection*{Personal communication: typed by hand, with NO entry in the \verb|.bib| file and NO entry in the reference list (\S 8.9)}
+\begin{verbatim}
+EN code: (A. Smith, personal communication, May 1, 2020)
+ES code: (A. Smith, comunicación personal, 1 de mayo de 2020)
+EN:      (A. Smith, personal communication, May 1, 2020)
+ES:      (A. Smith, comunicación personal, 1 de mayo de 2020)
+\end{verbatim}
+Notes.
+\begin{itemize}
+\item For three or more authors the first citation is already ``et al.'' (APA 7); do not write the list of names yourself.
+\item Citations of the same source in different commands are kept consistent by biblatex; do not retype names.
+\item A personal communication is cited only in the text. It is not a source type of the \verb|.bib| file.
+  The Spanish form is ``(A.~Smith, comunicaci\'on personal, 1 de mayo de 2020)'' (ES manual \S 8.9).
+\end{itemize}
+
+\section{Reference entries}
+Each subsection is one source type: the \verb|.bib| entry, and the EN and ES output. The file
+\verb|tests/citations/guide.bib| contains all of them. Titles are written in sentence case in the \verb|.bib|
+file; protect proper nouns with braces (see the section on fields). The dates use \verb|date = {YYYY-MM-DD}| (see below).
+
+\subsection{Journal article with DOI}
+\begin{verbatim}
+@article{grady2019,
+  author = {Grady, Jessica S. and Her, Marcus and Moreno, Gina and Perez, Carlos and Yelinek, Jennifer},
+  title = {Emotions in storybooks: A comparison of storybooks that represent ethnic and racial groups in the {United States}},
+  journaltitle = {Psychology of Popular Media Culture},
+  date = {2019}, volume = {8}, number = {3}, pages = {207--217},
+  doi = {10.1037/ppm0000185},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{grady2019}: (Grady et al., 2019)
+EN \textcite{grady2019}:  Grady et al. (2019)
+EN reference: Grady, J. S., Her, M., Moreno, G., Perez, C., & Yelinek, J. (2019). Emotions in storybooks: A comparison of storybooks that represent ethnic and racial groups in the United States. Psychology of Popular Media Culture, 8(3), 207–217. https://doi.org/10.1037/ppm0000185
+ES \parencite{grady2019}: (Grady et al., 2019)
+ES \textcite{grady2019}:  Grady et al. (2019)
+ES reference: Grady, J. S., Her, M., Moreno, G., Perez, C., & Yelinek, J. (2019). Emotions in storybooks: A comparison of storybooks that represent ethnic and racial groups in the United States. Psychology of Popular Media Culture, 8(3), 207-217. https://doi.org/10.1037/ppm0000185
+\end{verbatim}
+\subsection{Journal article without DOI or URL}
+\begin{verbatim}
+@article{nourl2018,
+  author = {Lopez, Rita},
+  title = {Sleep and memory in older adults},
+  journaltitle = {Aging Research Letters},
+  date = {2018}, volume = {7}, number = {1}, pages = {12--30},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{nourl2018}: (Lopez, 2018)
+EN \textcite{nourl2018}:  Lopez (2018)
+EN reference: Lopez, R. (2018). Sleep and memory in older adults. Aging Research Letters, 7(1), 12–30.
+ES \parencite{nourl2018}: (Lopez, 2018)
+ES \textcite{nourl2018}:  Lopez (2018)
+ES reference: Lopez, R. (2018). Sleep and memory in older adults. Aging Research Letters, 7(1), 12-30.
+\end{verbatim}
+\subsection{Journal article in Spanish (\texttt{langid = \{spanish\}})}
+\begin{verbatim}
+@article{es2019,
+  author = {Garc{\'i}a, Mar{\'i}a and L{\'o}pez, Jos{\'e}},
+  title = {Resiliencia en adolescentes},
+  journaltitle = {Revista de Psicolog{\'i}a},
+  date = {2019}, volume = {12}, number = {2}, pages = {100--115},
+  doi = {10.1000/rp.2019.12}, langid = {spanish},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{es2019}: (García & López, 2019)
+EN \textcite{es2019}:  García and López (2019)
+EN reference: García, M., & López, J. (2019). Resiliencia en adolescentes. Revista de Psicología, 12(2), 100–115. https://doi.org/10.1000/rp.2019.12
+ES \parencite{es2019}: (García & López, 2019)
+ES \textcite{es2019}:  García y López (2019)
+ES reference: García, M., & López, J. (2019). Resiliencia en adolescentes. Revista de Psicología, 12(2), 100-115. https://doi.org/10.1000/rp.2019.12
+\end{verbatim}
+\subsection{Article in press}
+\begin{verbatim}
+@article{inpress,
+  author = {Zeta, Zoe},
+  title = {Forthcoming work},
+  journaltitle = {Future Journal},
+  pubstate = {inpress},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{inpress}: (Zeta, in press)
+EN \textcite{inpress}:  Zeta (in press)
+EN reference: Zeta, Z. (in press). Forthcoming work. Future Journal.
+ES \parencite{inpress}: (Zeta, en prensa)
+ES \textcite{inpress}:  Zeta (en prensa)
+ES reference: Zeta, Z. (en prensa). Forthcoming work. Future Journal.
+\end{verbatim}
+\subsection{Newspaper article (\texttt{@suppperiodical})}
+\begin{verbatim}
+@suppperiodical{cuomo2b,
+  author = {Cuomo, Maria},
+  title = {Strategies for managing remote teams},
+  journaltitle = {The New York Times},
+  date = {2019-04-11},
+  url = {https://www.nytimes.com/2019/04/11/remote.html},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{cuomo2b}: (Cuomo, 2019)
+EN \textcite{cuomo2b}:  Cuomo (2019)
+EN reference: Cuomo, M. (2019, April 11). Strategies for managing remote teams. The New York Times. https://www.nytimes.com/2019/04/11/remote.html
+ES \parencite{cuomo2b}: (Cuomo, 2019)
+ES \textcite{cuomo2b}:  Cuomo (2019)
+ES reference: Cuomo, M. (2019, 11 de abril). Strategies for managing remote teams. The New York Times. https://www.nytimes.com/2019/04/11/remote.html
+\end{verbatim}
+\subsection{Article with 21 or more authors (R-REF-5)}
+\begin{verbatim}
+@article{wang2019,
+  author = {Wang, Ann and Alpha, Bob and Bravo, Cy and Charlie, Dee and Delta, Ed and Echo, Fay and Foxtrot, Gil and Golf, Hal and Hotel, Ira and India, Jo and Juliet, Ken and Kilo, Lee and Lima, Max and Mike, Ned and November, Ora and Oscar, Pat and Papa, Quin and Quebec, Ray and Romeo, Sal and Sierra, Tom and Tango, Ugo},
+  title = {A large collaboration on measurement},
+  journaltitle = {Nature Reviews},
+  date = {2019}, volume = {12}, pages = {1--20},
+  doi = {10.1038/nr12345},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{wang2019}: (Wang et al., 2019)
+EN \textcite{wang2019}:  Wang et al. (2019)
+EN reference: Wang, A., Alpha, B., Bravo, C., Charlie, D., Delta, E., Echo, F., Foxtrot, G., Golf, H., Hotel, I., India, J., Juliet, K., Kilo, L., Lima, M., Mike, N., November, O., Oscar, P., Papa, Q., Quebec, R., Romeo, S., … Tango, U. (2019). A large collaboration on measurement. Nature Reviews, 12, 1–20. https://doi.org/10.1038/nr12345
+ES \parencite{wang2019}: (Wang et al., 2019)
+ES \textcite{wang2019}:  Wang et al. (2019)
+ES reference: Wang, A., Alpha, B., Bravo, C., Charlie, D., Delta, E., Echo, F., Foxtrot, G., Golf, H., Hotel, I., India, J., Juliet, K., Kilo, L., Lima, M., Mike, N., November, O., Oscar, P., Papa, Q., Quebec, R., Romeo, S., … Tango, U. (2019). A large collaboration on measurement. Nature Reviews, 12, 1-20. https://doi.org/10.1038/nr12345
+\end{verbatim}
+\subsection{Two authors}
+\begin{verbatim}
+@article{two2016,
+  author = {Smith, Ana and Jones, Ben},
+  title = {Two authors on memory},
+  journaltitle = {Memory Journal},
+  date = {2016}, volume = {3}, pages = {5--15},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{two2016}: (Smith & Jones, 2016)
+EN \textcite{two2016}:  Smith and Jones (2016)
+EN reference: Smith, A., & Jones, B. (2016). Two authors on memory. Memory Journal, 3, 5–15.
+ES \parencite{two2016}: (Smith & Jones, 2016)
+ES \textcite{two2016}:  Smith y Jones (2016)
+ES reference: Smith, A., & Jones, B. (2016). Two authors on memory. Memory Journal, 3, 5-15.
+\end{verbatim}
+\subsection{Three or more authors}
+\begin{verbatim}
+@article{three2017,
+  author = {Kim, Soo and Lee, Min and Park, Joon},
+  title = {Three authors on learning},
+  journaltitle = {Learning Journal},
+  date = {2017}, volume = {4}, pages = {25--35},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{three2017}: (Kim et al., 2017)
+EN \textcite{three2017}:  Kim et al. (2017)
+EN reference: Kim, S., Lee, M., & Park, J. (2017). Three authors on learning. Learning Journal, 4, 25–35.
+ES \parencite{three2017}: (Kim et al., 2017)
+ES \textcite{three2017}:  Kim et al. (2017)
+ES reference: Kim, S., Lee, M., & Park, J. (2017). Three authors on learning. Learning Journal, 4, 25-35.
+\end{verbatim}
+\subsection{Group author, book}
+\begin{verbatim}
+@book{american2020,
+  author = {{American Psychological Association}},
+  title = {Publication manual of the {American Psychological Association}},
+  edition = {7}, publisher = {American Psychological Association},
+  date = {2020},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{american2020}: (American Psychological Association, 2020)
+EN \textcite{american2020}:  American Psychological Association (2020)
+EN reference: American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.).
+ES \parencite{american2020}: (American Psychological Association, 2020)
+ES \textcite{american2020}:  American Psychological Association (2020)
+ES reference: American Psychological Association. (2020). Publication manual of the American Psychological Association (7.a ed.).
+\end{verbatim}
+\subsection{Group author, report}
+\begin{verbatim}
+@report{who2020,
+  author = {{World Health Organization}},
+  title = {Mental health atlas 2020},
+  institution = {World Health Organization},
+  date = {2021}, url = {https://www.example.org/atlas},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{who2020}: (World Health Organization, 2021)
+EN \textcite{who2020}:  World Health Organization (2021)
+EN reference: World Health Organization. (2021). Mental health atlas 2020. World Health Organization. https://www.example.org/atlas
+ES \parencite{who2020}: (World Health Organization, 2021)
+ES \textcite{who2020}:  World Health Organization (2021)
+ES reference: World Health Organization. (2021). Mental health atlas 2020. World Health Organization. https://www.example.org/atlas
+\end{verbatim}
+\subsection{Same author and year (a, b)}
+\begin{verbatim}
+@article{baker2020a,
+  author = {Baker, Ruth},
+  title = {Alpha findings in sleep research},
+  journaltitle = {Sleep Science},
+  date = {2020}, volume = {5}, pages = {1--9},
+}
+@article{baker2020b,
+  author = {Baker, Ruth},
+  title = {Beta findings in sleep research},
+  journaltitle = {Sleep Science},
+  date = {2020}, volume = {6}, pages = {10--19},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{baker2020a}: (Baker, 2020a)
+EN \textcite{baker2020a}:  Baker (2020a)
+EN reference: Baker, R. (2020a). Alpha findings in sleep research. Sleep Science, 5, 1–9.
+ES \parencite{baker2020a}: (Baker, 2020a)
+ES \textcite{baker2020a}:  Baker (2020a)
+ES reference: Baker, R. (2020a). Alpha findings in sleep research. Sleep Science, 5, 1-9.
+EN \parencite{baker2020b}: (Baker, 2020b)
+EN \textcite{baker2020b}:  Baker (2020b)
+EN reference: Baker, R. (2020b). Beta findings in sleep research. Sleep Science, 6, 10–19.
+ES \parencite{baker2020b}: (Baker, 2020b)
+ES \textcite{baker2020b}:  Baker (2020b)
+ES reference: Baker, R. (2020b). Beta findings in sleep research. Sleep Science, 6, 10-19.
+\end{verbatim}
+\subsection{Book with edition and DOI}
+\begin{verbatim}
+@book{jackson2019,
+  author = {Jackson, Lydia M.},
+  title = {The psychology of prejudice: From attitudes to social action},
+  edition = {2}, publisher = {American Psychological Association},
+  date = {2019}, doi = {10.1037/0000168-000},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{jackson2019}: (Jackson, 2019)
+EN \textcite{jackson2019}:  Jackson (2019)
+EN reference: Jackson, L. M. (2019). The psychology of prejudice: From attitudes to social action (2nd ed.). American Psychological Association. https://doi.org/10.1037/0000168-000
+ES \parencite{jackson2019}: (Jackson, 2019)
+ES \textcite{jackson2019}:  Jackson (2019)
+ES reference: Jackson, L. M. (2019). The psychology of prejudice: From attitudes to social action (2.a ed.). American Psychological Association. https://doi.org/10.1037/0000168-000
+\end{verbatim}
+\subsection{Book without date}
+\begin{verbatim}
+@book{nodate2,
+  author = {Smith, Jordan},
+  title = {A history of psychology},
+  publisher = {Academic Press},
+  pubstate = {nodate},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{nodate2}: (Smith, n.d.)
+EN \textcite{nodate2}:  Smith (n.d.)
+EN reference: Smith, J. (n.d.). A history of psychology. Academic Press.
+ES \parencite{nodate2}: (Smith, s.f.)
+ES \textcite{nodate2}:  Smith (s.f.)
+ES reference: Smith, J. (s.f.). A history of psychology. Academic Press.
+\end{verbatim}
+\subsection{Translated and reissued book}
+\begin{verbatim}
+@book{translated2013,
+  author = {Freud, Sigmund},
+  translator = {Strachey, James},
+  title = {The interpretation of dreams},
+  publisher = {Basic Books},
+  date = {2010}, origdate = {1900},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{translated2013}: (Freud, 1900/2010)
+EN \textcite{translated2013}:  Freud (1900/2010)
+EN reference: Freud, S. (2010). The interpretation of dreams (J. Strachey, Trans.). Basic Books. (Original work published 1900)
+ES \parencite{translated2013}: (Freud, 1900/2010)
+ES \textcite{translated2013}:  Freud (1900/2010)
+ES reference: Freud, S. (2010). The interpretation of dreams (J. Strachey, Trad.). Basic Books. (Fecha inicial de publicación 1900)
+\end{verbatim}
+\subsection{Edited book}
+\begin{verbatim}
+@collection{hillier2018,
+  editor = {Hillier, Alan and Poe, Ed},
+  title = {Handbook of research methods},
+  publisher = {Sage}, date = {2018},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{hillier2018}: (Hillier & Poe, 2018)
+EN \textcite{hillier2018}:  Hillier and Poe (2018)
+EN reference: Hillier, A., & Poe, E. (Eds.). (2018). Handbook of research methods. Sage.
+ES \parencite{hillier2018}: (Hillier & Poe, 2018)
+ES \textcite{hillier2018}:  Hillier y Poe (2018)
+ES reference: Hillier, A., & Poe, E. (Eds.). (2018). Handbook of research methods. Sage.
+\end{verbatim}
+\subsection{Chapter in an edited book}
+\begin{verbatim}
+@incollection{aron2019,
+  author = {Aron, Lewis and Miller, Jeremy},
+  editor = {Gabbard, Glen O. and Litowitz, Bonnie E.},
+  title = {Psychoanalytic perspectives on the self},
+  booktitle = {Textbook of psychoanalysis},
+  edition = {3}, publisher = {American Psychiatric Association Publishing},
+  date = {2019}, pages = {45--62},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{aron2019}: (Aron & Miller, 2019)
+EN \textcite{aron2019}:  Aron and Miller (2019)
+EN reference: Aron, L., & Miller, J. (2019). Psychoanalytic perspectives on the self. In G. O. Gabbard & B. E. Litowitz (Eds.), Textbook of psychoanalysis (3rd ed., pp. 45–62). American Psychiatric Association Publishing.
+ES \parencite{aron2019}: (Aron & Miller, 2019)
+ES \textcite{aron2019}:  Aron y Miller (2019)
+ES reference: Aron, L., & Miller, J. (2019). Psychoanalytic perspectives on the self. En G. O. Gabbard & B. E. Litowitz (Eds.), Textbook of psychoanalysis (3.a ed., pp. 45-62). American Psychiatric Association Publishing.
+\end{verbatim}
+\subsection{Book in Spanish}
+\begin{verbatim}
+@book{es2020,
+  author = {Rodr{\'i}guez, Carmen},
+  title = {Psicolog{\'i}a del desarrollo},
+  edition = {3}, publisher = {Editorial Universitaria},
+  date = {2020}, langid = {spanish},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{es2020}: (Rodríguez, 2020)
+EN \textcite{es2020}:  Rodríguez (2020)
+EN reference: Rodríguez, C. (2020). Psicología del desarrollo (3rd ed.). Editorial Universitaria.
+ES \parencite{es2020}: (Rodríguez, 2020)
+ES \textcite{es2020}:  Rodríguez (2020)
+ES reference: Rodríguez, C. (2020). Psicología del desarrollo (3.a ed.). Editorial Universitaria.
+\end{verbatim}
+\subsection{Report by individual authors}
+\begin{verbatim}
+@report{kessler2018,
+  author = {Kessler, Ronald C. and Smith, Anna},
+  title = {Mental health in the workplace},
+  type = {Technical report}, number = {18-04},
+  institution = {National Institute of Mental Health},
+  date = {2018}, url = {https://www.example.org/report-1804},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{kessler2018}: (Kessler & Smith, 2018)
+EN \textcite{kessler2018}:  Kessler and Smith (2018)
+EN reference: Kessler, R. C., & Smith, A. (2018). Mental health in the workplace (Technical report No. 18-04). National Institute of Mental Health. https://www.example.org/report-1804
+ES \parencite{kessler2018}: (Kessler & Smith, 2018)
+ES \textcite{kessler2018}:  Kessler y Smith (2018)
+ES reference: Kessler, R. C., & Smith, A. (2018). Mental health in the workplace (Technical report N.o 18-04). National Institute of Mental Health. https://www.example.org/report-1804
+\end{verbatim}
+\subsection{Doctoral dissertation}
+\begin{verbatim}
+@thesis{harris2014,
+  author = {Harris, Linda},
+  title = {Examining influences on first-year college persistence},
+  type = {Doctoral dissertation},
+  institution = {University of Texas at Austin},
+  date = {2014},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{harris2014}: (Harris, 2014)
+EN \textcite{harris2014}:  Harris (2014)
+EN reference: Harris, L. (2014). Examining influences on first-year college persistence [Doctoral dissertation]. University of Texas at Austin.
+ES \parencite{harris2014}: (Harris, 2014)
+ES \textcite{harris2014}:  Harris (2014)
+ES reference: Harris, L. (2014). Examining influences on first-year college persistence [Doctoral dissertation]. University of Texas at Austin.
+\end{verbatim}
+\subsection{Conference paper in proceedings}
+\begin{verbatim}
+@inproceedings{mueller2017,
+  author = {Mueller, Pam and Oppenheimer, Daniel},
+  title = {Taking notes in class: The pen and the keyboard},
+  booktitle = {Proceedings of the annual meeting of the Cognitive Science Society},
+  date = {2017}, pages = {1123--1128},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{mueller2017}: (Mueller & Oppenheimer, 2017)
+EN \textcite{mueller2017}:  Mueller and Oppenheimer (2017)
+EN reference: Mueller, P., & Oppenheimer, D. (2017). Taking notes in class: The pen and the keyboard. Proceedings of the annual meeting of the Cognitive Science Society, 1123–1128.
+ES \parencite{mueller2017}: (Mueller & Oppenheimer, 2017)
+ES \textcite{mueller2017}:  Mueller y Oppenheimer (2017)
+ES reference: Mueller, P., & Oppenheimer, D. (2017). Taking notes in class: The pen and the keyboard. Proceedings of the annual meeting of the Cognitive Science Society, 1123-1128.
+\end{verbatim}
+\subsection{Preprint}
+\begin{verbatim}
+@online{chen2020preprint,
+  author = {Chen, Wei and Li, Xin},
+  title = {Neural correlates of attention},
+  date = {2020-05-12}, organization = {PsyArXiv},
+  doi = {10.31234/osf.io/abcde}, pubstate = {preprint},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{chen2020preprint}: (Chen & Li, 2020)
+EN \textcite{chen2020preprint}:  Chen and Li (2020)
+EN reference: Chen, W., & Li, X. (2020, May 12). Neural correlates of attention. PsyArXiv. https://doi.org/10.31234/osf.io/abcde
+ES \parencite{chen2020preprint}: (Chen & Li, 2020)
+ES \textcite{chen2020preprint}:  Chen y Li (2020)
+ES reference: Chen, W., & Li, X. (2020, 12 de mayo). Neural correlates of attention. PsyArXiv. https://doi.org/10.31234/osf.io/abcde
+\end{verbatim}
+\subsection{Dataset}
+\begin{verbatim}
+@dataset{pew2020,
+  author = {{Pew Research Center}},
+  title = {American trends panel wave 64},
+  date = {2020}, publisher = {Pew Research Center},
+  url = {https://www.pewresearch.org/dataset64},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{pew2020}: (Pew Research Center, 2020)
+EN \textcite{pew2020}:  Pew Research Center (2020)
+EN reference: Pew Research Center. (2020). American trends panel wave 64. https://www.pewresearch.org/dataset64
+ES \parencite{pew2020}: (Pew Research Center, 2020)
+ES \textcite{pew2020}:  Pew Research Center (2020)
+ES reference: Pew Research Center. (2020). American trends panel wave 64. https://www.pewresearch.org/dataset64
+\end{verbatim}
+\subsection{Software}
+\begin{verbatim}
+@software{rcore2021,
+  author = {{R Core Team}},
+  title = {R: A language and environment for statistical computing},
+  version = {4.1.0},
+  publisher = {R Foundation for Statistical Computing},
+  date = {2021}, url = {https://www.R-project.org/},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{rcore2021}: (R Core Team, 2021)
+EN \textcite{rcore2021}:  R Core Team (2021)
+EN reference: R Core Team. (2021). R: A language and environment for statistical computing (Version 4.1.0). R Foundation for Statistical Computing. https://www.R-project.org/
+ES \parencite{rcore2021}: (R Core Team, 2021)
+ES \textcite{rcore2021}:  R Core Team (2021)
+ES reference: R Core Team. (2021). R: A language and environment for statistical computing (Ver. 4.1.0). R Foundation for Statistical Computing. https://www.R-project.org/
+\end{verbatim}
+\subsection{Webpage with retrieval date (content that changes)}
+\begin{verbatim}
+@online{fagan2019,
+  author = {Fagan, Jenny},
+  title = {Nursing clinical brain},
+  organization = {Nursing Education Network},
+  date = {2019-10-03},
+  url = {https://www.example.org/nursing-brain},
+  urldate = {2020-01-15},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{fagan2019}: (Fagan, 2019)
+EN \textcite{fagan2019}:  Fagan (2019)
+EN reference: Fagan, J. (2019, October 3). Nursing clinical brain. Nursing Education Network. Retrieved January 15, 2020, from https://www.example.org/nursing-brain
+ES \parencite{fagan2019}: (Fagan, 2019)
+ES \textcite{fagan2019}:  Fagan (2019)
+ES reference: Fagan, J. (2019, 3 de octubre). Nursing clinical brain. Nursing Education Network. Recuperado el 15 de enero de 2020, de https://www.example.org/nursing-brain
+\end{verbatim}
+\subsection{Webpage by a group author, month only}
+\begin{verbatim}
+@online{webpage2020,
+  author = {{National Institute of Mental Health}},
+  title = {Anxiety disorders},
+  date = {2018-07},
+  url = {https://www.example.org/anxiety},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{webpage2020}: (National Institute of Mental Health, 2018)
+EN \textcite{webpage2020}:  National Institute of Mental Health (2018)
+EN reference: National Institute of Mental Health. (2018, July). Anxiety disorders. https://www.example.org/anxiety
+ES \parencite{webpage2020}: (National Institute of Mental Health, 2018)
+ES \textcite{webpage2020}:  National Institute of Mental Health (2018)
+ES reference: National Institute of Mental Health. (2018, julio). Anxiety disorders. https://www.example.org/anxiety
+\end{verbatim}
+\subsection{Webpage without date}
+\begin{verbatim}
+@online{nodateweb,
+  author = {{Centers for Disease Control and Prevention}},
+  title = {About mental health},
+  date = {}, pubstate = {nodate},
+  url = {https://www.example.org/about-mh},
+  urldate = {2021-03-04},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{nodateweb}: (Centers for Disease Control and Prevention, n.d.)
+EN \textcite{nodateweb}:  Centers for Disease Control and Prevention (n.d.)
+EN reference: Centers for Disease Control and Prevention. (n.d.). About mental health. Retrieved March 4, 2021, from https://www.example.org/about-mh
+ES \parencite{nodateweb}: (Centers for Disease Control and Prevention, s.f.)
+ES \textcite{nodateweb}:  Centers for Disease Control and Prevention (s.f.)
+ES reference: Centers for Disease Control and Prevention. (s.f.). About mental health. Recuperado el 4 de marzo de 2021, de https://www.example.org/about-mh
+\end{verbatim}
+\subsection{Video (\texttt{@video})}
+\begin{verbatim}
+@video{ted2018,
+  author = {{TED}},
+  title = {The power of vulnerability},
+  date = {2018-06-04}, titleaddon = {Video},
+  organization = {YouTube},
+  url = {https://www.youtube.com/watch?v=abc123},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ted2018}: (TED, 2018)
+EN \textcite{ted2018}:  TED (2018)
+EN reference: TED. (2018, June 4). The power of vulnerability [Video]. https://www.youtube.com/watch?v=abc123
+ES \parencite{ted2018}: (TED, 2018)
+ES \textcite{ted2018}:  TED (2018)
+ES reference: TED. (2018, 4 de junio). The power of vulnerability [Video]. https://www.youtube.com/watch?v=abc123
+\end{verbatim}
+\subsection{Podcast (\texttt{@audio})}
+\begin{verbatim}
+@audio{podcast2019,
+  author = {Vedantam, Shankar},
+  title = {Hidden brain},
+  titleaddon = {Audio podcast},
+  date = {2019-05-06},
+  url = {https://www.example.org/hidden-brain},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{podcast2019}: (Vedantam, 2019)
+EN \textcite{podcast2019}:  Vedantam (2019)
+EN reference: Vedantam, S. (2019, May 6). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
+ES \parencite{podcast2019}: (Vedantam, 2019)
+ES \textcite{podcast2019}:  Vedantam (2019)
+ES reference: Vedantam, S. (2019, 6 de mayo). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
+\end{verbatim}
+\subsection{Social media post}
+\begin{verbatim}
+@online{tweet2019,
+  author = {Smith, Jordan},
+  title = {Sleep is important for memory},
+  titleaddon = {Tweet},
+  organization = {Twitter},
+  date = {2019-05-02},
+  url = {https://twitter.com/x/status/1},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{tweet2019}: (Smith, 2019)
+EN \textcite{tweet2019}:  Smith (2019)
+EN reference: Smith, J. (2019, May 2). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
+ES \parencite{tweet2019}: (Smith, 2019)
+ES \textcite{tweet2019}:  Smith (2019)
+ES reference: Smith, J. (2019, 2 de mayo). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
+\end{verbatim}
+\subsection{Song (\texttt{@misc})}
+\begin{verbatim}
+@misc{song2017,
+  author = {Sheeran, Ed},
+  title = {Shape of you},
+  titleaddon = {Song},
+  date = {2017},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{song2017}: (Sheeran, 2017)
+EN \textcite{song2017}:  Sheeran (2017)
+EN reference: Sheeran, E. (2017). Shape of you [Song].
+ES \parencite{song2017}: (Sheeran, 2017)
+ES \textcite{song2017}:  Sheeran (2017)
+ES reference: Sheeran, E. (2017). Shape of you [Song].
+\end{verbatim}
+\subsection{Film (\texttt{@video})}
+\begin{verbatim}
+@video{movie2016,
+  author = {Chazelle, Damien},
+  title = {{La La Land}},
+  titleaddon = {Film},
+  date = {2016}, publisher = {Summit Entertainment},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{movie2016}: (Chazelle, 2016)
+EN \textcite{movie2016}:  Chazelle (2016)
+EN reference: Chazelle, D. (2016). La La Land [Film]. Summit Entertainment.
+ES \parencite{movie2016}: (Chazelle, 2016)
+ES \textcite{movie2016}:  Chazelle (2016)
+ES reference: Chazelle, D. (2016). La La Land [Film]. Summit Entertainment.
+\end{verbatim}
+\subsection{AI tool}
+\begin{verbatim}
+@online{openai2023,
+  author = {{OpenAI}},
+  title = {{ChatGPT}},
+  version = {Mar 14 version},
+  titleaddon = {Large language model},
+  date = {2023}, url = {https://chat.openai.com/chat},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{openai2023}: (OpenAI, 2023)
+EN \textcite{openai2023}:  OpenAI (2023)
+EN reference: OpenAI. (2023). ChatGPT [Large language model] (Mar 14 version). https://chat.openai.com/chat
+ES \parencite{openai2023}: (OpenAI, 2023)
+ES \textcite{openai2023}:  OpenAI (2023)
+ES reference: OpenAI. (2023). ChatGPT [Large language model] (Mar 14 version). https://chat.openai.com/chat
+\end{verbatim}
+\subsection{Dictionary entry (\texttt{@inreference})}
+\begin{verbatim}
+@inreference{merriam2019,
+  title = {Self-esteem},
+  booktitle = {{Merriam-Webster's} online dictionary},
+  date = {2019},
+  url = {https://www.merriam-webster.com/dictionary/self-esteem},
+  urldate = {2019-05-02},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{merriam2019}: (“Self-esteem”, 2019)
+EN \textcite{merriam2019}:  “Self-esteem” (2019)
+EN reference: Self-esteem. (2019). In Merriam-Webster’s online dictionary. Retrieved May 2, 2019, from https://www.merriam-webster.com/dictionary/self-esteem
+ES \parencite{merriam2019}: (“Self-esteem”, 2019)
+ES \textcite{merriam2019}:  “Self-esteem” (2019)
+ES reference: Self-esteem. (2019). En Merriam-Webster’s online dictionary. Recuperado el 2 de mayo de 2019, de https://www.merriam-webster.com/dictionary/self-esteem
+\end{verbatim}
+\subsection{Legal case (\texttt{@jurisdiction})}
+\begin{verbatim}
+@jurisdiction{brown1954,
+  title = {Brown v. Board of Education},
+  citation = {347 U.S. 483}, date = {1954},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{brown1954}: (Brown v. Board of Education, 1954)
+EN \textcite{brown1954}:  Brown v. Board of Education (1954)
+EN reference: Brown v. Board of Education, 347 U.S. 483 (1954).
+ES \parencite{brown1954}: (Brown v. Board of Education, 1954)
+ES \textcite{brown1954}:  Brown v. Board of Education (1954)
+ES reference: Brown v. Board of Education, 347 U.S. 483 (1954).
+\end{verbatim}
+\section{Fields that people get wrong}
+The entries below are in \verb|tests/citations/pitfalls-en.tex| and \verb|pitfalls-es.tex|. They show the
+output of mistakes, so that you can recognize them.
+
+\subsection{Group authors need double braces}
+\begin{verbatim}
+@report{whobad,
+  author = {World Health Organization},
+  title = {Unprotected group author},
+  date = {2020},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite: (Organization, 2020)
+EN reference: Organization, W. H. (2020). Unprotected group author.
+\end{verbatim}
+Without the inner braces biblatex reads a person (given name ``World Health'', surname ``Organization'').
+The correct form is \verb|author = {{World Health Organization}}|, as in the entry ``Group author, report'' above.
+
+\subsection{\texttt{date} and \texttt{year}}
+Use \verb|date = {2019}| or \verb|date = {2019-10-03}| (year-month-day, ISO). The old field \verb|year| also works for a year,
+but it cannot carry a month or a day, so webpages, news and posts must use \verb|date|.
+\begin{verbatim}
+@book{yearold,
+  author = {Brown, Carl},
+  title = {Old style year field},
+  publisher = {Sage},
+  year = {2019},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite: (Brown, 2019)
+EN reference: Brown, C. (2019). Old style year field. Sage.
+\end{verbatim}
+\subsection{DOI without the link}
+Write only the identifier: \verb|doi = {10.1037/ppm0000185}|. The class (biblatex-apa) adds \verb|https://doi.org/| (R-REF-4, R-REF-12).
+If you write the link in the field it appears twice:
+\begin{verbatim}
+@article{doibad,
+  author = {Ruiz, Pablo},
+  title = {A doi written with the full link},
+  journaltitle = {Link Journal},
+  date = {2018}, volume = {1}, pages = {1--2},
+  doi = {https://doi.org/10.1000/xyz123},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite: (Ruiz, 2018)
+EN reference: Ruiz, P. (2018). A doi written with the full link. Link Journal, 1, 1–2. https://doi.org/https://doi.org/10.1000/xyz123
+\end{verbatim}
+\subsection{\texttt{url} and \texttt{urldate}}
+Give \verb|url| alone for content that does not change; add \verb|urldate = {YYYY-MM-DD}| only for content that changes
+over time (the output then says ``Retrieved \dots\ from'', in Spanish ``Recuperado el \dots\ de'', R-REF-4, R-REF-9). Compare the
+entries ``Webpage with retrieval date'' and ``Webpage by a group author, month only'' above.
+
+\subsection{\texttt{entrysubtype} is not a medium description}
+The description in square brackets (\texttt{[Video]}, \texttt{[Doctoral dissertation]}, \texttt{[Large language model]})
+comes from \verb|titleaddon| or \verb|type|. A value in \verb|entrysubtype| is printed literally as a description:
+\begin{verbatim}
+@article{subtypebad,
+  author = {Evans, Eve},
+  title = {A newspaper article with a subtype},
+  journaltitle = {The Daily News},
+  entrysubtype = {newspaper},
+  date = {2016-03-02},
+  url = {https://www.example.org/news},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite: (Evans, 2016)
+EN reference: Evans, E. (2016). A newspaper article with a subtype [newspaper]. The Daily News. https://www.example.org/news
+\end{verbatim}
+For a newspaper or magazine article use \verb|@suppperiodical| (full date in the list), not \verb|@article|:
+with \verb|@article| the list shows only the year (compare ``Newspaper article'' above with):
+\begin{verbatim}
+@article{cuomo2019,
+  author = {Cuomo, Maria},
+  title = {Strategies for managing remote teams},
+  journaltitle = {The New York Times},
+  date = {2019-04-11},
+  url = {https://www.nytimes.com/2019/04/11/remote.html},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite: (Cuomo, 2019)
+EN reference: Cuomo, M. (2019). Strategies for managing remote teams. The New York Times. https://www.nytimes.com/2019/04/11/remote.html
+\end{verbatim}
+\subsection{\texttt{options}}
+The \verb|options| field passes biblatex options to one entry. \verb|options = {skipbib}| cites the entry but keeps it out
+of the reference list (use it only for sources that APA does not list). The entry below is cited in the text and absent
+from the list; the test checks that its neighbours are adjacent:
+\begin{verbatim}
+@book{skipped,
+  author = {Pearson, Lee},
+  title = {A book that is cited but not listed},
+  publisher = {Sage},
+  date = {2015},
+  options = {skipbib},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite: (Pearson, 2015)
+EN reference: None
+\end{verbatim}
+\subsection{Title capitalization}
+biblatex-apa converts titles to sentence case when printing the reference, so a title typed in title case
+comes out in sentence case and proper nouns must be protected with braces:
+\verb|title = {The Psychology Of Prejudice In {Latin America}: From Attitudes To Social Action}| prints
+\begin{verbatim}
+EN reference: Davis, D. (2017). The psychology of prejudice in Latin America: From attitudes to social action. Sage.
+\end{verbatim}
+Write the title in sentence case yourself, with braces around proper nouns (``\verb|{United States}|'').
+
+\section{Known problems}
+The list of limits of biblatex-apa and their workarounds is in \verb|docs/known-issues.tex| (sentence-case conversion,
+legal cases, medium descriptions, Spanish strings, line breaks inside URLs, same surname, database path). Found while
+writing this guide, and checked by the tests of \verb|tests/citations/pitfalls-*|:
+\begin{itemize}
+\item A magazine article written as \verb|@suppperiodical| with \verb|volume| prints ``Vol.~51, 50'' instead of ``51(3), 50''
+  (the field \verb|number| is merged with the volume, \verb|issue| is not printed). Entry \verb|weir2b|, tested in \verb|pitfalls-en|.
+  For a magazine article with a volume use \verb|@article| (the list then shows the year only), or accept the output.
+\item Spanish output follows the Spanish manual (verified in P0-02.1): ``\&'' in parenthetical citations and in the
+  reference list, ``y'' in narrative citations (ES §8.17, §9.8), ``s.f.'' (ES §9.4) and a hyphen in page ranges. The
+  Spanish tables above show the current output; the tests would fail if it changes.
+\item Personal communications have no \verb|.bib| entry type; type them by hand (see above).
+\end{itemize}
+
+\section{How this guide is tested}
+\begin{itemize}
+\item \verb|tests/citations/guide.bib| holds every entry shown here.
+\item \verb|tests/citations/<group>-en.tex| and \verb|<group>-es.tex| (groups \verb|journal|, \verb|authors|, \verb|books|,
+  \verb|reports|, \verb|web|, \verb|pitfalls|) cite each entry with \verb|\parencite| and \verb|\textcite| and print the list.
+  The \verb|.expect| files check each citation and each reference entry as text of the PDF.
+\item \verb|tests/citations/intext-en.tex| and \verb|intext-es.tex| check the citation forms of the section ``Citing in the text''.
+\item Run them with \verb|make test T=citations|.
+\end{itemize}
+\end{document}

@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-mode-man.sty -- mode=man (professional manuscript). Task: P3-02.
+% Rules implemented: R-MODE-2 (professional title page with author note, running head, abstract
+%   page with keywords; option to move tables and figures to the end), R-TITLE-8 (professional
+%   title page, author note in the bottom half), R-RHEAD-1 (running head on every page, the
+%   class resolves runninghead=auto to true for every mode but stu), R-TABLE-8 and R-FIG-6
+%   (floats=intext embeds floats after the first mention; floats=end queues them after the
+%   references, footnotes first, then tables, then figures, then the appendices, R-APPX-1).
+%
+% This module only wires switches of finished modules; it prints nothing itself:
+%   - title page: \apax@settitlepage{professional} (apa7x-titlepage), including the author note.
+%   - running head: apa7x-header fills the header hook when runninghead=true.
+%   - abstract and keywords: apa7x-abstract prints the page when an abstract was given.
+%   - floats: apa7x-floats / apa7x-figures read the floats option; apa7x-appendix prints the
+%     queued floats before the appendices.
+\ProvidesPackage{apa7x-mode-man}[2026/12/05 v0.2.0 apa7x module mode-man]
+
+\apax@settitlepage{professional}
+
+\apax@testlog{man-runninghead}{\apax@opt{runninghead}}
+\endinput

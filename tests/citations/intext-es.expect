@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-6, R-REF-7, R-REF-9, R-REF-11 (generated from the compiled output; see docs/citations.tex)
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@one (Jackson, 2019)
+text: @@two (A. Smith & Jones, 2016)
+text: @@twonarr A. Smith y Jones (2016)
+text: @@three (Kim et al., 2017)
+text: @@threenarr Kim et al. (2017)
+text: @@group (American Psychological Association, 2020)
+text: @@groupnarr American Psychological Association (2020)
+text: @@page (Jackson, 2019, p. 12)
+text: @@pages (Jackson, 2019, pp. 3–5)
+text: @@narrpage Jackson (2019, p. 12)
+text: @@see (véase Jackson, 2019)
+text: @@seepage (véase Jackson, 2019, p. 4)
+text: @@eg (por ejemplo, Jackson, 2019; A. Smith & Jones, 2016)
+text: @@several (Grady et al., 2019; Jackson, 2019; A. Smith & Jones, 2016)
+text: @@sameauthor (Baker, 2020a, 2020b)
+text: @@samesurname (A. Smith & Jones, 2016; A. Smith & Lee, 2018)
+text: @@secondary (Allport, 1937, citado en Nicholson, 1998)
+text: @@authoronly Jackson
+text: @@yearonly 2019
+text: @@nodate (J. Smith, s.f.)
+text: @@inpress (Zeta, en prensa)
+text: @@title (“Self-esteem”, 2019)
+text: @@translated (Freud, 1900/2010)
+text: @@autocite (Jackson, 2019)
+text: @@nopar Jackson, 2019
+text: @@personal (A. Smith, comunicación personal, 1 de mayo de 2020)

@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-03.7
+% title: Use the new table and appendix API in starters, recipes and guides
+% phase: P5
+% status: done
+% depends_on: [P5-03.5, P5-03.6, P4-03, P4-02]
+% owned_files:
+%   - templates/ (taken over from P4-01)
+%   - docs/recipes/ (taken over from P4-03)
+%   - docs/ai-guide.tex (taken over from P4-03)
+%   - docs/usage.tex (taken over from P4-02)
+% rules: [R-TABLE-4, R-APPX-6]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-03.7 --- Use the new table and appendix API in starters, recipes and guides}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The audit fixes P5-03.6 (\verb|\stubhead|, R-TABLE-4) and P5-03.5 (table-only and figure-only appendices,
+R-APPX-6) added public API after the starters, recipes and guides were written (added by the orchestrator in
+review). Users copy the starters, so they must show the correct way.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|
+  \item the Logs of \verb|tasks/P5-03.5-*.tex| and \verb|tasks/P5-03.6-*.tex| (what the API is and how to use it)
+  \item \verb|docs/api.json| (entries of the new items)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Starters (\verb|templates/*/main.tex| and long-mode chapter files): the stub heading of every table with an
+    \verb|l| stub column uses \verb|\stubhead{...}| (in the starter's language), with a comment saying why.
+  \item Recipes (\verb|docs/recipes/|): the same for every table; add the table-only appendix to
+    \verb|08-appendix-table.tex| or a new recipe, as P5-03.5 documents it.
+  \item \verb|docs/ai-guide.tex|: the contract rule on tables and the API reference mention \verb|\stubhead| and the
+    table-only appendix; the recipe index lists any new recipe.
+  \item \verb|docs/usage.tex|: the Tables and Appendices sections show both.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] \verb|make examples|, \verb|make test| (incl.\ \verb|T=recipes|, \verb|T=api|) and \verb|make lint| pass.
+  \item[$\boxtimes$] No table in starters or recipes has a flush-left stub heading over an \verb|l| stub column.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make examples && make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 orchestrator: created during review of P5-03.6 (follow-up for docs and starters).
+2026-12-05 worker-p5-03-57: claimed.
+2026-12-05 worker-p5-03-57: Every table with an l stub column in templates/*/main.tex (stu, man, jou, en and es), templates/long-*/chapters/03-results.tex and recipes 01, 02, 03, 08, 10, 11 now starts its heading row with \verb|\stubhead{...}|, with a comment in the file's language. The table-only appendix is shown in recipe 08 (new Appendix B ``Scoring Key'', empty title) instead of a new recipe, because tests/recipes/build_recipes.py (not owned) requires an EXPECT entry for every recipe file. docs/ai-guide.tex: contract rules (empty title, stub heading), apatable API entry, recipe index line. docs/usage.tex: Tables (stubhead) and Appendices (table-only appendix) sections. No golden snapshot changed. docs/usage.tex also describes \verb|make install|, \verb|make uninstall| and \verb|make dist| (orchestrator request). Verified: full \verb|make test| 156 tests 0 failed, \verb|make examples| ok, \verb|make lint| ok; rendered the stu-en table page and the table-only appendix page of recipe 08.
+2026-12-05 orchestrator (review): fresh full run 156/0, \verb|make examples| ok, lint ok; stu-en page 3 viewed: stub heading centered over the flush-left stub column. Done.
+\end{document}

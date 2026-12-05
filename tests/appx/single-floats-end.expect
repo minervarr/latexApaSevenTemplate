@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+text: See Table 1 and Appendix.
+text-order: Table 1 < Main Table < Appendix < Only a Table
+script: python3 tests/appx/absent.py "Table A1"

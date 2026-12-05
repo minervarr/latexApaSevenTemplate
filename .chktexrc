@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# chktex configuration for apa7x (make lint). Loaded explicitly with `chktex -l .chktexrc`.
+# Documentation is plain .tex written to be read as source, so purely cosmetic
+# typographic warnings are switched off. Kept on: unbalanced braces/environments,
+# unknown/missing arguments, math-mode errors, and everything else not listed.
+#   1  command terminated with space   (prose uses \verb|..| and trailing text freely)
+#   8  wrong length of dash            (docs use the literal em dash and arrows)
+#  11  use \ldots                      (rule text quotes literal "...")
+#  12  interword spacing (\ )          (false positives after \verb|..| and abbreviations)
+#  13  intersentence spacing (\@)      (same: abbreviations such as "e.g.")
+#  14  could not find argument         (false positive: \verb|% SPDX...| is read as a comment)
+#  26  space before punctuation        (tables, \verb|..| followed by punctuation)
+#  32  use ` to begin quotation        (apostrophes in prose)
+#  36  space before/after parenthesis  (prose style)
+#  38  do not use "" quote marks       (plain quotes in rule text)
+#  39  double space                    (aligned source)
+CmdLine {
+    -n1 -n8 -n11 -n12 -n13 -n14 -n26 -n32 -n36 -n38 -n39
+}
+VerbEnvir { verbatim lstlisting }

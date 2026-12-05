@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-03.2
+% title: Spanish adds a space before the percent sign
+% phase: P5
+% status: done
+% depends_on: [P5-03]
+% owned_files:
+%   - tex/apa7x-lang.sty (taken over from P1-07)
+%   - tests/lang/ (shared with P1-07)
+% rules: [R-NUM-4, R-LANG-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-03.2 --- Spanish adds a space before the percent sign}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+With \verb|lang=es| the text \verb|45\%| is printed ``45~\%'' (a gap of about 2 pt between the digits and the sign, measured with \verb|pdftotext -bbox|: 45 ends at x=267.06, the sign starts at x=269.05). The same text with \verb|lang=en| prints ``45\%'' without a gap. The ES manual writes the sign without a space.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/audit/checklist.tex| (row of the rule)
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-NUM-4, R-LANG-5
+  \item manual: ES \S6.33 and \S6.44; \verb|docs/spec/apa7-rules.tex| R-NUM-4 (the earlier non-breaking-space convention was withdrawn)
+\end{itemize}
+
+\section{Evidence (from the audit P5-03)}
+R-NUM-4 quotes ES \S6.33 (``2\% no mostró ningún cambio'') and ES \S6.44 (``18\%-20\%''). The probable cause is the Spanish shorthand of babel (a space is added before \verb|\%|). Reproduction: \verb|\documentclass[mode=stu,lang=es]{apa7x}| and the line \verb|Aqui 45\% y 18\%-20\% fin.|, then \verb|pdftotext -bbox|. English gives the word ``45\%'' in one piece; Spanish gives ``45'' and ``\%'' as two words. No test covers R-NUM-4 today.
+
+\section{Steps}
+\begin{enumerate}
+  \item Find where the space comes from (babel-spanish \verb|\%|, or the lang module) and remove it for the percent sign in \verb|tex/apa7x-lang.sty| without changing other Spanish shorthands (R-LANG-5).
+  \item Add \verb|tests/lang/percent-es| and \verb|percent-en| (tag them R-NUM-4): the log value or text order must show ``45\%'' with no gap; the test must fail on the current class.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] In Spanish and English, \verb|45\%| and \verb|18\%-20\%| have no space between the digits and the sign.
+  \item[$\boxtimes$] A test with the rule ID R-NUM-4 exists and fails without the change.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P5-03.2; APAX_TEST_OUT=build/P5-03.2 make test T=lang
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p5-03-23: claimed.
+
+2026-12-05 worker-p5-03-23: Cause: babel-spanish (\verb|spanish.ldf|, \verb|\es@sppercent|) redefines \verb|\%| in Spanish text to insert a thin space (\verb|\,|) before the sign; \verb|es-noshorthands| does not switch it off (only \verb|es-minimal| calls \verb|\spanishplainpercent|). Fix: \verb|tex/apa7x-lang.sty| calls babel's own \verb|\spanishplainpercent| after loading babel (guarded with \verb|\cs_if_exist:NT|); other Spanish shorthands are untouched. Manual (ES): line 4615 ``2\% no mostró ningún cambio'', line 4897 ``18\%-20\%''.
+
+2026-12-05 worker-p5-03-23: Tests \verb|tests/lang/percent-es| and \verb|percent-en| (R-NUM-4): \verb|text:| ``45\% y 18\%-20\% fin.'' (pdftotext shows ``45 \%'' before the fix; percent-es failed on the old class, verified). No golden snapshots changed. Verified: full \verb|make test| and \verb|make lint| (see report).
+2026-12-05 orchestrator (review): \verb|\spanishplainpercent| is babel's own switch; fresh full run 150/0. Done.
+\end{document}

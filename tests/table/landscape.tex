@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-10: apatable* sets the table on a rotated page of its own.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+Before the table.
+
+\begin{apatable*}{A Wide Table}{tab:wide}
+  \begin{tabular}{@{}lCCCCCCCCCCCC@{}}
+    \toprule
+    Variable & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+    \midrule
+    Alpha & .1 & .2 & .3 & .4 & .5 & .6 & .7 & .8 & .9 & .1 & .2 & .3 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Wide note.}
+\end{apatable*}
+After Table~\ref{tab:wide}.
+\end{document}

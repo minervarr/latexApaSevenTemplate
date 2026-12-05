@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 22 lines fill page 1 but one; the heading would be line 23 and must move to page 2 with its text.
+log-no: ^! 
+apatest: headpage = 2
+pages: 2
+text-order: Line 22 < Heading At Bottom < Body text

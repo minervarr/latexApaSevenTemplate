@@ -1,0 +1,24 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@kessler2018 \parencite{kessler2018} || \textcite{kessler2018}
+
+@@harris2014 \parencite{harris2014} || \textcite{harris2014}
+
+@@mueller2017 \parencite{mueller2017} || \textcite{mueller2017}
+
+@@chen2020preprint \parencite{chen2020preprint} || \textcite{chen2020preprint}
+
+@@pew2020 \parencite{pew2020} || \textcite{pew2020}
+
+@@rcore2021 \parencite{rcore2021} || \textcite{rcore2021}
+
+\nocite{kessler2018,harris2014,mueller2017,chen2020preprint,pew2020,rcore2021}
+\printreferences
+\end{document}

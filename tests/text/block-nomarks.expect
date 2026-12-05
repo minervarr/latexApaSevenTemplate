@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+# only the 40-word quote is a block
+apatest: blockquote-leftmargin = 0.5in +- 0.5pt
+text: word38.” (p. 3)
+text: word39. (p. 4)

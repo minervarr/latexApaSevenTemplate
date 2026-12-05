@@ -1,0 +1,70 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-03.5
+% title: No way to write a table-only or figure-only appendix
+% phase: P5
+% status: done
+% depends_on: [P5-03]
+% owned_files:
+%   - tex/apa7x-appendix.sty (taken over from P2-04)
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tex/apa7x-figures.sty (taken over from P2-02)
+%   - tests/appx/ (shared with P2-04)
+% rules: [R-APPX-6]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-03.5 --- No way to write a table-only or figure-only appendix}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+When an appendix consists of one table (or one figure) only, the appendix label and title must replace the table number and title. \verb|apatable| and \verb|apafigure| always print ``Table A1'' and the title, so the paper prints both the appendix label and a table number. The module header says this is ``the author's job'', but the author has no supported environment for a table without a caption (notes, spacing and tagging would be lost with a bare \verb|tabular|).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/audit/checklist.tex| (row of the rule)
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-APPX-6
+  \item manual \S2.14 (Appendices)
+\end{itemize}
+
+\section{Evidence (from the audit P5-03)}
+Manual \S2.14: ``If an appendix consists of a table only or a figure only, then the appendix label takes the place of the table or figure number, and the appendix title takes the place of the table or figure title. Thus, if Appendix B is a table-only appendix, the table is referred to as Appendix B rather than as Table B1.'' Reproduction: \verb|\appendix \section{Only a Table} \begin{apatable}{Title}{tab:only}\ldots\end{apatable}| prints ``Appendix / Only a Table / Table A1 / Title / table'' (and \verb|\ref{tab:only}| gives ``Table A1'').
+
+\section{Steps}
+\begin{enumerate}
+  \item Propose in the Log a minimal API (for example an optional key or a starred form of the two environments, or automatic detection when the float is the only content of the appendix) and implement it without breaking \verb|docs/api.json| (a change of the public API needs P4-04 to sync it; note it in the Log).
+  \item The table or figure keeps its notes, spacing, alt text and tagging; the caption lines are not printed; \verb|\ref| to its label prints ``Appendix B''.
+  \item Tests in \verb|tests/appx/|: table-only appendix (no ``Table'' line, \verb|\ref| text), figure-only appendix, and an appendix with several tables, which keeps Tables D1, D2.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A table-only and a figure-only appendix print no table or figure number, in en and es.
+  \item[$\boxtimes$] An appendix with several tables keeps the numbering (R-APPX-4).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P5-03.5; APAX_TEST_OUT=build/P5-03.5 make test T=appx
+APAX_TEST_OUT=build/P5-03.5 make test T=table
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p5-03-57: claimed.
+2026-12-05 worker-p5-03-57: API decision: an EMPTY title (\verb|\begin{apatable}{}{tab:x}|) in \verb|apatable|, \verb|apatable*|, \verb|apalongtable| and \verb|apafigure| means ``this float is the whole appendix''. No new macro, no new key, so the frozen signatures are unchanged. Rejected automatic detection: the class cannot know at \verb|\begin{apatable}| whether more floats follow in the appendix (a later float would silently change the numbering of an earlier one, and the aux-file lookahead used for the sole appendix would be fragile). Rejected a key or star: the star is taken (landscape) and the environments have no key syntax. The explicit empty title is a deliberate, visible author decision.
+2026-12-05 worker-p5-03-57: Implementation: \verb|\apax@float@typeset| (apa7x-floats.sty) tests the title with \verb|\tl_if_blank:nTF|; if empty it calls \verb|\apax@appx@standin| (apa7x-appendix.sty) instead of \verb|\apax@floatcaption|: no number or title line, the float counter is not stepped, the test log gets \verb|caption-<type> = Appendix B|, and a warning is issued if used outside an appendix. The label is written with \verb|\@currentlabel| = \verb|\apax@appx@labeltext|, so \verb|\ref| prints ``Appendix B'' / ``Ap\'endice B'' (``Appendix'' for a sole appendix). Notes, alt text, spacing and tagging go through the normal path. Module headers updated (R-APPX-6). apa7x-figures.sty needed no change (it uses the same engine).
+2026-12-05 worker-p5-03-57: Tests in tests/appx/: single-table, single-table-es, single-figure, single-long (mode=long), single-floats-end (mode=man, floats=end, deferred body table stays Table 1, appendix table stays in its appendix and \verb|\ref| gives ``Appendix''), several-tables (Table A1, A2 kept, R-APPX-4). Absence of ``Table B1'' is checked by tests/appx/absent.py (there is no text-no check type). Existing appx tests unchanged and pass; SPDX comment line added to the old appx .expect files (orchestrator request). Full \verb|make test|: 156 tests, 0 failed.
+2026-12-05 worker-p5-03-57: docs/api.json: note and rule R-APPX-6 added to apatable, apatable*, apalongtable, apafigure (no new item). Open point for P4-04: none, drift test passes.
+2026-12-05 orchestrator (review): empty-title design accepted (no new API, explicit, no silent renumbering). Fresh full run 156/0, examples and lint ok; recipe 08 page 5 viewed: Appendix B / Scoring Key, the table and its note, no Table B1 line. Done.
+\end{document}

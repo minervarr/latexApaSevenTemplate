@@ -1,0 +1,74 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-05.3
+% title: AI guide: answers to the questions the two fresh agents had
+% phase: P4
+% status: done
+% depends_on: [P4-05, P4-05.1]
+% owned_files:
+%   - docs/ai-guide.tex (taken over from P4-03)
+%   - docs/usage.tex (taken over from P4-02)
+% rules: [R-APPX-2, R-LANG-3, R-FIG-3, R-FIG-7, R-PAGE-2]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-05.3 --- AI guide: answers to the questions the two fresh agents had}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Close every gap that the two fresh agents of P4-05 reported while writing a Spanish student paper and an English professional paper from \verb|docs/ai-guide.tex| alone. Both papers compiled (2 tries, 0 errors), so these are clarity gaps, not blockers; each one cost the agent a guess. The guide stays short: one or two sentences per item, in the section named below.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/validation/2026-12-05-run.tex| (the two run logs, section ``Questions'')
+  \item \verb|docs/ai-guide.tex|, \verb|docs/usage.tex|, \verb|scripts/check_ai_guide.py| (what the test of the guide checks)
+\end{itemize}
+
+\section{Evidence (from P4-05)}
+Each item was verified in the guide on 2026-12-05 (``missing'' = not in \verb|docs/ai-guide.tex|); \verb|docs/usage.tex| is noted where it already answers.
+\begin{description}[style=nextline]
+  \item[1. A sole appendix prints only the word] Contract item 6 says \verb|\ref{app:x}| ``prints the word and the letter by itself''. With one appendix the output is ``Appendix''/``Ap\'endice'' without a letter (correct APA, manual \S2.14; R-APPX-2). Missing in the guide; \verb|docs/usage.tex| line 267 already says it. Both agents noticed and guessed it was right.
+  \item[2. Decimals in Spanish] The guide lists \verb|decimal| (point, comma, auto) and nothing else. It never says what \verb|auto| does, nor that the default is a decimal point in both languages (as the Spanish APA manual prints), nor when to set \verb|decimal=comma|. Missing; \verb|docs/usage.tex| line 320 explains it.
+  \item[3. Starter content is a placeholder] The starter \verb|refs.bib|, \verb|figures/sample.png| and the sample text must be replaced; only the starter's \verb|README.tex| says so. Missing. Also say: rename the bib keys (the EN agent kept \verb|mednick2003| for an invented article at first), and delete \verb|figures/sample.png| if unused. A figure may be made with any tool (matplotlib gave a PNG): file at least 300 dpi, text inside it in a sans-serif font 8--14 pt (R-FONT-4), the alt text describes it.
+  \item[4. Where to run \verb|new-paper.sh|] The guide gives \verb|scripts/new-paper.sh man en ~/papers/sleep|. The script finds the repository from its own path (\verb|BASH_SOURCE|), so it runs from any directory with a path to the script, the destination must not exist, and it only reads the repository. The EN agent was unsure because it had to treat the repository as read-only. Missing.
+  \item[5. May extra packages be loaded?] Contract item 10 lists packages not to load and is silent about the others. The EN agent loaded \verb|tikz| (allowed, and \verb|docs/usage.tex| line 247 says so; recipe 05 does it). Say: drawing packages (tikz, pgfplots) and \verb|siunitx|-like content packages may be loaded after \verb|\documentclass|; layout packages (list in item 10) may not. Also say how to draw a chart without an image file: a TikZ bar chart inside \verb|\figuregraphic{\figurefont ...}| with the axis label as a rotated node, coordinates inside the drawing are not ``manual spacing'', and keep the drawing inside the 6.5 in text width (the rotated label of the EN paper stood at x = 71.1 pt, 0.9 pt left of the margin).
+  \item[6. Underfull and other warnings] Contract item 14 forbids \verb|Overfull \hbox| and section 7 lists only that one. The EN paper kept an \verb|Underfull \hbox (badness 10000)| in a table note; the cause was a class bug (P4-05.1), fixed there. After the fix, say: an Underfull box in a table note or caption is not allowed either; in ordinary text it is the author's wording (a long unbreakable string or URL): reword, or leave it if it is a single line; add the row to the ``Errors and fixes'' table.
+  \item[7. \verb|\figurenote| placement] The API reference shows the macro only. Missing: \verb|\figurenote| goes inside \verb|apafigure|, after \verb|\figureimage| or \verb|\figuregraphic|; \verb|\tablenote| goes inside \verb|apatable|, after the \verb|tabular|. (Both agents did this correctly by copying the starter.)
+  \item[8. ``3 pages'' versus title, abstract, reference and appendix pages] The title page, the abstract (own page), the references and each appendix start on their own pages, so ``3 pages of paper'' means about three pages of text between the abstract and the references. The ES agent produced 7 physical pages (title, abstract, text pp. 3--5, references, appendix) and was unsure. Missing in section 3. Say how to count: pages of text, floats included.
+  \item[9. Which list command] The ES agent used \verb|seriate| for the appendix questionnaire and got a sentence ``(a) \ldots, (b) \ldots{} y (c)'' with a comma after each question mark. \verb|seriate| is an in-sentence seriation; for separate items (questions, steps) the guide must point to the numbered or bulleted list of recipe 07. Missing.
+  \item[10. Abstract, keywords and a heading before the first text] The guide says title, authors and keywords are read at the end of the preamble but does not say that the \verb|abstract| environment also goes in the preamble (as in the starters), nor that the text starts right after \verb|\maketitle| with no heading (a first heading is allowed only after text). The ES agent copied the starter and was right but unsure. Missing.
+  \item[11. Source language in the reference list] A \verb|langid=english| entry in a Spanish paper prints ``En'' (the Spanish connector) and the Spanish retrieval words; that is biblatex-apa (R-REF-8) and is not to be fixed by hand. One sentence in section 4 (or \verb|docs/citations.tex| via a Log request).
+\end{description}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add each item to the guide at the place named: items 1, 5, 7, 10 in section 1 (contract) or section 6 notes; 2, 4, 8 in sections 3 and 6.1; 3 in section 3 (new short paragraph ``Replace the starter content''); 6 in section 7; 9 in the recipe notes; 11 in section 4. Keep section 1 within one page of items; do not repeat \verb|docs/usage.tex|, point to it.
+  \item Where \verb|docs/usage.tex| lacks the item (3, 4, 6, 8, 9) add the same sentence there in its section ``Start a paper'' or ``Errors''.
+  \item Run \verb|make test T=recipes| (it checks that every API item stays in the guide) and \verb|make lint|. If a new recipe or a change in \verb|docs/api.json| is needed, write the request in the Log instead of editing them.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Each of the 11 items is answered in \verb|docs/ai-guide.tex| (and in \verb|docs/usage.tex| where it was missing there).
+  \item[$\boxtimes$] \verb|make test T=recipes| and \verb|make lint| pass; no literal UI strings outside \verb|tex/apa7x-lang-*.def|.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P4-05.3; APAX_TEST_OUT=build/P4-05.3 make test T=recipes
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 worker-p4-05-3: Answered the 11 items. docs/ai-guide.tex: contract items 6 (sole appendix prints only the word), 9 (content packages tikz/pgfplots/siunitx allowed), 13 (no Underfull in table notes or captions); section 3 (new paragraph ``Replace the starter content'', where to run \verb|new-paper.sh|, abstract in the preamble, text starts after \verb|\maketitle| without heading, how to count ``3 pages'', \verb|\figurenote| and \verb|\tablenote| placement, \verb|decimal=auto| meaning, TikZ chart); section 4 (\verb|langid| prints the entry language, R-REF-8); recipe notes (which list command); two rows in the errors table (Underfull in note, Underfull in text). docs/usage.tex: ``Start a paper'' (script location, placeholders, page counting), Lists (seriate vs enumerate), Troubleshooting (Underfull). Fact found while checking: \verb|decimal=auto| is a decimal point in both languages (tex/apa7x.cls lines 102--110), but usage.tex said ``auto follows the language''; corrected there. Verified: check\_ai\_guide.py, make test T=recipes, make lint (see report). No API change; docs/api.json untouched.
+2026-12-05 orchestrator (review): guide additions read; check\_ai\_guide ok, recipes pass in the fresh full run 164/0, lint ok. Done.
+\end{document}

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-RHEAD-3: runninghead=true switches the running head on in student mode.
+log-no: ^! 
+log-no: Warning
+apatest: stu-runninghead = true
+apatest: rhead-length = 16
+text: SLEEP AND MEMORY

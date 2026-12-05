@@ -1,0 +1,434 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x user guide. Plain article source, written to be read as text (never compiled by the build).
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{apa7x: user guide}
+\date{}
+
+\begin{document}
+\maketitle
+
+apa7x is a LuaLaTeX class for papers in APA 7th edition style, in English and Spanish. It has four modes:
+\verb|stu| (student paper), \verb|man| (professional manuscript), \verb|jou| (journal-style, two columns) and
+\verb|long| (theses, dissertations and reports with chapters). This guide shows how to start a paper and how
+to do the common things. The list of every option and command is in \verb|docs/api.json|; the rules the class
+follows are in \verb|docs/spec/apa7-rules.tex|; the citation guide is \verb|docs/citations.tex|; the guide for
+AI assistants is \verb|docs/ai-guide.tex|.
+
+\section{Requirements}
+\begin{itemize}
+  \item TeX Live 2026 (or newer), with the \verb|lualatex| engine. The class does not run with pdfLaTeX or XeLaTeX.
+  \item \verb|biber| and \verb|latexmk| (both come with TeX Live).
+  \item The font TeX Gyre Termes. APA asks for Times New Roman, which is not free; Termes looks the same
+    and is the default (\verb|font=termes|). If you have Times New Roman installed, use \verb|font=times|.
+  \item A copy of this repository (for the class files in \verb|tex/| and the starters in \verb|templates/|).
+\end{itemize}
+
+\section{Start a paper}
+The quickest way is the script \verb|scripts/new-paper.sh|. Run it from the apa7x repository:
+\begin{verbatim}
+scripts/new-paper.sh stu en ~/papers/my-paper
+cd ~/papers/my-paper
+latexmk
+\end{verbatim}
+The first argument is the mode (\verb|stu|, \verb|man|, \verb|jou| or \verb|long|), the second the language
+(\verb|en| or \verb|es|), the third a new folder (the script refuses to use a folder that exists). It copies
+the starter from \verb|templates/<mode>-<lang>/| and points the \verb|latexmkrc| of the new folder at the
+class in this repository, so the paper can live anywhere. The script finds the repository from its own path, so
+you can run it from any directory (give the path to the script); it only reads the repository.
+
+You can also copy a folder of \verb|templates/| by hand. Then the folder must stay inside the repository
+(its \verb|latexmkrc| looks for the class in \verb|../../tex|), or you must edit the path in \verb|latexmkrc|.
+Install the class once with \verb|make install|: it copies it to \verb|$(TEXMFHOME)/tex/lualatex/apa7x| (override
+with \verb|make install TEXMFHOME=/some/dir|). \verb|make uninstall| removes it, and \verb|make dist| writes
+\verb|build/dist/apa7x.zip|. After the install a paper folder needs no class path in its \verb|latexmkrc|, and the
+class is found everywhere.
+
+Each starter has:
+\begin{description}
+  \item[\texttt{main.tex}] the paper, with comments that say what to write in each place;
+  \item[\texttt{refs.bib}] a few sample sources: replace them with yours;
+  \item[\texttt{figures/}] a sample image: replace it with yours (long starters also have \verb|chapters/|);
+  \item[\texttt{latexmkrc}] LuaLaTeX and biber settings;
+  \item[\texttt{README.tex}] a three-line reminder.
+\end{description}
+The sample sources, the image and the sample text are placeholders. Replace them, rename the keys in
+\verb|refs.bib| to match your sources, and delete \verb|figures/sample.png| if you do not use it. A figure made
+with another tool (for example matplotlib) should be a file of at least 300 dpi, with its text in a sans-serif
+font of 8 to 14 pt, and it needs alt text.
+Count pages as follows: the title page, the abstract, the references and each appendix start on their own pages,
+so a paper of ``3 pages'' means about three pages of text (floats included) between the abstract and the
+references, and the PDF has more physical pages.
+
+\section{Build}
+In the folder of the paper run
+\begin{verbatim}
+latexmk
+\end{verbatim}
+It runs LuaLaTeX and biber as many times as needed. The PDF is \verb|build/main.pdf|. To write the output
+somewhere else, set the environment variable \verb|APAX_OUT|:
+\begin{verbatim}
+APAX_OUT=/tmp/out latexmk
+\end{verbatim}
+Use \verb|latexmk -pvc| to rebuild on every save, and \verb|latexmk -c| to clean the build files.
+
+The first lines of \verb|main.tex| are
+\begin{verbatim}
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{refs.bib}
+\end{verbatim}
+Keep \verb|\DocumentMetadata| as the very first command (it makes the PDF accessible; see Section~\ref{sec:a11y})
+and keep its \verb|lang| equal to the class option \verb|lang|. Do not put \verb|\usepackage{biblatex}| or
+\verb|\usepackage{babel}| yourself: the class loads them.
+
+\section{Class options}\label{sec:options}
+Options go in the brackets of \verb|\documentclass|, for example
+\verb|\documentclass[mode=man,lang=es,paper=a4]{apa7x}|. The same \verb|key=value| pairs can be given
+later in the preamble with \verb|\apaxsetup{...}|.
+
+\begin{longtable}{@{}p{0.2\textwidth}p{0.3\textwidth}p{0.2\textwidth}p{0.17\textwidth}@{}}
+\toprule
+Option & Values & Default & Modes \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{mode} & stu, man, jou, long & stu & all \\
+\texttt{lang} & en, es & en & all \\
+\texttt{font} & termes, times, cm, arial, calibri, georgia, lucida & termes & all \\
+\texttt{paper} & letter, a4 & letter & all \\
+\texttt{floats} & intext, end & intext & all \\
+\texttt{footnotes} & page, end & page & all \\
+\texttt{runninghead} & true, false, auto & false in stu, true otherwise & all \\
+\texttt{decimal} & point, comma, auto & point & all \\
+\texttt{thousands} & comma, point, thinspace, auto & comma & all \\
+\texttt{quotes} & curly, guillemets & curly & all \\
+\texttt{frontnumbers} & roman, arabic & roman & all \\
+\texttt{twoside} & true, false & false & all \\
+\texttt{tagged} & true, false & true & all \\
+\texttt{chapternumbers} & true, false & false & all \\
+\texttt{draft} & true, false & false & all \\
+\texttt{chapterstart} & auto, any, right & auto & long \\
+\texttt{tocdepth} & integer & 3 & long \\
+\texttt{headingnumbers} & integer (secnumdepth; -2 = no numbers) & -2 & long \\
+\texttt{innermargin} & dimension & 1.5in & long \\
+\end{longtable}
+
+\section{Everyday tasks}
+The examples below come from the starters in \verb|templates/| and from the tests, so they compile.
+Where a command exists only in some modes, the text says so.
+
+\subsection{Title page, authors and author note}
+Put the data in the preamble and call \verb|\maketitle| after \verb|\begin{document}|.
+\begin{verbatim}
+\title{Sleep and Memory in College Students}
+\shorttitle{Sleep and memory}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\end{verbatim}
+\verb|\course| and \verb|\instructor| exist in modes \verb|stu| and \verb|long|. Write the date as
+year-month-day; the class prints it in the language of the paper. \verb|\shorttitle| is used by the running
+head (50 characters at most).
+
+With several authors, give one \verb|\author| per person. When the authors have different affiliations, tie
+them with numbers:
+\begin{verbatim}
+\author[1,2]{A One}\author[2]{B Two}\author[1]{C Three}
+\affiliation[1]{Department of Psychology, University A}
+\affiliation[2]{Faculty of Education, University B}
+\end{verbatim}
+
+In modes \verb|man|, \verb|jou| and \verb|long| the title page can carry an author note. The keys are
+\verb|orcid|, \verb|changes|, \verb|disclosures| and \verb|correspondence|:
+\begin{verbatim}
+\authornote{orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097},
+  disclosures={We have no known conflict of interest to disclose.},
+  correspondence={Ana Lopez, Department of Psychology, University of Somewhere.
+  Email: ana@example.org}}
+\end{verbatim}
+
+\subsection{Abstract and keywords}
+\begin{verbatim}
+\keywords{sleep, memory, students}
+\begin{abstract}
+One paragraph of 150 to 250 words ...
+\end{abstract}
+\end{verbatim}
+Both go in the preamble, before \verb|\begin{document}|. The abstract is optional in student papers and
+required in manuscripts. \verb|\keywords| is printed under the abstract. In \verb|long| mode write the
+abstract after \verb|\maketitle| (see Section~\ref{sec:long}).
+
+\subsection{Headings}
+APA has five levels. In the modes \verb|stu|, \verb|man| and \verb|jou| use the usual commands:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Level & Command \\
+\midrule
+1 & \verb|\section{...}| \\
+2 & \verb|\subsection{...}| \\
+3 & \verb|\subsubsection{...}| \\
+4 & \verb|\paragraph{...}| \\
+5 & \verb|\subparagraph{...}| \\
+\bottomrule
+\end{tabular}
+\end{center}
+The paper starts with the text itself; do not write an ``Introduction'' heading (the title acts as the
+Level 1 heading). In \verb|long| mode \verb|\chapter| is Level 1 and everything moves one step down
+(\verb|\section| is Level 2, and so on). Headings are not numbered, as APA asks.
+
+\subsection{Tables}
+A table has a title, a label and, if needed, notes. Write no vertical rules.
+\begin{verbatim}
+\begin{apatable}{Mean Recall Scores by Sleep Condition}{tab:res}
+  \begin{tabular}{@{}lCC@{}}\toprule \stubhead{Group} & Mean & $SD$ \\ \midrule
+    Sleep & 14.2 & 3.1 \\
+    No sleep & 10.8 & 3.6 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Scores range from 0 to 20. $SD$ = standard deviation.}
+\end{apatable}
+\end{verbatim}
+Refer to it with \verb|Table~\ref{tab:res}|. The class adds the number and the word ``Table'' (``Tabla'' in
+Spanish). The column type \verb|C| is a centered column; \verb|L{width}| is a flush-left paragraph column.
+Over a flush-left stub column (\verb|l|) write the first cell of the heading row as \verb|\stubhead{Group}|: the
+stub heading is centered above the entries, which stay flush left (APA 7, section 7.12). Do not use it over a
+\verb|C| column.
+
+Notes come in three kinds, and you may write them in any order (the class prints them in the APA order):
+\begin{verbatim}
+\tablenote{General note.}
+\tablenote[a]{Specific note for the mark a.}   % mark in the table: \tablenotemark{a}
+\tablenote*{*\emph{p} < .05. **\emph{p} < .01.}
+\end{verbatim}
+
+Other table forms:
+\begin{description}
+  \item[\texttt{apatable*}] a wide table. It takes its own landscape page in \verb|stu|, \verb|man| and \verb|long|;
+    in \verb|jou| it spans both columns.
+  \item[\texttt{apalongtable}] a table that continues over several pages; the head row repeats.
+    It takes the column specification first:
+\begin{verbatim}
+\begin{apalongtable}{@{}lC@{}}{A Long Table}{tab:long}
+  \toprule
+  \stubhead{Name} & Value \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Row 1 & 1.00 \\
+  Row 2 & 2.00 \\
+\end{apalongtable}
+\end{verbatim}
+\end{description}
+With the class option \verb|floats=end| every table and figure is moved after the references.
+
+\subsection{Figures}
+\begin{verbatim}
+\begin{apafigure}{Mean Recall Score by Group}{fig:res}[A gradient from blue to
+    white with a black square in its centre.]
+  \figureimage[width=3in]{figures/sample.png}
+  \figurenote{Adapted from Lopez (2020).}
+\end{apafigure}
+\end{verbatim}
+The text in brackets is the alt text for screen readers. It is required: describe what the figure shows, not
+the file name. \verb|\figureimage| takes the options of \verb|\includegraphics|. For a drawing made with
+TikZ or pgfplots use \verb|\figuregraphic| and \verb|\figurefont| (sans-serif text inside figures):
+\begin{verbatim}
+\begin{apafigure}{Drawn Figure}{fig:t}[Two boxes joined by an arrow.]
+  \figuregraphic{\figurefont\begin{tikzpicture}
+    \node[draw] (a) {Start}; \node[draw,right=1in of a] (b) {End};
+    \draw[->] (a) -- (b);
+  \end{tikzpicture}}
+\end{apafigure}
+\end{verbatim}
+You must load the drawing package yourself (\verb|\usepackage{tikz}|). In mode \verb|jou| there is also
+\verb|apafigure*|, a figure that spans both columns; it exists only there.
+
+\subsection{Citations and the reference list}
+Put your sources in \verb|refs.bib| and load it with \verb|\addbibresource{refs.bib}|. In the text:
+\verb|\parencite{key}| prints (Author, year) and \verb|\textcite{key}| prints Author (year); several keys in
+one command are sorted and separated by semicolons. Print the list with \verb|\printreferences|, after the
+text and before the appendices. The class does not change how biblatex-apa formats references. The full
+guide, with the code and the output for every case (page numbers, groups, no date, secondary sources,
+personal communications, and the entry types) is \verb|docs/citations.tex|; the known limits of the style are
+in \verb|docs/known-issues.tex|.
+
+\subsection{Appendices}
+After \verb|\printreferences| write \verb|\appendix| once, then one \verb|\section| per appendix:
+\begin{verbatim}
+\appendix
+\section{Sample Questionnaire}\label{app:a}
+Text of the first appendix.
+\end{verbatim}
+Refer to it with \verb|\ref{app:a}|: it prints the word and the letter (``Appendix A''), so do not type the
+word yourself. With a single appendix the label is just ``Appendix'' (no letter). Tables and figures inside an appendix are
+numbered with the appendix letter (A1, A2, \ldots; B1, \ldots)
+
+When an appendix consists of one table only, or one figure only, the appendix label and title take the place of the
+table or figure number and title (APA 7, section 2.14). Give the table or figure an \emph{empty} title:
+\begin{verbatim}
+\appendix
+\section{Scoring Key}\label{app:key}
+\begin{apatable}{}{tab:key}
+  \begin{tabular}{@{}lC@{}}\toprule \stubhead{Item} & Points \\ \midrule
+    1 & 0--4 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Higher scores mean more rest.}
+\end{apatable}
+\end{verbatim}
+No ``Table B1'' line is printed, the note, the alt text and the tagging stay, and \verb|\ref{tab:key}| prints
+``Appendix B'' (``Ap\'endice B'' in Spanish). The empty title works in \verb|apatable|, \verb|apatable*|,
+\verb|apalongtable| and \verb|apafigure| (\verb|\begin{apafigure}{}{fig:key}[alt text]|). If an appendix holds
+several tables or figures, give each its title: they are numbered A1, A2, \ldots
+
+\subsection{Footnotes}
+Use \verb|\footnote{...}|. Footnotes are at the bottom of the page by default. With the class option
+\verb|footnotes=end| they are collected on a page after the references.
+
+\subsection{Lists and seriation}
+For a list inside a sentence use \verb|\seriation|, items separated by semicolons:
+\begin{verbatim}
+The groups were \seriation{low scorers, who scored low; moderate scorers; high scorers}.
+\end{verbatim}
+This prints (a) \ldots; (b) \ldots; and (c) \ldots with the correct punctuation. The environment form is
+\begin{verbatim}
+\begin{seriate}\item requirements \item design \item deployment\end{seriate}
+\end{verbatim}
+For separate items (questions, steps) do not use \verb|seriate|, which writes one sentence with commas; use the
+normal \verb|enumerate| and \verb|itemize| environments (recipe 07).
+
+\subsection{Statistics}
+The class has short macros for statistical symbols (italic, as APA asks):
+\begin{verbatim}
+\M\ = 3.5, \SD\ = 1.2, \tstat(177) = 3.51, \Fstat(2, 177) = 6.30,
+\rstat\ = \stat{0.45}, \Nsize\ = 120, \nsize\ = 30, \chisq, \pval{0.043}
+\end{verbatim}
+\verb|\stat{value}| writes a number that cannot exceed 1 without the leading zero. \verb|\pval{.0004}| prints
+p~<~.001, otherwise the exact value. Use \verb|\statsym{symbol}| for any other symbol. Numbers follow the
+language: see the next section.
+
+\subsection{Language}
+\verb|lang=en| is the default. For Spanish write \verb|lang=es| in the class options and
+\verb|lang=es| in \verb|\DocumentMetadata|:
+\begin{verbatim}
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=es]{apa7x}
+\end{verbatim}
+This switches the labels (``Tabla'', ``Figura'', ``Apéndice'', ``Palabras clave''), the dates and the reference
+words. Numbers use a decimal point and a comma for thousands in both languages (that is what the Spanish APA
+manual prints). If your institution wants the other way, set
+\verb|decimal=comma| and \verb|thousands=point| (or \verb|thousands=thinspace|); \verb|auto| (the default) gives
+the decimal point and the comma for thousands in both languages. \verb|quotes=guillemets| uses angle quotation marks (guillemets).
+
+\section{Long documents (mode \texttt{long})}\label{sec:long}
+\verb|mode=long| is for theses, dissertations and reports. The kind of document is free text:
+\begin{verbatim}
+\documentclass[mode=long,lang=en]{apa7x}
+\documenttype{Technical Report}
+\submissionnote{Prepared for the Review Board}
+\end{verbatim}
+After \verb|\maketitle| the front matter comes in this order: \verb|\dedication{...}|,
+\verb|\acknowledgments{...}|, the \verb|abstract|, \verb|\tableofcontents|, \verb|\listoftables|,
+\verb|\listoffigures|. There is also \verb|\approvalpage{...}|. \verb|\frontmatter|, \verb|\mainmatter| and
+\verb|\backmatter| switch the page numbers (Roman numerals in the front matter, see option
+\verb|frontnumbers|); the starter does not need them. Write one file per chapter and include it:
+\begin{verbatim}
+\include{chapters/01-introduction}
+\include{chapters/02-method}
+\end{verbatim}
+Each chapter file starts with \verb|\chapter{Title}|. Other long-mode options: \verb|twoside|, \verb|innermargin|,
+\verb|chapterstart|, \verb|chapternumbers|, \verb|headingnumbers|, \verb|tocdepth|.
+
+\textbf{Output folder and \texttt{\textbackslash include}.} \verb|\include| writes one \verb|.aux| file per
+chapter below the output folder, in \verb|build/chapters/|, and latexmk does not create that folder. If it
+is missing, LuaLaTeX stops with an error such as ``I can't write on file \verb|chapters/01-introduction.aux|''.
+The long starter creates the folder for you: the last line of its \verb|latexmkrc| is
+\begin{verbatim}
+make_path("$out_dir/chapters");
+\end{verbatim}
+If you build with your own settings (another \verb|latexmkrc|, an editor, or \verb|lualatex| by hand), create
+the folder first: \verb|mkdir -p build/chapters|. The same applies to any other subfolder you \verb|\include| from.
+Using \verb|\input| instead of \verb|\include| avoids the problem but does not start a new page.
+
+\section{Journal mode}
+\verb|mode=jou| sets two columns. Things to know:
+\begin{itemize}
+  \item The abstract and the title block sit above the columns; give the abstract in the preamble as usual.
+  \item Use \verb|apafigure*| and \verb|apatable*| for material that must span both columns.
+  \item The last page is not balanced: the two columns of the final page may have different lengths.
+\end{itemize}
+
+\section{Accessibility}\label{sec:a11y}
+Tagged PDF is on by default. To get it:
+\begin{itemize}
+  \item Start the document with \verb|\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}| before
+    \verb|\documentclass|. The class cannot switch tagging on by itself.
+  \item Give every figure alt text in the optional argument of \verb|apafigure|.
+  \item Set \verb|\title|, \verb|\author| and \verb|\keywords| before \verb|\begin{document}|; they become the
+    PDF metadata.
+  \item Optional, in the preamble: \verb|\apaxpdfsubject{text}| sets the PDF Subject;
+    \verb|\apaxlinkcolor{blue}| colors the text of links (the default is plain text with no box).
+\end{itemize}
+For a PDF without tags on purpose, use the class option \verb|tagged=false|. The limits of tagging today
+are in \verb|docs/known-issues.tex|.
+
+\section{Troubleshooting}
+\begin{description}
+  \item[Citations show as (?) or ``undefined''.] biber has not run yet. Run \verb|latexmk| (not plain
+    \verb|lualatex|); it runs biber and the extra passes. Also check that the key exists in \verb|refs.bib|
+    and that \verb|\addbibresource{refs.bib}| is in the preamble.
+  \item[``Font Times New Roman not found''.] It is not installed. The default is TeX Gyre Termes, which is
+    part of TeX Live; remove \verb|font=times| from the options.
+  \item[Warning about tagging at the first page.] \verb|\DocumentMetadata{... tagging=on}| is missing or is not
+    the first command of the file. Add it before \verb|\documentclass|, or use \verb|tagged=false|.
+  \item[Warning about missing alt text.] An \verb|apafigure| has no text in brackets, or \verb|\figureimage|
+    is used outside an \verb|apafigure|.
+  \item[Cannot write \texttt{build/chapters/...aux}.] See the paragraph about \verb|\include| in
+    Section~\ref{sec:long}.
+  \item[``Undefined control sequence'' for \texttt{\textbackslash chapter}, \texttt{\textbackslash course}, \ldots]
+    The command exists only in some modes (for example \verb|\chapter| only in \verb|long|). See
+    \verb|docs/api.json|.
+  \item[\texttt{Underfull \textbackslash hbox} in a table note or caption.] Not allowed; the class sets them
+    ragged right, so report it. In ordinary text it comes from a long unbreakable string or URL: reword, or
+    leave it if it is a single line.
+  \item[Stale output, strange errors after changing options.] Delete the build files with
+    \verb|latexmk -C| and build again.
+  \item[The class is not found.] The \verb|latexmkrc| of the paper does not point to the \verb|tex/| folder
+    of apa7x. Create the paper with \verb|scripts/new-paper.sh|, or fix the path in \verb|latexmkrc|.
+  \item[A reference prints wrongly (lower-case proper nouns, missing entry type).] See
+    \verb|docs/known-issues.tex|; most cases need a small change in the \verb|.bib| entry.
+\end{description}
+
+\section{Inicio rápido en español}
+Requisitos: TeX Live 2026 con LuaLaTeX, \verb|biber| y \verb|latexmk|. La fuente por defecto es TeX Gyre Termes
+(sustituye a Times New Roman). Desde la carpeta del repositorio apa7x:
+\begin{verbatim}
+scripts/new-paper.sh stu es ~/papers/mi-trabajo
+cd ~/papers/mi-trabajo
+latexmk
+\end{verbatim}
+El primer argumento es el modo (\verb|stu| trabajo de estudiante, \verb|man| manuscrito, \verb|jou| artículo de
+revista, \verb|long| tesis o informe) y el segundo el idioma (\verb|es| o \verb|en|). Edite \verb|main.tex|:
+los comentarios dicen qué escribir en cada lugar. Cambie las fuentes de \verb|refs.bib| por las suyas.
+El PDF queda en \verb|build/main.pdf|.
+
+Para español use \verb|lang=es| en \verb|\DocumentMetadata| y en \verb|\documentclass|. Las etiquetas
+(Tabla, Figura, Apéndice, Palabras clave), las fechas y las palabras de las referencias cambian solas. Por
+defecto los números llevan punto decimal y coma de miles, como en el manual de la APA en español; use
+\verb|decimal=comma| y \verb|thousands=point| si su institución pide lo contrario. Las citas se escriben
+igual que en inglés (\verb|\parencite{clave}|, \verb|\textcite{clave}|); en español la citación narrativa
+con dos autores usa ``y'' y la parentética usa ``\&''. Las demás secciones de esta guía valen también para
+español. Si algo falla, vea la sección de solución de problemas y \verb|docs/known-issues.tex|.
+
+\end{document}

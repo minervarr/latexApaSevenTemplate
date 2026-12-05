@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-4/6: an appendix with several titled tables keeps Table D1, D2 (not table-only).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+See Table~\ref{tab:d2}. BODYMARK
+
+\appendix
+\section{Several Tables}
+\begin{apatable}{First Title}{tab:d1}
+  \begin{tabular}{ll}\toprule X & Y\\ \bottomrule\end{tabular}
+\end{apatable}
+\begin{apatable}{Second Title}{tab:d2}
+  \begin{tabular}{ll}\toprule X & Y\\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}

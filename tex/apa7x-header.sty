@@ -1,0 +1,59 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-header.sty -- running head in the page header (page style apax, first defined by apa7x-page).
+% Task: P1-05. Rules implemented: R-RHEAD-1 (ALL CAPS, flush left, every page including the title
+%   page), R-RHEAD-2 (at most 50 characters, warning above), R-RHEAD-3 (off by default in stu and
+%   long modes, option runninghead overrides), R-RHEAD-4 (no "Running head:" label),
+%   R-PAGE-3 (page number stays top right), R-TITLE-10 (title page header: page number and
+%   running head only).
+% Packages: none (kernel only).
+\ProvidesPackage{apa7x-header}[2026/12/05 v0.1.0 apa7x module header]
+
+% --- Running head text (R-RHEAD-1, R-RHEAD-4) -------------------------------
+% \MakeUppercase is Unicode aware in the LaTeX kernel, so accents are kept.
+% No label is printed before the text.
+\providecommand\apax@shorttitle{}
+\newcommand\apax@rhead@text{\MakeUppercase{\apax@shorttitle}}
+
+% --- Measurement for tests: vertical position of each header part -------------
+% \savepos and \write are both executed at shipout, in order.
+\newcommand\apax@rhead@probeleft{%
+  \ifdefined\apax@testmode
+    \savepos\write\m@ne{\directlua{apax_rhead_y = \the\lastypos}}%
+  \fi}
+\newcommand\apax@rhead@probenum{%
+  \ifdefined\apax@testmode
+    \savepos
+    \write\m@ne{APATEST:rhead-baseline-delta=\directlua{tex.sprint((\the\lastypos - apax_rhead_y) / 65536 .. "pt")}}%
+  \fi}
+
+% --- Page style apax (R-PAGE-3, R-TITLE-10) ---------------------------------
+% Same page style as in apa7x-page, plus the probes; running head left, page number right.
+\renewcommand\ps@apax{%
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty
+  \def\@oddhead{\hbox to\textwidth{%
+    \apax@rhead@probeleft\apax@headerleft\hfil
+    \apax@rhead@probenum\thepage}}%
+  \let\@evenhead\@oddhead}
+\let\ps@plain\ps@apax
+\let\ps@headings\ps@apax
+\pagestyle{apax}
+
+% --- R-RHEAD-1, R-RHEAD-3: switch the hook on or off -------------------------
+\edef\apax@rhead@on{\apax@opt{runninghead}}
+\def\apax@rhead@true{true}
+\ifx\apax@rhead@on\apax@rhead@true
+  \renewcommand\apax@headerleft{\apax@rhead@text}
+  % --- R-RHEAD-2: at most 50 characters (utf8.len after expansion) ---------
+  \AtBeginDocument{%
+    \begingroup
+      \protected@edef\apax@rhead@expanded{\apax@shorttitle}%
+      \edef\apax@rhead@len{\directlua{tex.sprint(utf8.len(token.get_macro('apax@rhead@expanded')) or 0)}}%
+      \apax@testlog{rhead-length}{\apax@rhead@len}%
+      \ifnum\apax@rhead@len>50
+        \ClassWarning{apa7x}{The running head has \apax@rhead@len\space characters; APA 7 allows
+          at most 50 (R-RHEAD-2)}%
+      \fi
+    \endgroup}
+\fi
+\endinput

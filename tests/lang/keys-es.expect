@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LANG-1, R-LANG-2, R-LANG-3, R-LANG-5: every key in Spanish; babel Spanish active
+log-no: ^! 
+log-no: Overfull
+log-no: Warning
+tagged: yes
+apatest: abstract = Resumen
+apatest: keywords = Palabras clave
+apatest: authornote = Nota del autor
+apatest: table = Tabla
+apatest: figure = Figura
+apatest: note = Nota
+apatest: references = Referencias
+apatest: appendix = Apéndice
+apatest: appendices = Apéndices
+apatest: footnotes = Notas a pie de página
+apatest: and = y
+apatest: andcite = \&
+apatest: chapter = Capítulo
+apatest: contents = Tabla de contenido
+apatest: listoftables = Lista de tablas
+apatest: listoffigures = Lista de figuras
+apatest: page = Página
+apatest: acknowledgments = Agradecimientos
+apatest: dedication = Dedicatoria
+apatest: date = 3 de marzo de 2026
+apatest: date2 = 25 de diciembre de 2026
+apatest: decsep = .
+apatest: lang-name = spanish

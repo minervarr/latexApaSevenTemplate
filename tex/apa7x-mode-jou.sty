@@ -1,0 +1,185 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-mode-jou.sty -- mode=jou (journal-style two-column preprint layout). Task: P3-03.
+% Rules implemented: R-MODE-3 [CONVENTION] (two-column body, single spacing, 10 pt, margins
+%   0.75 in left/right, title block and abstract across both columns, author note as a
+%   first-page footnote; NOT for submission).
+%   Re-used rules, with the changes listed below: R-PAGE-6 (double spacing: replaced by single
+%   spacing here), R-PAGE-2 (margins: smaller here), R-FONT-1 (size: 10 pt here),
+%   R-TITLE-8 (author note: first-page footnote instead of the bottom half of a title page),
+%   R-RHEAD-1 / R-PAGE-3 (running head and page number stay in the header, full width),
+%   R-TABLE-10 (apatable*: see below).
+%
+% Convention values (written into R-MODE-3 of docs/spec/apa7-rules.tex):
+%   font 10 pt on a 12 pt baseline (single spacing), margins 0.75 in left/right, 1 in top,
+%   0.75 in bottom, column gap 0.25 in, first-line indent 0.25 in.
+%
+% Public behaviour of this mode:
+%   \maketitle   prints no title page. It starts the two-column layout with the title block
+%                (title, byline, affiliations, abstract, keywords) across the page width
+%                (\twocolumn[...]); the author note becomes an unnumbered footnote at the
+%                bottom of the first column on page 1. The body starts right after the block:
+%                there is no separate abstract page and no repeated title (R-ABS-1, R-TEXT-1,
+%                R-TEXT-2 do not apply). Put the abstract environment before \maketitle (in
+%                the preamble); an abstract given after \maketitle is printed in the column.
+%   apatable*    PER-MODE MEANING: in mode=jou it is a float that spans both columns (table*);
+%                in the other modes it is a landscape table page (R-TABLE-10, apa7x-floats).
+%   apafigure*   exists only in mode=jou: a figure that spans both columns (figure*), same
+%                arguments as apafigure. Request for P2-02: if apafigure* should exist in all
+%                modes, apa7x-figures.sty has to provide it.
+%   apatable, apafigure and apalongtable behave as before and use one column width.
+%   floats=end   the queued floats are printed after the references in ONE column
+%                (\onecolumn at the flush), so starred floats keep their width.
+%
+% Changes of other modules go through hooks and redefinitions only (nothing is edited there):
+%   page: \geometry, \AtBeginDocument (after apa7x-page) resets \linespread to single;
+%   fonts: \apax@fontsize and the baseline of \normalsize (\g__apax_baseline_dim) are reset,
+%   floats: \apax@docstretch and the float separations are recomputed for single spacing.
+\ProvidesPackage{apa7x-mode-jou}[2026/12/05 v0.2.0 apa7x module mode-jou]
+
+% --- R-MODE-3: font size 10 pt (the fonts module computed the baseline from 12 pt) ----------
+\ExplSyntaxOn
+\tl_gset:Nn \apax@fontsize { 10pt }
+\dim_gset:Nn \g__apax_baseline_dim { \fp_to_dim:n { 1.2 * (\apax@fontsize) } }
+\ExplSyntaxOff
+\renewcommand\footnotesize{\@setfontsize\footnotesize{8pt}{9.5pt}}
+\normalsize
+
+% --- R-MODE-3: margins, column gap, indent --------------------------------------------------
+\geometry{left=0.75in,right=0.75in,top=1in,bottom=0.75in}
+\setlength\columnsep{0.25in}
+\setlength\columnseprule{0pt}
+\setlength\dbltextfloatsep{10pt plus 2pt minus 4pt}
+
+% --- R-MODE-3: single spacing (page.sty set double spacing at \begin{document}) -------------
+\AtBeginDocument{%
+  \linespread{1}\normalsize
+  \setlength\parindent{0.25in}%
+  % floats.sty read the document stretch (and sized its separations) from the double spacing
+  \edef\apax@docstretch{2}%
+  \setlength\intextsep{\baselineskip}%
+  \setlength\floatsep{\baselineskip}%
+  \setlength\textfloatsep{\baselineskip}%
+  \setlength\dblfloatsep{\baselineskip}%
+  \setlength\dbltextfloatsep{\baselineskip}%
+  \apax@testlog{jou-baselinestretch}{\baselinestretch}%
+  \apax@testlog{jou-fontsize}{\apax@fontsize}%
+  \apax@testlog{jou-baselineskip}{\the\baselineskip}}
+
+% --- R-MODE-3: the title block across both columns -----------------------------------------
+\newcommand\apax@jou@abstract{%
+  \apax@sectionlabel{\apax@str{abstract}}%
+  \noindent\apax@abstracttext\par
+  \@ifundefined{apax@keywords}{}{%
+    \apax@keywordscheck
+    \indent\textit{\apax@str{keywords}:} \apax@keywords\par}}
+\newcommand\apax@jou@block{%
+  \apax@tp@title
+  \apax@tp@byline
+  \apax@tp@affiliations
+  \ifapax@hasabstract \apax@jou@abstract \fi
+  \vskip\baselineskip}
+
+% An abstract given after \maketitle is printed in place, without a page break.
+\renewcommand\apax@typesetabstract{\apax@jou@abstract}
+
+% Author note (R-TITLE-9 contents) as an unnumbered footnote of the first column (R-MODE-3).
+\ExplSyntaxOn
+\NewDocumentCommand \apax@jou@authornote { }
+  {
+    \tl_clear:N \l__apax_an_orcid_tl
+    \tl_clear:N \l__apax_an_changes_tl
+    \tl_clear:N \l__apax_an_disclosures_tl
+    \tl_clear:N \l__apax_an_correspondence_tl
+    \tl_if_in:NnTF \apax@authornote { = }
+      { \keys_set:nV { apax / authornote } \apax@authornote }
+      { \tl_set_eq:NN \l__apax_an_disclosures_tl \apax@authornote }
+    \tl_if_empty:NF \l__apax_an_correspondence_tl
+      {
+        \tl_set:Nx \l__apax_an_correspondence_tl
+          { \apax@str{correspondence} ~ \exp_not:V \l__apax_an_correspondence_tl }
+      }
+    \bool_lazy_any:nT
+      {
+        { ! \tl_if_empty_p:N \l__apax_an_orcid_tl }
+        { ! \tl_if_empty_p:N \l__apax_an_changes_tl }
+        { ! \tl_if_empty_p:N \l__apax_an_disclosures_tl }
+        { ! \tl_if_empty_p:N \l__apax_an_correspondence_tl }
+      }
+      {
+        \apax@testlog { jou-authornote } { footnote }
+        \group_begin:
+          \cs_set_protected:Npn \@makefntext ##1 { \parindent \z@ \noindent ##1 }
+          \def \@thefnmark { }
+          \@footnotetext
+            {
+              \textbf { \apax@str{authornote} } \par
+              \tl_if_empty:NF \l__apax_an_orcid_tl { \l__apax_an_orcid_tl \par }
+              \tl_if_empty:NF \l__apax_an_changes_tl { \l__apax_an_changes_tl \par }
+              \tl_if_empty:NF \l__apax_an_disclosures_tl { \l__apax_an_disclosures_tl \par }
+              \tl_if_empty:NF \l__apax_an_correspondence_tl { \l__apax_an_correspondence_tl \par }
+            }
+        \group_end:
+      }
+  }
+\ExplSyntaxOff
+
+\RenewDocumentCommand \maketitle { }
+  {
+    \apax@testlog{title-variant}{journal}%
+    \twocolumn[\apax@jou@block]%
+    \apax@jou@authornote
+    \global\apax@titledonetrue
+    \global\apax@textstartedtrue
+    \apax@testlog{jou-columns}{\if@twocolumn 2\else 1\fi}%
+    \apax@testlog{jou-columnwidth}{\the\columnwidth}%
+    \apax@testlog{jou-textwidth}{\the\textwidth}%
+    \apax@testlog{jou-titlepage-page}{\the\c@page}%
+  }
+
+% --- R-MODE-3: starred floats span both columns --------------------------------------------
+% With floats=intext they are table*/figure* floats ([!t]); with floats=end they are queued
+% like any float (printed in one column after the references).
+\ExplSyntaxOn
+\RenewDocumentEnvironment { apatable* } { m m +b }
+  {
+    \bool_if:NTF \g__apax_float_defer_bool
+      { \apax@float@place { table } { page } { \apax@float@typeset { table } {#1} {#2} { \noindent #3 } } }
+      {
+        \begin { table* } [ !t ]
+          \apax@float@typeset { table } {#1} {#2} { \noindent #3 }
+        \end { table* }
+      }
+  }
+  { }
+\NewDocumentEnvironment { apafigure* } { m m o +b }
+  {
+    \bool_if:NTF \g__apax_float_defer_bool
+      { \apax@float@place { figure } { page } { \__apax_jou_figure:nnnn {#1} {#2} {#3} {#4} } }
+      {
+        \begin { figure* } [ !t ]
+          \__apax_jou_figure:nnnn {#1} {#2} {#3} {#4}
+        \end { figure* }
+      }
+  }
+  { }
+\cs_new_protected:Npn \__apax_jou_figure:nnnn #1#2#3#4
+  {
+    \IfNoValueTF {#3} { \tl_gclear:N \g__apax_figure_alt_tl } { \tl_gset:Nn \g__apax_figure_alt_tl {#3} }
+    \apax@testlog { figure-alt } { \IfNoValueTF {#3} { none } { \detokenize {#3} } }
+    \apax@float@typeset { figure } {#1} {#2} { \noindent #4 }
+    \tl_gclear:N \g__apax_figure_alt_tl
+  }
+\ExplSyntaxOff
+
+% floats=end: the flush (after the references) runs in a single column.
+\let\apax@jou@flushorig\apax@flushfloats
+\ExplSyntaxOn
+\RenewDocumentCommand \apax@flushfloats { }
+  {
+    \bool_if:NT \g__apax_float_defer_bool { \if@twocolumn \onecolumn \fi }
+    \apax@jou@flushorig
+  }
+\ExplSyntaxOff
+
+\apax@testlog{jou-mode}{true}
+\endinput

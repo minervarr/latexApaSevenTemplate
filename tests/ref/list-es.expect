@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-1, R-REF-7, R-REF-9 (Spanish). ES 8.17, 9.8: ampersand in parenthetical citations and in the
+# reference list (with serial comma), "y" only in narrative citations; ES 9: "s.f.", "Recuperado el ..., de".
+log-no: ^! 
+log-no: Warning
+tagged: yes
+pages: 2
+snapshot: page=2
+text-order: Referencias < Aron, L.
+text: (García & López, 2019)
+text: García y López (2019)
+text: (Kim et al., 2017)
+text: (A. Smith & Jones, 2016)
+text: Aron, L., & Miller, J. (2019).
+text: Kim, S., Lee, M., & Park, J. (2017).
+text: … Tango, U. (2019).
+text: Smith, J. (s.f.). A history of psychology.
+text: Recuperado el 15 de enero de 2020, de https://www.example.org/nursing-brain
+text: Fagan, J. (2019, 3 de octubre).
+text: En G. O. Gabbard & B. E. Litowitz (Eds.)
+text: (Kessler & Smith, 2018)

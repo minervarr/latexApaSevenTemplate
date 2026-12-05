@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% P5-03.4 font test: monospace code is 10 pt (R-FONT-7), font=termes
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,font=termes]{apa7x}
+\begin{document}
+\makeatletter
+\setbox0\hbox{\texttt{MMMMMMMMMM}}
+\apax@testlog{mono-width}{\the\wd0}
+\apax@testlog{mono-font}{\fontname\font}
+\texttt{code}
+\begin{verbatim}
+MMMMMMMMMM
+\end{verbatim}
+\end{document}

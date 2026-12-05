@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LANG-3: English with decimal=comma, thousands=point
+log-no: ^! 
+apatest: opt = comma/point
+text: 1.234.567,89

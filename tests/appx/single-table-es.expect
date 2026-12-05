@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: caption-table = Apéndice B
+text: Véase Apéndice B y Apéndice B.
+text-order: Apéndice B < Solo una Tabla < Item < ONLYNOTE
+script: python3 tests/appx/absent.py "Tabla B1"

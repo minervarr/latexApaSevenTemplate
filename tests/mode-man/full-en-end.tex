@@ -1,0 +1,40 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-MODE-2, R-TITLE-8, R-RHEAD-1, R-TABLE-8, R-FIG-6: complete professional manuscript (en, floats=end).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=man,lang=en,floats=end]{apa7x}
+\addbibresource{tests/mode-man/refs.bib}
+\title{Sleep and Memory in Adults}
+\shorttitle{Sleep and memory}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\authornote{orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097}, disclosures={We have no known conflict of interest to disclose.}, correspondence={Ana Lopez, 1 Main Street. Email: al@example.org}}
+\keywords{sleep, memory}
+\begin{abstract}
+Sleep supports memory consolidation in adults.
+\end{abstract}
+\begin{document}
+\maketitle
+Sleep matters \parencite{grady2019}. According to \textcite{jackson2019}, groups differ.\footnote{FOOTNOTEMARK text.}
+See Table~\ref{tab:res} and Figure~\ref{fig:one}.
+\section{Method}
+\subsection{Participants}
+Fifty adults took part. BODYMARK.
+\section{Results}
+\begin{apatable}{Results of the Test}{tab:res}
+  \begin{tabular}{@{}lC@{}}\toprule Group & Mean \\ \midrule Sleep & 5.1 \\ \bottomrule\end{tabular}
+  \tablenote{Note text.}
+\end{apatable}
+\begin{apafigure}{Sample Figure}{fig:one}[A blue gradient with a black square.]
+  \figureimage[width=2in]{tests/fig/assets/sample.png}
+\end{apafigure}
+\section{Discussion}
+End of the text ENDMARK.
+\printreferences
+\appendix
+\section{Extra Materials}
+Appendix body APPXBODY.
+\begin{apatable}{Appendix Table}{tab:ap}
+  \begin{tabular}{@{}lC@{}}\toprule Item & Value \\ \midrule One & 1 \\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}

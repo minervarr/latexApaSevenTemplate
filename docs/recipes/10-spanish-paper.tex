@@ -1,0 +1,33 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: a complete student paper in Spanish (R-LANG-1 to R-LANG-3). The language is set twice and must match:
+% \DocumentMetadata{lang=es} for the PDF and lang=es in the class options for the strings, hyphenation and
+% reference list. The title has sentence case in Spanish. Citation commands do not change.
+% Build: cd docs/recipes && latexmk 10-spanish-paper.tex
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{refs.bib}
+\title{Sueño y memoria en estudiantes universitarios}
+\author{Ana López}
+\affiliation{Departamento de Psicología, Universidad de Algún Lugar}
+\course{PSI 201: Métodos de investigación}
+\instructor{Dra. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, las diferencias entre grupos importan. El tamaño de la muestra fue \Nsize{} y la media fue \M{} = 14.2, \pval{.043}.
+\section{Método}
+Participaron cincuenta estudiantes; la Tabla~\ref{tab:es} resume los resultados.\footnote{Las notas a pie de página son opcionales.}
+\begin{apatable}{Puntuaciones medias de recuerdo por condición}{tab:es}
+  % Encabezado de la columna de la izquierda (l): \stubhead lo centra sobre las entradas alineadas a la izquierda.
+  \begin{tabular}{@{}lCC@{}}
+    \toprule
+    \stubhead{Grupo} & Media & $DE$ \\
+    \midrule
+    Sueño & 14.2 & 3.1 \\
+    Sin sueño & 10.8 & 3.6 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Las puntuaciones van de 0 a 20.}
+\end{apatable}
+\printreferences
+\end{document}

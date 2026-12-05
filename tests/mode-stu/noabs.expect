@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-ABS-6, R-RHEAD-3: no abstract page and no running head by default.
+log-no: ^! 
+log-no: Warning
+pages: 2
+tagged: yes
+apatest: stu-runninghead = false
+text-order: Sleep and Memory < Ana Lopez < March 3, 2026 < BODYMARK

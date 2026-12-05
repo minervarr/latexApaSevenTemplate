@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+apatest: caption-table = Table 1
+text: Long table note.
+text-order: Row 41 < REPEATEDHEAD < Row 42
+pages: 2
+text: After Table 1.

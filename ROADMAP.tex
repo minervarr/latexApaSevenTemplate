@@ -16,6 +16,7 @@
 \textbf{This file does not change during work.} Task status lives in \verb|tasks/<ID>-*.tex| (\verb|status:| line).
 See the live board with \verb|make status|; list ready tasks with \verb|make ready|.
 Rules for agents: \verb|AGENTS.md|. APA rules: \verb|docs/spec/apa7-rules.tex|. Design: \verb|docs/spec/architecture.tex|.
+To check an APA rule, use the local copy of the manual listed in \verb|docs/spec/sources.tex| (grep the section number there before relying on memory).
 \end{quote}
 
 \section{1. Outcome}
@@ -63,6 +64,7 @@ A LuaLaTeX class \verb|apa7x| (written from scratch; references through \verb|bi
 \endhead
 P0-01 & Repository layout and build system & — & Makefile, latexmkrc \\
 P0-02 & Verify and complete the APA 7 rules spec & — & docs/spec/apa7-rules.tex \\
+P0-02.1 & Verify the Spanish rules against the Spanish APA manual (added during work) & P0-02, P1-07, P2-03 & apa7-rules.tex, apa7x-lang-es.def \\
 P0-03 & Class skeleton and public API freeze & P0-01, P0-02 & tex/apa7x.cls, stubs, api.json \\
 P0-04 & Test harness, lint and golden snapshots & P0-01, P0-03 & tests/run.py \\
 P1-01 & Page geometry, spacing, indentation, page numbers & P0-04 & apa7x-page.sty \\
@@ -74,6 +76,7 @@ P1-06 & Abstract and keywords page & P1-01, P1-03, P1-07 & apa7x-abstract.sty \\
 P1-07 & Language layer and string table & P0-04 & apa7x-lang*.\{sty,def\} \\
 P1-08 & Lists and seriation & P1-01 & apa7x-lists.sty \\
 P1-09 & Block quotes, footnotes and equations & P1-01 & apa7x-text.sty \\
+P1-10 & Statistics symbol macros (added during work, follow-up of P1-09) & P1-09, P1-07 & apa7x-text.sty \\
 P2-01 & Tables and the shared float caption/note engine & P1-01, P1-07 & apa7x-floats.sty \\
 P2-02 & Figures & P2-01 & apa7x-figures.sty \\
 P2-03 & biblatex-apa integration and reference list & P1-01, P1-03, P1-07 & apa7x-bib.sty \\
@@ -92,6 +95,16 @@ P5-01 & Accessibility: validation and polish (tagging is on from P0-04) & P3-01.
 P5-02 & Continuous integration & P0-04 & .github/workflows/ \\
 P5-03 & APA compliance audit & P4-01, P5-01 & docs/audit/ \\
 P5-04 & Versioning, license, changelog, install & P4-02, P4-03 & LICENSE (AGPL-3.0-or-later, already added), CHANGELOG.tex \\
+P5-03.1 & Footnotes in appendices lost with footnotes=end (audit fix) & P5-03 & apa7x-text.sty, apa7x-appendix.sty \\
+P5-03.2 & Spanish: no space before the percent sign (audit fix) & P5-03 & apa7x-lang.sty \\
+P5-03.3 & Spanish author-note sentence as in the ES manual (audit fix) & P5-03 & apa7x-lang-es.def \\
+P5-03.4 & 10 pt monospace for code (audit fix) & P5-03 & apa7x-fonts.sty \\
+P5-03.5 & Table-only and figure-only appendix (audit fix) & P5-03 & apa7x-appendix.sty, apa7x-floats.sty \\
+P5-03.6 & Centered stub heading, \verb|\stubhead| (audit fix) & P5-03 & apa7x-floats.sty \\
+P5-03.7 & New table/appendix API in starters, recipes, guides & P5-03.5, P5-03.6 & templates/, docs/ \\
+P4-05.1 & Ragged-right titles and notes in floats (dogfood fix) & P4-05 & apa7x-floats.sty \\
+P4-05.2 & Stacked headings kept together at a page bottom (dogfood fix) & P4-05 & apa7x-headings.sty \\
+P4-05.3 & AI guide: answers to the dogfood agents' questions & P4-05, P4-05.1 & docs/ai-guide.tex, docs/usage.tex \\
 \bottomrule
 \end{longtable}
 
@@ -102,13 +115,14 @@ Wave 2:  P0-03
 Wave 3:  P0-04
 Wave 4:  P1-01 ║ P1-02 ║ P1-07 ║ P5-02
 Wave 5:  P1-03 ║ P1-05 ║ P1-08 ║ P1-09 ║ P2-01
-Wave 6:  P1-04 ║ P1-06 ║ P2-02 ║ P2-03
-Wave 7:  P2-04 ║ P2-05 ║ P3-01
+Wave 6:  P1-04 ║ P1-06 ║ P2-02 ║ P2-03 ║ P1-10
+Wave 7:  P2-04 ║ P2-05 ║ P3-01 ║ P0-02.1
 Wave 8:  P3-02 ║ P3-04
 Wave 9:  P3-03
 Wave 10: P4-01 ║ P4-04 ║ P5-01
 Wave 11: P4-02 ║ P4-03 ║ P5-03
-Wave 12: P4-05 ║ P5-04
+Wave 12: P4-05 ║ P5-04 ║ P5-03.1..4, P5-03.6 (audit fixes)
+Wave 13: P5-03.5 → P5-03.7 ║ P4-05.1 ║ P4-05.2 → P4-05.3
 \end{verbatim}
 The waves are a guide. The real rule is: a task is ready when all its dependencies are \verb|done| (\verb|make ready|).
 Bug-fix tasks found by audits get IDs like \verb|P5-03.1| and are added as new files in \verb|tasks/|.
@@ -146,6 +160,19 @@ You review task <ID> on the apa7x repo at <path>. You did not write it.
 4. Check that only owned files were changed (`git status`, `git diff --stat`).
 5. Set status to done, or back to todo with a numbered list of problems in the Log.
 \end{verbatim}
+
+\section{6b. Status and handoff (2026-12-05)}
+\textbf{Goal: end the roadmap} (every task \verb|done|). Live status is \verb|make status|.
+\begin{itemize}
+  \item \textbf{Done:} every task, including the audit fixes P5-03.1--P5-03.7 and the dogfood fixes P4-05.1--P4-05.3,
+    except P5-02.
+  \item \textbf{P5-02 (CI):} its criteria need a push and a green GitHub Actions run. The image is
+    \verb|texlive/texlive:latest| (TL2026 is current; \verb|TL2026-historic| does not exist yet) and the job installs
+    qpdf for the accessibility checks. The owner allowed one commit and push at the end of the roadmap.
+  \item \textbf{Owner decisions:} no AGPL \S 7 additional permission (P5-04); APA sample papers only outside the repo
+    (P5-03; the site blocked downloads, so the samples printed in the manual were used).
+  \item \textbf{Version:} v0.9.0 (\verb|tex/apa7x.cls|, \verb|CHANGELOG.tex|).
+\end{itemize}
 
 \section{7. Risks that are already known}
 \begin{longtable}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}

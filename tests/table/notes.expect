@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+text-order: Table 1 < Control < Note. GENERALTEXT < a First specific. b Second specific. < *p < .05.
+text: Note. GENERALTEXT of the table.
+snapshot: page=1

@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: cites the 15 source types of refs.bib once each, in parentheses and in the text (R-REF-1 to R-REF-12).
+% Every key comes from refs.bib; add yours there. See docs/citations.tex for the printed form of each type.
+% Build: cd docs/recipes && latexmk 12-all-citations.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{refs.bib}
+\title{Fifteen Kinds of Sources}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+A journal article \parencite{grady2019}, a book \parencite{jackson2019}, a chapter in an edited book \parencite{aron2019}
+and an edited book \parencite{hillier2018} come first. Reports \parencite{kessler2018,nimh2020} follow, then a webpage
+\parencite{fagan2019}, a dissertation \parencite{harris2014} and a conference paper \parencite{mueller2017}.
+\textcite{cuomo2b} wrote for a newspaper; the data are in \textcite{pew2020}, analyzed with \textcite{rcore2021}.
+A video \parencite{ted2018}, a dictionary entry \parencite{merriam2019} and a preprint \parencite{chen2020preprint} complete the list.
+
+\printreferences
+\end{document}

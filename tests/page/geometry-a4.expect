@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+apatest: paperwidth = 210mm ± 0.5pt
+apatest: paperheight = 297mm ± 0.5pt
+apatest: textwidth = 453.5pt ± 1pt

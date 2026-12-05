@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-6: floats=end queues figures after the text, each on its own page.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,floats=end]{apa7x}
+\begin{document}
+Intro mentions Figure~\ref{fig:one}.
+
+\begin{apafigure}{First Figure}{fig:one}[First.]
+  \figureimage[width=2in]{tests/fig/assets/sample.png}
+\end{apafigure}
+Last text LASTMARK.
+\end{document}

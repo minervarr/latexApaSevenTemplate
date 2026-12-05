@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: a wide table on a landscape page (R-TABLE-10). apatable* rotates the page in stu, man and long;
+% in mode=jou it spans both columns instead. No arguments other than title and label.
+% Build: cd docs/recipes && latexmk 03-landscape-table.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\title{Correlations Among Study Variables}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Table~\ref{tab:wide} shows the correlations.
+
+\begin{apatable*}{Correlations Among the Twelve Study Variables}{tab:wide}
+  % \stubhead centers the heading of the flush-left (l) column over its entries; without it the heading would sit flush left.
+  \begin{tabular}{@{}lCCCCCCCCCCCC@{}}
+    \toprule
+    \stubhead{Variable} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+    \midrule
+    1. Sleep & --- & .31 & .12 & .08 & .22 & .41 & .15 & .09 & .33 & .27 & .18 & .05 \\
+    2. Memory & .31 & --- & .25 & .19 & .11 & .36 & .21 & .14 & .29 & .08 & .30 & .17 \\
+    3. Attention & .12 & .25 & --- & .44 & .38 & .07 & .26 & .32 & .10 & .35 & .13 & .28 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{All correlations are Pearson coefficients.}
+\end{apatable*}
+After the table the text continues on a portrait page.
+\end{document}

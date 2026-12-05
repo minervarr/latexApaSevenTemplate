@@ -1,0 +1,176 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-text.sty -- block quotes, footnotes, equations.
+% Task: P1-09. Rules implemented: R-QUOTE-1 (short quotes stay inline: csquotes \textquote),
+%   R-QUOTE-2 (block quote of 40 words or more: no marks, 0.5 in indent, double spaced, no extra space),
+%   R-QUOTE-3 (further paragraphs: extra 0.5 in first-line indent), R-QUOTE-4 (citation after the final
+%   punctuation: \blockquote[cite]{...}), R-FOOT-1 (superscript Arabic callouts, consecutive),
+%   R-FOOT-2 (page bottom, single spaced, smaller font; or Footnotes page after the references),
+%   R-EQ-1 (centered display, number (n) flush right), R-PAGE-7 (single-spaced footnotes, display spacing).
+% Task: P1-10. R-EQ-2 (italic statistical symbol macros \M \SD \tstat \Fstat \rstat \Nsize \nsize \statsym,
+%   upright \chisq), R-NUM-2 (no leading zero in \pval and \stat), R-NUM-3 (\pval: exact p, p < .001 below .001,
+%   spaces around = and <). Decimal mark from the language layer (\apax@num).
+% Packages: amsmath, csquotes (loaded by apa7x-lang).
+\ProvidesPackage{apa7x-text}[2026/12/05 v0.1.0 apa7x module text]
+
+% --- R-QUOTE-1/2: block quotes ---------------------------------------------------
+% csquotes decides inline or block with \textquote/\blockquote: 40 words or more is a block.
+\ExecuteQuoteOptions{thresholdtype=words}
+\SetBlockThreshold{39}
+
+% The whole block is indented 0.5 in; the first line is not indented, later paragraphs are indented a
+% further 0.5 in. No vertical space: the spacing is the double line spacing.
+% With tagging on, the kernel block-environment code (latex-lab block) renews quote and quotation and
+% takes its geometry from template instances: edit those instances so the Quote structure tag is kept.
+% Without it, redefine the environments as plain lists.
+\ExplSyntaxOn
+\cs_if_exist:NTF \ltlabblockversion
+  {
+    \int_step_inline:nnn { 1 } { 6 }
+      {
+        \EditInstance { block } { quoteblock-#1 }
+          {
+            left-margin = 0.5in , right-margin = 0pt , para-indent = 0.5in ,
+            begin-vspace = 0pt , begin-extra-vspace = 0pt , para-vspace = 0pt ,
+            end-vspace = 0pt , end-extra-vspace = 0pt , item-vspace = 0pt
+          }
+        \EditInstance { block } { quotationblock-#1 }
+          {
+            left-margin = 0.5in , right-margin = 0pt , para-indent = 0.5in ,
+            begin-vspace = 0pt , begin-extra-vspace = 0pt , para-vspace = 0pt ,
+            end-vspace = 0pt , end-extra-vspace = 0pt , item-vspace = 0pt
+          }
+      }
+    \EditInstance { blockenv } { quote }
+      { final-code = \apax@blockquote@start \ignorespaces }
+    \EditInstance { blockenv } { quotation }
+      { final-code = \apax@blockquote@start \ignorespaces }
+    \NewDocumentCommand \apax@blockquote@start { }
+      {
+        \noindent
+        \apax@testlog { blockquote-leftmargin } { \the\@totalleftmargin }
+      }
+  }
+  {
+    \NewDocumentEnvironment { apax@blockquote } { }
+      {
+        \list { }
+          {
+            \setlength \leftmargin { 0.5in }
+            \setlength \rightmargin { 0pt }
+            \setlength \listparindent { 0.5in }
+            \setlength \itemindent { 0pt }
+            \setlength \labelwidth { 0pt }
+            \setlength \labelsep { 0pt }
+            \setlength \topsep { 0pt }
+            \setlength \partopsep { 0pt }
+            \setlength \parsep { 0pt }
+            \setlength \itemsep { 0pt }
+          }
+        \item \relax
+        \apax@testlog { blockquote-leftmargin } { \the\@totalleftmargin }
+      }
+      { \endlist }
+    \RenewDocumentEnvironment { quote } { } { \apax@blockquote } { \endapax@blockquote }
+    \RenewDocumentEnvironment { quotation } { } { \apax@blockquote } { \endapax@blockquote }
+  }
+\ExplSyntaxOff
+\SetBlockEnvironment{quote}
+
+% --- R-FOOT-1/2: footnotes -------------------------------------------------------
+% Callout: superscript Arabic number (kernel default). The note at the page bottom is single spaced in
+% \footnotesize (apa7x-fonts sets the size). The kernel hook "fntext" runs before the font is selected:
+% reset the double \baselinestretch of the body there.
+\AddToHook{fntext}[apax]{\def\baselinestretch{1}}
+
+% footnotes=end: collect the notes; \apax@printfootnotes prints them on a "Footnotes" page. It is called
+% by \printreferences (P2-03) and, as a safety net, at the end of the document if nobody called it.
+\ExplSyntaxOn
+\tl_new:N \g__apax_fn_notes_tl
+\NewDocumentCommand \apax@endnotemark { m }
+  { \textsuperscript { #1 } }
+\str_if_eq:eeT { \apax@opt{footnotes} } { end }
+  {
+    \RenewDocumentCommand\footnote { o m }
+      {
+        \IfNoValueTF { #1 }
+          { \stepcounter { footnote } \tl_set:Nx \l_tmpa_tl { \thefootnote } }
+          { \tl_set:Nn \l_tmpa_tl { #1 } }
+        \apax@endnotemark { \l_tmpa_tl }
+        \tl_gput_right:Nx \g__apax_fn_notes_tl
+          { \exp_not:N \apax@fn@item { \l_tmpa_tl } { \exp_not:n { #2 } } }
+      }
+    \RenewDocumentCommand\footnotemark { o }
+      {
+        \IfNoValueTF { #1 }
+          { \stepcounter { footnote } \apax@endnotemark { \thefootnote } }
+          { \apax@endnotemark { #1 } }
+      }
+    \RenewDocumentCommand\footnotetext { o m }
+      {
+        \IfNoValueTF { #1 }
+          { \tl_set:Nx \l_tmpa_tl { \thefootnote } }
+          { \tl_set:Nn \l_tmpa_tl { #1 } }
+        \tl_gput_right:Nx \g__apax_fn_notes_tl
+          { \exp_not:N \apax@fn@item { \l_tmpa_tl } { \exp_not:n { #2 } } }
+      }
+  }
+% One note: a regular paragraph (indented, double spaced) starting with the superscript number.
+\NewDocumentCommand \apax@fn@item { m m }
+  { \par \apax@endnotemark { #1 } \space #2 \par }
+% Prints the notes collected so far on a new page and empties the list. It can run several times: before the
+% appendices (\appendix, \printreferences) and again after each appendix, so the notes of an appendix
+% (A1, B1) get their own "Footnotes" page after it (APA does not say where; no note is lost).
+\NewDocumentCommand \apax@printfootnotes { }
+  {
+    \str_if_eq:eeT { \apax@opt{footnotes} } { end }
+      {
+        \tl_if_empty:NF \g__apax_fn_notes_tl
+          {
+            \clearpage
+            \apax@sectionlabel { \apax@str { footnotes } }
+            \g__apax_fn_notes_tl
+            \tl_gclear:N \g__apax_fn_notes_tl
+          }
+      }
+  }
+\AtEndDocument { \apax@printfootnotes }
+\ExplSyntaxOff
+
+% --- R-EQ-1: equations -------------------------------------------------------------
+% amsmath: displays are centered and numbered (n) at the right by default. The skips around displays come
+% from apa7x-fonts (\normalsize); R-PAGE-7 allows triple or quadruple spacing, so they are kept generous.
+\RequirePackage{amsmath}
+
+% --- R-EQ-2, R-NUM-2, R-NUM-3: statistics symbols ----------------------------------
+% Symbols are italic in text and in math. Names: \N is avoided (often user-defined for the naturals),
+% so sample sizes are \Nsize and \nsize. Greek letters (\chisq) stay upright (6.44).
+\ExplSyntaxOn
+\NewDocumentCommand \statsym { m }
+  { \mode_if_math:TF { \mathit { #1 } } { \textit { #1 } } }
+\NewDocumentCommand \M { } { \statsym { M } }
+\NewDocumentCommand \SD { } { \statsym { SD } }
+\NewDocumentCommand \tstat { } { \statsym { t } }
+\NewDocumentCommand \Fstat { } { \statsym { F } }
+\NewDocumentCommand \rstat { } { \statsym { r } }
+\NewDocumentCommand \Nsize { } { \statsym { N } }
+\NewDocumentCommand \nsize { } { \statsym { n } }
+\NewDocumentCommand \chisq { } { \ensuremath { \symup { \chi } ^ { 2 } } }
+% \apax@nolead{0.043} -> .043 ; values that already start with "." are kept.
+\NewExpandableDocumentCommand \apax@nolead { m }
+  {
+    \str_if_eq:eeTF { \str_range:nnn {#1} { 1 } { 2 } } { 0. }
+      { \str_range:nnn {#1} { 2 } { -1 } }
+      {#1}
+  }
+% \stat{value}: a value that cannot exceed 1 (correlation, proportion): no leading zero, language decimal mark.
+\NewDocumentCommand \stat { m } { \exp_args:Ne \apax@num { \apax@nolead { #1 } } }
+% \pval{value}: p = .043 ; below .001 prints p < .001 (R-NUM-3).
+\NewDocumentCommand \pval { m }
+  {
+    \fp_compare:nNnTF { \apax@nolead { #1 } } < { 0.001 }
+      { \statsym { p } \nobreakspace < \nobreakspace \apax@num { .001 } }
+      { \statsym { p } \nobreakspace = \nobreakspace \exp_args:Ne \apax@num { \apax@nolead { #1 } } }
+  }
+\ExplSyntaxOff
+\apax@testlog{footnotes}{\apax@opt{footnotes}}
+\endinput

@@ -1,0 +1,27 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=long,lang=es,chapternumbers=true,frontnumbers=arabic]{apa7x}
+\title{Sue\~no y memoria}
+\author{Ana L\'opez}
+\affiliation{Universidad de Alg\'un Lugar}
+\documenttype{Tesis doctoral}
+\apaxsetup{tocdepth=1}
+% Test only: \include writes the .aux of each chapter below the output folder, which latexmk does not
+% create. Make that folder before the document starts.
+\directlua{
+  local out = os.getenv('APAX_OUT') or 'build'
+  local cwd = lfs.currentdir() .. '/'
+  if string.sub(out, 1, string.len(cwd)) == cwd then out = string.sub(out, string.len(cwd) + 1) end
+  local dir = out
+  for part in string.gmatch('tests/mode-long/chapters-es', '[^/]+') do
+    dir = dir .. '/' .. part
+    lfs.mkdir(dir)
+  end}
+\begin{document}
+\maketitle
+\approvalpage{APPROVMARK}
+\tableofcontents
+\include{tests/mode-long/chapters-es/ch1}
+\include{tests/mode-long/chapters-es/ch2}
+\end{document}

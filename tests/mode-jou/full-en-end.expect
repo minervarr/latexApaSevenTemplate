@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-MODE-3: two-column body, single spacing, 10 pt, title block across the page, starred floats across both columns.
+log-no: ^! 
+log-no: Warning
+log-no: Overfull
+tagged: yes
+apatest: mode = jou
+apatest: title-variant = journal
+apatest: jou-columns = 2
+apatest: jou-textwidth = 7in ± 0.5pt
+apatest: jou-columnwidth = 243.9pt ± 0.5pt
+apatest: jou-baselinestretch = 1
+apatest: jou-fontsize = 10pt
+apatest: jou-baselineskip = 12.0pt ± 0.1pt
+apatest: margin-left = 0.75in ± 0.5pt
+apatest: jou-authornote = footnote
+apatest: jou-titlepage-page = 1
+text: (Grady et al., 2019)
+text: Jackson (2019)
+text: FOOTNOTEMARK text.
+text: Grady, J. S., Her, M., & Moreno, G. (2019)
+text: SLEEP AND MEMORY
+pages: 6
+text-order: Discussion < References < Table 1 < Table 2 < Figure 1
+apatest: floats = end
+snapshot: page=1

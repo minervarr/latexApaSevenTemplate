@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LONG-3: \subsection is Level 3 in long mode, so it must not follow a chapter (Level 1) directly.
+log-no: ^! 
+log-has: Heading level skipped: level 3 follows level 1

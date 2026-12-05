@@ -1,0 +1,44 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=es]{apa7x}
+\addbibresource{refs.bib}
+
+% Preámbulo: datos de la portada. La clase la imprime con \maketitle.
+% Título: en minúsculas salvo la inicial y los nombres propios.
+\title{Sueño y memoria en estudiantes universitarios}
+% Autoría: un \author por persona.
+\author{Ana López}
+% Afiliación: departamento e institución.
+\affiliation{Departamento de Psicología, Universidad de Algún Lugar}
+% Tipo de documento: texto libre (Tesis doctoral, Trabajo de fin de grado, Informe técnico...).
+\documenttype{Informe técnico}
+% Cualquier línea adicional de la portada: declaración de entrega, grado, tribunal...
+\submissionnote{Preparado para el comité de revisión}
+\duedate{2026-03-03}
+% Resumen: opcional en trabajos de estudiantes, obligatorio en manuscritos.
+
+\begin{document}
+\maketitle
+% Preliminares, en este orden: dedicatoria, agradecimientos, resumen, índices.
+\dedication{Para quienes duermen bien.}
+\acknowledgments{Agradezca a las personas e instituciones que le ayudaron.}
+\begin{abstract}
+Escriba aquí el resumen: un párrafo de 150 a 250 palabras que exponga el problema, el método, los resultados principales y la conclusión, sin citas.
+\end{abstract}
+\tableofcontents
+\listoftables
+\listoffigures
+
+% Un archivo por capítulo, en chapters/. \include empieza cada capítulo en una página nueva.
+\include{chapters/01-introduction}
+\include{chapters/02-method}
+\include{chapters/03-results}
+
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra y la letra (Apéndice A); no escriba usted la palabra.
+\appendix
+\section{Cuestionario de ejemplo}\label{app:a}
+Ponga aquí el material demasiado largo para los capítulos.
+\end{document}

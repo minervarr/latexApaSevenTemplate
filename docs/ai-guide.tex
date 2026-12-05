@@ -1,0 +1,433 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x guide for an AI agent that writes a paper with this class (P4-03).
+% Plain article documentation; read it as source, it is never compiled. The API reference (section 6)
+% is built from docs/api.json; scripts/check_ai_guide.py (make test T=recipes) checks that every item is in it.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,longtable,booktabs,array}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+\title{apa7x: guide for agents that write papers}
+\date{}
+\begin{document}
+\maketitle
+
+Read sections 1 to 3 first; they are enough to write a correct paper. Sections 4 to 7 are for looking things up.
+Every claim here is checked by a test: the recipes in \verb|docs/recipes/| compile in \verb|make test T=recipes|.
+
+\section{Contract: the rules an agent must follow}
+\begin{enumerate}
+  \item \textbf{Start from a starter, never from a blank file.} Run
+    \verb|scripts/new-paper.sh <stu|man|jou|long> <en|es> <new-folder>|, then edit \verb|main.tex| and \verb|refs.bib|.
+  \item \textbf{The first line of the document is \texttt{\textbackslash DocumentMetadata}}, before
+    \verb|\documentclass|: \verb|\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}|. Its \verb|lang| equals the class
+    option \verb|lang|. Without it the PDF is not tagged and the class warns.
+  \item \textbf{No manual spacing.} Never write \verb|\vspace|, \verb|\hspace|, \verb|\\[..]|, \verb|\bigskip|,
+    \verb|\newpage| for layout, or empty lines to move text. Spacing belongs to the class.
+  \item \textbf{Headings only with \texttt{\textbackslash section} to \texttt{\textbackslash subparagraph}}
+    (levels 1 to 5), or \verb|\chapter|, \verb|\section|, \dots, \verb|\paragraph| in \verb|mode=long| (no
+    \verb|\subparagraph| there). Do not skip a level. Do not give the opening section the heading ``Introduction''.
+  \item \textbf{Cite only with biblatex:} \verb|\parencite{key}| for (Author, year) and \verb|\textcite{key}| for
+    Author (year). Every key exists in the \verb|.bib| file. Never type a citation or a reference by hand.
+    See section 4.
+  \item \textbf{Never type ``Table 1'', ``Figure 2'' or ``Appendix A''.} Write \verb|Table~\ref{tab:x}| and
+    \verb|Figure~\ref{fig:x}|; for an appendix \verb|\ref{app:x}| prints the word and the letter by itself.
+    Every table and figure has a title (Title Case) and a label, with one exception: a table or figure that is the
+    \emph{only} content of an appendix has an empty title (\verb|\begin{apatable}{}{tab:x}|); the appendix label and
+    title replace the number and title, and \verb|\ref{tab:x}| prints ``Appendix B''. A sole appendix prints only
+    the word (``Appendix'', ``Ap\'endice''), with no letter: that is correct APA 7 (section 2.14) and not a bug.
+  \item \textbf{Stub heading:} in a table whose first column is \verb|l| (flush-left stub), the first cell of the
+    heading row is \verb|\stubhead{Group}|, so the heading is centered over the entries.
+  \item \textbf{Every figure has alt text:} the third argument of \verb|apafigure|, in brackets, describing what the
+    picture shows. Use \verb|\figureimage| for files and \verb|\figuregraphic| for TikZ.
+  \item \textbf{\texttt{\textbackslash shorttitle} has at most 50 characters} (letters, spaces and punctuation). The class
+    warns above 50.
+  \item \textbf{Do not touch the layout packages.} The class already loads geometry, fontspec, babel, csquotes,
+    biblatex-apa, hyperref, amsmath, longtable, booktabs, array. Do not load \verb|setspace|, \verb|titlesec|,
+    \verb|fancyhdr|, \verb|natbib| or \verb|geometry|; do not write \verb|\makeatletter| or redefine internal macros.
+    Packages for content are allowed after \verb|\documentclass|: \verb|tikz|, \verb|pgfplots|, \verb|siunitx|
+    and the like.
+  \item \textbf{Prose in the language of the paper only through the class:} UI words (Abstract, References, Table,
+    Appendix, ``and''/``y'') come from the \verb|lang| option. Do not type them in the wrong language.
+  \item \textbf{Tables have no vertical rules.} Use \verb|\toprule|, \verb|\midrule|, \verb|\bottomrule|, column types
+    \verb|l|, \verb|C|, \verb|L{width}|, and put notes in \verb|\tablenote|, not below the table by hand.
+  \item \textbf{Build and fix every warning.} In the paper folder run \verb|latexmk| (LuaLaTeX and biber are set in
+    its \verb|latexmkrc|). Read the log: no \verb|apa7x Warning|, no undefined citation or reference, no
+    \verb|Overfull \hbox|, and no \verb|Underfull \hbox| in a table note or caption. Section 7 lists each message
+    and the fix.
+  \item \textbf{Do not invent APA rules.} If the guide and the manual disagree, the manual wins; look the rule up in
+    \verb|docs/spec/apa7-rules.tex| (IDs \verb|R-*|).
+\end{enumerate}
+
+\section{Decide the mode}
+Set the mode with \verb|\documentclass[mode=...]{apa7x}|. Choose from the top; stop at the first match.
+\begin{verbatim}
+Is it a thesis, dissertation, report or book with chapters, a table of contents,
+dedication and title page of its own?
+ |-- yes --> mode=long    (\chapter, front matter, \documenttype{...} free text)
+ `-- no
+     Is it a journal-style two-column preprint (single spaced)?
+      |-- yes --> mode=jou   (apafigure*, apatable* spans both columns)
+      `-- no
+          Is it for publication or submission (manuscript): needs author note,
+          running head, abstract with keywords?
+           |-- yes --> mode=man  (floats=end moves tables and figures after the references)
+           `-- no  --> mode=stu  (class paper: student title page with course,
+                                  instructor and due date, no running head)
+\end{verbatim}
+Language is independent: \verb|lang=en| or \verb|lang=es| in any mode. The starters are
+\verb|templates/<mode>-<lang>/|.
+
+\section{Write and build a paper}
+\begin{verbatim}
+scripts/new-paper.sh man en ~/papers/sleep     # copy the starter
+cd ~/papers/sleep && latexmk                   # main.tex -> build/main.pdf
+\end{verbatim}
+Run the script from any directory (give the path to it): it finds the repository from its own location and only
+reads it; the destination folder must not exist yet. The paper folder is the only place you write.
+
+\textbf{Replace the starter content.} The starter \verb|refs.bib|, \verb|figures/sample.png| and the sample text
+are placeholders. Replace the entries with your sources and rename their keys (a key such as \verb|mednick2003|
+must not stay on an invented article); delete \verb|figures/sample.png| if you do not use it. A figure may be made
+with any tool (for example matplotlib): save a file of at least 300 dpi, with the text inside it in a sans-serif
+font of 8 to 14 pt (R-FONT-4), and write alt text that describes what it shows.
+Order of a paper (stu, man): title page data in the preamble, \verb|\maketitle|, text, \verb|\printreferences|,
+\verb|\appendix| and one \verb|\section| per appendix. In \verb|mode=long| the front matter
+(\verb|\dedication|, \verb|\acknowledgments|, \verb|abstract|, \verb|\tableofcontents|, \verb|\listoftables|,
+\verb|\listoffigures|) follows \verb|\maketitle|, then one \verb|\chapter| per chapter.
+Title, authors and keywords are read at the end of the preamble: set them before \verb|\begin{document}|.
+The \verb|abstract| environment also goes in the preamble, as in the starters (right after \verb|\maketitle| works
+too; in \verb|mode=long| it goes after it). The abstract has its own page; the text starts on a new page right after
+\verb|\maketitle|, with no heading before it (a heading is allowed only after some text). A paper of ``3 pages'' is
+3 pages of text including its floats, counted from the first text page to the references: the title page, the
+abstract, the references and each appendix start on their own pages, so the PDF has more physical pages.
+Inside \verb|apafigure| put \verb|\figureimage| or \verb|\figuregraphic| first, then \verb|\figurenote|; inside
+\verb|apatable| put the \verb|tabular| first, then \verb|\tablenote|.
+Decimals: the default \verb|decimal=auto| prints a decimal point in both languages (as the Spanish APA manual
+does, R-LANG-3); set \verb|decimal=comma| (with \verb|thousands=point|) only if the institution asks for it.
+A chart without an image file: a TikZ bar chart in \verb|\figuregraphic{\figurefont ...}|, the axis label as a
+rotated node; coordinates inside the drawing are not manual spacing, but keep the drawing within the 6.5 in text
+width (a rotated label can stick out of the left margin).
+
+\section{Citing}
+The full guide is \verb|docs/citations.tex| (every in-text form and every source type, with the EN and ES output,
+all checked by \verb|tests/citations/|). Do not repeat it; read it. The short version:
+\begin{itemize}
+  \item Preamble: \verb|\addbibresource{refs.bib}|. End of the text: \verb|\printreferences|.
+  \item \verb|\parencite{a}| gives (Author, year); \verb|\textcite{a}| gives Author (year); \verb|\parencite{a,b}|
+    sorts and joins the sources; a page goes in the optional argument: \verb|\parencite[p.~5]{a}|.
+  \item Group authors need double braces in the \verb|.bib| file: \verb|author = {{World Health Organization}}|.
+  \item Dates are ISO: \verb|date = {2019-10-03}|. A DOI is written \verb|doi = {10.1037/...}| without the link.
+    Protect proper nouns in titles with braces: \verb|{United States}|.
+  \item The source language is the \verb|langid| of the entry: a \verb|langid = {english}| entry in a Spanish
+    paper prints ``En'' and the Spanish retrieval words. That is biblatex-apa (R-REF-8); do not fix it by hand.
+  \item Media types come from \verb|titleaddon = {Video}|. Do not change how biblatex-apa prints (R-REF-8).
+  \item \verb|docs/recipes/refs.bib| has one working entry for each of the 15 most common source types, and
+    \verb|docs/recipes/12-all-citations.tex| cites them all. Copy the entry closest to the new source.
+\end{itemize}
+
+\section{Recipes}
+Each recipe in \verb|docs/recipes/| is one complete document that compiles (\verb|cd docs/recipes && latexmk <file>|);
+the files \verb|refs.bib| and \verb|sample.png| are shared. Copy the one nearest to your need and edit it.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Shows \\
+\midrule
+\verb|01-table-notes.tex| & table with general, specific and probability notes \\
+\verb|02-long-table.tex| & table over several pages with a repeated head row (\verb|apalongtable|) \\
+\verb|03-landscape-table.tex| & wide table on a landscape page (\verb|apatable*|) \\
+\verb|04-figure-file.tex| & figure from an image file with alt text and note \\
+\verb|05-figure-tikz.tex| & TikZ figure (\verb|\figuregraphic|, works with tagging on) \\
+\verb|06-block-quote.tex| & block quotation of 40 words or more \\
+\verb|07-seriation.tex| & seriation in a sentence, numbered list \\
+\verb|08-appendix-table.tex| & appendix that contains a table (Table A1) and a table-only appendix (empty title) \\
+\verb|09-authors-affiliations.tex| & several authors and affiliations, author note (\verb|mode=man|) \\
+\verb|10-spanish-paper.tex| & complete Spanish student paper \\
+\verb|11-long-chapter.tex| & long document with front matter, chapters and appendix \\
+\verb|12-all-citations.tex| & cites the 15 source types of \verb|refs.bib| \\
+\verb|refs.bib| & 15 entries: journal article, book, chapter in an edited book, edited book, report, government report,
+ webpage, dissertation, conference paper, newspaper article, dataset, software, video, reference work entry, preprint \\
+\bottomrule
+\end{tabular}
+\end{center}
+Which list: \verb|seriate| and \verb|\seriation| are for items inside one sentence ((a) \ldots, (b) \ldots{} and (c)
+with commas or semicolons). For separate items (questions, steps) use \verb|enumerate| or \verb|itemize| as in
+recipe 07. Recipe notes. In \verb|apatable*| (non-\verb|jou| modes) the table sits on a landscape page of its own; in
+\verb|mode=jou| it spans both columns. A TikZ drawing must be inside \verb|\figuregraphic| and the alt text must describe the
+whole drawing (the PDF tagger cannot look inside it). With \verb|chapternumbers=false| (default in long mode) chapters have no number, so
+\verb|\ref| to a chapter prints nothing; set \verb|chapternumbers=true| to refer to chapters.
+
+\section{API reference}
+Generated from \verb|docs/api.json| (version 0.1.0). Names with a backslash are macros; the others are
+environments, column types or keys. ``Modes'' lists where the item is meant to be used (stu student, man manuscript,
+jou journal, long long-form document).
+
+\subsection{Class options}
+Pass them in \verb|\documentclass[...]{apa7x}|, comma separated (many also work in \verb|\apaxsetup{...}|). A wrong value is an error that lists the allowed values.
+\begin{description}
+\item[\texttt{mode}] Values: stu, man, jou, long. Default: stu. Modes: all modes. Rules: R-MODE-1, R-MODE-2, R-MODE-3, R-MODE-4.
+  Example: \verb|\documentclass[mode=man]{apa7x}|
+\item[\texttt{lang}] Values: en, es. Default: en. Modes: all modes. Rules: R-LANG-1.
+  Example: \verb|\documentclass[lang=es]{apa7x}|
+\item[\texttt{font}] Values: termes, times, cm, arial, calibri, georgia, lucida. Default: termes. Modes: all modes. Rules: R-FONT-1, R-FONT-3.
+  Example: \verb|\documentclass[font=times]{apa7x}|
+\item[\texttt{paper}] Values: letter, a4. Default: letter. Modes: all modes. Rules: R-PAGE-1.
+  Example: \verb|\documentclass[paper=a4]{apa7x}|
+\item[\texttt{floats}] Values: intext, end. Default: intext. Modes: all modes. Rules: R-TABLE-8, R-FIG-6.
+  Example: \verb|\documentclass[floats=end]{apa7x}|
+\item[\texttt{footnotes}] Values: page, end. Default: page. Modes: all modes. Rules: R-FOOT-2.
+  Example: \verb|\documentclass[footnotes=end]{apa7x}|
+\item[\texttt{runninghead}] Values: true, false, auto. Default: mode: false for stu, true otherwise. Modes: all modes. Rules: R-RHEAD-1, R-RHEAD-3.
+  Example: \verb|\documentclass[runninghead=true]{apa7x}|
+\item[\texttt{decimal}] Values: point, comma, auto. Default: point. Modes: all modes. Rules: R-LANG-3.
+  Example: \verb|\documentclass[decimal=comma]{apa7x}|
+\item[\texttt{thousands}] Values: comma, point, thinspace, auto. Default: comma. Modes: all modes. Rules: R-LANG-3.
+  Example: \verb|\documentclass[thousands=point]{apa7x}|
+\item[\texttt{quotes}] Values: curly, guillemets. Default: curly. Modes: all modes. Rules: R-QUOTE-5.
+  Example: \verb|\documentclass[quotes=guillemets]{apa7x}|
+\item[\texttt{frontnumbers}] Values: roman, arabic. Default: roman. Modes: all modes. Rules: R-LONG-2.
+  Example: \verb|\documentclass[frontnumbers=arabic]{apa7x}|
+\item[\texttt{twoside}] Values: true, false. Default: false. Modes: all modes. Rules: R-LONG-5.
+  Example: \verb|\documentclass[twoside=true]{apa7x}|
+\item[\texttt{tagged}] Values: true, false. Default: true. Modes: all modes. Rules: R-A11Y-3.
+  Example: \verb|\documentclass[tagged=false]{apa7x}|
+\item[\texttt{chapternumbers}] Values: true, false. Default: false. Modes: all modes. Rules: R-LONG-3.
+  Example: \verb|\documentclass[chapternumbers=true]{apa7x}|
+\item[\texttt{draft}] Values: true, false. Default: false. Modes: all modes. Rules: none.
+  Example: \verb|\documentclass[draft=true]{apa7x}|
+\item[\texttt{chapterstart}] Values: auto, any, right. Default: auto. Modes: long. Rules: R-LONG-3, R-LONG-5. auto = chapters start on right pages when twoside=true.
+  Example: \verb|\documentclass[chapterstart=any]{apa7x}|
+\item[\texttt{tocdepth}] Values: integer. Default: 3. Modes: long. Rules: R-LONG-4.
+  Example: \verb|\documentclass[tocdepth=3]{apa7x}|
+\item[\texttt{headingnumbers}] Values: integer (secnumdepth; -2 = no numbers). Default: -2. Modes: long. Rules: R-LONG-3.
+  Example: \verb|\documentclass[headingnumbers=2]{apa7x}|
+\item[\texttt{innermargin}] Values: dimension. Default: 1.5in. Modes: long. Rules: R-LONG-5. Inner margin when twoside=true.
+  Example: \verb|\documentclass[innermargin=1.5in]{apa7x}|
+\end{description}
+
+\subsection{Macros}
+Preamble macros set the title page data; the others are used in the text.
+\begin{description}
+\item[\texttt{\textbackslash{}title}] Signature: \verb|\title{title}|. Modes: all modes. Rules: R-TITLE-1. Standard LaTeX name that the class redefines.
+  Use: Title Case in English; sentence case in Spanish.
+  Example: \verb|\title{Sleep and Memory in College Students}|
+\item[\texttt{\textbackslash{}shorttitle}] Signature: \verb|\shorttitle{text}|. Modes: all modes. Rules: R-RHEAD-2.
+  Example: \verb|\shorttitle{Sleep and memory}|
+\item[\texttt{\textbackslash{}author}] Signature: \verb|\author[ids]{name}|. Modes: all modes. Rules: R-TITLE-3, R-TITLE-5.
+  Use: One call per person. The optional argument lists affiliation ids.
+  Example: \verb|\author[1,2]{Ana Lopez}|
+\item[\texttt{\textbackslash{}affiliation}] Signature: \verb|\affiliation[id]{text}|. Modes: all modes. Rules: R-TITLE-4, R-TITLE-5.
+  Example: \verb|\affiliation[1]{Department of Psychology, University of Somewhere}|
+\item[\texttt{\textbackslash{}course}] Signature: \verb|\course{text}|. Modes: stu, long. Rules: R-TITLE-6.
+  Example: \verb|\course{PSY 201: Research Methods}|
+\item[\texttt{\textbackslash{}instructor}] Signature: \verb|\instructor{text}|. Modes: stu, long. Rules: R-TITLE-6.
+  Example: \verb|\instructor{Dr. Jane Smith}|
+\item[\texttt{\textbackslash{}duedate}] Signature: \verb|\duedate{ISO date}|. Modes: all modes. Rules: R-TITLE-7.
+  Use: ISO date (YYYY-MM-DD); printed in the language of the paper.
+  Example: \verb|\duedate{2026-03-03}|
+\item[\texttt{\textbackslash{}authornote}] Signature: \verb|\authornote{keyval}|. Modes: man, jou, long. Rules: R-TITLE-8.
+  Example: \verb|\authornote{correspondence={Ana Lopez. Email: ana@example.org}}|
+\item[\texttt{\textbackslash{}keywords}] Signature: \verb|\keywords{list}|. Modes: all modes. Rules: R-ABS-5.
+  Example: \verb|\keywords{sleep, memory, students}|
+\item[\texttt{\textbackslash{}documenttype}] Signature: \verb|\documenttype{free text}|. Modes: long. Rules: R-LONG-7.
+  Example: \verb|\documenttype{Doctoral Dissertation}|
+\item[\texttt{\textbackslash{}submissionnote}] Signature: \verb|\submissionnote{text}|. Modes: long. Rules: R-LONG-1.
+  Example: \verb|\submissionnote{Prepared for the Review Board}|
+\item[\texttt{\textbackslash{}apaxsetup}] Signature: \verb|\apaxsetup{keyval}|. Modes: all modes. Rules: R-LONG-8.
+  Example: \verb|\apaxsetup{draft=true}|
+\item[\texttt{\textbackslash{}maketitle}] Signature: \verb|\maketitle|. Modes: all modes. Rules: R-TITLE-1, R-TITLE-6, R-TITLE-8.
+  Note: Redefined per mode (stu/man title page, jou title block, long title page).
+  Example: \verb|\maketitle|
+\item[\texttt{\textbackslash{}seriation}] Signature: \verb|\seriation{items separated by ;}|. Modes: all modes. Rules: R-LIST-1.
+  Example: \verb|\seriation{read the text; took the test; left}|
+\item[\texttt{\textbackslash{}tablenote}] Signature: \verb|\tablenote[*][label]{text}|. Modes: all modes. Rules: R-TABLE-6.
+  Note: Starred form \verb|\tablenote*{text}| adds a probability note; [label] a specific note; neither a general note.
+  Use: Inside \texttt{apatable} or \texttt{apalongtable}. Without star and label: general note. With \texttt{[label]}: specific note (pair it with \texttt{\textbackslash tablenotemark\{label\}}). With a star: probability note.
+  Example: \verb|\tablenote{General note.}\tablenote[a]{Specific note.}\tablenote*{$p$ < .05.}|
+\item[\texttt{\textbackslash{}figurenote}] Signature: \verb|\figurenote{text}|. Modes: all modes. Rules: R-FIG-3.
+  Example: \verb|\figurenote{Bars show standard errors.}|
+\item[\texttt{\textbackslash{}printreferences}] Signature: \verb|\printreferences|. Modes: all modes. Rules: R-REF-1.
+  Example: \verb|\printreferences|
+\item[\texttt{\textbackslash{}frontmatter}] Signature: \verb|\frontmatter|. Modes: long (exists only there). Rules: R-LONG-2.
+  Example: \verb|\frontmatter|
+\item[\texttt{\textbackslash{}mainmatter}] Signature: \verb|\mainmatter|. Modes: long (exists only there). Rules: R-LONG-2.
+  Example: \verb|\mainmatter|
+\item[\texttt{\textbackslash{}backmatter}] Signature: \verb|\backmatter|. Modes: long (exists only there). Rules: R-LONG-2.
+  Example: \verb|\backmatter|
+\item[\texttt{\textbackslash{}chapter}] Signature: \verb|\chapter{title}|. Modes: long (exists only there). Rules: R-LONG-3.
+  Example: \verb|\chapter{Method}|
+\item[\texttt{\textbackslash{}approvalpage}] Signature: \verb|\approvalpage{text}|. Modes: long (exists only there). Rules: R-LONG-1.
+  Example: \verb|\approvalpage{Approved by the committee.}|
+\item[\texttt{\textbackslash{}dedication}] Signature: \verb|\dedication{text}|. Modes: long (exists only there). Rules: R-LONG-1.
+  Example: \verb|\dedication{For everyone who sleeps well.}|
+\item[\texttt{\textbackslash{}acknowledgments}] Signature: \verb|\acknowledgments{text}|. Modes: long (exists only there). Rules: R-LONG-1.
+  Example: \verb|\acknowledgments{We thank the participants.}|
+\item[\texttt{\textbackslash{}tableofcontents}] Signature: \verb|\tableofcontents|. Modes: long. Rules: R-LONG-1.
+  Example: \verb|\tableofcontents|
+\item[\texttt{\textbackslash{}listoftables}] Signature: \verb|\listoftables|. Modes: long. Rules: R-LONG-1.
+  Example: \verb|\listoftables|
+\item[\texttt{\textbackslash{}listoffigures}] Signature: \verb|\listoffigures|. Modes: long. Rules: R-LONG-1.
+  Example: \verb|\listoffigures|
+\item[\texttt{\textbackslash{}tablenotemark}] Signature: \verb|\tablenotemark{mark}|. Modes: all modes. Rules: R-TABLE-6.
+  Use: Inside the table body, marks the cell for a specific note.
+  Example: \verb|Control\tablenotemark{a}|
+\item[\texttt{\textbackslash{}stubhead}] Signature: \verb|\stubhead{text}|. Modes: all modes. Rules: R-TABLE-4.
+  Use: First cell of the heading row, over an \verb|l| stub column: centers the stub heading while the entries
+  below stay flush left. Not for a \verb|c| column. Every table in the starters and recipes uses it.
+  Example: \verb|\stubhead{Group} & Mean & $SD$ \\|
+\item[\texttt{\textbackslash{}appendix}] Signature: \verb|\appendix|. Modes: all modes. Rules: R-APPX-1, R-APPX-2. Standard LaTeX name that the class redefines.
+  Note: Redefined; use \verb|\section{Title}| once per appendix.
+  Use: Use after \texttt{\textbackslash printreferences}. One \texttt{\textbackslash section\{Title\}} per appendix; refer to it with \texttt{\textbackslash ref}.
+  Example: \verb|\appendix\section{Questionnaire}\label{app:q}|
+\item[\texttt{\textbackslash{}figureimage}] Signature: \verb|\figureimage[includegraphics options]{file}|. Modes: all modes. Rules: R-FIG-1, R-FIG-7.
+  Note: Inside apafigure; takes alt text from the environment.
+  Use: Only inside \texttt{apafigure}; alt text comes from the environment.
+  Example: \verb|\figureimage[width=3in]{figures/plot.png}|
+\item[\texttt{\textbackslash{}figuregraphic}] Signature: \verb|\figuregraphic{material}|. Modes: all modes. Rules: R-FIG-7.
+  Note: Inside apafigure; tags non-image material (TikZ, pgfplots) as a figure.
+  Use: Only inside \texttt{apafigure}; wraps TikZ or other drawn material.
+  Example: \verb|\figuregraphic{\begin{tikzpicture}...\end{tikzpicture}}|
+\item[\texttt{\textbackslash{}figurefont}] Signature: \verb|\figurefont|. Modes: all modes. Rules: R-FIG-5.
+  Note: Sans-serif 10 pt for text inside figures.
+  Example: \verb|\figuregraphic{\figurefont\begin{tikzpicture}...\end{tikzpicture}}|
+\item[\texttt{\textbackslash{}statsym}] Signature: \verb|\statsym{symbol}|. Modes: all modes. Rules: R-EQ-2, R-NUM-2.
+  Note: Italic statistical symbol in text and math.
+  Example: \verb|\statsym{r}|
+\item[\texttt{\textbackslash{}M}] Signature: \verb|\M|. Modes: all modes. Rules: R-EQ-2.
+  Use: Statistical macros take no argument; follow them by \texttt{\{\}} or a space.
+  Example: \verb|\M{} = 14.2|
+\item[\texttt{\textbackslash{}SD}] Signature: \verb|\SD|. Modes: all modes. Rules: R-EQ-2.
+  Example: \verb|\SD{} = 3.1|
+\item[\texttt{\textbackslash{}tstat}] Signature: \verb|\tstat|. Modes: all modes. Rules: R-EQ-2.
+  Example: \verb|\tstat(48) = 2.31|
+\item[\texttt{\textbackslash{}Fstat}] Signature: \verb|\Fstat|. Modes: all modes. Rules: R-EQ-2.
+  Example: \verb|\Fstat(1, 48) = 5.2|
+\item[\texttt{\textbackslash{}rstat}] Signature: \verb|\rstat|. Modes: all modes. Rules: R-EQ-2.
+  Example: \verb|\rstat = .31|
+\item[\texttt{\textbackslash{}Nsize}] Signature: \verb|\Nsize|. Modes: all modes. Rules: R-EQ-2.
+  Example: \verb|\Nsize{} = 120|
+\item[\texttt{\textbackslash{}nsize}] Signature: \verb|\nsize|. Modes: all modes. Rules: R-EQ-2.
+  Example: \verb|\nsize{} = 25|
+\item[\texttt{\textbackslash{}chisq}] Signature: \verb|\chisq|. Modes: all modes. Rules: R-EQ-2.
+  Note: Upright Greek chi squared.
+  Example: \verb|\chisq(2) = 6.1|
+\item[\texttt{\textbackslash{}stat}] Signature: \verb|\stat{value}|. Modes: all modes. Rules: R-NUM-2.
+  Note: Value that cannot exceed 1: no leading zero, language decimal mark.
+  Example: \verb|\stat{.31}|
+\item[\texttt{\textbackslash{}pval}] Signature: \verb|\pval{value}|. Modes: all modes. Rules: R-NUM-3.
+  Note: p = .043; below .001 prints p < .001.
+  Example: \verb|\pval{.043}|
+\item[\texttt{\textbackslash{}chaptermark}] Signature: \verb|\chaptermark{title}|. Modes: long (exists only there). Rules: R-LONG-3.
+  Note: No-op mark hook (running heads are not chapter based).
+  Use: Defined only for compatibility; ignore it.
+  Example: \verb|(no use: a no-op hook; do not call it)|
+\item[\texttt{\textbackslash{}apaxlinkcolor}] Signature: \verb|\apaxlinkcolor{color}|. Modes: all modes. Rules: R-A11Y-4.
+  Note: Preamble only. Default none = hidelinks; a color name colors the link text.
+  Use: Preamble only.
+  Example: \verb|\apaxlinkcolor{blue}|
+\item[\texttt{\textbackslash{}apaxpdfsubject}] Signature: \verb|\apaxpdfsubject{text}|. Modes: all modes. Rules: R-A11Y-1.
+  Note: Preamble only. Optional PDF /Subject.
+  Use: Preamble only.
+  Example: \verb|\apaxpdfsubject{Sleep and memory study}|
+\end{description}
+
+\subsection{Environments}
+
+\begin{description}
+\item[\texttt{abstract}] Signature: \verb|\begin{abstract}|. Modes: all modes. Rules: R-ABS-1, R-ABS-2, R-ABS-3.
+  Example: \verb|\begin{abstract}One paragraph of 150 to 250 words.\end{abstract}|
+\item[\texttt{apatable}] Signature: \verb|\begin{apatable}{title}{label}|. Modes: all modes. Rules: R-TABLE-1.
+  Note: Portrait float; with floats=end it is queued after the references.
+  Example: \verb|\begin{apatable}{Mean Recall by Group}{tab:means}\begin{tabular}{@{}lC@{}}\stubhead{Group} & ...\end{tabular}\tablenote{...}\end{apatable}|
+  Table-only or figure-only appendix (R-APPX-6; same for the other float environments): an empty title in \verb|apatable|, \verb|apatable*|,
+  \verb|apalongtable| or \verb|apafigure|, e.g. \verb|\appendix\section{Scoring Key}\begin{apatable}{}{tab:key}...|;
+  prints no number or title line, and \verb|\ref{tab:key}| gives ``Appendix B''. Recipe \verb|08-appendix-table.tex|.
+\item[\texttt{apafigure}] Signature: \verb|\begin{apafigure}{title}{label}[alt text]|. Modes: all modes. Rules: R-FIG-1, R-FIG-7.
+  Example: \verb|\begin{apafigure}{Mean Recall by Group}{fig:means}[A blue square on a white page.]\figureimage{plot.png}\end{apafigure}|
+\item[\texttt{apatable*}] Signature: \verb|\begin{apatable*}{title}{label}|. Modes: all modes. Rules: R-TABLE-10, R-MODE-3.
+  Note: Landscape page in stu/man/long; spans both columns in jou.
+  Example: \verb|\begin{apatable*}{Wide Correlation Table}{tab:wide}\begin{tabular}{@{}l*{12}{C}@{}}...\end{tabular}\end{apatable*}|
+\item[\texttt{apalongtable}] Signature: \verb|\begin{apalongtable}{colspec}{title}{label}|. Modes: all modes. Rules: R-TABLE-9.
+  Note: longtable body; the head row repeats on each page.
+  Example: \verb|\begin{apalongtable}{@{}lC@{}}{All Scores}{tab:all}\toprule A & B \\ \midrule \endhead \bottomrule \endfoot 1 & 2 \\ \end{apalongtable}|
+\item[\texttt{seriate}] Signature: \verb|\begin{seriate}|. Modes: all modes. Rules: R-LIST-1.
+  Note: Items separated by \verb|\item|; printed as an in-sentence (a) ... (b) ... list.
+  Example: \verb|\begin{seriate}\item read \item wrote \item left\end{seriate}|
+\item[\texttt{apafigure*}] Signature: \verb|\begin{apafigure*}{title}{label}[alt text]|. Modes: jou (exists only there). Rules: R-MODE-3.
+  Note: Figure spanning both columns; only in mode=jou.
+  Example: \verb|\begin{apafigure*}{Wide Figure}{fig:wide}[Alt text.]\figureimage{wide.png}\end{apafigure*}|
+\end{description}
+
+\subsection{Column types}
+Use them in the column specification of a \verb|tabular| inside \verb|apatable| or \verb|apalongtable|.
+\begin{description}
+\item[\texttt{C}] Signature: \verb|C|. Modes: all modes. Rules: R-TABLE-4.
+  Note: Centered column.
+  Example: \verb|\begin{tabular}{@{}lCC@{}}...\end{tabular}|
+\item[\texttt{L}] Signature: \verb|L{width}|. Modes: all modes. Rules: R-TABLE-4.
+  Note: Flush-left paragraph column with 0.15 in hanging indent.
+  Example: \verb|\begin{tabular}{@{}lL{3in}@{}}...\end{tabular}|
+\end{description}
+
+\subsection{Author note keys}
+Keys of \verb|\authornote{key={value},...}| (modes: man, jou, long; ignored with a warning in stu).
+\begin{description}
+\item[\texttt{orcid}] Modes: man, jou, long. Rules: R-TITLE-8.
+  Example: \verb|\authornote{orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097}}|
+\item[\texttt{changes}] Modes: man, jou, long. Rules: R-TITLE-8.
+  Example: \verb|\authornote{changes={Ana Lopez is now at the Institute of Sleep Research.}}|
+\item[\texttt{disclosures}] Modes: man, jou, long. Rules: R-TITLE-8.
+  Example: \verb|\authornote{disclosures={We have no known conflict of interest to disclose.}}|
+\item[\texttt{correspondence}] Modes: man, jou, long. Rules: R-TITLE-8.
+  Example: \verb|\authornote{correspondence={Ana Lopez, University of Somewhere. Email: ana@example.org}}|
+\end{description}
+
+\section{Errors and fixes}
+The first group are messages written by the class; quote them exactly when searching the log.
+\begin{longtable}{@{}p{0.34\textwidth}p{0.25\textwidth}p{0.33\textwidth}@{}}
+\toprule
+Message (log) & Cause & Fix \\
+\midrule
+\endhead
+\verb|apa7x requires LuaLaTeX| & Compiled with pdfLaTeX or XeLaTeX. & Use \verb|latexmk| (the \verb|latexmkrc| selects LuaLaTeX) or \verb|lualatex|. \\
+\verb|Unknown option '...'| & A class option that does not exist. & Use only the keys of section 6.1. \\
+\verb|Option 'mode' does not accept the value 'x'. Allowed values: ...| & Wrong value for a choice option. & Use one of the listed values. \\
+\verb|Tagged PDF (PDF/UA) is not active. Put \DocumentMetadata{...}| & Missing or late \verb|\DocumentMetadata|. & Make it the first line, before \verb|\documentclass|; or \verb|tagged=false| on purpose. \\
+\verb|A figure image has no alt text (R-FIG-7)| & \verb|apafigure| without the bracket argument, or \verb|\figureimage| outside it. & Add \verb|[alt text]| as the third argument. \\
+\verb|Heading level skipped: level 3 follows level 1| & A level was jumped. & Insert the missing level or change the heading command. \\
+\verb|The paper must not begin with an introductory section heading (R-TEXT-3)| & A first \verb|\section{Introduction}|. & Remove the heading; start with the text. \\
+\verb|The running head has N characters; APA 7 allows at most 50| & \verb|\shorttitle| too long. & Shorten it to 50 characters. \\
+\verb|\authornote is ignored in student mode (R-MODE-1)| & \verb|\authornote| with \verb|mode=stu|. & Delete it or use \verb|mode=man|. \\
+\verb|\subparagraph is not available in long mode| & Level 5 heading in long mode. & Use \verb|\paragraph| (levels are \verb|\chapter| to \verb|\paragraph|). \\
+\verb|\printreferences comes after \appendix (R-APPX-1)| & References printed after the appendices. & Put \verb|\printreferences| before \verb|\appendix|. \\
+\verb|Font 'X' (...) not found; using 'Y' instead| & The chosen \verb|font| is not installed. & Install it or use the default \verb|font=termes|. \\
+\verb|Unknown title page variant|, \verb|Unknown note kind|, \verb|Unknown UI string key| & Internal call with a wrong argument. & Do not call internal macros; use the public API. \\
+\verb|The abstract has N words; APA suggests at most 250| (draft) & Long abstract. & Shorten it. \\
+\verb|Keyword "x" starts with a capital| (draft) & Keywords are lower case unless proper nouns. & Write the keyword in lower case. \\
+\midrule
+\multicolumn{3}{@{}l}{Common LaTeX and biber messages} \\
+\midrule
+\verb|Citation 'key' undefined|, \verb|There were undefined references| & biber not run yet, or the key is not in the \verb|.bib|. & Run \verb|latexmk| again (it runs biber); check the key spelling. \\
+\verb|Empty bibliography| & \verb|\printreferences| without any citation. & Cite something or add \verb|\nocite{key}|. \\
+\verb|File 'refs.bib' not found| (biber) & Wrong path in \verb|\addbibresource|. & Use a path relative to the folder where \verb|latexmk| runs. \\
+\verb|Reference 'tab:x' undefined| & Label missing or misspelled. & The label is the second argument of \verb|apatable|; fix the name. \\
+\verb|Missing $ inserted| & Math symbol outside math, often in a table cell. & Write \verb|$p$| or use \verb|\statsym{p}|. \\
+\verb|Overfull \hbox| in a table & Table wider than the text. & Use \verb|L{width}| columns, shorten headings, or \verb|apatable*|. \\
+\verb|Underfull \hbox| in a table note or caption & Not allowed; the class sets notes and titles ragged right, so any left means a real problem. & Check the note text for an unbreakable string; report it if the text is plain words. \\
+\verb|Underfull \hbox| in the text & A long unbreakable string or URL in the author's wording. & Reword; leave it if it is a single line. \\
+\verb|Undefined control sequence| & A macro of another mode (see Modes in section 6) or a typo. & Check the ``Modes'' line of the item. \\
+\verb|latexmk| exit 12 with \verb|! LaTeX Error| & A real error in the log. & Open the \verb|.log|, find the first line that starts with \verb|!|. \\
+\verb|Missing character: There is no ... in font| & A symbol absent from the chosen font. & Use another \verb|font| or a text equivalent. \\
+\bottomrule
+\end{longtable}
+
+\section{Where to read more}
+\begin{itemize}
+  \item \verb|docs/citations.tex|: every citation and reference form.
+  \item \verb|docs/spec/apa7-rules.tex|: the APA rules and their IDs.
+  \item \verb|docs/known-issues.tex|: limits of biblatex-apa and of tagged PDF.
+  \item \verb|templates/<mode>-<lang>/README.tex|: notes for each starter.
+\end{itemize}
+
+\end{document}

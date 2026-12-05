@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Resultados}
+La Tabla~\ref{tab:res} muestra las medias y la Figura~\ref{fig:res} muestra los mismos datos.
+% Una tabla: necesita título, etiqueta y nota. Se cita con Tabla~\ref{etiqueta}. No use líneas verticales.
+\begin{apatable}{Puntuaciones medias de recuerdo según la condición de sueño}{tab:res}
+  % Encabezado de la columna de la izquierda (l): \stubhead lo centra sobre las entradas alineadas a la izquierda.
+  \begin{tabular}{@{}lCC@{}}\toprule \stubhead{Grupo} & Media & $DE$ \\ \midrule
+    Con sueño & 14.2 & 3.1 \\
+    Sin sueño & 10.8 & 3.6 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Las puntuaciones van de 0 a 20. $DE$ = desviación estándar.}
+\end{apatable}
+% Una figura: título, etiqueta y texto alternativo (el argumento opcional entre corchetes) son obligatorios para la accesibilidad.
+% Describa lo que muestra la figura, no el nombre del archivo.
+\begin{apafigure}{Puntuación media de recuerdo por grupo}{fig:res}[Un degradado de azul a blanco con un cuadrado negro en el centro; sustitúyalo por la descripción de su figura.]
+  \figureimage[width=3in]{figures/sample.png}
+\end{apafigure}
+\chapter{Discusión}
+Interprete los resultados, indique las limitaciones y sugiera qué hacer después. Véase~\ref{app:a} para el cuestionario.

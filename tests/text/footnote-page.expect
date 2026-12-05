@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+text-order: Body text with a note. < And more body text < First note text < Second note.
+apatest: fn-fontsize = 10pt +- 0.1pt
+apatest: fn-baselineskip = 12pt +- 0.6pt
+snapshot: page=1

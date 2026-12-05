@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-1: warning when \printreferences comes after \appendix.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/ref/refs.bib}
+\begin{document}
+Text \parencite{grady2019}.
+\appendix
+\section{Early Appendix}
+Body.
+\printreferences
+\end{document}

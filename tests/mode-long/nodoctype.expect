@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LONG-7: no document type, no submission note: only what the author wrote is printed.
+# R-LONG-3: heading levels chapter=1, section=2, subsection=3, subsubsection=4, paragraph=5 (no level warning).
+log-no: ^! 
+log-no: Warning
+tagged: yes
+apatest: long-doctype = none
+text-order: Sleep and Memory < Ana Lopez < University of Somewhere
+text-order: Introduction < BODYMARK < Background < Detail < Fine Detail. < Finest Detail.
+# R-LONG-2: the document starts in front matter (title page i); the first chapter starts the main matter at page 1
+pages: 2

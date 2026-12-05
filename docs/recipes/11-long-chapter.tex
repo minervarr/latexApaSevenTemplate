@@ -1,0 +1,54 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: a long document (mode=long) with front matter, two chapters, references and an appendix (R-LONG-1 to R-LONG-8).
+% chapternumbers=true numbers the chapters so that \ref{ch:...} prints "Chapter 2" (default: unnumbered, \ref is empty).
+% \chapter is level 1; \section, \subsection, \subsubsection and \paragraph are levels 2 to 5 (no \subparagraph).
+% Real projects put each chapter in its own file and use \include{chapters/01-intro}; the build folder needs the
+% subfolder chapters/ (see docs/known-issues.tex).
+% Build: cd docs/recipes && latexmk 11-long-chapter.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en,chapternumbers=true]{apa7x}
+\addbibresource{refs.bib}
+\title{Sleep and Memory in College Students}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\documenttype{Technical Report}
+\submissionnote{Prepared for the Review Board}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+\dedication{For everyone who sleeps well.}
+\acknowledgments{Thank the people and institutions that helped you.}
+\begin{abstract}
+This abstract has one paragraph. It states the problem, the method, the main results and the conclusion.
+\end{abstract}
+\tableofcontents
+\listoftables
+\listoffigures
+
+\chapter{Introduction}
+Sleep supports learning \parencite{grady2019}. \textcite{jackson2019} agree.
+\section{Background}
+Earlier work is reviewed here.
+\subsection{Earlier Studies}
+Each study is summarized briefly.
+
+\chapter{Method}\label{ch:method}
+Chapter~\ref{ch:method} describes the participants. Table~\ref{tab:chap} shows their groups.
+\begin{apatable}{Participants by Group}{tab:chap}
+  % \stubhead centers the heading of the flush-left (l) column over its entries; without it the heading would sit flush left.
+  \begin{tabular}{@{}lC@{}}
+    \toprule
+    \stubhead{Group} & $n$ \\
+    \midrule
+    Sleep & 25 \\
+    No sleep & 25 \\
+    \bottomrule
+  \end{tabular}
+\end{apatable}
+
+\printreferences
+
+\appendix
+\section{Sample Questionnaire}\label{app:q}
+Material that is too long for the chapters goes here.
+\end{document}

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Warning
+font: LMRoman10
+apatest: fontname = Latin Modern Roman
+apatest: fontsize = 10pt
+apatest: fontbase = 10pt
+apatest: normal-baselineskip = 12pt ± 0.1pt

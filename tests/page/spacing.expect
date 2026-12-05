@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+apatest: baselineskip = 27.6pt ± 0.2pt
+apatest: parindent = 36.135pt ± 0.1pt
+apatest: parskip = 0pt
+apatest: line23 = 1
+apatest: line25 = 2
+apatest: line48 = 2
+pages: 2
+text: Line 23

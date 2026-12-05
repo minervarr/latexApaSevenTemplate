@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-4: tables and figures are numbered separately in a mixed document.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\begin{apatable}{Table One}{tab:1}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+\end{apatable}
+\begin{apafigure}{Figure One}{fig:1}[One.]
+  \figureimage[width=1in]{tests/fig/assets/sample.png}
+\end{apafigure}
+\begin{apatable}{Table Two}{tab:2}
+  \begin{tabular}{@{}l@{}}\toprule Beta \\ \bottomrule\end{tabular}
+\end{apatable}
+\begin{apafigure}{Figure Two}{fig:2}
+  \figureimage[width=1in]{tests/fig/assets/sample.png}
+\end{apafigure}
+Refs: Table~\ref{tab:2}, Figure~\ref{fig:2}.
+\end{document}

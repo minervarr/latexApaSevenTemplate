@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: a figure from an image file, with alt text (R-FIG-1, R-FIG-3, R-FIG-7).
+% The alt text is the third argument (in brackets) and describes what the picture shows.
+% Build: cd docs/recipes && latexmk 04-figure-file.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\title{Recall Scores}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Figure~\ref{fig:file} shows the pattern.
+
+\begin{apafigure}{Mean Recall Score by Group}{fig:file}[A vertical gradient from dark blue at the top to white at the bottom, with a black square in the middle.]
+  \figureimage[width=3in]{sample.png}
+  \figurenote{The square marks the group mean.}
+\end{apafigure}
+\end{document}

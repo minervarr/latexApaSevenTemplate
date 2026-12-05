@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-MODE-1, R-RHEAD-3: complete student paper, English.
+log-no: ^! 
+log-no: Warning
+log-no: Overfull
+tagged: yes
+apatest: mode = stu
+apatest: title-variant = student
+apatest: stu-runninghead = false
+text-order: Sleep and Memory in College Students < Ana Lopez < Department of Psychology < PSY 201: Research Methods < Dr. Jane Smith < March 3, 2026
+text-order: March 3, 2026 < Method < Participants < Results < Table 1 < Figure 1 < Discussion < References
+text: (Grady et al., 2019)
+text: Jackson (2019)
+text: FOOTNOTEMARK text.
+text: Grady, J. S., Her, M., & Moreno, G. (2019)
+text: Jackson, L. M. (2019)
+snapshot: page=1
+snapshot: page=2

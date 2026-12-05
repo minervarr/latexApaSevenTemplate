@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Results}
+Table~\ref{tab:res} shows the means and Figure~\ref{fig:res} shows the same data.
+% A table: it needs a title, a label and a note. Cross-refer with Table~\ref{label}. Write no vertical rules.
+\begin{apatable}{Mean Recall Scores by Sleep Condition}{tab:res}
+  % \stubhead centers the heading of the flush-left (l) column over its entries; without it the heading would sit flush left.
+  \begin{tabular}{@{}lCC@{}}\toprule \stubhead{Group} & Mean & $SD$ \\ \midrule
+    Sleep & 14.2 & 3.1 \\
+    No sleep & 10.8 & 3.6 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Scores range from 0 to 20. $SD$ = standard deviation.}
+\end{apatable}
+% A figure: title, label and alt text (the optional argument in brackets) are required for accessibility.
+% Describe what the figure shows, not its file name.
+\begin{apafigure}{Mean Recall Score by Group}{fig:res}[A gradient from blue to white with a black square in its centre; replace it with a description of your figure.]
+  \figureimage[width=3in]{figures/sample.png}
+\end{apafigure}
+\chapter{Discussion}
+Interpret the results, state the limitations and suggest what to do next. See~\ref{app:a} for the questionnaire.

@@ -1,0 +1,82 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P0-02.1
+% title: Verify the Spanish rules against the Spanish APA manual and apply them
+% phase: P0
+% status: done
+% depends_on: [P0-02, P1-07, P2-03]
+% owned_files:
+%   - docs/spec/apa7-rules.tex (taken over from P0-02; Spanish-related rules only)
+%   - docs/spec/sources.tex (taken over from P0-02)
+%   - tex/apa7x-lang.sty (taken over from P1-07)
+%   - tex/apa7x-lang-es.def (taken over from P1-07)
+%   - tex/apa7x-bib.sty (taken over from P2-03; Spanish configuration only)
+%   - tests/lang/ (taken over from P1-07)
+%   - tests/ref/ (taken over from P2-03; Spanish tests only)
+%   - docs/known-issues.tex (taken over from P2-03; Spanish entries only)
+% rules: [R-LANG-1, R-LANG-2, R-LANG-3, R-LANG-4, R-LANG-5, R-QUOTE-5, R-REF-7, R-REF-9, R-NUM-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P0-02.1 — Verify the Spanish rules against the Spanish APA manual and apply them}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+P0-02 could not check the Spanish rules because the Spanish edition was not available, so they were
+written as \verb|[DECISION]|. The \emph{Manual de Publicaciones de la APA}, 4.ª ed. en español, is now
+available locally (see \verb|docs/spec/sources.tex|). Check every Spanish-related rule against it, correct
+the spec, and make the language layer and the reference configuration follow it.
+
+\section{Steps}
+\begin{enumerate}
+  \item For every rule in \verb|rules:| above, and every Spanish string in \verb|tex/apa7x-lang-es.def|, find
+    the ES manual section and record it as \verb|ES §x.y|. Replace \verb|[DECISION]| with the manual's answer
+    where it gives one; keep \verb|[DECISION]| (with the reason) only where the manual leaves a choice.
+  \item Check in particular: labels (Resumen, Palabras clave, Nota del autor, Tabla, Figura, Nota, Referencias,
+    Apéndice, Notas al pie), quotation marks, decimal separator, \emph{y} vs.\ \&, \emph{s.\,f.},
+    \emph{Recuperado}, \emph{et al.}, (Ed.)/(Eds.), page abbreviations, date format, percent sign, title case
+    vs.\ sentence case for headings and titles in Spanish.
+  \item Update \verb|docs/spec/sources.tex| with the local path of the ES manual.
+  \item Change the code to match: strings in \verb|tex/apa7x-lang-es.def|, defaults in \verb|tex/apa7x-lang.sty|
+    (quotes, decimal, thousands), Spanish strings and delimiters in \verb|tex/apa7x-bib.sty| (configuration
+    only, R-REF-8). If a default of a class option must change (option defaults live in \verb|tex/apa7x.cls|),
+    write the request in the Log for the orchestrator.
+  \item Update or add tests in \verb|tests/lang/| and the Spanish tests in \verb|tests/ref/|; regenerate goldens
+    only on purpose.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every Spanish-related rule cites an ES manual section, or says why the manual does not settle it.
+  \item[$\boxtimes$] Code and tests follow the verified rules; \verb|make test| and \verb|make lint| pass.
+  \item[$\boxtimes$] The Log lists every change of behaviour for Spanish documents.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+grep -n 'DECISION' docs/spec/apa7-rules.tex   # only justified ones remain
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 orchestrator: task created; the user added the Spanish APA manual (4.ª ed.) locally.
+2026-12-05 worker-p0-02-1: claimed; read both local manuals (ES file: \verb|ManualdepublicacionesdelaAPA...ElManualModerno.md|).
+2026-12-05 worker-p0-02-1: VERIFIED and UNCHANGED: ``Resumen'' (ES \S2.9, \S2.28), ``Nota del autor'' (\S2.7), ``Referencias'' (\S2.12), ``Apéndice A'' (\S2.14), ``Tabla 8.1''/``Figura 2.1'', ``\emph{Nota.}'' (\S7.14), curly double quotes with nested single (\S8.26 ``comillas dobles'', \S8.33 ``comillas simples dentro de comillas dobles''), ``et al.'' (\S8.17), ``(Ed.)''/``(Eds.)'' (\S9.10), ``En'' + editors (\S9.28), ``pp.''/``Vol.'' (\S9.28, \S9.50), page ranges with hyphen (\S8.13 ``pp. 3-17''), date ``4 de noviembre de 2020'' (\S1 student title page; \S8.9 ``8 de agosto de 2019''), ``Recuperado el 11 de octubre de 2020, de'' only with a retrieval date (\S9.16, \S9.35), no serial comma in Spanish prose (\S6.3 note: ``en Español no se usa la llamada coma serial''), sentence case in Spanish titles (\S2.27 footnote 1: ``en Español los títulos no se escriben de esta manera y usualmente sólo la primera letra del título y los nombres propios van en mayúsculas''; R-LANG-4).
+2026-12-05 worker-p0-02-1: CHANGED (behaviour for \verb|lang=es|): (1) parenthetical citations and the reference list now use the ampersand with the serial comma, not ``y'': ES \S8.17 ``En las citaciones parentéticas, utilice un ampersand (\&) \dots\ En las citaciones narrativas, escriba la palabra `y' '', ES Table 8.1 ``(Salas \& D'Agostino, 2020) / Salas y D'Agostino (2020)'', ES \S9.8 ``el uso de ampersand se limita a la lista de referencias y para la citación parentética''; all 82 reference examples of the manual use ``\&'' (none ``y''). Done by deleting the \verb|finalnamedelim| override and the key \verb|bib-and| (biblatex-apa already behaves so); the string \verb|andcite| is now \verb|\&| as in English. (2) ``s.\,f.'' became ``s.f.'' (ES \S9.4 ``(s.f.)'', \S8.12 ``Zhou (s.f., 2000)''; 58 occurrences, none with a space). (3) Spec: R-NUM-4 percent has no space in Spanish (ES \S6.33 ``2\% no mostró'', \S6.44 ``18\%-20\%''), the nbsp convention is withdrawn (no code implemented it). (4) R-REF-7, R-REF-9, R-LANG-2, R-LANG-3, R-LANG-4, R-QUOTE-5 rewritten with ES sections; R-TITLE-3 note. \verb|docs/spec/sources.tex| and \verb|docs/known-issues.tex| updated.
+2026-12-05 worker-p0-02-1: remaining \verb|[DECISION]|, all justified: R-QUOTE-5 (\verb|quotes=guillemets| is an option, the manual only prescribes curly), R-LANG-2 (``Palabras clave'': \S2.10 writes ``Palabras Clave'' with capital C, a title-case carry-over; kept lower case because \S2.27 fn 1 and RAE say Spanish does not capitalize that way), R-REF-9 (edition ``3.ª ed.'' and report ``N.º'' left as \verb|spanish-apa.lbx|; manual itself writes ``2ª ed.'' and ``5a ed.''), R-TITLE-3 (ES Table 2.2 shows a comma before ``y'' in bylines; \S6.3 says none: prose rule kept).
+2026-12-05 worker-p0-02-1: tests: \verb|tests/ref/list-es.expect| (ampersand, ``s.f.'', no ``y'' before last author; golden \verb|list-es-p2.png| regenerated on purpose: ampersands and ``s.f.''); \verb|tests/lang/keys-es.expect| (andcite = \&); \verb|tests/lang/numbers-es| now sets \verb|decimal=comma,thousands=thinspace| explicitly (RAE variant) so it survives a default change; \verb|numbers-esdot| comment cites ES \S6.36, \S6.38.
+2026-12-05 worker-p0-02-1: REQUESTS for the orchestrator (files I do not own). (A) \verb|tex/apa7x.cls|: the ES manual (Mexican edition) prints decimal point and comma thousands (ES \S6.36 ``0.86'', \S6.38 ``1,000''), so for \verb|lang=es| the \verb|auto| defaults should be \verb|decimal=point|, \verb|thousands=comma| (now: comma and thinspace); after that, add test \verb|tests/lang/numbers-esdefault| expecting \verb|opt = point/comma| and ``1,234,567.89''. (B) ES \S2.13 and \S2.28 name the label ``Notas a pie de página''; change \verb|\apax@defstr{footnotes}{Notas al pie}| to that in \verb|tex/apa7x-lang-es.def| (mine, one line) AND \verb|tests/text/footnote-end-es.expect:4| (``Notas al pie'' $\to$ ``Notas a pie de página'') and \verb|tests/lang/keys-es.expect| (mine) in the same step. I did not do it myself because it would break a test owned by P1-09. (C) Optional: ``Palabras Clave'' (capital C, ES \S2.10) would need \verb|tests/abs/both-es.expect:5| changed; kept lower case, see the decision above.
+2026-12-05 worker-p0-02-1: verification: \verb|APAX_TEST_OUT=build/P0-02.1 make test| and \verb|make lint| (see result in the final report).
+
+2026-12-05 orchestrator: requests A and B applied (checked in the ES manual: ``punto decimal ES 6.36; heading ES 2.13 ``Notas a pie de página): tex/apa7x.cls defaults decimal=point, thousands=comma for both languages; architecture.tex and api.json defaults updated; footnotes string changed with tests/text/footnote-end-es and tests/lang/keys-es; new test tests/lang/numbers-esdefault; tests/stats/stats-es now sets decimal=comma explicitly. Request C not applied: the ES manual heading of 2.10 is ``Palabras clave.
+2026-12-05 orchestrator (review): full make test (118 tests, 0 failed) and make lint pass after the wave; work checked against the rules and rendered pages. Approved.
+\end{document}

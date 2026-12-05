@@ -1,0 +1,69 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-10
+% title: Statistics symbol macros (follow-up of P1-09)
+% phase: P1
+% status: done
+% depends_on: [P1-09, P1-07]
+% owned_files:
+%   - tex/apa7x-text.sty (taken over from P1-09)
+%   - tests/stats/
+%   - docs/spec/architecture.tex (section 3, add the new macros only)
+% rules: [R-EQ-2, R-NUM-2, R-NUM-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-10 — Statistics symbol macros (follow-up of P1-09)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+P1-09 left R-EQ-2 partly covered because the frozen API had no statistics macros. This task adds a
+small, documented set of macros for common statistical symbols, as an explicit API change.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|tasks/P1-09-text-elements.tex| (Log: the proposal)
+  \item \verb|docs/spec/apa7-rules.tex| → R-EQ-2, R-NUM-2, R-NUM-3; manual §6.36, §6.43--6.46
+  \item \verb|docs/spec/architecture.tex| → section 3 (public API)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add to \verb|tex/apa7x-text.sty| macros that print italic statistical symbols in text and math:
+    \verb|\M|, \verb|\SD|, \verb|\pval{<value>}| (\emph{p} = .043; below .001 prints \emph{p} < .001; no leading zero;
+    decimal separator from the language layer), and a few others if justified by the manual
+    (e.g., \verb|\tstat|, \verb|\Fstat|, \verb|\Nsize|). Check for name clashes with common packages.
+  \item Add the macros to \verb|docs/spec/architecture.tex| section 3 (public API). \verb|docs/api.json| is synced by P4-04.
+  \item Tests in \verb|tests/stats/|: italic font of the symbol (text check or log), leading zero removed,
+    \emph{p} < .001 threshold, Spanish decimal comma.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The macros exist, are documented in architecture.tex, and print APA-formatted output in en and es.
+  \item[$\boxtimes$] Tests cover R-EQ-2, R-NUM-2 and R-NUM-3 and would fail without the change.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=stats && make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-05 orchestrator: task created from the P1-09 review (R-EQ-2 deferred because of the frozen API).
+2026-12-05 worker-p1-10: claimed.
+2026-12-05 worker-p1-10: added to \verb|tex/apa7x-text.sty|: \verb|\M|, \verb|\SD|, \verb|\tstat|, \verb|\Fstat|, \verb|\rstat|, \verb|\Nsize|, \verb|\nsize|, \verb|\statsym{x}|, \verb|\chisq| (upright), \verb|\pval{v}| (exact or \emph{p} < .001; no leading zero; \verb|\nobreakspace| around = and <), \verb|\stat{v}| (no leading zero, language decimal mark). Input values use a decimal point; \verb|\apax@nolead| strips a leading ``0.''. \verb|\N| deliberately not defined (clash risk with user macros), hence \verb|\Nsize|. Added to architecture.tex section 3.3 (paragraph before the profile note). Tests: \verb|tests/stats/stats-en|, \verb|stats-es| (italic font, text, no leading zero, threshold, comma decimal); no snapshots.
+2026-12-05 worker-p1-10: for P4-04: \verb|docs/api.json| needs the new macros (not edited). Verification: make test and make lint, see final report.
+
+2026-12-05 orchestrator (review): group tests and make lint pass; code read against the rules; rendered pages checked. Approved.
+\end{document}

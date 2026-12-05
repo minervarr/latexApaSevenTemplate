@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-has: Class apa7x Warning: Font .Calibri. \(text\) not found; using .Carlito.
+font: Carlito
+apatest: fontsize = 11pt

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-MODE-2, R-TITLE-8, R-RHEAD-1, R-TABLE-8, R-FIG-6: complete professional manuscript.
+log-no: ^! 
+log-no: Warning
+log-no: Overfull
+tagged: yes
+pages: 7
+apatest: mode = man
+apatest: title-variant = professional
+apatest: man-runninghead = true
+apatest: floats = end
+text: (Grady et al., 2019)
+text: Jackson (2019)
+text: FOOTNOTEMARK text.
+text: Grady, J. S., Her, M., & Moreno, G. (2019)
+text: SUEÑO Y MEMORIA
+text-order: Sueño y memoria en adultos < Ana López < Departamento de Psicología < Nota del autor < Resumen < Palabras clave: sueño, memoria < Método < Participantes < Resultados
+text-order: Resultados < Discusión < Referencias < Apéndice < APPXBODY < Tabla A1
+text-order: Discusión < Referencias < Tabla 1 < Figura 1 < Apéndice
+snapshot: page=1
+snapshot: page=3

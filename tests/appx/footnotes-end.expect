@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+text-order: Body note text. < Appendix A < Alpha text. < A1 Alpha note text. < Appendix B < Beta text. < B1 Beta note text.

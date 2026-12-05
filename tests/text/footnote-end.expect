@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+pages: 2
+text-order: Body text with a note. < Footnotes < First collected note. < Second collected note.
+snapshot: page=2

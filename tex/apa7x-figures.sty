@@ -1,0 +1,68 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-figures.sty -- figures.  Owner task: P2-02.
+% Rules implemented: R-FIG-1 (bold number line above, "Figure 1" / "Figura 1"),
+%   R-FIG-2 (italic title on the next line), R-FIG-3 (notes below, same engine as tables),
+%   R-FIG-4 (figure counter separate from the table counter), R-FIG-5 (legend lives in the
+%   image; \apax@figurefont gives sans-serif 8--14 pt text), R-FIG-6 (placement as tables:
+%   floats=intext|end, handled by apa7x-floats), R-FIG-7 (alt text, tagged PDF).
+%   R-FIG-8 is content: put "From"/"Adapted from" attribution in \figurenote.
+%
+% Public (frozen, architecture 3.3):
+%   \begin{apafigure}{title}{label}[alt text] body \figurenote{...} \end{apafigure}
+%   \figurenote{general note}
+% Additions of this module (not in the frozen API yet, see the task Log):
+%   \figureimage[includegraphics options]{file}   \includegraphics with the alt text of the
+%        enclosing apafigure (artifact when there is none).  A plain \includegraphics[alt={...}]
+%        also works.
+%   \figuregraphic{code}   wraps non-image content (TikZ, pgfplots, a picture) as a tagged
+%        Figure structure carrying the alt text of the enclosing apafigure.
+%   \figurefont = \apax@figurefont  font setup for text inside drawn figures (R-FIG-5): sans serif,
+%        10 pt by default; redefine with \renewcommand (keep it within 8--14 pt).
+%
+% Making a pgfplots/TikZ figure with APA text (R-FIG-5): put the drawing in \figuregraphic and
+% start the picture with the font hook, e.g.
+%     \begin{apafigure}{Mean Score by Group}{fig:means}[Bar chart: treatment is higher.]
+%       \figuregraphic{\apax@figurefont
+%         \begin{tikzpicture} ... \end{tikzpicture}}
+%       \figurenote{Error bars show 95\% confidence intervals.}
+%     \end{apafigure}
+% For pgfplots add  tick label style={font=\apax@figurefont}, label style={font=\apax@figurefont}.
+\ProvidesPackage{apa7x-figures}[2026/12/05 v0.1.0 apa7x module figures]
+
+\ExplSyntaxOn
+\tl_new:N \g__apax_figure_alt_tl
+
+% PDF structure type name (not a UI string).
+\cs_new:Npn \__apax_figtag: { Figure } % lint-ok: not-ui
+\newcommand\apax@figurefont{\sffamily\fontsize{10}{12}\selectfont}
+\newcommand\figurefont{\apax@figurefont}
+
+\NewDocumentCommand\figurenote{+m}{\apax@note@add{general}{}{#1}}
+
+\tl_new:N \l__apax_figure_opts_tl
+\NewDocumentCommand\figureimage{o m}{%
+  \tl_set:Nn \l__apax_figure_opts_tl { artifact }
+  \tl_if_empty:NF \g__apax_figure_alt_tl
+    { \tl_set:Nx \l__apax_figure_opts_tl { alt = { \exp_not:V \g__apax_figure_alt_tl } } }
+  \IfNoValueF{#1}{ \tl_put_left:Nn \l__apax_figure_opts_tl { #1 , } }
+  \tl_put_left:Nn \l__apax_figure_opts_tl { [ } % chktex 9
+  \tl_put_right:Nn \l__apax_figure_opts_tl { ] } % chktex 9
+  \exp_last_unbraced:NV \includegraphics \l__apax_figure_opts_tl {#2}}
+
+\NewDocumentCommand\figuregraphic{+m}{%
+  \tl_if_empty:NTF \g__apax_figure_alt_tl
+    { \tagstructbegin{tag=\__apax_figtag:,alt={}}\tagmcbegin{tag=\__apax_figtag:}#1\tagmcend\tagstructend }
+    { \tagstructbegin{tag=\__apax_figtag:,alt={\g__apax_figure_alt_tl}}\tagmcbegin{tag=\__apax_figtag:}#1\tagmcend\tagstructend }}
+
+\NewDocumentEnvironment{apafigure}{m m o +b}
+  {
+    \apax@float@place{figure}{float}
+      {
+        \IfNoValueTF{#3}{ \tl_gclear:N \g__apax_figure_alt_tl }{ \tl_gset:Nn \g__apax_figure_alt_tl {#3} }%
+        \apax@testlog{figure-alt}{\IfNoValueTF{#3}{none}{\detokenize{#3}}}%
+        \apax@float@typeset{figure}{#1}{#2}{\noindent #4}%
+        \tl_gclear:N \g__apax_figure_alt_tl
+      }
+  }{}
+\ExplSyntaxOff
+\endinput

@@ -1,0 +1,14 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-REF-1: end matter order (manual 2.17): references, footnotes, tables, figures.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,floats=end,footnotes=end]{apa7x}
+\addbibresource{tests/ref/refs.bib}
+\begin{document}
+Body text\footnote{Footnote body.} cites \parencite{two2016}.
+
+\begin{apatable}{Tab title}{tab:one}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+\end{apatable}
+\printreferences
+\end{document}

@@ -1,0 +1,14 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-LIST-1, R-LIST-5: in-sentence seriation, English.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\noindent Two: \seriation{x; y}.
+
+\noindent Three: \seriation{first item; second item; third item}.
+
+\noindent Commas: \seriation{low scorers, who scored low; moderate scorers; high scorers}.
+
+\noindent Env: \begin{seriate}\item requirements \item design \item deployment\end{seriate}.
+\end{document}
