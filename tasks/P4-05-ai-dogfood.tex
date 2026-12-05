@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-05
+% title: Validate the AI guide with a fresh agent
+% phase: P4
+% status: todo
+% depends_on: [P4-03, P4-04]
+% owned_files:
+%   - docs/validation/
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-05 — Validate the AI guide with a fresh agent}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Prove that the documentation is enough: an agent that only reads the guide writes a correct paper.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Start a new agent with no context except this repo; give it only: 'Read docs/ai-guide.tex and write a 3-page APA student paper in Spanish about <topic>, with one table, one figure, 5 references of different types and one appendix.'
+  \item Record how many compile tries it needed, every mistake, and every question it had, in \verb|docs/validation/<date>-run.tex|.
+  \item For each mistake, write a ticket (new task file in \verb|tasks/| with ID \verb|P4-05.<n>|) to fix the guide or the class.
+  \item Repeat for a professional paper in English.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Both papers compile within 2 tries.
+  \item[$\square$] The P5-03 audit checklist passes for both papers, or tickets exist for every failure.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+Review of docs/validation/*.tex
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

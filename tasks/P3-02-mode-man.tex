@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P3-02
+% title: Professional manuscript mode
+% phase: P3
+% status: todo
+% depends_on: [P3-01, P2-04]
+% owned_files:
+%   - tex/apa7x-mode-man.sty
+%   - tests/mode-man/
+% rules: [R-MODE-2, R-RHEAD-1, R-TITLE-8, R-TABLE-8, R-FIG-6]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P3-02 — Professional manuscript mode}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Connect the modules for \verb|mode=man|: professional title page, running head, abstract, keywords, floats in text or at the end.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Professional title page with author note; running head on; abstract page with keywords.
+  \item \verb|floats=end|: order after the text is References → Footnotes → Tables → Figures → Appendices (R-APPX-1).
+  \item Full test modeled on the APA professional sample paper, EN and ES, with \verb|floats=intext| and \verb|floats=end|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Order of end matter correct (text-order check).
+  \item[$\square$] Snapshots approved by the reviewer against the APA professional sample.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=mode-man
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

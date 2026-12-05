@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-04
+% title: Title page: student and professional
+% phase: P1
+% status: todo
+% depends_on: [P1-01, P1-02, P1-03, P1-07]
+% owned_files:
+%   - tex/apa7x-titlepage.sty
+%   - tests/title/
+% rules: [R-TITLE-1, R-TITLE-2, R-TITLE-3, R-TITLE-4, R-TITLE-5, R-TITLE-6, R-TITLE-7, R-TITLE-8, R-TITLE-9, R-TITLE-10]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-04 — Title page: student and professional}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+\verb|\maketitle| prints the APA title page from the metadata macros, for both student and professional versions.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Read the stored metadata from P0-03 (\verb|\apax@title|, author list, affiliation list, course, instructor, due date, author note fields).
+  \item Byline: join author names with commas and 'and'/'y' from the string table; add superscript affiliation numbers only if there is more than one affiliation (R-TITLE-5).
+  \item Student layout: title 3–4 lines down, blank line, byline, affiliation, course, instructor, date (R-TITLE-6/7). Date formatting from ISO input via datetime2 or own code, per \verb|lang|.
+  \item Professional layout: the same top part, then the author note in the bottom half, with the label from \verb|\apax@sectionlabel| and paragraphs in the R-TITLE-9 order; skip empty fields.
+  \item Choose the version by mode (stu → student; man → professional; long → P3-04 builds its own title page from these parts; jou is handled by P3-03, which calls a different layout). Expose \verb|\apax@titlepage@student| and \verb|\apax@titlepage@professional| for the mode modules.
+  \item Tests: 1, 2, 3 and 5 authors; one and several affiliations; both languages; empty author-note fields.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Snapshots match the APA student and professional sample title pages in structure.
+  \item[$\square$] Text checks: 'Ana López, Juan Pérez y María Gil' in Spanish; 'A, B, and C' in English.
+  \item[$\square$] Date '2026-03-03' prints as 'March 3, 2026' (en) and '3 de marzo de 2026' (es).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=title
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

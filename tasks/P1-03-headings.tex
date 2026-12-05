@@ -1,0 +1,64 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-03
+% title: Heading levels 1–5 and section labels
+% phase: P1
+% status: todo
+% depends_on: [P1-01]
+% owned_files:
+%   - tex/apa7x-headings.sty
+%   - tests/head/
+% rules: [R-HEAD-1, R-HEAD-2, R-HEAD-3, R-HEAD-4, R-HEAD-5, R-HEAD-6, R-HEAD-7, R-HEAD-8, R-HEAD-9, R-HEAD-10, R-TEXT-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-03 — Heading levels 1–5 and section labels}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+\verb|\section|…\verb|\subparagraph| produce APA levels 1–5, and a \verb|\apax@sectionlabel| command for centered bold labels.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Map \verb|\section| → L1, \verb|\subsection| → L2, \verb|\subsubsection| → L3, \verb|\paragraph| → L4, \verb|\subparagraph| → L5.
+  \item L4/L5 are run-in: indented 0.5 in, bold (L5 bold italic), with a period added only if the title does not already end in \verb|.|, \verb|?| or \verb|!| (R-HEAD-9).
+  \item No numbering (secnumdepth −∞) except when long mode turns it on through a hook (\verb|\apax@headingnumbers|).
+  \item No extra space above/below; heading must not be the last line on a page (\verb|\nopagebreak|/needspace of 2 lines).
+  \item Starred and unstarred versions behave the same in look; unstarred still writes to the TOC and bookmarks (long mode needs that).
+  \item Internal command \verb|\apax@sectionlabel{text}|: centered bold label on its own line, used by abstract, references, appendix, author note (R-HEAD-8). Write how to use it in the module header.
+  \item Warning when a level is skipped (R-HEAD-10).
+  \item Tests: one document with all 5 levels in EN and ES; snapshot; text checks for periods; a test that L4 with a final '?' gets no extra period.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Snapshot matches the APA 'Format for the Five Levels of Heading' example.
+  \item[$\square$] No vertical space difference between a heading line and a text line (\verb|APATEST| measurement).
+  \item[$\square$] Skipped level gives a warning in the log.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=head
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-03
+% title: ai-guide.tex: guide for agents that write papers
+% phase: P4
+% status: todo
+% depends_on: [P4-01, P2-05]
+% owned_files:
+%   - docs/ai-guide.tex
+%   - docs/recipes/
+%   - tests/recipes/
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-03 — ai-guide.tex: guide for agents that write papers}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The guide that a future AI reads to write a paper with this template, correctly on the first try.
+
+\section{Notes}
+Also owns \verb|tests/recipes/|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Start with a short 'Contract' section: the 10 rules an AI must follow (use the starter; never manual spacing; headings only through \verb|\section|…; cite only through biblatex; never write 'Table 1' by hand, use \verb|\ref|; keep \verb|\shorttitle| ≤ 50 characters; etc.).
+  \item A short section on citing that points to \verb|docs/citations.tex| (P2-05) instead of repeating it.
+  \item Full API reference built from \verb|docs/api.json|: every option, macro and environment with signature, allowed modes, a minimal example and the rule IDs.
+  \item Recipes in \verb|docs/recipes/| (one file each, each a complete, compilable snippet): table with notes, long table, landscape table, figure from file, TikZ figure, block quote, seriation, appendix with a table, multiple authors and affiliations, Spanish paper, long-mode chapter, \verb|.bib| entries for the 15 most common source types.
+  \item 'Errors and fixes' table: the most common compile errors and warnings with the cause and the fix.
+  \item A 'decide the mode' flowchart in text (student vs professional vs long vs journal).
+  \item Keep it short at the top (an AI reads the top first) and put details lower down.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Every recipe compiles (add \verb|tests/recipes/| that compiles each one; this task owns that folder).
+  \item[$\square$] Every public item in \verb|api.json| appears in the guide (script check).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=recipes
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

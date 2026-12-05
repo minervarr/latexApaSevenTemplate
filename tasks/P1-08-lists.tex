@@ -1,0 +1,59 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-08
+% title: Lists and seriation
+% phase: P1
+% status: todo
+% depends_on: [P1-01]
+% owned_files:
+%   - tex/apa7x-lists.sty
+%   - tests/list/
+% rules: [R-LIST-1, R-LIST-2, R-LIST-3, R-LIST-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-08 — Lists and seriation}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+APA-style lists with no extra spacing and a helper for in-sentence seriation.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item enumitem: \verb|enumerate| and \verb|itemize| with \verb|nosep|, labels at the paragraph indent (0.5 in), text aligned after the label.
+  \item \verb|\seriation{a; b; c}| → '(a) a, (b) b, and (c) c' (uses 'and'/'y'); if an item contains a comma, use semicolons between items (R-LIST rule from §6.50).
+  \item Optional inline list environment \verb|seriate| for longer items.
+  \item Tests: snapshot of each list type, text check of seriation in EN/ES.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Lists add 0 pt vertical space compared to normal lines (\verb|APATEST|).
+  \item[$\square$] \verb|\seriation{x; y}| → '(a) x and (b) y' (no comma for two items).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=list
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

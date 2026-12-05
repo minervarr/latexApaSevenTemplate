@@ -1,0 +1,64 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P0-02
+% title: Verify and complete the APA 7 rules spec
+% phase: P0
+% status: todo
+% depends_on: []
+% owned_files:
+%   - docs/spec/apa7-rules.tex
+%   - docs/spec/sources.tex
+% rules: [all]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P0-02 — Verify and complete the APA 7 rules spec}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Turn \verb|docs/spec/apa7-rules.tex| into a spec that is correct and has no gaps, because every other task builds on it.
+
+\section{Notes}
+This is a research task. It does not change any \verb|.tex| file. It can run at the same time as P0-01.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Check every rule against the APA 7 manual and the official APA Style website (apastyle.apa.org: student/professional sample papers, headings, tables, figures pages). Write the source per rule.
+  \item Resolve every \verb|[VERIFY]| marker. For Spanish rules, use the official \emph{Manual de Publicaciones de la APA} (4.ª ed. en español) where it is available; when it is not, write down the best secondary source and keep a note.
+  \item Add any formatting rule that is missing (e.g., numbers in tables, abbreviations in tables, ellipsis in quotes, reference list ordering with same author).
+  \item Write \verb|docs/spec/sources.tex|: the list of sources used (with URLs) and a note that the APA sample PDFs are for local comparison only and are not committed (copyright).
+  \item Do not renumber IDs. New rules get the next free number in their area.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] No \verb|[VERIFY]| left in the file, or every remaining one has a written reason why it cannot be resolved.
+  \item[$\square$] Every APA rule has a manual section or an apastyle.apa.org URL.
+  \item[$\square$] Spanish differences (R-LANG-*, R-QUOTE-5, R-REF-7, R-REF-9) are decided and the decision is written down.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+grep -c VERIFY docs/spec/apa7-rules.tex  # expect 0 or only justified ones
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

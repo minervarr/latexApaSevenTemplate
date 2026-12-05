@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-04
+% title: Keep api.json in sync with the class
+% phase: P4
+% status: todo
+% depends_on: [P3-03, P3-04]
+% owned_files:
+%   - tests/api/
+%   - docs/api.json (taken over from P0-03)
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-04 — Keep api.json in sync with the class}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+A test that fails if the class and \verb|docs/api.json| no longer match.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item A test document that, for each item in \verb|api.json|, checks with \verb|\ifdefined|/\verb|\IfDocumentCommandTF|-style checks (or Lua) that the macro/environment exists, and that every option key is accepted.
+  \item A script that lists public commands defined by the \verb|tex/| files (names without \verb|@| defined with \verb|\NewDocumentCommand|/\verb|\newcommand|/\verb|\DeclareKeys|) and compares them to \verb|api.json| both ways.
+  \item Set every item's \verb|status| to \verb|implemented| or remove the ones that were not built (with a note).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Adding a public macro without listing it in \verb|api.json| makes \verb|make test| fail.
+  \item[$\square$] Listing a macro in \verb|api.json| that does not exist makes \verb|make test| fail.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=api
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

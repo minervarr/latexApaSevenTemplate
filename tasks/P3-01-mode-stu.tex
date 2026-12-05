@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P3-01
+% title: Student paper mode
+% phase: P3
+% status: todo
+% depends_on: [P1-04, P1-05, P1-06, P1-03, P2-03]
+% owned_files:
+%   - tex/apa7x-mode-stu.sty
+%   - tests/mode-stu/
+% rules: [R-MODE-1, R-RHEAD-3, R-ABS-6]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P3-01 — Student paper mode}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Connect the modules for \verb|mode=stu| and test a full student paper end to end.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Student title page, no running head (unless \verb|runninghead=true|), abstract only if given.
+  \item Full test document modeled on the APA student sample paper (structure only; write your own text): title page, text with L1–L3, a table, a figure, citations, references, an appendix.
+  \item EN and ES versions.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Full document compiles with zero warnings (except known ones listed in \verb|docs/known-issues.tex|).
+  \item[$\square$] Page-by-page snapshot of the EN version is approved by the reviewer against the APA student sample.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=mode-stu
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

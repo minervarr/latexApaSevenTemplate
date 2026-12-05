@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P0-03
+% title: Class skeleton and public API freeze
+% phase: P0
+% status: todo
+% depends_on: [P0-01, P0-02]
+% owned_files:
+%   - tex/apa7x.cls
+%   - tex/apa7x-*.sty (stubs only)
+%   - tex/apa7x-lang-*.def (stubs only)
+%   - docs/spec/architecture.tex
+%   - docs/api.json
+%   - examples/sandbox.tex (taken over from P0-01)
+% rules: [R-MODE-1, R-MODE-2, R-MODE-3, R-MODE-4, R-LANG-1]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P0-03 — Class skeleton and public API freeze}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Create the class entry point, all module stubs, and freeze the public API so that P1/P2 tasks can work in parallel.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Review \verb|docs/spec/architecture.tex| against the verified rules (P0-02). Fix the names and options if needed, then change the status line at the top to \textbf{FROZEN}.
+  \item Write \verb|tex/apa7x.cls|: LuaLaTeX check (error if not \verb|\directlua|), key-value options with \verb|\ProcessKeyOptions| (all keys from §3.1, with validation and clear error messages), and load every module in a fixed order.
+  \item Create every module in §2 as a stub: the line \verb|% SPDX-License-Identifier: AGPL-3.0-or-later|, a header comment with the module name, the owner task ID and the rule IDs, \verb|\ProvidesPackage|, and nothing else.
+  \item Define the public metadata macros (§3.2) as storage only (they save values in \verb|\apax@...| macros; printing is done later by P1-04). Define the test hook \verb|\apax@testmode| and a helper \verb|\apax@testlog{key}{value}| that writes \verb|APATEST:key=value| to the log.
+  \item Write \verb|docs/api.json| with this schema: \verb|{options:[{key,values,default,rules}], macros:[{name,args,modes,rules,status}], environments:[...]}|. \verb|status| is \verb|planned| or \verb|implemented|.
+  \item Change \verb|examples/sandbox.tex| to use \verb|\documentclass[mode=stu,lang=en]{apa7x}|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|make build| compiles the sandbox with the new class.
+  \item[$\square$] Each option rejects bad values with a readable error (e.g., \verb|mode=foo|).
+  \item[$\square$] Compiling with pdflatex fails with the message 'apa7x requires LuaLaTeX'.
+  \item[$\square$] Every module file exists and is loaded; \verb|api.json| is valid JSON (\verb|python3 -m json.tool|).
+  \item[$\square$] architecture.tex says FROZEN.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make build && python3 -m json.tool docs/api.json >/dev/null && pdflatex -interaction=nonstopmode examples/sandbox.tex | grep -q 'requires LuaLaTeX'
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

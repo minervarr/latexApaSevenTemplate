@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P2-03
+% title: biblatex-apa integration and reference list
+% phase: P2
+% status: todo
+% depends_on: [P1-01, P1-07, P1-03]
+% owned_files:
+%   - tex/apa7x-bib.sty
+%   - tests/ref/
+%   - tests/ref/refs.bib
+%   - docs/known-issues.tex (taken over from P0-04)
+% rules: [R-REF-1, R-REF-2, R-REF-3, R-REF-4, R-REF-5, R-REF-6, R-REF-7, R-REF-8, R-REF-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P2-03 — biblatex-apa integration and reference list}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Load and configure biblatex-apa so citations and the reference list follow APA in both languages.
+
+\section{Notes}
+Also owns \verb|docs/known-issues.tex| (create it).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Load \verb|biblatex| with \verb|style=apa|, \verb|backend=biber|; language from \verb|lang| (babel + \verb|\DeclareLanguageMapping{spanish}{spanish-apa}| if needed with the current biblatex-apa version, check its doc).
+  \item \verb|\printreferences| = new page + \verb|\apax@sectionlabel{\apax@str{references}}| + \verb|\printbibliography[heading=none]| with double spacing and 0.5 in hanging indent. Then call the end hooks in order: footnotes (P1-09), floats at end (P2-01/P2-02).
+  \item \verb|\addbibresource| is the user's job; starters show it.
+  \item Test \verb|.bib| with ≥ 25 entry types (journal article with DOI, book, edited book, chapter, report, thesis, dataset, software, webpage, YouTube video, conference paper, preprint, newspaper, dictionary entry, legal case, AI chatbot output (APA guidance 2023), 21+ authors, same author same year a/b, no date (n.d./s.f.), group author…).
+  \item Check every entry in EN and ES against the APA examples; write any biblatex-apa bug in \verb|docs/known-issues.tex| with a workaround, do not patch the style (R-REF-8).
+  \item Tests: citation forms (\verb|\parencite|, \verb|\textcite|, multiple, with page), et al. from the first citation, '\&' vs 'and', Spanish 'y'.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Reference list snapshot: hanging indent and double spacing.
+  \item[$\square$] Text checks for 10 typical entries exactly as in the APA examples (EN) and as decided in P0-02 (ES).
+  \item[$\square$] No biber or biblatex warnings for the test file.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=ref
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

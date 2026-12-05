@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-03
+% title: APA compliance audit
+% phase: P5
+% status: todo
+% depends_on: [P4-01, P5-01]
+% owned_files:
+%   - docs/audit/
+% rules: [all]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-03 — APA compliance audit}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+An independent check, rule by rule, that the output matches APA 7.
+
+\section{Notes}
+The auditor must be a different agent from the ones that built P1–P3.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Get the official APA 7 student and professional sample papers (apastyle.apa.org) and keep them \textbf{outside the repo} (copyright).
+  \item Rebuild their structure with the starters (own text), then compare page by page.
+  \item Write \verb|docs/audit/checklist.tex|: every rule ID with pass/fail/n.a. and evidence (page and snapshot).
+  \item For each failure, create a fix task \verb|tasks/P5-03.<n>-*.tex| with the rule ID.
+  \item Do the same for the Spanish version against the Spanish manual examples.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Every rule ID has a result.
+  \item[$\square$] No open failures, or each one has a fix task.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+Review of docs/audit/checklist.tex
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

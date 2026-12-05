@@ -1,0 +1,64 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P2-01
+% title: Tables and the shared float caption/note engine
+% phase: P2
+% status: todo
+% depends_on: [P1-01, P1-07]
+% owned_files:
+%   - tex/apa7x-floats.sty
+%   - tests/table/
+% rules: [R-TABLE-1, R-TABLE-2, R-TABLE-3, R-TABLE-4, R-TABLE-5, R-TABLE-6, R-TABLE-7, R-TABLE-8, R-TABLE-9, R-TABLE-10]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P2-01 — Tables and the shared float caption/note engine}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+\verb|apatable| environment with APA number, title and notes, plus the caption engine that figures and appendices reuse.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Caption engine: number line (bold, \verb|\apax@str{table} N|), blank-free double spaced line, then title (italic). Build it once with the caption package or own code and expose \verb|\apax@floatcaption{<type>}{<title>}|.
+  \item \verb|apatable| environment (signature as in architecture §3.3). Uses \verb|table| float; label works with \verb|\ref| and cleveref-style text ('Table 1').
+  \item \verb|\tablenote{..}| (general, prints '\emph{Note.}'), \verb|\tablenote[a]{..}| (specific, superscript), \verb|\tablenote*{..}| (probability). Order is enforced: general → specific → probability, no matter the order written.
+  \item booktabs rules; \verb|\apax@tablespacing| (single by default inside tables, configurable).
+  \item Long tables: \verb|apalongtable| (longtable or tabularray \verb|longtblr|) with the header repeated.
+  \item Landscape: \verb|apatable*|/option \verb|landscape| using pdflscape; page number stays put.
+  \item \verb|floats=end|: tables are moved after the references, each on its own page (endfloat or own code; check the order R-APPX-1).
+  \item Tests: simple table, table with all note kinds, long table over 2 pages, landscape table, \verb|floats=end|, Spanish label.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Snapshot matches the APA sample table layout.
+  \item[$\square$] Notes print in the correct order even when written in the wrong order.
+  \item[$\square$] \verb|\ref{tab:x}| gives the right number in both float modes.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=table
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

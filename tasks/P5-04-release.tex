@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-04
+% title: Versioning, license notices, changelog, install
+% phase: P5
+% status: todo
+% depends_on: [P4-02, P4-03]
+% owned_files:
+%   - LICENSE (only the additional permission, see steps)
+%   - CHANGELOG.tex
+%   - Makefile (install target only)
+%   - tex/apa7x.cls (version line only)
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-04 — Versioning, license notices, changelog, install}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Make the project ready to release and to install in a user's TEXMF tree.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item License is decided: \textbf{AGPL-3.0-or-later} (\verb|LICENSE| is already in the repo). Check that every file in \verb|tex/|, \verb|scripts/| and \verb|tests/| has the \verb|SPDX-License-Identifier: AGPL-3.0-or-later| line.
+  \item Draft an additional permission (AGPL §7) saying that documents written with apa7x, including copies of the starters filled with the author's own content, and the PDFs produced, are not covered by the AGPL. \textbf{The owner must approve the wording before it is added.}
+  \item Version in \verb|\ProvidesClass{apa7x}[YYYY/MM/DD vX.Y.Z ...]| and in CHANGELOG.tex (Keep a Changelog format).
+  \item \verb|make install| / \verb|make uninstall| to \verb|TEXMFHOME|.
+  \item Optional: CTAN-ready zip (\verb|make dist|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|make install| then compiling a starter outside the repo (without the latexmkrc path) works.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make install && (cd /tmp && cp -r <repo>/templates/stu-en t && cd t && latexmk -lualatex main.tex)
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

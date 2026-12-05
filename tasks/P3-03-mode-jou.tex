@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P3-03
+% title: Journal-style two-column mode
+% phase: P3
+% status: todo
+% depends_on: [P3-02]
+% owned_files:
+%   - tex/apa7x-mode-jou.sty
+%   - tests/mode-jou/
+% rules: [R-MODE-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P3-03 — Journal-style two-column mode}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+A typeset look for preprints: two columns, single spacing, title block and abstract across the page.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Changes from P1-01 defaults through hooks only: single spacing, 10 pt or 11 pt font, smaller margins (\verb|[CONVENTION]|, write the values into the rules file R-MODE-3).
+  \item Title block (title, authors, affiliations, abstract, keywords, author note as a first-page footnote) across both columns (\verb|\twocolumn[...]| or the kernel's multicol support).
+  \item Tables/figures: \verb|apatable*|/\verb|apafigure*| span both columns.
+  \item Running head and page numbers stay.
+  \item Full test document EN/ES.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Two-column body, the title block spans the page width.
+  \item[$\square$] Wide table and figure span both columns.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=mode-jou
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

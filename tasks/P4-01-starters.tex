@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-01
+% title: Ready-to-write starter templates
+% phase: P4
+% status: todo
+% depends_on: [P3-01, P3-02, P3-03, P3-04]
+% owned_files:
+%   - templates/
+%   - Makefile (examples target only)
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-01 — Ready-to-write starter templates}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Eight starters (4 modes × 2 languages) that a user copies and starts writing in at once.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item \verb|templates/<mode>-<lang>/|: \verb|main.tex|, \verb|refs.bib| (5 sample entries), \verb|latexmkrc| (finds the class in \verb|../../tex/| and also works after \verb|make install|), \verb|figures/| with one sample image, \verb|README.tex| (a few lines: copy, edit, build). Each \verb|main.tex| starts with \verb|\DocumentMetadata{lang=..., pdfstandard=ua-2, tagging=on}|.
+  \item \verb|main.tex| is filled with comments that say what to write in each place (in the language of the starter), using every common feature once: headings, a citation, a table, a figure, an appendix.
+  \item The long starter uses \verb|chapters/01-introduction.tex| etc. and shows \verb|\documenttype{...}|.
+  \item \verb|make examples| builds all eight into \verb|build/examples/|.
+  \item A \verb|scripts/new-paper.sh <mode> <lang> <dir>| that copies a starter to a new folder outside the repo and fixes the \verb|latexmkrc| path.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|make examples| builds all eight with zero errors and zero undefined citations/references.
+  \item[$\square$] No manual spacing commands in any starter (lint check).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make examples
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

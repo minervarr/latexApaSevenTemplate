@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-09
+% title: Block quotes, footnotes and equations
+% phase: P1
+% status: todo
+% depends_on: [P1-01]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tests/text/
+% rules: [R-QUOTE-1, R-QUOTE-2, R-QUOTE-3, R-QUOTE-4, R-FOOT-1, R-FOOT-2, R-EQ-1, R-EQ-2, R-PAGE-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-09 — Block quotes, footnotes and equations}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Block quotes, footnote format and placement, and equation display.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Redefine \verb|quote|/\verb|quotation| (and csquotes' \verb|displayquote|, plus \verb|\blockquote| with the 40-word threshold if possible) so the block is indented 0.5 in, double spaced, no extra space; extra paragraphs get a 0.5 in indent.
+  \item Footnotes: superscript number, single spaced, smaller font at the page bottom (\verb|footnotes=page|); with \verb|footnotes=end|, collect them and print a 'Footnotes' page after the references (hook \verb|\apax@printfootnotes|, called by P2-03's \verb|\printreferences|).
+  \item Equations: amsmath; numbered equations use (1) at the right; extra space around displays as allowed by R-PAGE-7.
+  \item Macros for statistics symbols (e.g., \verb|\M|, \verb|\SD|, \verb|\pval|) only if P0-03 put them in the API; otherwise write a proposal in the Log.
+  \item Tests: block quote snapshot, footnote on page and at the end, numbered equation.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Block quote left edge is 0.5 in from the margin (\verb|APATEST|).
+  \item[$\square$] \verb|footnotes=end| produces a 'Footnotes' page after references.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=text
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

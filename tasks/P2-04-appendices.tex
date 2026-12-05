@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P2-04
+% title: Appendices
+% phase: P2
+% status: todo
+% depends_on: [P2-01, P2-02, P1-03]
+% owned_files:
+%   - tex/apa7x-appendix.sty
+%   - tests/appx/
+% rules: [R-APPX-1, R-APPX-2, R-APPX-3, R-APPX-4, R-APPX-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P2-04 — Appendices}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+\verb|\appendix| turns \verb|\section{Title}| into an appendix with label and title on a new page, with A1-style numbering inside.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item After \verb|\appendix|, \verb|\section{T}| → new page, label 'Appendix A' (or only 'Appendix' if it is the only one: needs a second run; use the aux file to store the count), title in bold on the next line.
+  \item Tables and figures in an appendix: 'Table A1', 'Figure B2'; with a single appendix, 'Table A1' (R-APPX-4).
+  \item Headings inside appendices: \verb|\subsection| → L1? Decide from the APA sample and write the decision in the Log and the module header (APA: headings in an appendix follow the normal levels starting from L1).
+  \item Appendices must be after references and end floats (R-APPX-1): give a warning if \verb|\appendix| comes before \verb|\printreferences|.
+  \item Tests: one appendix, three appendices, tables/figures inside, Spanish labels.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] One appendix → label 'Appendix'; two or more → 'Appendix A', 'Appendix B'.
+  \item[$\square$] \verb|\ref| to a table inside appendix B gives 'B1'.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=appx
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

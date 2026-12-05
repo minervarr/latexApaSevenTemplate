@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P3-04
+% title: Long-form mode (thesis, dissertation, report, monograph)
+% phase: P3
+% status: todo
+% depends_on: [P3-01, P2-04, P1-03]
+% owned_files:
+%   - tex/apa7x-mode-long.sty
+%   - tests/mode-long/
+% rules: [R-MODE-4, R-LONG-1, R-LONG-2, R-LONG-3, R-LONG-4, R-LONG-5, R-LONG-6, R-LONG-7, R-LONG-8]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P3-04 — Long-form mode (thesis, dissertation, report, monograph)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+\verb|mode=long|: a generic structure for long documents (front matter, chapters, TOC, lists, two-sided option). The kind of document is free text set by the author, never hardcoded as ``thesis''.
+
+\section{Notes}
+APA 7 has almost no rules for long documents, so every R-LONG rule is a template convention and must be configurable through \verb|\apaxsetup{...}|. Institution profiles (e.g., one university's rules) are future tasks that only call \verb|\apaxsetup|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item \verb|\documenttype{<free text>}| (e.g., ``Master's Thesis'', ``Tesis doctoral'', ``Technical Report'') and \verb|\submissionnote{<free text>}| (e.g., ``A thesis submitted in partial fulfillment of…''), both printed on the title page, both optional (R-LONG-7). Build the title page from the parts P1-04 exposes.
+  \item \verb|\frontmatter| (roman page numbers, option), \verb|\mainmatter| (arabic, restart at 1), \verb|\backmatter|.
+  \item \verb|\chapter|: new page, L1 style, optional 'Chapter 1'/'Capítulo 1' line (\verb|chapternumbers=true|). Inside chapters: chapter = L1, \verb|\section| = L2, \verb|\subsection| = L3, \verb|\subsubsection| = L4, \verb|\paragraph| = L5. Write this mapping in the module header and the Log.
+  \item Front matter pages: \verb|\approvalpage{...}|, \verb|\dedication{...}|, \verb|\acknowledgments{...}| (each optional; labels from the string table).
+  \item TOC, list of tables, list of figures in APA look (double spaced, dot leaders, \verb|tocdepth| option).
+  \item \verb|twoside=true|: 1.5 in inner margin, chapters start on a right-hand page.
+  \item \verb|\apaxsetup{key=value}| accepts every long-mode setting (front matter numbering, chapter numbers, TOC depth, inner margin, chapter start side) so a profile \verb|.sty| can set them (R-LONG-8). Add one example profile in \verb|tests/mode-long/profile-example.sty|.
+  \item Test: a document made of \verb|main.tex| + \verb|chapters/*.tex| with \verb|\include|, EN/ES, with and without \verb|\documenttype|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] TOC, LOT, LOF correct after the second run.
+  \item[$\square$] Front matter numbered i, ii, …; chapter 1 starts on page 1.
+  \item[$\square$] The word ``thesis''/``tesis'' appears in the output only if the author wrote it.
+  \item[$\square$] The example profile changes settings without touching the class.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=mode-long
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P2-02
+% title: Figures
+% phase: P2
+% status: todo
+% depends_on: [P2-01]
+% owned_files:
+%   - tex/apa7x-figures.sty
+%   - tests/fig/
+%   - tests/fig/assets/
+% rules: [R-FIG-1, R-FIG-2, R-FIG-3, R-FIG-4, R-FIG-5, R-FIG-6, R-FIG-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P2-02 — Figures}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+\verb|apafigure| environment using the caption engine from P2-01.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item \verb|apafigure| with title, label and optional alt text (stored for P5-01 tagging; also passed to \verb|\includegraphics[alt=...]| when the kernel supports it).
+  \item \verb|\figurenote| with the same three kinds as tables.
+  \item Numbering separate from tables (R-FIG-4); works with \verb|floats=end|.
+  \item Document (in the module header) how to make pgfplots/TikZ figures with sans-serif 8–14 pt text (R-FIG-5) and give a \verb|\apax@figurefont| hook.
+  \item Tests: image figure, TikZ figure, figure with notes, \verb|floats=end|, Spanish label.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Snapshot matches the APA sample figure layout.
+  \item[$\square$] Tables and figures numbered separately in a mixed document.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=fig
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

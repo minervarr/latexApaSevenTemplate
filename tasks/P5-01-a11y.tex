@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-01
+% title: Accessibility: validation and polish
+% phase: P5
+% status: todo
+% depends_on: [P3-01, P3-02, P3-03, P3-04]
+% owned_files:
+%   - tex/apa7x-a11y.sty
+%   - tests/a11y/
+%   - docs/known-issues.tex (append own section only)
+% rules: [R-A11Y-1, R-A11Y-2, R-A11Y-3, R-A11Y-4, R-FIG-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-01 — Accessibility: validation and polish}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Accessibility is on by default from P0-04 (every test is tagged). This task adds metadata, bookmarks and links, and checks the whole output against PDF/UA-2.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item hyperref + bookmark: metadata from title/authors/keywords/lang; bookmarks from headings; links without colored boxes (\verb|hidelinks| or a color option).
+  \item Default \verb|tagged=true|: if it is missing, warn and tell the user to put \verb|\DocumentMetadata{lang=..., pdfstandard=ua-2, tagging=on}| before \verb|\documentclass| (the class cannot do it itself; check for it and warn if missing). Test that all modules work with tagging on (headings, tables, figures with alt text, footnotes, biblatex).
+  \item Write the current limits of LuaLaTeX tagging for this class in \verb|docs/known-issues.tex| (append only, a section of its own).
+  \item Tests: \verb|pdfinfo| metadata check; bookmarks present; run veraPDF (PDF/UA-2 profile) on every starter if it is installed; write the setup in \verb|tests/guide.tex|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|pdfinfo| shows title, author, keywords for a man-mode paper.
+  \item[$\square$] All eight starters compile tagged without errors.
+  \item[$\square$] Every figure in the starters and recipes has alt text.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=a11y
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

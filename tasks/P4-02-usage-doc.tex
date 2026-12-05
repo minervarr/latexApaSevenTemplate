@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P4-02
+% title: Human user guide
+% phase: P4
+% status: todo
+% depends_on: [P4-01]
+% owned_files:
+%   - docs/usage.tex
+%   - README.md
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P4-02 — Human user guide}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+A short guide for people: install, start a paper, common tasks.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item README.md: stays a short Markdown landing page for GitHub (what it is, a 3-command quickstart, a link to \verb|docs/usage.tex|). All real documentation goes in \verb|.tex| files.
+  \item \verb|docs/usage.tex| (vanilla \verb|article| class, not rendered): requirements, \verb|new-paper.sh|, options table (generated from \verb|api.json| or copied), how to do common things (tables, figures, citations, appendices, language switch, long-mode chapters), troubleshooting.
+  \item Write it in English; add a short Spanish quickstart section.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Someone who did not take part can make a student paper by following only README.md and docs/usage.tex (the reviewer tests this).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+Reviewer follows the quickstart in a temp folder.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

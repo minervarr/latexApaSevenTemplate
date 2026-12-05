@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-02
+% title: Fonts and fallback chain
+% phase: P1
+% status: todo
+% depends_on: [P0-04]
+% owned_files:
+%   - tex/apa7x-fonts.sty
+%   - tests/font/
+% rules: [R-FONT-1, R-FONT-2, R-FONT-3, R-FONT-5, R-FONT-6]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-02 — Fonts and fallback chain}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Set the text and math fonts from the \verb|font| option, with fallbacks so the build works on any machine.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item \verb|font=termes| (default): TeX Gyre Termes + TeX Gyre Termes Math, 12 pt.
+  \item \verb|font=times|: Times New Roman if fontspec finds it, otherwise a warning and Termes.
+  \item \verb|cm| (Latin Modern, 10 pt), \verb|arial|/\verb|calibri|/\verb|georgia|/\verb|lucida| with sizes from R-FONT-1; each with a free fallback (e.g., Arial → TeX Gyre Heros / Liberation Sans; Calibri → Carlito; Georgia → Gelasio if installed, else warning).
+  \item Use \verb|\IfFontExistsTF| for the checks. Never fail the build because a font is missing; always warn and fall back.
+  \item Set the class font size (the size must reach P1-01's spacing calculation: agree on the macro \verb|\apax@fontsize| in the Log, P0-03 already declared it).
+  \item Tests: \verb|pdffonts| checks for each option available on this machine; the fallback warning appears for a missing font.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Default build embeds TeXGyreTermes (text) and its math font.
+  \item[$\square$] Missing fonts give a warning, never an error.
+  \item[$\square$] Unicode Spanish text (ñ, á, ¿, ¡) renders correctly (text check).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=font
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

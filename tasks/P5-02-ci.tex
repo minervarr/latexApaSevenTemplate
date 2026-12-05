@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P5-02
+% title: Continuous integration
+% phase: P5
+% status: todo
+% depends_on: [P0-04]
+% owned_files:
+%   - .github/workflows/ci.yml
+%   - scripts/ci.sh
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P5-02 — Continuous integration}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Every push runs the tests on a pinned TeX Live, so changes to TeX Live do not break the class unnoticed.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item GitHub Actions with a TeX Live docker image pinned by year/tag (e.g., \verb|texlive/texlive:TL2026-historic| or a dated tag); install poppler-utils, imagemagick, python3.
+  \item Steps: \verb|make lint|, \verb|make test|, \verb|make examples| (once P4-01 exists, skip if the target is a placeholder). Upload the PDFs and snapshot diffs as artifacts when it fails.
+  \item Snapshot differences between machines (font rendering): run golden comparison with a tolerance, or produce golden files in the CI image and document that in tests/README.md (coordinate with the P0-04 owner through the Log if tests/README.md needs a change).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] CI is green on main.
+  \item[$\square$] A failing test makes CI red and the artifacts show the diff.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+Push to a branch and look at the Actions run (orchestrator).
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

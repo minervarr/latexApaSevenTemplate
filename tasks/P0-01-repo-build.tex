@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P0-01
+% title: Repository layout and build system
+% phase: P0
+% status: todo
+% depends_on: []
+% owned_files:
+%   - Makefile
+%   - latexmkrc
+%   - .gitignore
+%   - tex/
+%   - examples/sandbox.tex
+%   - scripts/build.sh
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P0-01 — Repository layout and build system}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Make the repo buildable: one command compiles a LuaLaTeX document that uses the class from \verb|tex/|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Create the folders from \verb|docs/spec/architecture.tex| §2 (\verb|tex/|, \verb|templates/|, \verb|tests/|, \verb|examples/|, \verb|build/| in .gitignore).
+  \item Write \verb|latexmkrc|: \verb|$pdf_mode = 4| (lualatex), \verb|$bibtex_use = 2| (biber), \verb|$out_dir = 'build'| (overridable with env \verb|APAX_OUT|), \verb|-interaction=nonstopmode -halt-on-error -file-line-error|, and \verb|ensure_path('TEXINPUTS', '<repo>/tex//')|.
+  \item Extend the existing \verb|Makefile| (keep the \verb|status| target unchanged): \verb|build| (compiles \verb|examples/sandbox.tex|), \verb|clean|, and placeholders \verb|test|, \verb|lint|, \verb|examples| that print 'not yet implemented'.
+  \item Create \verb|examples/sandbox.tex|: a document with \verb|\documentclass{article}| for now (the class does not exist yet), to prove the toolchain works.
+  \item \verb|.gitignore|: \verb|build/|, LaTeX aux files, \verb|*.pdf| outside \verb|tests/golden/| and \verb|docs/|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|make build| produces \verb|build/sandbox.pdf| with exit code 0.
+  \item[$\square$] \verb|make clean| removes \verb|build/| completely.
+  \item[$\square$] \verb|APAX_OUT=build/P0-01 make build| writes into \verb|build/P0-01/|.
+  \item[$\square$] \verb|make status| still works.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make clean && make build && ls build/sandbox.pdf
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

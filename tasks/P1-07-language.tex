@@ -1,0 +1,63 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-07
+% title: Language layer and string table
+% phase: P1
+% status: todo
+% depends_on: [P0-04]
+% owned_files:
+%   - tex/apa7x-lang.sty
+%   - tex/apa7x-lang-en.def
+%   - tex/apa7x-lang-es.def
+%   - tests/lang/
+% rules: [R-LANG-1, R-LANG-2, R-LANG-3, R-LANG-4, R-QUOTE-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-07 — Language layer and string table}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+One place for all language-dependent things, so the \verb|lang| option switches everything.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item \verb|\apax@str{<key>}| reads a string from the table; \verb|\apax@defstr{<key>}{<text>}| defines it in the \verb|.def| files. Unknown key → error with the key name.
+  \item Keys (at least): abstract, keywords, authornote, table, figure, note, references, appendix, footnotes, and, chapter, contents, listoftables, listoffigures, correspondence, orcid.
+  \item babel with \verb|english| (american) or \verb|spanish|; for Spanish turn off babel shorthands that break LaTeX code (\verb|es-noshorthands|, \verb|es-nolists| etc., check the Spanish babel doc), and keep \verb|.| as the decimal mark unless \verb|decimal=comma|.
+  \item csquotes setup per R-QUOTE-5 (as decided in P0-02).
+  \item Date formatting helper \verb|\apax@formatdate{YYYY-MM-DD}| per language (used by P1-04).
+  \item Tests: every key prints in both languages; Spanish hyphenation patterns are loaded (log check) even though hyphenation is off; \verb|\enquote{}| gives the right quote marks.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] No string literal for UI text appears in any other module (grep check added to \verb|make lint|).
+  \item[$\square$] Switching \verb|lang=es| changes every key (test prints all keys).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=lang
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

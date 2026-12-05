@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P2-05
+% title: Citation and reference guide
+% phase: P2
+% status: todo
+% depends_on: [P2-03]
+% owned_files:
+%   - docs/citations.tex
+%   - tests/citations/
+% rules: [R-REF-1, R-REF-2, R-REF-3, R-REF-4, R-REF-5, R-REF-6, R-REF-7, R-REF-8, R-REF-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P2-05 — Citation and reference guide}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+A complete guide to citing with apa7x (through biblatex-apa), for people and for AI agents: for each source type, the \verb|.bib| entry to write and what it produces, in English and Spanish.
+
+\section{Notes}
+Written as a plain \verb|.tex| file (vanilla \verb|article| class). It does not need to be rendered, but every example must also exist as a compiled test so the guide cannot be wrong.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the R-REF rules
+  \item \verb|tex/apa7x-bib.sty| and \verb|docs/known-issues.tex| (from P2-03)
+  \item The \verb|biblatex-apa| documentation (\verb|texdoc biblatex-apa|), above all its list of entry types and fields
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Section ``Citing in the text'': \verb|\parencite|, \verb|\textcite|, several sources, page numbers and other locators, \verb|\citeauthor|, \verb|\citeyear|, prefixes like ``see'', secondary sources, personal communications (cited only in the text, R-REF), and what changes in Spanish.
+  \item Section ``Reference entries'': for at least 25 source types (the same list as \verb|tests/ref/refs.bib| from P2-03), give: the \verb|.bib| entry with every field that matters, the parenthetical and narrative citation it produces, and the reference list entry it produces, in EN and ES. Copy outputs from a real compile, never from memory.
+  \item Section ``Fields that people get wrong'': \verb|author| with group authors (\verb|{{World Health Organization}}|), \verb|date| vs \verb|year|, \verb|doi| without \verb|https://doi.org/|, \verb|url| + \verb|urldate|, \verb|entrysubtype|, \verb|options = {...}|, title capitalization (sentence case in \verb|.bib|; biblatex-apa does not change it).
+  \item Section ``Known problems'': link to the entries in \verb|docs/known-issues.tex|.
+  \item \verb|tests/citations/|: one test document that compiles every example in the guide and checks its output text, so the guide and the class stay in sync.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] At least 25 source types, each with \verb|.bib|, citation and reference output in EN and ES.
+  \item[$\square$] Every output shown in the guide is checked by \verb|tests/citations/|.
+  \item[$\square$] The file uses only the vanilla \verb|article| class and standard packages.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=citations
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

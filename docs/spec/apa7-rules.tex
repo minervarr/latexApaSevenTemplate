@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+% One APA rule: \apaxrule{<ID>}{<text>}. Scripts read the IDs with the pattern \apaxrule{R-...}.
+\newenvironment{rules}{\begin{description}[style=nextline,leftmargin=2em]}{\end{description}}
+\newcommand{\apaxrule}[2]{\item[\texttt{#1}] #2}
+
+\title{APA 7 Formatting Rules — Normative Spec}
+\date{}
+
+\begin{document}
+\maketitle
+This file is the \textbf{source of truth} for what the template must do. Every test and
+every task acceptance criterion points to a rule ID from here (e.g. \verb|R-HEAD-4|).
+
+\begin{itemize}
+  \item Source: \emph{Publication Manual of the American Psychological Association} (7th ed., 2020),
+\end{itemize}
+  sections given as \verb|§x.y|. The Spanish version is the official translation,
+  \emph{Manual de Publicaciones de la APA} (4.ª ed. en español, 2021), written \verb|ES §x.y|.
+\begin{itemize}
+  \item \verb|[VERIFY]| means the rule is believed correct but has not yet been checked against the
+\end{itemize}
+  manual. Task \textbf{P0-02} removes every \verb|[VERIFY]| by confirming or fixing the rule.
+\begin{itemize}
+  \item \verb|[CONVENTION]| means APA does not define the rule. It is a decision made by this template
+\end{itemize}
+  (mainly for journal and long modes). These rules may change; APA rules may not.
+\begin{itemize}
+  \item Agents must not add formatting behavior that has no rule here. If a rule is missing,
+\end{itemize}
+  add it in its own commit with the section reference.
+
+Rule ID format: \verb|R-<AREA>-<n>|. IDs are never renumbered. Removed rules are marked \verb|~~withdrawn~~|.
+
+---
+
+\section{PAGE — page setup (§2.17–2.24)}
+\begin{rules}
+  \apaxrule{R-PAGE-1}{Paper size US Letter (8.5 × 11 in). A4 allowed as an option for non-US use \texttt{[CONVENTION]}.}
+  \apaxrule{R-PAGE-2}{Margins 1 in (2.54 cm) on all sides.}
+  \apaxrule{R-PAGE-3}{Page number on every page, including the title page, in the top-right corner of the header. Arabic numerals, title page = 1.}
+  \apaxrule{R-PAGE-4}{Text aligned flush left with a ragged right margin; never fully justified.}
+  \apaxrule{R-PAGE-5}{No automatic hyphenation at line ends (§2.23); do not break words manually. URLs/DOIs may break, but not after a hyphen that is added.}
+  \apaxrule{R-PAGE-6}{Double line spacing everywhere: title page, abstract, text, block quotes, headings, references, table and figure numbers, titles and notes.}
+  \apaxrule{R-PAGE-7}{Spacing exceptions: table body and figure image may be single, 1.5 or double spaced; footnotes at page bottom may be single spaced in a smaller font; display equations may use triple or quadruple spacing (§2.21).}
+  \apaxrule{R-PAGE-8}{No extra space before or after paragraphs or headings (no blank space other than the double spacing).}
+  \apaxrule{R-PAGE-9}{First line of each paragraph indented 0.5 in. Not indented: title page content, section labels, abstract, block-quote first line (the whole block is indented), headings L1–L3, table/figure number, title and note, reference entries (hanging indent instead).}
+  \apaxrule{R-PAGE-10}{Widows/orphans: the template should avoid them where it can do so without breaking R-PAGE-8 \texttt{[CONVENTION]}.}
+\end{rules}
+
+\section{FONT — fonts (§2.19)}
+\begin{rules}
+  \apaxrule{R-FONT-1}{Allowed text fonts: Calibri 11 pt, Arial 11 pt, Lucida Sans Unicode 10 pt, Times New Roman 12 pt, Georgia 11 pt, or normal (10 pt) Computer Modern.}
+  \apaxrule{R-FONT-2}{The same font is used throughout the text, including headings and the title page.}
+  \apaxrule{R-FONT-3}{Default of this template: Times-like 12 pt (TeX Gyre Termes, which is metric-compatible with Times New Roman; Times New Roman is used if installed; Liberation Serif as last fallback) \texttt{[CONVENTION]}.}
+  \apaxrule{R-FONT-4}{Text inside figures: sans-serif, between 8 and 14 pt.}
+  \apaxrule{R-FONT-5}{Footnotes may use the default (smaller) font size and single spacing.}
+  \apaxrule{R-FONT-6}{Math uses a font that matches the text font (e.g., TeX Gyre Termes Math) \texttt{[CONVENTION]}.}
+\end{rules}
+
+\section{TITLE — title page (§2.3–2.8)}
+\begin{rules}
+  \apaxrule{R-TITLE-1}{The title is placed three or four double-spaced lines below the top margin, centered, \textbf{bold}, in title case. It may span more than one line.}
+  \apaxrule{R-TITLE-2}{One blank double-spaced line between the title and the byline.}
+  \apaxrule{R-TITLE-3}{Byline: author names centered, on one line if they fit. Two authors joined with ``and''; three or more separated by commas, with ``and'' before the last (``y'' in Spanish). No titles or degrees (Dr., PhD).}
+  \apaxrule{R-TITLE-4}{Affiliation centered on the line(s) after the byline: department and university for students.}
+  \apaxrule{R-TITLE-5}{Several affiliations: superscript numbers after author names and before each affiliation line. An author with several affiliations gets several numbers separated by commas.}
+  \apaxrule{R-TITLE-6}{Student title page, in order after the affiliation, each centered on its own line: course number and name, instructor name, due date.}
+  \apaxrule{R-TITLE-7}{Due date written in the format usual in the user's country (e.g., ``March 3, 2026'' in English; ``3 de marzo de 2026'' in Spanish).}
+  \apaxrule{R-TITLE-8}{Professional title page: title, byline, affiliation, then the \textbf{Author Note} in the bottom half of the page.}
+  \apaxrule{R-TITLE-9}{Author note: label ``Author Note'' bold and centered. Each paragraph indented: (1) ORCID iDs, (2) affiliation changes, (3) disclosures and acknowledgments, (4) contact information (``Correspondence concerning this article should be addressed to…''). Empty paragraphs are left out.}
+  \apaxrule{R-TITLE-10}{The title page has the page number (and the running head in professional mode), and nothing else in the header.}
+\end{rules}
+
+\section{RHEAD — running head (§2.8)}
+\begin{rules}
+  \apaxrule{R-RHEAD-1}{Professional papers: running head on every page, flush left in the header, ALL CAPITAL LETTERS, on the same line as the page number.}
+  \apaxrule{R-RHEAD-2}{The running head is a shortened title of at most 50 characters, spaces and punctuation included. The class must warn if it is longer.}
+  \apaxrule{R-RHEAD-3}{Student papers have no running head unless the instructor asks for one (option).}
+  \apaxrule{R-RHEAD-4}{APA 7 has no ``Running head:'' label (unlike APA 6).}
+\end{rules}
+
+\section{ABS — abstract and keywords (§2.9–2.10)}
+\begin{rules}
+  \apaxrule{R-ABS-1}{The abstract starts on a new page (page 2).}
+  \apaxrule{R-ABS-2}{Label ``Abstract'' (``Resumen'' in Spanish) bold and centered on the top line.}
+  \apaxrule{R-ABS-3}{The abstract is one paragraph without a first-line indent, double spaced.}
+  \apaxrule{R-ABS-4}{Usual length is 150–250 words. The class may warn about this but must not enforce it \texttt{[CONVENTION]}.}
+  \apaxrule{R-ABS-5}{Keywords line: one line after the abstract, indented 0.5 in, label ``\emph{Keywords:}'' in italics (``\emph{Palabras clave:}''), then the keywords, not italic, in lowercase (proper nouns keep capitals), separated by commas, with no final period.}
+  \apaxrule{R-ABS-6}{Student papers usually have no abstract; the class must allow leaving it out.}
+\end{rules}
+
+\section{TEXT — start of text (§2.11)}
+\begin{rules}
+  \apaxrule{R-TEXT-1}{The text starts on a new page after the abstract (or after the title page if there is no abstract).}
+  \apaxrule{R-TEXT-2}{The paper title is repeated at the top of the first text page, centered, bold, title case.}
+  \apaxrule{R-TEXT-3}{The introduction does not get the heading ``Introduction''.}
+\end{rules}
+
+\section{HEAD — headings (§2.26–2.27)}
+\begin{rules}
+  \apaxrule{R-HEAD-1}{Level 1: centered, \textbf{bold}, title case. The text starts as a new indented paragraph.}
+  \apaxrule{R-HEAD-2}{Level 2: flush left, \textbf{bold}, title case. The text starts as a new paragraph.}
+  \apaxrule{R-HEAD-3}{Level 3: flush left, \textbf{\emph{bold italic}}, title case. The text starts as a new paragraph.}
+  \apaxrule{R-HEAD-4}{Level 4: indented 0.5 in, \textbf{bold}, title case, ends with a period. The text continues on the same line.}
+  \apaxrule{R-HEAD-5}{Level 5: indented 0.5 in, \textbf{\emph{bold italic}}, title case, ends with a period. The text continues on the same line.}
+  \apaxrule{R-HEAD-6}{Headings are not numbered or lettered (long mode may number chapters, see R-LONG-*).}
+  \apaxrule{R-HEAD-7}{No extra space above or below headings (R-PAGE-8). Headings are never left alone at the bottom of a page \texttt{[CONVENTION]}.}
+  \apaxrule{R-HEAD-8}{Section labels are not headings: ``Abstract'', ``References'', ``Appendix'', ``Author Note'', ``Footnotes'' and the title on the first text page are centered bold labels at the top of their page. They do not take part in heading levels.}
+  \apaxrule{R-HEAD-9}{If the user already wrote a period, question mark or exclamation mark at the end of a L4/L5 heading, the class must not add another period.}
+  \apaxrule{R-HEAD-10}{Use heading levels in order. The class should warn if a level is skipped (e.g., L1 → L3) \texttt{[CONVENTION]}.}
+\end{rules}
+
+\section{LIST — lists and seriation (§6.49–6.52)}
+\begin{rules}
+  \apaxrule{R-LIST-1}{Lists inside a sentence: lowercase letters in parentheses, (a), (b), (c), not italic.}
+  \apaxrule{R-LIST-2}{Numbered lists (for steps or order): Arabic numbers followed by a period, indented like paragraphs.}
+  \apaxrule{R-LIST-3}{Bulleted lists when order does not matter; the bullet sits at the paragraph indent.}
+  \apaxrule{R-LIST-4}{List items follow double spacing with no extra space between items (R-PAGE-8).}
+\end{rules}
+
+\section{QUOTE — quotations (§8.25–8.33)}
+\begin{rules}
+  \apaxrule{R-QUOTE-1}{Quotations of fewer than 40 words go in the text inside double quotation marks.}
+  \apaxrule{R-QUOTE-2}{Quotations of 40 words or more are block quotes: no quotation marks, the whole block indented 0.5 in from the left margin, double spaced, no extra space before or after.}
+  \apaxrule{R-QUOTE-3}{Further paragraphs inside a block quote get an additional 0.5 in first-line indent.}
+  \apaxrule{R-QUOTE-4}{The citation of a block quote comes after the final punctuation mark.}
+  \apaxrule{R-QUOTE-5}{Spanish: quotation-mark style \texttt{[VERIFY]} (the Spanish APA manual is believed to keep double quotation marks “ ”; RAE prefers « »). Default to the manual.}
+\end{rules}
+
+\section{TABLE — tables (§7.1–7.21)}
+\begin{rules}
+  \apaxrule{R-TABLE-1}{Table number above the table: ``\textbf{Table 1}'' bold, flush left (``\textbf{Tabla 1}'' in Spanish).}
+  \apaxrule{R-TABLE-2}{Title one double-spaced line below the number: \emph{italic}, title case, flush left.}
+  \apaxrule{R-TABLE-3}{Rules: horizontal lines only, at the top, below the column headings, and at the bottom (plus spanners if needed). No vertical lines.}
+  \apaxrule{R-TABLE-4}{Column headings centered; the stub (first) column flush left; numbers aligned on the decimal point.}
+  \apaxrule{R-TABLE-5}{Table body may be single, 1.5 or double spaced (R-PAGE-7).}
+  \apaxrule{R-TABLE-6}{Notes below the table, double spaced, flush left, in this order: general note starting with ``\emph{Note.}'' (italic, followed by a period; ``\emph{Nota.}'' in Spanish), then specific notes (superscript lowercase letters a, b, c), then probability notes (*p < .05, etc.).}
+  \apaxrule{R-TABLE-7}{Tables are numbered in the order they are first mentioned in the text.}
+  \apaxrule{R-TABLE-8}{Placement: either in the text after the first mention, or each on its own page after the references (option in man mode).}
+  \apaxrule{R-TABLE-9}{Long tables may continue across pages; the heading row is repeated \texttt{[CONVENTION]}.}
+  \apaxrule{R-TABLE-10}{Wide tables may be rotated to landscape on their own page; the page number stays in the normal place.}
+\end{rules}
+
+\section{FIG — figures (§7.22–7.36)}
+\begin{rules}
+  \apaxrule{R-FIG-1}{Figure number above the figure: ``\textbf{Figure 1}'' bold, flush left (``\textbf{Figura 1}'').}
+  \apaxrule{R-FIG-2}{Title one double-spaced line below the number: \emph{italic}, title case.}
+  \apaxrule{R-FIG-3}{Notes below the figure, using the same pattern as table notes (R-TABLE-6).}
+  \apaxrule{R-FIG-4}{Figures and tables are numbered separately.}
+  \apaxrule{R-FIG-5}{The legend (if any) is inside the image. Text in the image is sans serif, 8–14 pt (R-FONT-4).}
+  \apaxrule{R-FIG-6}{Placement: same choice as tables (R-TABLE-8).}
+  \apaxrule{R-FIG-7}{Each figure has alt text for accessibility \texttt{[CONVENTION]}, used by tagged PDF output (R-A11Y-*).}
+\end{rules}
+
+\section{FOOT — footnotes (§2.13)}
+\begin{rules}
+  \apaxrule{R-FOOT-1}{Footnote marks are superscript Arabic numbers placed after punctuation (except a dash, which comes after the mark).}
+  \apaxrule{R-FOOT-2}{Footnotes go at the bottom of the page, or on a ``Footnotes'' page after the references (option).}
+\end{rules}
+
+\section{EQ — equations (§6.44–6.48)}
+\begin{rules}
+  \apaxrule{R-EQ-1}{Displayed equations are centered; if referenced, numbered in parentheses flush right: (1).}
+  \apaxrule{R-EQ-2}{Statistical symbols are italic (\emph{M}, \emph{SD}, \emph{p}, \emph{t}); Greek letters and vectors follow §6.45–6.46. The class gives macros for common symbols \texttt{[CONVENTION]}.}
+\end{rules}
+
+\section{APPX — appendices (§2.14)}
+\begin{rules}
+  \apaxrule{R-APPX-1}{Appendices come after the references (and after footnotes, tables and figures when those are at the end).}
+  \apaxrule{R-APPX-2}{Each appendix starts on a new page. Label ``Appendix'' if there is only one; otherwise ``Appendix A'', ``Appendix B''… bold, centered (``Apéndice'').}
+  \apaxrule{R-APPX-3}{The appendix title goes on the line below the label: bold, centered, title case.}
+  \apaxrule{R-APPX-4}{Tables and figures inside an appendix are numbered with the appendix letter: Table A1, Figure B2. With only one appendix: Table A1.}
+  \apaxrule{R-APPX-5}{Headings inside an appendix follow R-HEAD-*.}
+\end{rules}
+
+\section{REF — reference list and citations (Ch. 8–10)}
+\begin{rules}
+  \apaxrule{R-REF-1}{The reference list starts on a new page after the text. Label ``References'' (``Referencias'') bold, centered.}
+  \apaxrule{R-REF-2}{Entries are double spaced with a 0.5 in hanging indent.}
+  \apaxrule{R-REF-3}{Entries are sorted alphabetically by first author's surname (§9.44–9.49).}
+  \apaxrule{R-REF-4}{DOIs and URLs are written as links: \texttt{https://doi.org/...}. No ``Retrieved from'' unless a retrieval date is needed.}
+  \apaxrule{R-REF-5}{Reference entries list up to 20 authors; with 21 or more, list the first 19, then an ellipsis, then the last author.}
+  \apaxrule{R-REF-6}{In-text citations: for one or two authors, name both each time; for three or more authors, use ``et al.'' from the first citation.}
+  \apaxrule{R-REF-7}{``\&'' between authors in parenthetical citations and in the reference list; ``and'' in narrative citations. In Spanish, ``y'' in all cases \texttt{[VERIFY]}.}
+  \apaxrule{R-REF-8}{Citation and reference formatting is done by \texttt{biblatex-apa}. The template must not change how it formats entries, only configure it (language, hanging indent, spacing, heading).}
+  \apaxrule{R-REF-9}{Spanish localized strings come from \texttt{spanish-apa.lbx} (e.g., ``Recuperado de'', ``s.f.'', ``et al.'', ``(Ed.)'') \texttt{[VERIFY]} each against ES manual.}
+\end{rules}
+
+\section{LANG — language (template)}
+\begin{rules}
+  \apaxrule{R-LANG-1}{One option (\texttt{lang=en} or \texttt{lang=es}) switches all fixed strings, hyphenation patterns, date format, biblatex language and quotation style.}
+  \apaxrule{R-LANG-2}{Fixed strings table: Abstract/Resumen, Keywords/Palabras clave, Author Note/Nota del autor, Table/Tabla, Figure/Figura, Note/Nota, References/Referencias, Appendix/Apéndice, Footnotes/Notas al pie \texttt{[VERIFY]} ES labels.}
+  \apaxrule{R-LANG-3}{Decimal separator in Spanish: \texttt{[VERIFY]} (APA ES may allow the point or require the comma depending on the country). Must be an option, not hardcoded.}
+  \apaxrule{R-LANG-4}{Spanish documents follow Spanish capitalization rules for titles (sentence case is usual in Spanish); the class must not force capitalization \texttt{[VERIFY]}.}
+\end{rules}
+
+\section{MODE — document modes}
+\begin{rules}
+  \apaxrule{R-MODE-1}{\texttt{stu} (student): student title page (R-TITLE-6), no running head, no author note, abstract optional.}
+  \apaxrule{R-MODE-2}{\texttt{man} (professional manuscript): professional title page with author note, running head, abstract with keywords. Option to move tables and figures to the end.}
+  \apaxrule{R-MODE-3}{\texttt{jou} (journal-like layout for preprints) \texttt{[CONVENTION]}: two-column body, single spacing, title block across both columns, abstract across both columns. This mode is \textbf{not} for submission.}
+  \apaxrule{R-MODE-4}{\texttt{long} \texttt{[CONVENTION]}: long-form documents (thesis, dissertation, report, monograph); see R-LONG-*.}
+\end{rules}
+
+\section{LONG — long-form mode \texttt{[CONVENTION]}}
+For theses, dissertations, reports and monographs. APA 7 gives almost no rules for these (§2.1:
+follow the institution), so everything here is a template choice and is configurable.
+
+\begin{rules}
+  \apaxrule{R-LONG-1}{Front matter in order: title page, (optional) approval page, (optional) dedication, (optional) acknowledgments, abstract, table of contents, list of tables, list of figures.}
+  \apaxrule{R-LONG-2}{Front matter pages may use lowercase roman numerals (option); main matter restarts at 1.}
+  \apaxrule{R-LONG-3}{Chapters start on a new page; chapter titles use Level 1 style; chapter numbering is optional (``Chapter 1''/``Capítulo 1'').}
+  \apaxrule{R-LONG-4}{Table of contents lists headings L1–L3 by default (configurable depth).}
+  \apaxrule{R-LONG-5}{Optional two-sided layout with a larger inner margin for binding (default 1.5 in inner).}
+  \apaxrule{R-LONG-6}{Each chapter can live in its own file (\texttt{\textbackslash{}include}).}
+  \apaxrule{R-LONG-7}{The kind of document is free text set by the author (\texttt{\textbackslash{}documenttype\{Master's Thesis\}}, \texttt{\textbackslash{}documenttype\{Informe técnico\}}), printed on the title page. The class never hardcodes ``thesis''.}
+  \apaxrule{R-LONG-8}{Local rules (a university, an agency) are added as a profile through \texttt{\textbackslash{}apaxsetup\{...\}}, without editing the class.}
+\end{rules}
+
+\section{A11Y — accessibility and PDF output \texttt{[CONVENTION]}}
+Accessibility is a default, not an extra. Every module must work with tagging on.
+
+\begin{rules}
+  \apaxrule{R-A11Y-1}{PDF metadata: title, author, language, keywords from the document data.}
+  \apaxrule{R-A11Y-2}{PDF bookmarks follow the heading structure.}
+  \apaxrule{R-A11Y-3}{Tagged PDF (PDF/UA-2) is \textbf{on by default} (\texttt{tagged=true}). Documents start with \texttt{\textbackslash{}DocumentMetadata\{...\}}; if it is missing, the class warns and explains what to add. \texttt{tagged=false} turns tagging off.}
+  \apaxrule{R-A11Y-4}{Links (DOIs, URLs, cross-references) are clickable, with no colored boxes in print.}
+\end{rules}
+
+\end{document}

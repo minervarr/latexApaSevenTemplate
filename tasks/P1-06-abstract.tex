@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-06
+% title: Abstract and keywords page
+% phase: P1
+% status: todo
+% depends_on: [P1-01, P1-03, P1-07]
+% owned_files:
+%   - tex/apa7x-abstract.sty
+%   - tests/abs/
+% rules: [R-ABS-1, R-ABS-2, R-ABS-3, R-ABS-4, R-ABS-5, R-ABS-6, R-TEXT-1, R-TEXT-2]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-06 — Abstract and keywords page}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+\verb|abstract| environment, keywords line, and the start of the text with the repeated title.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item \verb|abstract| environment (usable in the preamble or the body): stores the content; \verb|\maketitle| (P1-04) calls \verb|\apax@printabstract| after the title page. Agree on this hook name in the Log.
+  \item Abstract page: new page, label from \verb|\apax@sectionlabel|, one paragraph with no indent.
+  \item Keywords line: indented, italic label from the string table, keywords as given (no automatic lowercasing; warn if a keyword starts with a capital letter? → only in draft mode), no final period.
+  \item Word count with Lua; in \verb|draft=true| warn if outside 150–250 (R-ABS-4).
+  \item After the abstract (or the title page if no abstract): new page, title repeated as a centered bold label, then the text (R-TEXT-1/2). Expose \verb|\apax@starttext| for mode modules.
+  \item Tests: with and without abstract, with and without keywords, EN and ES.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Without an abstract, the text starts on page 2 with the title repeated.
+  \item[$\square$] Keywords line text check: '\emph{Keywords:} memory, attention' (italic font check via pdffonts or snapshot).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=abs
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

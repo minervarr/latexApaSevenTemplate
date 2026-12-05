@@ -1,0 +1,78 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P0-04
+% title: Test harness, lint and golden snapshots
+% phase: P0
+% status: todo
+% depends_on: [P0-01, P0-03]
+% owned_files:
+%   - tests/run.py
+%   - tests/guide.tex
+%   - tests/_template/
+%   - tests/smoke/
+%   - .chktexrc
+%   - Makefile (test and lint targets only)
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P0-04 — Test harness, lint and golden snapshots}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Give every later task a way to prove its rules. Tests must catch wrong formatting, not only compile errors.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Test layout: \verb|tests/<group>/<name>.tex| plus \verb|<name>.expect| (a small text file of checks). The group name matches the rule area (page, font, title, head, …).
+  \item \verb|tests/run.py| (python3, standard library only): for each test, compile with latexmk into \verb|build/tests/<group>/|, then run these checks from \verb|.expect|:
+  \begin{itemize}
+    \item \verb|log-no: Overfull| / \verb|log-no: Warning| patterns;
+    \item \verb|apatest: parindent = 36.135pt ± 0.1pt| (reads the \verb|APATEST:| lines that modules write in test mode);
+    \item \verb|text: Table 1| / \verb|text-order: Abstract < Keywords| (from \verb|pdftotext -layout|);
+    \item \verb|pages: 3|;
+    \item \verb|font: TeXGyreTermes| (from \verb|pdffonts|);
+    \item \verb|snapshot: page=1| (render with \verb|pdftoppm -r 50|, compare to \verb|tests/golden/<group>/<name>-p1.png| with \verb|compare -metric AE -fuzz 5%|, fail above a threshold).
+  \end{itemize}
+  \item \verb|python3 tests/run.py --update-golden <group>| rewrites the snapshots (only on purpose).
+  \item Each test \verb|.tex| starts with \verb!\DocumentMetadata{lang=<en|es>, pdfstandard=ua-2, tagging=on}! (accessibility is on by default, R-A11Y-3), then turns on test mode before \verb|\documentclass| with \verb|\expandafter\def\csname apax@testmode\endcsname{}| (no \verb|\makeatletter| needed). Document this in tests/guide.tex with a copyable \verb|_template/|).
+  \item Makefile: \verb|make test| (all), \verb|make test T=<group>|, \verb|make lint| (chktex with \verb|.chktexrc| over \verb|tex/|, \verb|templates/|, \verb|tests/| and the \verb|.tex| documentation in \verb|docs/|, \verb|tasks/| and \verb|ROADMAP.tex|; static check only, documentation is never compiled).
+  \item Add a \verb|tests/smoke/| group that only checks the sandbox compiles and that the testlog hook works.
+  \item Smoke test also checks that a tagged build works (\verb|pdfinfo| shows \verb|Tagged: yes|). If this TeX Live cannot tag something the harness needs, write it in \verb|docs/known-issues.tex|.
+  \item Exit code ≠ 0 on any failure; print a short table of results.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|make test| runs the smoke group and passes.
+  \item[$\square$] A test that is broken on purpose (wrong expected value) makes \verb|make test| fail with a clear message naming the file and the check.
+  \item[$\square$] Snapshot comparison works and \verb|--update-golden| writes PNGs.
+  \item[$\square$] Tagged smoke build passes.
+  \item[$\square$] tests/guide.tex explains every check type with an example.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}

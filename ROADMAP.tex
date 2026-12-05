@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{ROADMAP — apa7x: an APA 7 LuaLaTeX class that is ready to write in}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{quote}
+\textbf{This file does not change during work.} Task status lives in \verb|tasks/<ID>-*.tex| (\verb|status:| line).
+See the live board with \verb|make status|; list ready tasks with \verb|make ready|.
+Rules for agents: \verb|AGENTS.md|. APA rules: \verb|docs/spec/apa7-rules.tex|. Design: \verb|docs/spec/architecture.tex|.
+\end{quote}
+
+\section{1. Outcome}
+A LuaLaTeX class \verb|apa7x| (written from scratch; references through \verb|biblatex-apa|) that:
+\begin{itemize}
+  \item covers APA 7 for \textbf{student papers, professional manuscripts, a journal-style preprint layout and long-form documents (theses, dissertations, reports)};
+  \item switches \textbf{English / Spanish} with one option (\verb!lang=en|es!);
+  \item comes with \textbf{8 starters} (4 modes × 2 languages) that a person copies and starts writing in;
+  \item is documented for \textbf{AI agents} (\verb|docs/ai-guide.tex| + \verb|docs/api.json| + compilable recipes), so an
+\end{itemize}
+  agent can write a correct APA paper with it on the first or second try;
+\begin{itemize}
+  \item is tested rule by rule (each APA rule has an ID and at least one test).
+\end{itemize}
+
+\section{2. Out of scope}
+\begin{itemize}
+  \item Writing style and grammar checks (bias-free language, number words, etc.). The class formats; it does not edit text.
+  \item Re-implementing reference formatting. \verb|biblatex-apa| does that (R-REF-8).
+  \item pdfLaTeX / XeLaTeX support.
+  \item Institution-specific rules for theses or reports. The \verb|long| mode is configurable (\verb|\documenttype|, \verb|\apaxsetup|) so a university profile can be added later as its own task.
+  \item Word/.docx output. The project is pure LaTeX.
+\end{itemize}
+
+\section{3. Phases}
+\begin{longtable}{@{}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
+\toprule
+\textbf{Phase} & \textbf{Goal} & \textbf{Parallel?} & \textbf{Exit gate} \\
+\midrule
+\endhead
+\textbf{P0} Foundations & Build system, verified rules, frozen API, test harness & P0-01 ∥ P0-02, then P0-03, then P0-04 & \texttt{make build test} passes; architecture.tex is FROZEN \\
+\textbf{P1} Core class & Page, fonts, language, headings, title page, running head, abstract, lists, quotes/footnotes/equations & Yes (separate module files) & All P1 tests pass \\
+\textbf{P2} Floats \& references & Tables, figures, biblatex-apa, appendices & Partly & All P2 tests pass \\
+\textbf{P3} Modes & stu, man, jou, long, end to end & Partly & A full paper per mode × language compiles and is reviewed \\
+\textbf{P4} Starters \& docs & Starters, human guide, AI guide, api.json drift test, validation with a fresh agent & Partly & Fresh-agent validation passes \\
+\textbf{P5} Hardening & Accessibility checks, CI, APA audit, release & Yes & Audit has no open failures \\
+\bottomrule
+\end{longtable}
+
+\section{4. Task index}
+\begin{longtable}{@{}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Title} & \textbf{Depends on} & \textbf{Main files} \\
+\midrule
+\endhead
+P0-01 & Repository layout and build system & — & Makefile, latexmkrc \\
+P0-02 & Verify and complete the APA 7 rules spec & — & docs/spec/apa7-rules.tex \\
+P0-03 & Class skeleton and public API freeze & P0-01, P0-02 & tex/apa7x.cls, stubs, api.json \\
+P0-04 & Test harness, lint and golden snapshots & P0-01, P0-03 & tests/run.py \\
+P1-01 & Page geometry, spacing, indentation, page numbers & P0-04 & apa7x-page.sty \\
+P1-02 & Fonts and fallback chain & P0-04 & apa7x-fonts.sty \\
+P1-03 & Heading levels 1–5 and section labels & P1-01 & apa7x-headings.sty \\
+P1-04 & Title page: student and professional & P1-01, P1-02, P1-03, P1-07 & apa7x-titlepage.sty \\
+P1-05 & Running head and page styles & P1-01 & apa7x-header.sty \\
+P1-06 & Abstract and keywords page & P1-01, P1-03, P1-07 & apa7x-abstract.sty \\
+P1-07 & Language layer and string table & P0-04 & apa7x-lang*.\{sty,def\} \\
+P1-08 & Lists and seriation & P1-01 & apa7x-lists.sty \\
+P1-09 & Block quotes, footnotes and equations & P1-01 & apa7x-text.sty \\
+P2-01 & Tables and the shared float caption/note engine & P1-01, P1-07 & apa7x-floats.sty \\
+P2-02 & Figures & P2-01 & apa7x-figures.sty \\
+P2-03 & biblatex-apa integration and reference list & P1-01, P1-03, P1-07 & apa7x-bib.sty \\
+P2-04 & Appendices & P1-03, P2-01, P2-02 & apa7x-appendix.sty \\
+P2-05 & Citation and reference guide & P2-03 & docs/citations.tex \\
+P3-01 & Student paper mode & P1-03..06, P2-03 & apa7x-mode-stu.sty \\
+P3-02 & Professional manuscript mode & P3-01, P2-04 & apa7x-mode-man.sty \\
+P3-03 & Journal-style two-column mode & P3-02 & apa7x-mode-jou.sty \\
+P3-04 & Long-form mode (thesis, dissertation, report, monograph) & P1-03, P2-04, P3-01 & apa7x-mode-long.sty \\
+P4-01 & Ready-to-write starter templates & P3-01..04 & templates/ \\
+P4-02 & Human user guide & P4-01 & README.md, docs/usage.tex \\
+P4-03 & AI guide for agents that write papers & P4-01, P2-05 & docs/ai-guide.tex, docs/recipes/ \\
+P4-04 & Keep api.json in sync with the class & P3-03, P3-04 & tests/api/ \\
+P4-05 & Validate the AI guide with a fresh agent & P4-03, P4-04 & docs/validation/ \\
+P5-01 & Accessibility: validation and polish (tagging is on from P0-04) & P3-01..04 & apa7x-a11y.sty \\
+P5-02 & Continuous integration & P0-04 & .github/workflows/ \\
+P5-03 & APA compliance audit & P4-01, P5-01 & docs/audit/ \\
+P5-04 & Versioning, license, changelog, install & P4-02, P4-03 & LICENSE (AGPL-3.0-or-later, already added), CHANGELOG.tex \\
+\bottomrule
+\end{longtable}
+
+\section{5. Dependency graph and parallel waves}
+\begin{verbatim}
+Wave 1:  P0-01 ║ P0-02
+Wave 2:  P0-03
+Wave 3:  P0-04
+Wave 4:  P1-01 ║ P1-02 ║ P1-07 ║ P5-02
+Wave 5:  P1-03 ║ P1-05 ║ P1-08 ║ P1-09 ║ P2-01
+Wave 6:  P1-04 ║ P1-06 ║ P2-02 ║ P2-03
+Wave 7:  P2-04 ║ P2-05 ║ P3-01
+Wave 8:  P3-02 ║ P3-04
+Wave 9:  P3-03
+Wave 10: P4-01 ║ P4-04 ║ P5-01
+Wave 11: P4-02 ║ P4-03 ║ P5-03
+Wave 12: P4-05 ║ P5-04
+\end{verbatim}
+The waves are a guide. The real rule is: a task is ready when all its dependencies are \verb|done| (\verb|make ready|).
+Bug-fix tasks found by audits get IDs like \verb|P5-03.1| and are added as new files in \verb|tasks/|.
+
+\section{6. Orchestrator playbook}
+\begin{enumerate}
+  \item \verb|make ready|: pick tasks. Do not run two tasks at the same time if their \verb|owned_files| overlap (\verb|make check-roadmap| warns about overlaps in the task files).
+  \item Start one worker per task with the \textbf{worker prompt} below.
+  \item When a worker sets \verb|status: review|, start a \textbf{reviewer} (a different agent) with the reviewer prompt.
+  \item When the reviewer sets \verb|done| and no worker is running: \verb|git_wrapper commit "<ID>: <title>"|.
+    (\verb|git_wrapper| stages everything, so commit only between waves, or when no worker is writing files.)
+  \item A rejected task goes back to \verb|todo| with notes in its Log; start a worker again.
+  \item At the end of each phase, check the phase exit gate (section 3) before starting the next phase.
+\end{enumerate}
+
+\subsection{Worker prompt (template)}
+\begin{verbatim}
+You are a worker on the apa7x repo at <path>. Your task is <ID>.
+1. Read AGENTS.md, then tasks/<ID>-*.tex, then the rules it lists in docs/spec/apa7-rules.tex,
+   then docs/spec/architecture.tex.
+2. Set status to claimed:<your-name> in the task file and add a Log line.
+3. Do the steps. Edit only the files in owned_files. Build into build/<ID>/.
+4. Check the definition of done in AGENTS.md §6. Run the verification command.
+5. Set status to review and write in the Log: what changed, how you verified it, open issues, and
+   requests for other tasks. Do not commit.
+\end{verbatim}
+
+\subsection{Reviewer prompt (template)}
+\begin{verbatim}
+You review task <ID> on the apa7x repo at <path>. You did not write it.
+1. Read AGENTS.md §6 (definition of done), tasks/<ID>-*.tex, and the rules it lists.
+2. Run `make test` and `make lint` and the task's verification command.
+3. Check every acceptance criterion yourself (look at the PDFs and snapshots in build/, not only the test output).
+   Check that the work follows the APA rule text, not only the tests.
+4. Check that only owned files were changed (`git status`, `git diff --stat`).
+5. Set status to done, or back to todo with a numbered list of problems in the Log.
+\end{verbatim}
+
+\section{7. Risks that are already known}
+\begin{longtable}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Risk} & \textbf{What we do about it} \\
+\midrule
+\endhead
+APA rule mistakes spread into every module & P0-02 checks the rules before any code; P5-03 audits at the end \\
+Spanish APA details are unclear (quotes, ``y'', decimal comma, title case) & \texttt{[VERIFY]} markers settled in P0-02; options instead of hardcoded choices \\
+Visual output cannot be checked by reading code & \texttt{APATEST:} measurements + text checks + snapshots (P0-04) \\
+Snapshot noise between machines & Tolerance in comparison; golden files made in the pinned CI image (P5-02) \\
+Times New Roman not installed & Termes default + fallback chain, warnings instead of errors (P1-02) \\
+Parallel agents editing the same file & One module per task, stubs made in P0-03, \texttt{owned\_files}, \texttt{make check-roadmap} \\
+\texttt{git\_wrapper commit} stages everything & Workers never commit; the orchestrator commits between tasks \\
+API changes break docs and other tasks & API frozen in P0-03; \texttt{api.json} drift test (P4-04) \\
+biblatex-apa bugs & Write them in \texttt{docs/known-issues.tex} with workarounds; never patch the style \\
+LuaLaTeX tagging still changing, and some packages break with it & Tagging is on by default from the first test (P0-04), so each module finds problems early; \texttt{tagged=false} as an escape; limits written in \texttt{docs/known-issues.tex} \\
+TeX Live updates break the class & CI with a pinned TeX Live image (P5-02) \\
+AGPL could be read as covering papers written from the starters & Add an explicit permission for documents and PDFs made with the class (P5-04) \\
+APA sample papers are copyrighted & Used locally for comparison only, never committed \\
+\bottomrule
+\end{longtable}
+
+\end{document}

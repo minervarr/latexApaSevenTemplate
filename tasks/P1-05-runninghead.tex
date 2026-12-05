@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P1-05
+% title: Running head and page styles
+% phase: P1
+% status: todo
+% depends_on: [P1-01]
+% owned_files:
+%   - tex/apa7x-header.sty
+%   - tests/rhead/
+% rules: [R-RHEAD-1, R-RHEAD-2, R-RHEAD-3, R-RHEAD-4, R-PAGE-3, R-TITLE-10]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P1-05 — Running head and page styles}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Header with the running head (flush left, ALL CAPS) and page number (right) when \verb|runninghead=true|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md| (rules, ownership, definition of done)
+  \item \verb|docs/spec/apa7-rules.tex| → the rule IDs listed in \verb|rules:| above
+  \item \verb|docs/spec/architecture.tex| → layout and API
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Use kernel hooks or fancyhdr to build the page style \verb|apax| and use it for all pages including the title page.
+  \item Running head text: \verb|\shorttitle|, set in uppercase with \verb|\MakeUppercase| (must handle accents: 'EDUCACIÓN').
+  \item Count the characters of the short title (Lua \verb|utf8.len| after expansion) and warn above 50 (R-RHEAD-2).
+  \item Default of \verb|runninghead|: true in man/jou, false in stu/long; the user option overrides.
+  \item No 'Running head:' label (R-RHEAD-4).
+  \item Tests: running head on pages 1 and 3 in man mode; absent in stu mode; warning for 51 characters; Spanish uppercase with accents.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Header text and page number are on the same baseline (\verb|APATEST|).
+  \item[$\square$] 51-character short title → warning in the log; 50 → no warning.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test T=rhead
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+
+\end{document}
