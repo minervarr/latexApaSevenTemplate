@@ -18,7 +18,20 @@ lualatex --version | head -n 1
 
 # 2. lint, tests, examples (run all, report all, fail if any failed)
 rc=0
-step() { echo "== $*"; "$@" || { echo "ci.sh: FAILED: $*" >&2; rc=1; }; }
+# On GitHub Actions each failure line also becomes an annotation (readable without the full log).
+annotate() {
+  [ -n "${GITHUB_ACTIONS:-}" ] || return 0
+  grep -E "FAIL|FAILED|^!|Error|error:|undefined|missing" "$1" | head -40 \
+    | sed 's/%/%25/g' | while IFS= read -r line; do echo "::error title=$2::$line"; done
+}
+step() {
+  echo "== $*"
+  out="$APAX_TEST_OUT/ci-step.log"
+  "$@" 2>&1 | tee "$out"
+  if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+    echo "ci.sh: FAILED: $*" >&2; rc=1; annotate "$out" "$*"
+  fi
+}
 step make lint
 step make test
 # make examples builds the eight starters (P4-01).
