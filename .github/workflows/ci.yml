@@ -23,6 +23,17 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends make python3 poppler-utils imagemagick chktex qpdf
+      - name: Diagnostics (tool versions, first LaTeX error)
+        if: always()
+        shell: bash {0}
+        run: |
+          { echo "chktex:"; which -a chktex; chktex --version | head -1
+            echo "chktexrc:"; ls -l /etc/texmf/chktex/chktexrc /usr/local/texlive/*/texmf-dist/chktex/chktexrc 2>&1
+            echo "latex-lab:"; grep -h "ProvidesFile\|ProvidesPackage" $(kpsewhich latex-lab-block.sty latex-lab-blocks.sty latex-lab-testphase-block.sty 2>/dev/null) 2>&1 | head -3
+            kpsewhich -all latex-lab-block.sty latex-lab-blocks.sty 2>&1
+            echo "first error:"; printf '\\DocumentMetadata{lang=en,pdfstandard=ua-2,tagging=on}\n\\documentclass{apa7x}\\begin{document}x\\end{document}\n' > diag.tex
+            TEXINPUTS=tex//: lualatex -interaction=nonstopmode diag.tex >/dev/null 2>&1; grep -m1 -A14 "^!" diag.log
+          } 2>&1 | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}' | { read -r -d '' m; echo "::warning title=diagnostics::$m"; }
       - name: Lint, test, examples
         run: scripts/ci.sh
       - name: Upload failure artifacts (PDFs, logs, snapshot diffs)
