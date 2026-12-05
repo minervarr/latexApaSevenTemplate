@@ -23,22 +23,41 @@
 % takes its geometry from template instances: edit those instances so the Quote structure tag is kept.
 % Without it, redefine the environments as plain lists.
 \ExplSyntaxOn
+\tl_new:N \l__apax_bq_quote_tl
+\tl_new:N \l__apax_bq_quotation_tl
+\tl_new:N \l__apax_bq_extra_tl
 \cs_if_exist:NTF \ltlabblockversion
   {
+    % latex-lab-block 0.9 names the instances quoteblock-<n>/quotationblock-<n>; from 1.0 they are
+    % quote-<n>/quotation-<n> and the template has the extra key begin-unchained-vspace.
+    \IfInstanceExistsTF { block } { quote-1 }
+      {
+        \tl_set:Nn \l__apax_bq_quote_tl { quote- }
+        \tl_set:Nn \l__apax_bq_quotation_tl { quotation- }
+        \tl_set:Nn \l__apax_bq_extra_tl { , begin-unchained-vspace = 0pt }
+      }
+      {
+        \tl_set:Nn \l__apax_bq_quote_tl { quoteblock- }
+        \tl_set:Nn \l__apax_bq_quotation_tl { quotationblock- }
+        \tl_clear:N \l__apax_bq_extra_tl
+      }
+    \cs_set_protected:Npn \__apax_bq_edit:n #1
+      {
+        \use:e
+          {
+            \exp_not:N \EditInstance { block } {#1}
+              {
+                left-margin = 0.5in , right-margin = 0pt , para-indent = 0.5in ,
+                begin-vspace = 0pt , begin-extra-vspace = 0pt , para-vspace = 0pt ,
+                end-vspace = 0pt , end-extra-vspace = 0pt , item-vspace = 0pt
+                \exp_not:V \l__apax_bq_extra_tl
+              }
+          }
+      }
     \int_step_inline:nnn { 1 } { 6 }
       {
-        \EditInstance { block } { quoteblock-#1 }
-          {
-            left-margin = 0.5in , right-margin = 0pt , para-indent = 0.5in ,
-            begin-vspace = 0pt , begin-extra-vspace = 0pt , para-vspace = 0pt ,
-            end-vspace = 0pt , end-extra-vspace = 0pt , item-vspace = 0pt
-          }
-        \EditInstance { block } { quotationblock-#1 }
-          {
-            left-margin = 0.5in , right-margin = 0pt , para-indent = 0.5in ,
-            begin-vspace = 0pt , begin-extra-vspace = 0pt , para-vspace = 0pt ,
-            end-vspace = 0pt , end-extra-vspace = 0pt , item-vspace = 0pt
-          }
+        \__apax_bq_edit:n { \l__apax_bq_quote_tl #1 }
+        \__apax_bq_edit:n { \l__apax_bq_quotation_tl #1 }
       }
     \EditInstance { blockenv } { quote }
       { final-code = \apax@blockquote@start \ignorespaces }

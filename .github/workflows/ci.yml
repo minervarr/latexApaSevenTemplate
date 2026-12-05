@@ -22,7 +22,10 @@ jobs:
       - name: Install helper tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends make python3 poppler-utils imagemagick chktex qpdf
+          apt-get install -y --no-install-recommends make python3 poppler-utils imagemagick qpdf
+          # chktex (from TeX Live) does not find its global chktexrc in this image; without it no
+          # output format exists and `chktex -v0` fails. ~/.chktexrc is always read.
+          cp "$(kpsewhich -var-value TEXMFDIST)/chktex/chktexrc" "$HOME/.chktexrc"
       - name: Diagnostics (tool versions, first LaTeX error)
         if: always()
         shell: bash {0}
