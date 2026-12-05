@@ -21,8 +21,10 @@ rc=0
 # On GitHub Actions each failure line also becomes an annotation (readable without the full log).
 annotate() {
   [ -n "${GITHUB_ACTIONS:-}" ] || return 0
-  grep -E "FAIL|FAILED|^!|Error|error:|undefined|missing" "$1" | head -40 \
-    | sed 's/%/%25/g' | while IFS= read -r line; do echo "::error title=$2::$line"; done
+  # one annotation per failed step (GitHub keeps at most 10 per step): FAIL lines with their reasons,
+  # or the whole output for lint; newlines are encoded as %0A.
+  { grep -A6 -E "^FAIL tests/" "$1" || head -80 "$1"; } | head -120 \
+    | sed 's/%/%25/g; s/\r//g' | awk 'BEGIN{ORS="%0A"} {print}' | { read -r -d '' msg; echo "::error title=$2::$msg"; }
 }
 step() {
   echo "== $*"
