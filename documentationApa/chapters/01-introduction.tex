@@ -59,6 +59,34 @@ This copies the class files (\texttt{.cls}, \texttt{.sty} and \texttt{.def}) to
 with a message if \texttt{TEXMFHOME} is empty. \verb|make uninstall| removes the installed files, and
 \verb|make dist| writes a zip file to \verb|build/dist/|.
 
+\subsection{Install on Arch Linux}
+On Arch Linux you can install apa7x as a pacman package, so the class is available to every user of the
+computer. From the main folder of the repository, run
+\begin{verbatim}
+scripts/build-package.sh
+\end{verbatim}
+(or \verb|make package|). The script builds the package \texttt{apa7x-git} and writes it to
+\verb|dist/arch/apa7x-git-*.pkg.tar.zst|. Then install it with
+\begin{verbatim}
+sudo pacman -U dist/arch/apa7x-git-*.pkg.tar.zst
+\end{verbatim}
+The option \verb|--install| builds and installs in one step, and \verb|--clean| removes the previous build
+and packages first.
+
+The package is built from the last commit that was committed and pushed, not from the files in your working
+folder. The script stops with a message if there are uncommitted changes or commits that were not pushed, so
+commit and push first. Nothing is compiled, so there is a single package for all computers.
+
+The package installs these files:
+\begin{itemize}
+  \item \verb|/usr/share/texmf-dist/tex/lualatex/apa7x|: the class, its packages and the language files.
+  \item \verb|/usr/share/apa7x/templates|: the eight starters.
+  \item \verb|/usr/share/doc/apa7x|: the documentation sources.
+  \item \verb|/usr/bin/apa7x-new-paper|: the command that copies a starter (see the next section).
+\end{itemize}
+The pacman hook of TeX Live updates the filename database after the installation, so \texttt{lualatex}
+finds the class at once. To remove the package, run \verb|sudo pacman -R apa7x-git|.
+
 \subsection{Start from a Starter}
 You do not need to install the class to try it. The folder \verb|templates/| has one complete starter for
 each mode and language (\verb|stu-en|, \verb|stu-es|, \verb|man-en|, \verb|man-es|, \verb|jou-en|,
@@ -77,6 +105,13 @@ latexmk
 The script also rewrites the \texttt{latexmkrc} of the new folder so that it finds the class in the
 repository. The PDF is \verb|build/main.pdf|. Edit \verb|main.tex|, whose comments say what to write
 where, and replace the sample entries in \verb|refs.bib|.
+
+If you installed the pacman package, use \verb|apa7x-new-paper| instead of the script. It takes the same
+three arguments, works from any folder and does not change the \texttt{latexmkrc}, because the installed
+class is found without a path:
+\begin{verbatim}
+apa7x-new-paper stu en ~/papers/my-paper
+\end{verbatim}
 
 \section{Your First Document}
 The smallest useful document is shown below. The first line is \verb|\DocumentMetadata|, before
