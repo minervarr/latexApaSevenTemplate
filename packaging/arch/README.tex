@@ -1,0 +1,35 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass{article}
+\begin{document}
+\section*{Arch package for apa7x}
+
+One command builds the package:
+
+\begin{verbatim}
+scripts/build-package.sh            # -> dist/arch/apa7x-git-*.pkg.tar.zst
+scripts/build-package.sh --install  # build, then sudo pacman -U
+scripts/build-package.sh --clean    # start from scratch
+make package                        # same as the first line
+\end{verbatim}
+
+Install the result with \verb|sudo pacman -U dist/arch/apa7x-git-*.pkg.tar.zst|.
+
+The script builds the last \emph{committed and pushed} state, not the working tree. It refuses to run
+with uncommitted changes or unpushed commits. Commit and push first (\verb|git_wrapper save|).
+It points \texttt{SRCDEST}, \texttt{BUILDDIR} and \texttt{PKGDEST} into \texttt{build/packaging} and
+\texttt{dist/arch}, so makepkg never leaves a clone of the repository inside \texttt{packaging/arch}.
+You can run \verb|makepkg| in this folder by hand, but then that clone appears here.
+
+\subsection*{What is installed}
+
+\begin{verbatim}
+/usr/share/texmf-dist/tex/lualatex/apa7x/   class, packages, language files
+/usr/share/apa7x/templates/                 the eight starters
+/usr/share/doc/apa7x/                       .tex documentation and the manual sources
+/usr/bin/apa7x-new-paper                    apa7x-new-paper <stu|man|jou|long> <en|es> <folder>
+/usr/share/licenses/apa7x-git/LICENSE
+\end{verbatim}
+
+Nothing is compiled, so there is one package (\texttt{any}) and no CPU variants. If \texttt{lualatex}
+does not find the class right after installing, run \verb|sudo mktexlsr| once.
+\end{document}

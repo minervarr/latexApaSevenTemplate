@@ -24,6 +24,12 @@ Edit `main.tex` (its comments say what to write where) and replace the sample en
 To use the class without the repository path, install it into your `TEXMFHOME` with `make install`
 (`make uninstall` removes it; `make dist` writes a zip to `build/dist/`).
 
+On Arch Linux, build a pacman package with one command (commit and push first; it builds the pushed state):
+`scripts/build-package.sh` (or `make package`) writes `dist/arch/apa7x-git-*.pkg.tar.zst`, then
+`sudo pacman -U dist/arch/apa7x-git-*.pkg.tar.zst` installs it (`scripts/build-package.sh --install` does both).
+It installs the class into TeX Live, the starters into `/usr/share/apa7x/templates` and a helper
+`apa7x-new-paper <mode> <lang> <folder>`.
+
 ## Documentation
 
 All documentation is plain `.tex`, written to be read as source.

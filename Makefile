@@ -12,7 +12,7 @@ check-roadmap:
 	@python3 scripts/roadmap_status.py --check
 
 # --- P0-01: build, clean and placeholders ---
-.PHONY: build clean test lint examples install uninstall dist
+.PHONY: build clean test lint examples install uninstall dist package
 
 build:
 	@scripts/build.sh examples/sandbox.tex
@@ -63,6 +63,10 @@ uninstall:
 	@test -n "$(TEXMFHOME)" || { echo "make uninstall: TEXMFHOME is empty"; exit 1; }
 	rm -rf "$(APAX_INSTALL)"
 	@echo "make uninstall: removed $(APAX_INSTALL)"
+
+# Arch package: scripts/build-package.sh (committed + pushed state) -> dist/arch/*.pkg.tar.zst
+package:
+	scripts/build-package.sh
 
 # P5-04: CTAN-style archive in build/dist/apa7x.zip
 dist:

@@ -1,0 +1,83 @@
+# Maintainer: nava <nava@noreply.com>
+#
+# apa7x: LuaLaTeX class for APA 7th-edition papers (English + Spanish).
+#
+# Nothing is compiled, so this is a single architecture-independent package.
+# It installs the class where TeX Live finds it with no configuration:
+#   /usr/share/texmf-dist/tex/lualatex/apa7x/   class, packages, language files
+#   /usr/share/apa7x/templates/                 the eight starters (stu/man/jou/long x en/es)
+#   /usr/share/doc/apa7x/                       the .tex documentation
+#   /usr/bin/apa7x-new-paper                    copies a starter into a new folder
+#
+#   cd packaging/arch && makepkg -si            # build from GitHub main and install
+#   APA7X_LOCAL_SRC=$PWD/../.. makepkg -si      # build from the local checkout (committed state only)
+#
+# Like Matrix_Player's PKGBUILD, it builds committed code: commit (and push, for the
+# GitHub source) first. Uncommitted edits are not packaged.
+
+pkgname=apa7x-git
+pkgver=0.0.0.r0.g0000000
+pkgrel=1
+pkgdesc='LuaLaTeX class for APA 7th-edition papers (English and Spanish), tagged PDF by default'
+arch=('any')
+url='https://github.com/minervarr/latexApaSevenTemplate'
+license=('AGPL-3.0-or-later')
+
+# Names checked with `pacman -Qo` against the files the class loads:
+#   texlive-luatex            luaotfload, luatex-specific kernel support
+#   texlive-latex             latex-lab (tagging), hyperref, geometry, array, longtable, bookmark
+#   texlive-latexrecommended  fontspec, unicode-math, booktabs, pdflscape, ragged2e
+#   texlive-latexextra        tagpdf, csquotes, needspace
+#   texlive-bibtexextra       biblatex, biblatex-apa
+#   texlive-fontsrecommended  TeX Gyre Termes (stands in for Times New Roman)
+#   texlive-binextra          latexmk
+depends=('texlive-luatex' 'texlive-latex' 'texlive-latexrecommended' 'texlive-latexextra'
+         'texlive-bibtexextra' 'texlive-fontsrecommended' 'texlive-binextra' 'biber')
+makedepends=('git')
+provides=('apa7x')
+conflicts=('apa7x')
+
+# APA7X_LOCAL_SRC swaps the GitHub clone for the local checkout: same commits, no download.
+_repo="git+${url}.git"
+[[ -n "${APA7X_LOCAL_SRC:-}" ]] && _repo="git+file://${APA7X_LOCAL_SRC}"
+
+source=("apa7x::${_repo}#branch=main"
+        'apa7x-new-paper')
+sha256sums=('SKIP' 'SKIP')
+
+pkgver() {
+    cd "${srcdir}/apa7x"
+    # No git tags exist; the count and hash identify the build.
+    printf "0.0.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+package() {
+    cd "${srcdir}/apa7x"
+
+    local _tex="${pkgdir}/usr/share/texmf-dist/tex/lualatex/apa7x"
+    install -Dm644 -t "${_tex}" tex/*.cls tex/*.sty tex/*.def
+
+    # Starters. Their latexmkrc looks for the class in ../../tex; that folder is simply
+    # absent here, and the installed class is found through kpathsea instead.
+    local _tpl="${pkgdir}/usr/share/apa7x/templates" _d
+    for _d in templates/*/; do
+        install -dm755 "${_tpl}/$(basename "${_d}")"
+        cp -r "${_d}". "${_tpl}/$(basename "${_d}")/"
+    done
+    find "${_tpl}" -type d -exec chmod 755 {} +
+    find "${_tpl}" -type f -exec chmod 644 {} +
+
+    # Documentation: the .tex sources are the product (plain article, read as source).
+    local _doc="${pkgdir}/usr/share/doc/apa7x"
+    install -Dm644 -t "${_doc}" README.md CHANGELOG.tex docs/*.tex
+    install -Dm644 -t "${_doc}/spec" docs/spec/*.tex
+    install -Dm644 -t "${_doc}/recipes" docs/recipes/*.tex
+    install -Dm644 -t "${_doc}/manual" documentationApa/main.tex documentationApa/refs.bib \
+        documentationApa/README.tex documentationApa/latexmkrc
+    cp -r documentationApa/chapters "${_doc}/manual/chapters"
+    find "${_doc}/manual/chapters" -type f -exec chmod 644 {} +
+    find "${_doc}/manual/chapters" -type d -exec chmod 755 {} +
+
+    install -Dm755 "${srcdir}/apa7x-new-paper" "${pkgdir}/usr/bin/apa7x-new-paper"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
