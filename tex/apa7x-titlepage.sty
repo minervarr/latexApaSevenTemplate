@@ -74,10 +74,19 @@
     \bool_lazy_and:nnT { \l__apax_tp_super_bool } { ! \tl_if_empty_p:n {#1} }
       {
         \int_incr:N \l__apax_tp_sup_int
-        \tl_put_right:Nn \l__apax_tp_byline_tl { \textsuperscript {#1} }
+        \tl_put_right:Nn \l__apax_tp_byline_tl { \textsuperscript { \__apax_tp_sup_list:n {#1} } }
       }
   }
 \tl_new:N \l__apax_tp_sep_tl
+
+% R-TITLE-5: several numerals for one author are separated by a superscript comma and space (EN 2.3, ES 2.7).
+\tl_new:N \l__apax_tp_sup_tl
+\cs_new_protected:Npn \__apax_tp_sup_list:n #1
+  {
+    \tl_set:Nn \l__apax_tp_sup_tl {#1}
+    \tl_replace_all:Nnn \l__apax_tp_sup_tl { , } { ,~ }
+    \tl_use:N \l__apax_tp_sup_tl
+  }
 
 \cs_new_protected:Npn \__apax_tp_build_byline:
   {
@@ -123,7 +132,7 @@
 \cs_new_protected:Npn \__apax_tp_aff:nn #1#2
   {
     \bool_lazy_and:nnTF { \l__apax_tp_super_bool } { ! \tl_if_empty_p:n {#1} }
-      { \__apax_tp_line:n { \textsuperscript {#1} #2 } }
+      { \__apax_tp_line:n { \textsuperscript {#1}~#2 } }
       { \__apax_tp_line:n {#2} }
   }
 \NewDocumentCommand \apax@tp@affiliations { }

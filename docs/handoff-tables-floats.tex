@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\title{Handoff: tables, figures and their placement in apa7x}
+\author{For a fresh discussion session}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Purpose of this document}
+This file lets a new session pick up the discussion without the old context. It records what was decided,
+why, what the class does now, what was verified, and what is still open. Read it first, then the
+files listed in Section~\ref{sec:files}.
+
+\section{Current state}
+\begin{itemize}
+  \item Commit \texttt{38b003a} on \texttt{main} (message starts ``floats: in-place intext tables and figures'').
+    It is local only. Nothing is pushed.
+  \item Test suite: \texttt{make test} gives 170 checks, 0 failed. \texttt{make lint} passes.
+  \item The user manual (\texttt{documentationApa/}, mode \texttt{long}) builds with exit code 0.
+  \item \texttt{documentationApa/} and the \texttt{AGENTS.md} line about it were committed in the same commit.
+\end{itemize}
+
+\section{What APA 7 says}\label{sec:apa}
+Sources: \texttt{docs/spec/apa7-rules.tex} (rules R-TABLE-*, R-FIG-*) and the English manual,
+\texttt{\textasciitilde/docs/booksMarkaneados/PublicationManual*.md}.
+
+\begin{itemize}
+  \item \textbf{Two placements are allowed} (manual \S7.6, lines 7364 onwards; R-TABLE-8):
+    \begin{enumerate}
+      \item Embedded in the text after the first mention.
+      \item Each table and figure on its own page after the references (tables first, then figures).
+    \end{enumerate}
+    Journals often ask for option 2 for copyediting. Students may use either unless told otherwise.
+  \item \textbf{Embedded tables} (manual \S7.6, line 7370; R-TABLE-15):
+    \begin{itemize}
+      \item Align with the left margin.
+      \item Place after a full paragraph, ideally the one that first mentions the table. The manual
+        says ``ideally'', so this is a strong recommendation, not a hard rule.
+      \item If text is on the same page, one double-spaced blank line separates them.
+      \item A short table or small figure belongs at the top or bottom of a page, not in the middle.
+        The class does not enforce this.
+    \end{itemize}
+  \item \textbf{Captions and notes}: the number (bold, flush left) and the title (italic, title case) go
+    above the table or figure (R-TABLE-1, R-TABLE-2, R-FIG-1, R-FIG-2). Notes go below, double-spaced,
+    flush left, with no paragraph indent (manual \S7.14; R-TABLE-6, R-TABLE-13).
+  \item \textbf{Text inside cells}: no first-line indent. Long entries use a hanging indent of
+    0.15\,in (one em). Stub entries are flush left; body entries are centred or left-aligned
+    (manual \S7.13; R-TABLE-4).
+  \item \textbf{Table body spacing}: single, 1.5 or double (R-TABLE-5). The class default is single.
+  \item \textbf{Long tables}: the header repeats on each page (R-TABLE-9).
+\end{itemize}
+
+\section{What the class does now}
+\begin{itemize}
+  \item \texttt{intext} (default): \texttt{apatable} and \texttt{apafigure} are placed in the text where they
+    appear, with no LaTeX float. The gap before and after is one double-spaced line.
+  \item \texttt{floats=end}: tables and figures are collected and set on separate pages after the
+    references, tables first.
+  \item \texttt{apatable*} (landscape) is set on its own rotated page.
+  \item \texttt{apalongtable}: the caption is the first row of the table's first header, so it is never
+    left alone at a page foot. The table number is stepped once (longtable steps the counter by itself,
+    so \texttt{\textbackslash LTcaptype} is cleared before \texttt{longtable} starts).
+  \item An empty title (appendix stand-in, R-APPX-6) prints no caption line; the appendix heading is the
+    visible label.
+\end{itemize}
+
+\subsection{Why the placement changed}
+The previous default used a LaTeX float with \texttt{[!htbp]}. That gave two problems:
+\begin{enumerate}
+  \item The gap before a caption was too small (about 37.6\,pt against the 55.2\,pt of a double line).
+    A \texttt{\textbackslash prevdepth} workaround fixed it mid-page but added about 19\,pt above a
+    caption at the top of a page.
+  \item A float can move away from the paragraph that first mentions it, which breaks the manual's
+    ``position it after a full paragraph'' advice.
+\end{enumerate}
+In-place placement fixes both. The trade-off: a table no longer floats to the next page to avoid a
+gap, so the writer may have to put a short table at the top of a page by hand (for example with a page break).
+
+\section{Measurements (from the rendered PDF, top-to-top in points)}
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Measure & Before & After & Target \\
+\midrule
+Body to table caption & 37.6 & 54.2 & 55.2 (tolerance 3) \\
+Table note to following body & 52.6 & 55.0 & 55.2 \\
+Figure note to following body & -- & 55.0 & 55.2 \\
+Caption at top of page & 86.1 (with workaround) & 70.6 & 71.3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are tested by the \texttt{gap:} and \texttt{ypos:} checks in \texttt{tests/table/gap}, \texttt{tests/fig/gap} and \texttt{tests/table/top}.
+
+\section{Known limits and open questions}\label{sec:open}
+\begin{enumerate}
+  \item \textbf{Short-table-at-page-edge rule} (manual \S7.6): not enforced by design (see Decisions).
+    The writer's guidance is in \texttt{documentationApa/chapters/05-tables-figures.tex}.
+  \item \textbf{Goldens were regenerated} for the new placement (\texttt{table/simple}, \texttt{table/notes},
+    \texttt{fig/notes}, \texttt{fig/image}, \texttt{mode-jou}, \texttt{mode-man}, \texttt{mode-stu}). They
+    were reviewed by eye (low resolution) against R-TABLE-1, -2, -6, -13 and R-FIG-1, -2, -3. Spacing is
+    checked by the gap tests, not by the eye.
+  \item \textbf{\texttt{\textbackslash LTcaptype} trick} depends on \texttt{longtable} internals. A future
+    \texttt{longtable} may change this.
+  \item \textbf{Real long documents} have only been tested with the test documents and the manual.
+  \item \textbf{Spanish manual}: the same rules apply (manual lines around 1984, 5182 and 5290 in the
+    Spanish file), but the Spanish text has not been re-checked in this round.
+  \item \textbf{Option \texttt{floats=end}} checked with a 10-page document (three tables, one figure, references).
+    The references start on page 6, then Table 1 (p.~7), Table 2 (p.~8), Table 3 (p.~9),
+    Figure 1 (p.~10). Each float has its own page, tables come first and numbering follows first mention.
+\end{enumerate}
+
+\section{Status of the APA goal (EN and ES manuals)}
+\begin{itemize}
+  \item Fixed: affiliation spacing and superscript comma-space in \texttt{tex/apa7x-titlepage.sty}
+    (EN \S2.3, ES \S2.7; tests in \texttt{tests/title/affil}); table and figure placement; the six P5-03 items.
+  \item Verified: \texttt{apatable*} on a rotated page (R-TABLE-10); \texttt{floats=end} on a 10-page document.
+  \item Decided: the keyword label stays ``Palabras clave:'' (the sample papers after ES \S2.28 use it).
+  \item Open: no from-scratch re-audit of all 137 rule IDs against both manuals since P5-03. The Spanish sample-paper
+    images were not compared against the render. \texttt{mode=jou} does not balance its last two-column page
+    (no APA rule requires it).
+\end{itemize}
+
+\section{Decisions}
+The only criterion is what the APA 7 manual says. Tutor preferences are not a spec source.
+\begin{enumerate}
+  \item \textbf{Resolved: no \texttt{floats=float} option.} APA 7 (\S7.6, R-TABLE-8) allows two placements
+    only: embedded after the first mention, or on their own pages after the references. Floating is a LaTeX
+    mechanism, not an APA option.
+  \item \textbf{Resolved: no automatic warning for short tables mid-page.} The manual says ``ideally'' and gives
+    no measurable threshold. A warning would invent a rule (AGENTS.md \S7). The writer's guidance goes in the manual.
+  \item \textbf{Resolved: no forced keep-with-first-mention.} R-TABLE-15 says ``ideally''. The writer places the
+    environment after the paragraph that first mentions it.
+  \item \textbf{Resolved: converted tables in \texttt{documentationApa/} stay.} They are captioned APA tables,
+    which suits a manual about APA.
+\end{enumerate}
+
+\section{Files}\label{sec:files}
+\begin{tabular}{ll}
+\toprule
+File & What it does \\
+\midrule
+\texttt{tex/apa7x-floats.sty} & Caption, notes, placement and the three table environments. \\
+\texttt{tex/apa7x-figures.sty} & Figure environment; uses the same placement code. \\
+\texttt{tests/run.py} & Test runner. New checks: \texttt{gap:}, \texttt{ypos:}, \texttt{same-page:}. \\
+\texttt{tests/guide.tex} & Documents the test checks. \\
+\texttt{tests/table/gap, top, longtable-caption, longtable-number} & New tests. \\
+\texttt{tests/appx/single-long-number} & Appendix case of the numbering fix. \\
+\texttt{docs/spec/apa7-rules.tex} & The APA rules (source of truth). \\
+\texttt{documentationApa/} & The user manual. \\
+\bottomrule
+\end{tabular}
+
+\section{How to verify}
+\begin{verbatim}
+cd /home/nerio/code/minervarr/latexApaSeveTemplate
+make test         # expect: 170 test(s), 0 failed check(s)
+make lint         # expect: make lint: ok
+cd documentationApa && latexmk -r latexmkrc main.tex   # expect exit 0
+\end{verbatim}
+Use \texttt{APAX\_OUT=<scratch dir>} to keep build output out of the repository.
+
+\section{Rules for working in this repo}
+\begin{itemize}
+  \item Always use \texttt{git\_wrapper}, not plain \texttt{git}. It stages everything on commit.
+  \item Write documentation as \texttt{.tex}, not Markdown.
+  \item Do not commit or push unless asked.
+  \item Golden snapshots change only on purpose, with a reason recorded.
+\end{itemize}
+
+\end{document}

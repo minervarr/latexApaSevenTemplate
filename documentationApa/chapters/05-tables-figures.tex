@@ -166,9 +166,15 @@ both columns.
 
 The class option \texttt{floats} has two values. The default is \texttt{intext}.
 \begin{description}
-  \item[\texttt{intext}] each table and figure appears in the text, near where it is written, as a float
-    placed here, at the top, at the bottom or on a page of its own.
+  \item[\texttt{intext}] each table and figure is set in the text, at the point where it is written. It is not a
+    LaTeX float, so it does not move on its own. The gap before and after it is one double-spaced line.
   \item[\texttt{end}] every table and figure is moved after the references, each on its own page, tables first,
     then figures, in the order in which they were written.
 \end{description}
 Set it in the class options, for example \verb|\documentclass[mode=man,floats=end]{apa7x}|.
+
+APA 7 (section 7.6) allows only these two placements. Within the text (\texttt{intext}), place each table or
+figure after a full paragraph, ideally the paragraph that first mentions it. APA also says that a short table
+or a small figure should sit at the top or the bottom of a page, not in the middle. The class does not check
+this, so when a short table lands in the middle of a page, move it by hand: move the environment to a
+different paragraph break, or start a new page with \verb|\newpage| before it.
