@@ -1,0 +1,174 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Tables and figures}
+
+apa7x provides one environment for each kind of float. The class prints the label (``Table'' or ``Figure'',
+``Tabla'' or ``Figura'' in Spanish), the number and the title in the APA 7 style, so you only supply the title text.
+Tables and figures are numbered in order. The title is written in title case and the class sets it in italics.
+
+\section{Tables}
+
+\subsection{The apatable environment}
+
+\verb|apatable| takes two mandatory arguments: the title and a label for cross-references. Its body is
+an ordinary \verb|tabular| followed by the notes.
+
+\begin{verbatim}
+\begin{apatable}{Mean Recall Scores by Sleep Condition}{tab:res}
+  \begin{tabular}{@{}lCC@{}}
+    \toprule
+    \stubhead{Group} & $M$ & $SD$ \\
+    \midrule
+    Sleep & 14.2 & 3.1 \\
+    No sleep & 10.8 & 3.6 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Scores range from 0 to 20. $M$ = mean; $SD$ = standard deviation.}
+\end{apatable}
+\end{verbatim}
+
+Refer to the table with \verb|Table~\ref{tab:res}|. The label may be left empty. If the title is empty, the table
+stands in for an appendix that holds only that table (see the chapter on appendices).
+
+\subsection{Column types}
+
+The module loads \texttt{booktabs} and \texttt{array}, and defines two column types.
+\begin{description}
+  \item[\texttt{C}] a centered column. It takes no argument: \verb|\begin{tabular}{@{}lCC@{}}|.
+  \item[\texttt{L\{width\}}] a flush-left paragraph column of the given width, with a hanging indent
+    on wrapped lines. Use it for columns of running text: \verb|\begin{tabular}{@{}lL{3in}@{}}|.
+\end{description}
+
+\subsection{Table notes}
+
+Notes are written inside the environment, in any order. The class prints them in the APA order: general,
+specific, then probability notes.
+
+\begin{description}
+  \item[\texttt{\textbackslash tablenote\{text\}}] the general note. It is printed after the word ``Note.''
+  \item[\texttt{\textbackslash tablenote[a]\{text\}}] a specific note for the mark \texttt{a}.
+  \item[\texttt{\textbackslash tablenote*\{text\}}] a probability note, such as \verb|*p < .05|.
+  \item[\texttt{\textbackslash tablenotemark\{a\}}] the superscript mark in a cell that points to the specific note.
+  \item[\texttt{\textbackslash stubhead\{text\}}] the heading over a flush-left (\texttt{l}) stub column. It centers
+    the heading above the entries, which stay flush left. Do not use it over a \texttt{C} column.
+\end{description}
+
+\begin{verbatim}
+\begin{apatable}{Mean Recall Scores by Sleep Condition}{tab:means}
+  \begin{tabular}{@{}lCC@{}}
+    \toprule
+    \stubhead{Group} & $M$ & $SD$ \\
+    \midrule
+    Sleep\tablenotemark{a} & 14.2 & 3.1 \\
+    No sleep\tablenotemark{b} & 10.8** & 3.6 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{Scores range from 0 to 20. $M$ = mean; $SD$ = standard deviation.}
+  \tablenote[a]{Eight hours in bed.}
+  \tablenote[b]{Awake all night.}
+  \tablenote*{**$p$ < .01.}
+\end{apatable}
+\end{verbatim}
+
+\subsection{Wide tables: apatable*}
+
+\verb|apatable*| takes the same arguments as \verb|apatable|. In \texttt{stu}, \texttt{man} and \texttt{long}
+the table gets its own landscape page, and the text goes on afterward on a portrait page. In \texttt{jou} it
+spans both columns instead.
+
+\begin{verbatim}
+\begin{apatable*}{Correlations Among the Twelve Study Variables}{tab:wide}
+  \begin{tabular}{@{}lCCCCCCCCCCCC@{}}
+    \toprule
+    \stubhead{Variable} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+    \midrule
+    1. Sleep & --- & .31 & .12 & .08 & .22 & .41 & .15 & .09 & .33 & .27 & .18 & .05 \\
+    \bottomrule
+  \end{tabular}
+  \tablenote{All correlations are Pearson coefficients.}
+\end{apatable*}
+\end{verbatim}
+
+The landscape recipe is in \texttt{docs/recipes/03-landscape-table.tex}.
+
+\subsection{Tables that span pages: apalongtable}
+
+\verb|apalongtable| is built on \texttt{longtable}. Unlike \verb|apatable|, it takes the column specification
+first, then the title and the label. The body is the content of the table itself, with no \verb|tabular|.
+Define the repeated head with \verb|\endhead| and the foot with \verb|\endfoot|. Notes go at the end.
+
+\begin{verbatim}
+\begin{apalongtable}{@{}lC@{}}{Scores of Every Participant}{tab:long}
+  \toprule
+  \stubhead{Participant} & Score \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  P01 & 12.1 \\ P02 & 13.4 \\ P03 & 11.8 \\
+  \tablenote{Scores range from 0 to 20.}
+\end{apalongtable}
+\end{verbatim}
+
+The recipe is in \texttt{docs/recipes/02-long-table.tex}. The note recipe is in
+\texttt{docs/recipes/01-table-notes.tex}.
+
+\subsection{Lists inside a sentence: seriation}
+
+\verb|\seriation| is not a table macro. It belongs to the lists module, and is mentioned here because it is often used
+in table notes and captions. It takes items separated by semicolons and sets them as a lettered in-sentence list:
+\verb|Participants \seriation{read the instructions; completed the task; answered a questionnaire}.|
+The environment form is \verb|\begin{seriate} first \item second \end{seriate}|. The recipe is
+\texttt{docs/recipes/07-seriation.tex}.
+
+\section{Figures}
+
+\subsection{The apafigure environment}
+
+\verb|apafigure| takes the title, the label and an optional alt text in brackets, then the body. Alt text is required
+for accessibility. Describe what the figure shows, not the file name. Without it the class warns about missing
+alt text.
+
+For an image file use \verb|\figureimage|. It takes the options of \verb|\includegraphics| in an optional
+argument, then the file name.
+
+\begin{verbatim}
+\begin{apafigure}{Mean Recall Score by Group}{fig:file}[A vertical gradient from dark blue at the top to white at the bottom, with a black square in the middle.]
+  \figureimage[width=3in]{sample.png}
+  \figurenote{The square marks the group mean.}
+\end{apafigure}
+\end{verbatim}
+
+\verb|\figurenote{text}| prints the general note after the figure, with the word ``Note.''
+
+For a drawing made with TikZ or pgfplots use \verb|\figuregraphic{...}|, which tags the content for screen readers.
+Put \verb|\figurefont| inside it: it selects sans-serif text at 10 pt, as APA 7 asks for text in figures.
+Load \texttt{tikz} in the preamble first.
+
+\begin{verbatim}
+\begin{apafigure}{Conceptual Model of Sleep and Memory}{fig:tikz}[Two boxes joined by an arrow: Sleep points to Memory.]
+  \figuregraphic{\figurefont\begin{tikzpicture}
+    \node[draw] (a) {Sleep};
+    \node[draw,right=1in of a] (b) {Memory};
+    \draw[->] (a) -- (b);
+  \end{tikzpicture}}
+  \figurenote{Arrows show the expected direction of the effect.}
+\end{apafigure}
+\end{verbatim}
+
+The recipes are \texttt{docs/recipes/04-figure-file.tex} and \texttt{docs/recipes/05-figure-tikz.tex}.
+
+\subsection{Two-column figures: apafigure*}
+
+\verb|apafigure*| exists only in \texttt{mode=jou}. It has the same arguments as \verb|apafigure|, and the figure spans
+both columns.
+
+\section{Where floats are placed}
+
+The class option \texttt{floats} has two values. The default is \texttt{intext}.
+\begin{description}
+  \item[\texttt{intext}] each table and figure appears in the text, near where it is written, as a float
+    placed here, at the top, at the bottom or on a page of its own.
+  \item[\texttt{end}] every table and figure is moved after the references, each on its own page, tables first,
+    then figures, in the order in which they were written.
+\end{description}
+Set it in the class options, for example \verb|\documentclass[mode=man,floats=end]{apa7x}|.

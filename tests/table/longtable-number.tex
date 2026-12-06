@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-9: a long table takes one number: it is followed by Table 2, not Table 3, and the number
+% printed in its caption is the one in the list.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\begin{apalongtable}{@{}l@{}}{Long}{tab:l}
+  \toprule Alpha \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Row 1 \\
+\end{apalongtable}
+\begin{apatable}{Plain}{tab:p}
+  \begin{tabular}{@{}l@{}}\toprule Beta \\ \bottomrule\end{tabular}
+\end{apatable}
+See Table~\ref{tab:l} and Table~\ref{tab:p}.
+\end{document}

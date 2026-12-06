@@ -1,0 +1,24 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Plain article: this file is documentation and is not part of the manual.
+\documentclass{article}
+\title{Building the apa7x User Manual}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Requirements}
+The manual is written with apa7x itself (\texttt{mode=long}). To build it you need
+TeX Live 2026, LuaLaTeX, biber, latexmk and the TeX Gyre Termes font.
+
+\section{Build}
+From this folder, run
+\begin{verbatim}
+latexmk -lualatex main.tex
+\end{verbatim}
+The configuration in \texttt{latexmkrc} runs biber and writes all output to \texttt{build/}.
+The class is found in \texttt{../tex}. The result is \texttt{build/main.pdf}.
+
+\section{Files}
+\texttt{main.tex} holds the title page, abstract and the order of the chapters.
+Each chapter lives in \texttt{chapters/}. References are in \texttt{refs.bib}.
+\end{document}

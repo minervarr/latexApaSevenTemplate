@@ -14,6 +14,7 @@ Decisions already made (do not reopen them):
 - **Documentation is plain `.tex`** with the vanilla `article` class and standard packages. It is
   written to be read as source and is **never compiled** as part of the work (`make lint` checks it with chktex).
   The only Markdown files are `AGENTS.md`, `CLAUDE.md` (agent tools load them by name) and `README.md` (GitHub landing page).
+  **Exception:** `documentationApa/` is the user manual written *with* apa7x (`mode=long`). It is compiled later by the user; it is the only folder allowed to break the plain-`article` rule.
 - **Accessibility is on by default**: documents, tests and starters start with `\DocumentMetadata{...tagging=on}`.
 - **The long-document mode is `mode=long`** (theses, dissertations, reports). Never hardcode the word "thesis";
   the kind of document is free text (`\documenttype{...}`).

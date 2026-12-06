@@ -1,0 +1,221 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Writing the body}
+
+This chapter covers what you type between the title material and the references: headings, lists, quotations, the
+typographic options of the text, the macros for statistics, and seriation. All of it is implemented by the modules
+\texttt{apa7x-headings}, \texttt{apa7x-lists} and \texttt{apa7x-text}.
+
+\section{Headings}
+
+APA defines five heading levels. The class maps them to the standard sectioning commands, so you write ordinary
+\LaTeX{} and the class supplies the look.
+
+\begin{apatable}{Heading Levels and Their Look}{tab:headings}
+\begin{tabular}{lll}
+Level & Command & Look \\
+1 & \texttt{\textbackslash section} & centered, bold \\
+2 & \texttt{\textbackslash subsection} & flush left, bold \\
+3 & \texttt{\textbackslash subsubsection} & flush left, bold italic \\
+4 & \texttt{\textbackslash paragraph} & indented 0.5 in, bold, run-in \\
+5 & \texttt{\textbackslash subparagraph} & indented 0.5 in, bold italic, run-in \\
+\end{tabular}
+\end{apatable}
+
+Levels 1 to 3 stand on their own line. Levels 4 and 5 are run-in: the text continues on the same line, after a
+period (rules R-HEAD-1 to R-HEAD-5).
+
+\begin{verbatim}
+\section{Method}
+\subsection{Participants}
+\subsubsection{Recruitment Procedure}
+\paragraph{Inclusion criteria}
+The text continues on the same line as the heading.
+\end{verbatim}
+
+\noindent Some details that the class handles for you:
+
+\begin{itemize}
+\item Headings are not numbered (R-HEAD-6). In \texttt{mode=long} the chapter numbering is a separate option
+  (R-LONG-3).
+\item There is no extra space above or below a heading, and a heading is never left alone at the bottom of a page
+  (R-HEAD-7).
+\item For levels 4 and 5 the class adds the final period. If your title already ends in a period, question mark or
+  exclamation mark, no second period is added (R-HEAD-9).
+\item The starred forms (\verb|\section*{...}|) look the same but are left out of the table of contents and the
+  bookmarks.
+\item Use the levels in order. If you jump from level 1 to level 3 the class writes a warning to the log
+  (R-HEAD-10).
+\item The first section of a paper must not be titled ``Introduction''; the class warns about it (R-TEXT-3).
+\end{itemize}
+
+Headings are not section labels. ``Abstract'', ``References'' and similar labels are bold centered lines that do
+not take part in the heading levels (R-HEAD-8); the class produces them for you.
+
+Capitalization is yours: write title case in English and sentence case in Spanish. The class never changes the case
+of text you wrote (R-LANG-4).
+
+\section{Lists}
+
+APA distinguishes lists by purpose. The class sets the layout; you choose the environment.
+
+\begin{itemize}
+\item \texttt{enumerate} is for steps or complete sentences in order. Labels are Arabic numbers with a period
+  (R-LIST-2).
+\item \texttt{itemize} is for items whose order does not matter. The bullet sits at the paragraph indent
+  (R-LIST-3).
+\item Items are double spaced, with no extra space between them (R-LIST-4).
+\end{itemize}
+
+\begin{verbatim}
+Each step has its own sentence, so a numbered list is used:
+\begin{enumerate}
+  \item The experimenter greeted the participant.
+  \item The participant gave informed consent.
+  \item The task began.
+\end{enumerate}
+\end{verbatim}
+
+\noindent Items that are complete sentences begin with a capital letter and end with a period; items that are phrases begin in
+lowercase. Choose one punctuation style per list (R-LIST-5). For a list inside a single sentence, see the section on
+seriation below.
+
+\section{Block quotations}
+
+A quotation of fewer than 40 words stays in the paragraph, inside quotation marks (R-QUOTE-1). Use \verb|\textquote|:
+
+\begin{verbatim}
+Smith found that \textquote{self-talk is common} (Smith, 2020, p. 5).
+\end{verbatim}
+
+\noindent A quotation of 40 words or more is a block quote: no quotation marks, the whole block indented 0.5 in, double spaced,
+with no extra space before or after (R-QUOTE-2). Further paragraphs inside the block get an additional 0.5 in
+first-line indent (R-QUOTE-3). Write the block with \verb|\blockquote|. The citation goes in the optional argument
+and is printed after the final punctuation (R-QUOTE-4).
+
+\begin{verbatim}
+Researchers have studied how people talk to themselves:
+
+\blockquote[Smith, 2020, p. 5]{Self-talk is a pervasive feature of
+everyday thought. People rehearse arguments, plan their day, and
+comment on their own mistakes, often without noticing that they do so.
+The content of this inner speech shapes mood, motivation, and the way
+that later events are remembered by the person.}
+
+The text continues here, without a first-line indent, after the block.
+\end{verbatim}
+
+\noindent The class decides by length. With the threshold at 40 words, \verb|\blockquote| prints a long text as a block and a short
+one inline. The \texttt{quote} and \texttt{quotation} environments are also set to the APA geometry. The working
+example is \texttt{docs/recipes/06-block-quote.tex}.
+
+Direct quotations always carry a page or another locator (R-QUOTE-9). Words you add go in square brackets, and
+emphasis you add is followed by ``[emphasis added]'' (R-QUOTE-7). These two points are for the author; the class
+does not check them.
+
+\section{Typographic options of the text}
+
+\subsection{Quotation marks}
+
+The option \texttt{quotes} chooses the style of the quotation marks, in both languages (R-QUOTE-5).
+
+\begin{verbatim}
+\documentclass[mode=stu,lang=es,quotes=guillemets]{apa7x}
+\end{verbatim}
+
+\noindent The default is \texttt{quotes=curly}: double curly marks with single curly marks nested inside. The value
+\texttt{guillemets} gives angle marks with curly marks nested inside, a Spanish author choice. The class never mixes both
+styles in one document.
+
+\subsection{Decimal and thousands separators}
+
+Two options set how numbers are written (R-LANG-3). Both default to \texttt{auto}, which gives a decimal point and a
+comma for thousands in English and in Spanish, as the Spanish APA manual does.
+
+\begin{apatable}{Separator Options}{tab:separators}
+\begin{tabular}{ll}
+Option & Values \\
+\texttt{decimal} & \texttt{point}, \texttt{comma}, \texttt{auto} \\
+\texttt{thousands} & \texttt{comma}, \texttt{point}, \texttt{thinspace}, \texttt{auto} \\
+\end{tabular}
+\end{apatable}
+
+\begin{verbatim}
+\documentclass[mode=stu,lang=es,decimal=comma,thousands=thinspace]{apa7x}
+\end{verbatim}
+
+\noindent The no-leading-zero rule applies with either decimal mark (R-NUM-2).
+
+\subsection{Footnotes and equations}
+
+Footnotes use superscript Arabic numbers (R-FOOT-1). The \texttt{footnotes} option chooses the page bottom or a
+``Footnotes'' page after the references (R-FOOT-2). Equations are centered with the number flush right
+(R-EQ-1); the \texttt{amsmath} package is loaded for you.
+
+\section{Statistics macros}
+
+Statistical symbols are italic in text and in math (R-EQ-2). The class provides macros so that you do not switch
+fonts by hand. All of them take no argument unless noted.
+
+\begin{apatable}{Statistical Symbol Macros}{tab:macros}
+\begin{tabular}{lll}
+Macro & Prints & Note \\
+\texttt{\textbackslash M} & \emph{M} & mean \\
+\texttt{\textbackslash SD} & \emph{SD} & standard deviation \\
+\texttt{\textbackslash tstat} & \emph{t} & \\
+\texttt{\textbackslash Fstat} & \emph{F} & \\
+\texttt{\textbackslash rstat} & \emph{r} & \\
+\texttt{\textbackslash Nsize} & \emph{N} & total sample size \\
+\texttt{\textbackslash nsize} & \emph{n} & subsample size \\
+\texttt{\textbackslash chisq} & upright $\chi^2$ & Greek letters stay upright \\
+\texttt{\textbackslash statsym\{x\}} & \emph{x} & any other symbol, in text or math \\
+\end{tabular}
+\end{apatable}
+
+\noindent The macros \verb|\Nsize| and \verb|\nsize| avoid the name \verb|\N|, which many documents already use for the
+natural numbers. Because the macros take no argument, follow them with a backslash and space (\verb|\M\ =|) or with
+braces when the next character is a space you want to keep.
+
+Two macros take a value and format it.
+
+\begin{itemize}
+\item \verb|\stat{value}| prints a number that cannot exceed 1 (a correlation or a proportion) with no leading zero
+  and with the decimal mark of the language: \verb|\stat{0.45}| prints \stat{0.45} (R-NUM-2).
+\item \verb|\pval{value}| prints the exact \emph{p} value with spaces around the sign:
+  \verb|\pval{.043}| prints \pval{.043}. A value below .001 prints \pval{.0004} (R-NUM-2, R-NUM-3).
+\end{itemize}
+
+\begin{verbatim}
+Scores were higher in the treatment group (\M\ = 4.2, \SD\ = 1.1) than
+in the control group (\M\ = 3.5, \SD\ = 1.3), \tstat(58) = 2.31,
+\pval{.024}. The two measures were related, \rstat(58) = \stat{0.45},
+\pval{.0004}. The sample had \Nsize\ = 120 participants, \nsize\ = 30
+per cell; \chisq(2) = 6.10.
+\end{verbatim}
+
+\noindent Report \emph{t}, \emph{F}, correlations, proportions and chi-square to two decimals, and give exact \emph{p}
+values (R-NUM-3). The class formats; it does not round or check your numbers.
+
+\section{Seriation}
+
+A series inside a sentence uses lowercase letters in parentheses: (a), (b), (c) (R-LIST-1). Two forms exist, both
+producing the same output. The serial comma is added in English and not in Spanish. If any item contains a comma, the
+items are separated by semicolons instead (R-LIST-5).
+
+\verb|\seriation| takes the items separated by semicolons:
+
+\begin{verbatim}
+Participants \seriation{read the instructions; completed the task;
+  answered a questionnaire}.
+\end{verbatim}
+
+\noindent The \texttt{seriate} environment takes the items with \verb|\item|:
+
+\begin{verbatim}
+Participants \begin{seriate}\item read the instructions
+  \item completed the task \item answered a questionnaire\end{seriate}.
+\end{verbatim}
+
+\noindent Both print \emph{Participants (a) read the instructions, (b) completed the task, and (c) answered a questionnaire.}
+
+Use seriation only for items in one sentence. For separate sentences, steps or questions, use \texttt{enumerate}
+(R-LIST-5). The working example is \texttt{docs/recipes/07-seriation.tex}.

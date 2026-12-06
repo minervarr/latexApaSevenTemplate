@@ -65,6 +65,14 @@ Every test is also required to compile; if latexmk fails, the test fails with th
   collapsed). Example: \verb|text: Table 1|.
 \item[\texttt{text-order: A < B < C}] The strings occur in this order in the PDF text.
   Example: \verb|text-order: Abstract < Keywords|.
+\item[\texttt{gap: A -> B = PT pt +- TOL}] The top-to-top distance from the first word \texttt{A} to the next
+  word \texttt{B} on the rendered page is \texttt{PT} points within \texttt{TOL}. Use it for measured spacing
+  (R-TABLE-15). Example: \verb|gap: two. -> Table = 55.2pt +- 3|.
+\item[\texttt{ypos: WORD on page N = PT pt +- TOL}] The top of the first \texttt{WORD} on page \texttt{N}
+  is \texttt{PT} points from the page top (\texttt{pdftotext -bbox} yMin), within \texttt{TOL}. Use it to
+  check where something lands on a page. Example: \verb|ypos: Table on page 2 = 71.3pt +- 3|.
+\item[\texttt{same-page: A, B}] The first occurrence of word \texttt{A} and of word \texttt{B} are on the same
+  page. Example: \verb|same-page: Table, Alpha|.
 \item[\texttt{pages: N}] The PDF has exactly N pages.
 \item[\texttt{tagged: yes or no}] \verb|pdfinfo| reports \verb|Tagged: yes| (or no). Example: \verb|tagged: yes|.
 \item[\texttt{font: <name>}] The name occurs in \verb|pdffonts| output. Example: \verb|font: TeXGyreTermes|.

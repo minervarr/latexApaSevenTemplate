@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-15: a table that lands at the top of a page starts at the top margin (no extra space above
+% the caption). Measured on the rendered page.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+Filler on page one.\par
+\newpage
+\begin{apatable}{Top}{tab:top}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+\end{apatable}
+Body after.\par
+\end{document}

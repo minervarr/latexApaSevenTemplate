@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+gap: two. -> Table = 55.2pt +- 3
+gap: text. -> Body = 55.2pt +- 3

@@ -1,0 +1,193 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Title page and front matter}\label{ch:front-matter}
+
+This chapter lists the macros that describe the title page and the front matter. Set the title page data in the preamble; the class reads it at the end of the preamble and prints it when you call \verb|\maketitle|. Each entry gives the purpose of the macro and a minimal example. The modes are \texttt{stu} (student), \texttt{man} (professional manuscript), \texttt{jou} (journal) and \texttt{long} (long document).
+
+\section{Title page data}
+
+\subsection{Title and running head}
+
+\verb|\title{text}| sets the title (Title Case in English, sentence case in Spanish). It is available in all modes.
+
+\begin{verbatim}
+\title{Sleep and Memory in College Students}
+\end{verbatim}
+
+\verb|\shorttitle{text}| sets the running head. It has at most 50 characters; a longer text produces a warning. It is available in all modes, and it is printed on every page in the \texttt{man} and \texttt{jou} modes.
+
+\begin{verbatim}
+\shorttitle{Sleep and memory}
+\end{verbatim}
+
+\subsection{Authors and affiliations}
+
+\verb|\author[ids]{name}| adds one author. The optional argument lists the ids of the affiliations of that person. Call it once per person.
+
+\verb|\affiliation[id]{text}| adds one affiliation. Superscript numbers appear only when there is more than one affiliation. Both macros work in all modes.
+
+\begin{verbatim}
+\author[1]{Ana Lopez}
+\author[1,2]{Ben Ruiz}
+\affiliation[1]{Department of Psychology, University of Somewhere}
+\affiliation[2]{Institute of Sleep Research}
+\end{verbatim}
+
+With a single author and a single affiliation, the optional arguments can be left out:
+
+\begin{verbatim}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\end{verbatim}
+
+\subsection{Course, instructor and date}
+
+\verb|\course{text}| sets the course number and name. It is used in the \texttt{stu} and \texttt{long} modes.
+
+\verb|\instructor{text}| sets the instructor. It is used in the \texttt{stu} and \texttt{long} modes.
+
+\verb|\duedate{YYYY-MM-DD}| sets the date. Write it as an ISO date; the class prints it in the language of the paper. It is available in all modes.
+
+\begin{verbatim}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\end{verbatim}
+
+\subsection{Author note}
+
+\verb|\authornote{key={value},...}| sets the author note. It is used in the \texttt{man}, \texttt{jou} and \texttt{long} modes; in the \texttt{stu} mode it is ignored with a warning. The keys are:
+
+\begin{description}
+\item[\texttt{orcid}] ORCID iD of each author, with the name and the URL.
+\item[\texttt{changes}] Changes of affiliation.
+\item[\texttt{disclosures}] Conflicts of interest and funding.
+\item[\texttt{correspondence}] Contact for correspondence.
+\end{description}
+
+Put each value in braces. Use only the keys you need.
+
+\begin{verbatim}
+\authornote{
+  orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097},
+  disclosures={We have no known conflict of interest to disclose.},
+  correspondence={Ana Lopez, University of Somewhere. Email: ana@example.org}}
+\end{verbatim}
+
+\subsection{Keywords}
+
+\verb|\keywords{list}| sets the keywords, separated by commas. They are printed below the abstract. Write them in lower case unless they are proper nouns. It is available in all modes.
+
+\begin{verbatim}
+\keywords{sleep, memory, students}
+\end{verbatim}
+
+\subsection{Document type and submission note}
+
+\verb|\documenttype{text}| sets the kind of document as free text, for example Doctoral Dissertation, Master's Thesis or Technical Report. It exists in the \texttt{long} mode only.
+
+\verb|\submissionnote{text}| adds one extra line to the title page, such as a submission statement or a degree. It exists in the \texttt{long} mode only.
+
+\begin{verbatim}
+\documenttype{Technical Report}
+\submissionnote{Prepared for the Review Board}
+\end{verbatim}
+
+\section{Printing the title page}
+
+\verb|\maketitle| prints the title page. Its form depends on the mode: a title page for \texttt{stu} and \texttt{man}, a title block for \texttt{jou}, and a long-document title page for \texttt{long}. In the \texttt{long} mode it also prints, in this order, the pending approval page, dedication, acknowledgments and abstract that were written in the preamble.
+
+\begin{verbatim}
+\begin{document}
+\maketitle
+\end{verbatim}
+
+\section{The abstract}
+
+The \texttt{abstract} environment holds the abstract; it is printed on its own page. Write one paragraph, usually of 150 to 250 words, without citations. The class warns when the abstract is longer than 250 words. In the \texttt{long} mode it is printed where it is written, and when it is written in the preamble it waits for \verb|\maketitle|.
+
+\begin{verbatim}
+\begin{abstract}
+One paragraph that states the problem, the method,
+the main results and the conclusion.
+\end{abstract}
+\end{verbatim}
+
+\section{Front matter of a long document}
+
+The commands in this section apply to the \texttt{long} mode (\verb|mode=long|). The commands \verb|\frontmatter|, \verb|\mainmatter|, \verb|\backmatter|, \verb|\chapter|, \verb|\approvalpage|, \verb|\dedication| and \verb|\acknowledgments| exist only there.
+
+\subsection{Matter commands}
+
+\verb|\frontmatter| starts the front matter. Its pages are numbered with the style set by the class option \texttt{frontnumbers} (roman by default; \verb|frontnumbers=arabic| changes it).
+
+\verb|\mainmatter| starts the main matter and numbers the pages in arabic from the start. The first \verb|\chapter| calls it for you.
+
+\verb|\backmatter| starts the back matter.
+
+\begin{verbatim}
+\frontmatter
+% dedication, acknowledgments, contents and lists
+\mainmatter
+% chapters
+\backmatter
+% appendices
+\end{verbatim}
+
+\subsection{Chapters}
+
+\verb|\chapter{title}| starts a chapter, at heading Level 1, on a new page. The starred form \verb|\chapter*{title}| prints the heading without a number. The optional argument gives a shorter title for the contents: \verb|\chapter[short]{title}|.
+
+\begin{verbatim}
+\chapter{Method}
+\end{verbatim}
+
+\subsection{Approval page, dedication and acknowledgments}
+
+\verb|\approvalpage{text}| prints an approval page.
+
+\verb|\dedication{text}| prints a dedication page, centered.
+
+\verb|\acknowledgments{text}| prints the acknowledgments page.
+
+Each one starts a new page with its own label. Written after \verb|\begin{document}|, each is printed at once; written in the preamble, it is held until \verb|\maketitle|.
+
+\begin{verbatim}
+\approvalpage{Approved by the committee.}
+\dedication{For everyone who sleeps well.}
+\acknowledgments{We thank the participants.}
+\end{verbatim}
+
+\subsection{Contents and lists}
+
+\verb|\tableofcontents|, \verb|\listoftables| and \verb|\listoffigures| print the table of contents, the list of tables and the list of figures. Each starts a new page.
+
+\begin{verbatim}
+\tableofcontents
+\listoftables
+\listoffigures
+\end{verbatim}
+
+\subsection{A complete front matter}
+
+The following example shows the usual order, taken from the long-document starters.
+
+\begin{verbatim}
+\documentclass[mode=long,lang=en]{apa7x}
+\title{Sleep and Memory in College Students}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\documenttype{Technical Report}
+\submissionnote{Prepared for the Review Board}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+\dedication{For everyone who sleeps well.}
+\acknowledgments{We thank the participants.}
+\begin{abstract}
+One paragraph of 150 to 250 words.
+\end{abstract}
+\tableofcontents
+\listoftables
+\listoffigures
+\chapter{Introduction}
+\end{verbatim}

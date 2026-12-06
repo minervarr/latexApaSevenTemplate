@@ -112,6 +112,63 @@ def check_apatest(value, log):
     raise Fail(f"APATEST:{key} is {' | '.join(got)}, expected {want}" + (f" ± {tol}" if tol else ""))
 
 
+WORD_RE = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="[\d.]+" yMax="[\d.]+">([^<]*)</word>')
+
+
+def check_gap(value, pdf):
+    """'gap: A -> B = PT +- TOL': top-to-top distance (pt) from the first word A to the next word B.
+
+    Words are the first occurrence of A and the first occurrence of B after it, in reading order of
+    pdftotext -bbox. Both words are assumed to be in the same font size, so top-to-top equals the
+    baseline distance.
+    """
+    m = re.fullmatch(r"\s*(\S+)\s*->\s*(\S+)\s*=\s*([\d.]+)\s*pt\s*\+-\s*([\d.]+)\s*", value)
+    if not m:
+        raise Fail("gap: expected 'A -> B = PT pt +- TOL'")
+    a, b, want, tol = m.group(1), m.group(2), float(m.group(3)), float(m.group(4))
+    words = WORD_RE.findall(run(["pdftotext", "-bbox", str(pdf), "-"]).stdout)
+    ia = next((i for i, w in enumerate(words) if w[2] == a), None)
+    if ia is None:
+        raise Fail(f"gap: word '{a}' not found in PDF")
+    ib = next((i for i in range(ia + 1, len(words)) if words[i][2] == b), None)
+    if ib is None:
+        raise Fail(f"gap: word '{b}' not found after '{a}'")
+    got = float(words[ib][1]) - float(words[ia][1])
+    if abs(got - want) > tol:
+        raise Fail(f"gap '{a}' -> '{b}' is {got:.1f}pt, expected {want:g}pt ± {tol:g}")
+    return f"{got:.1f}pt"
+
+
+def check_ypos(value, pdf):
+    """'ypos: WORD on page N = PT pt +- TOL': yMin of the first WORD on page N (pdftotext -bbox)."""
+    m = re.fullmatch(r"\s*(\S+)\s+on page\s+(\d+)\s*=\s*([\d.]+)\s*pt\s*\+-\s*([\d.]+)\s*", value)
+    if not m:
+        raise Fail("ypos: expected 'WORD on page N = PT pt +- TOL'")
+    word, page, want, tol = m.group(1), int(m.group(2)), float(m.group(3)), float(m.group(4))
+    out = run(["pdftotext", "-bbox", "-f", str(page), "-l", str(page), str(pdf), "-"]).stdout
+    hit = next((w for w in WORD_RE.findall(out) if w[2] == word), None)
+    if hit is None:
+        raise Fail(f"ypos: word '{word}' not found on page {page}")
+    got = float(hit[1])
+    if abs(got - want) > tol:
+        raise Fail(f"ypos '{word}' on page {page} is {got:.1f}pt, expected {want:g}pt ± {tol:g}")
+    return f"{got:.1f}pt"
+
+
+def check_same_page(value, pdf):
+    """'same-page: A, B': the first occurrence of word A and of word B are on the same page."""
+    a, b = [x.strip() for x in value.split(",")]
+    pages = run(["pdftotext", str(pdf), "-"]).stdout.split("\f")
+    where = {}
+    for word in (a, b):
+        where[word] = next((i + 1 for i, t in enumerate(pages) if re.search(rf"\b{re.escape(word)}\b", t)), None)
+        if where[word] is None:
+            raise Fail(f"same-page: word '{word}' not found in PDF")
+    if where[a] != where[b]:
+        raise Fail(f"'{a}' is on page {where[a]} but '{b}' is on page {where[b]}")
+    return f"page {where[a]}"
+
+
 def norm(s):
     return re.sub(r"\s+", " ", s)
 
@@ -199,6 +256,12 @@ def run_test(group, tex, build_root, update):
             elif key == "text":
                 if norm(value) not in pdf_text():
                     raise Fail(f"text not found in PDF: '{value}'")
+            elif key == "gap":
+                detail = check_gap(value, pdf)
+            elif key == "same-page":
+                detail = check_same_page(value, pdf)
+            elif key == "ypos":
+                detail = check_ypos(value, pdf)
             elif key == "text-order":
                 parts = [norm(x.strip()) for x in value.split("<")]
                 text, pos = pdf_text(), 0

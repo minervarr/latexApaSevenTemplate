@@ -1,0 +1,165 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Accessibility and Spanish}\label{chap:accessibility-spanish}
+
+This chapter has two parts. The first explains how apa7x produces accessible PDF files. The second explains
+how to write a paper in Spanish and what changes in the output.
+
+\section{Accessibility}
+\subsection{Tagged PDF Is On by Default}
+A tagged PDF carries the structure of the document (headings, paragraphs, lists, tables, figures) in addition to
+the page image. Screen readers use that structure. apa7x expects every document to be tagged, and its starters,
+tests and examples all begin with the same declaration.
+
+\subsection{The First Line of the File}
+Start the file with \verb|\DocumentMetadata|, before \verb|\documentclass|:
+\begin{verbatim}
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long, lang=en]{apa7x}
+\end{verbatim}
+For a Spanish paper write \verb|lang=es| in both places. The declaration must be the first line because the
+\LaTeX{} kernel decides whether to tag the PDF before the class is loaded. The class cannot switch tagging on
+by itself. If \verb|\DocumentMetadata| is missing, comes late, or says \verb|tagging=off|, the class warns once,
+at the first page, and tells you what to add. Keep the language in \verb|\DocumentMetadata| equal to the class
+option \verb|lang|, because the language of the PDF comes from the first one.
+
+\subsection{The Class Option tagged}
+The option \verb|tagged| takes \verb|true| (the default) or \verb|false|. With \verb|tagged=false| the missing
+\verb|\DocumentMetadata| warning is silenced, which is useful when you want an untagged PDF on purpose:
+\begin{verbatim}
+\documentclass[mode=stu, tagged=false]{apa7x}
+\end{verbatim}
+
+\subsection{The Accessibility Module}
+The class loads the module \verb|tex/apa7x-a11y.sty| last. It does the following.
+\begin{itemize}
+  \item It loads \texttt{hyperref} with \verb|hidelinks|, so links are clickable but have no colored boxes.
+  \item It fills the PDF metadata (title, authors and keywords) at the end of the preamble.
+  \item It builds the bookmarks from the headings.
+  \item It checks that the PDF is tagged and warns when it is not.
+  \item It warns when a figure image has no alt text.
+\end{itemize}
+Two optional preamble commands belong to the module. \verb|\apaxlinkcolor{blue}| colors the link text instead
+of leaving it plain. \verb|\apaxpdfsubject{...}| sets the PDF subject.
+\begin{verbatim}
+\apaxlinkcolor{blue}
+\apaxpdfsubject{Course paper on sleep and memory}
+\end{verbatim}
+Set \verb|\title|, \verb|\author| and \verb|\keywords| before \verb|\begin{document}|, because the metadata is
+read at the end of the preamble.
+
+\subsection{Alt Text for Figures}
+Every \verb|apafigure| needs its alt text in the optional third argument, in brackets. The alt text describes
+what the figure shows, not only its topic:
+\begin{verbatim}
+\begin{apafigure}{Recall by group}{fig:recall}[Bar chart: the
+  sleep group recalled more words than the control group.]
+  \figureimage{recall.pdf}
+  \figurenote{Bars show group means.}
+\end{apafigure}
+\end{verbatim}
+Without alt text the image is marked as an artifact, so screen readers skip it, and the class warns
+(rule R-FIG-7). The same warning appears when \verb|\figureimage| or \verb|\figuregraphic| is used outside
+an \verb|apafigure|. For a drawing made with TikZ or pgfplots, wrap it in \verb|\figuregraphic|; the kernel does
+not look inside it, so the alt text must describe the whole chart, or the data must be given in a table.
+For purely decorative images use a plain \verb|\includegraphics[artifact]{...}|.
+
+\subsection{Checking the Result}
+The project includes a script, \verb|tests/a11y/check_pdf.py|, that checks the metadata and the tagging of a
+built test PDF. It is a tool of the apa7x project itself and is not needed to write a paper. Tagged PDF is also
+checked with veraPDF by hand: that tool is not part of the default test run.
+
+\subsection{Known Limits}
+The file \verb|docs/known-issues.tex| lists what does not work perfectly yet. In short:
+\begin{itemize}
+  \item Header rows are tagged as header cells only for ordinary \verb|tabular| and \verb|longtable| markup.
+        \verb|\multicolumn| and \verb|\multirow| spans, and \verb|\rotatebox| content, may give veraPDF warnings.
+  \item Equations receive MathML through the kernel, but very unusual macros inside math may be tagged as plain text.
+  \item A link that breaks over two lines is tagged as one link.
+  \item Macros in the title are reduced to plain text for the PDF metadata; use \verb|\texorpdfstring| for
+        special cases.
+  \item The PDF/UA-2 result depends on the \TeX{} Live version, so check again after each update.
+\end{itemize}
+
+\section{Spanish}
+\subsection{Choosing the Language}
+Set \verb|lang=es| in the class options, and in \verb|\DocumentMetadata|:
+\begin{verbatim}
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=man, lang=es]{apa7x}
+\end{verbatim}
+The class then prints every label in Spanish and uses the Spanish month names and date pattern.
+
+\subsection{Where the Strings Live}
+Every word the class prints comes from a language file: \verb|tex/apa7x-lang-en.def| for English and
+\verb|tex/apa7x-lang-es.def| for Spanish. Each string is defined with \verb|\apax@defstr| under a key. The
+Spanish file gives, for example, \emph{Resumen} for \verb|abstract|, \emph{Palabras clave} for \verb|keywords|,
+\emph{Tabla} for \verb|table|, \emph{Figura} for \verb|figure|, \emph{Referencias} for \verb|references|,
+\emph{Ap\'endice} for \verb|appendix|, \emph{Cap\'itulo} for \verb|chapter| and \emph{Tabla de contenido} for
+\verb|contents|. The same keys also carry the date pattern, the word \emph{y} used in citations, and the
+bibliography strings (keys \verb|bib-*|) such as ``s.f.'' and ``Recuperado el \dots\ de''.
+
+All user-interface strings are kept in these two files, and nowhere else in the class. If you need a different
+wording, the place to change it is the \verb|.def| file, not the document. Do not call the internal string
+macros from a paper; an unknown key produces the error \verb|Unknown UI string key|.
+
+\subsection{Numbers}
+Two class options control the way numbers are printed by the statistics macros:
+\begin{itemize}
+  \item \verb|decimal| takes \verb|point|, \verb|comma| or \verb|auto|. The default is \verb|point|.
+  \item \verb|thousands| takes \verb|comma|, \verb|point|, \verb|thinspace| or \verb|auto|. The default is
+        \verb|comma|.
+\end{itemize}
+With the defaults, and with \verb|auto|, numbers use a decimal point and a comma for thousands in both
+languages, because that is what the Spanish APA manual prints (rule R-LANG-3). If your institution asks for the
+other convention, say so explicitly:
+\begin{verbatim}
+\documentclass[lang=es, decimal=comma, thousands=point]{apa7x}
+\end{verbatim}
+Use \verb|thousands=thinspace| for a thin space between groups of digits.
+
+\subsection{What Else Changes}
+In Spanish mode the reference list is formatted with \texttt{biblatex-apa} using the Spanish style, and apa7x
+overrides only the strings that differ from the Spanish manual (``s.f.'' and ``Recuperado el \dots\ de''). The
+option \verb|quotes=guillemets| switches to angle quotation marks if you need them. Edition and report-number
+strings (``3.\textordfeminine{} ed.'', ``N.\textordmasculine{}'') are those of \verb|spanish-apa.lbx|.
+
+\section{Errors and fixes}
+The messages below are written by the class, or are common \LaTeX{} and biber messages. Quote them exactly when
+you search the log.
+\begin{description}
+  \item[\texttt{apa7x requires LuaLaTeX}] The file was compiled with pdfLaTeX or XeLaTeX. Use \verb|latexmk|
+        (its \verb|latexmkrc| selects LuaLaTeX) or \verb|lualatex|.
+  \item[\texttt{Unknown option '...'}] A class option that does not exist. Use only the documented keys.
+  \item[\texttt{Option 'mode' does not accept the value 'x'. Allowed values: ...}] Wrong value for a choice
+        option. Use one of the listed values.
+  \item[\texttt{Tagged PDF (PDF/UA) is not active. Put \textbackslash DocumentMetadata\{...\}}]
+        \verb|\DocumentMetadata| is missing or late. Make it the first line, before \verb|\documentclass|,
+        or pass \verb|tagged=false| on purpose.
+  \item[\texttt{A figure image has no alt text (R-FIG-7)}] An \verb|apafigure| without the bracket argument, or
+        \verb|\figureimage| outside it. Add the alt text as the optional third argument.
+  \item[\texttt{Heading level skipped: level 3 follows level 1}] A heading level was jumped. Insert the missing
+        level or change the heading command.
+  \item[\texttt{The running head has N characters; APA 7 allows at most 50}] \verb|\shorttitle| is too long.
+        Shorten it to 50 characters.
+  \item[\texttt{\textbackslash subparagraph is not available in long mode}] A level 5 heading in
+        \verb|mode=long|. Use \verb|\paragraph|; the levels run from \verb|\chapter| to \verb|\paragraph|.
+  \item[\texttt{\textbackslash printreferences comes after \textbackslash appendix (R-APPX-1)}] The references
+        are printed after the appendices. Put \verb|\printreferences| before \verb|\appendix|.
+  \item[\texttt{Font 'X' (...) not found; using 'Y' instead}] The chosen \verb|font| is not installed. Install
+        it or use the default \verb|font=termes|.
+  \item[\texttt{Citation 'key' undefined}] biber has not run yet, or the key is not in the \verb|.bib| file.
+        Run \verb|latexmk| again and check the spelling of the key.
+  \item[\texttt{Empty bibliography}] \verb|\printreferences| without any citation. Cite something or add
+        \verb|\nocite{key}|.
+  \item[\texttt{File 'refs.bib' not found}] Wrong path in \verb|\addbibresource|. Use a path relative to the
+        folder where \verb|latexmk| runs.
+  \item[\texttt{Missing \$ inserted}] A math symbol outside math, often in a table cell. Write \verb|$p$| or
+        use \verb|\statsym{p}|.
+  \item[\texttt{Undefined control sequence}] A macro that belongs to another mode, or a typo. Check the modes
+        listed for that macro.
+  \item[\texttt{Missing character: There is no ... in font}] A symbol is absent from the chosen font. Use
+        another \verb|font| or a text equivalent.
+\end{description}
+Two limits of the references are worth knowing. biblatex-apa lowers proper nouns when it converts titles to
+sentence case, so protect them with braces in the \verb|.bib| file, as in \verb|title = {... the {United States}}|.
+And write a DOI in the \verb|doi| field as \verb|10.xxxx/...|; a full \verb|https://doi.org/| link is doubled.

@@ -1,0 +1,106 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Introduction}\label{chap:introduction}
+
+\section{What apa7x Is}
+apa7x is a LuaLaTeX document class for papers in APA 7th edition style. It writes the title page, the
+headings, the running head, the tables and figures, the citations and the reference list as the APA manual asks,
+so that the author writes the content and the class takes care of the format. The text is
+available in English and in Spanish, and every word the class prints (``Table'', ``Figure'', ``Appendix'',
+``References'' and so on) comes from the language you choose.
+
+The class is for students who must hand in an APA paper, for researchers who prepare a manuscript for a
+journal, and for authors of long documents such as theses, dissertations and reports. It is also written to be
+used by AI assistants that draft papers, which is why its rules are strict and its starters are complete.
+
+\section{The Four Modes}
+The class option \texttt{mode} selects the kind of document. The default is \texttt{stu}.
+\begin{itemize}
+  \item \texttt{stu}: student paper, with the title page for courses (course, instructor and due date).
+  \item \texttt{man}: professional manuscript, with the title page for authors, author note and a required abstract.
+  \item \texttt{jou}: journal-style article in two columns.
+  \item \texttt{long}: long documents with chapters (theses, dissertations and reports). The kind of document
+    is free text, set with \verb|\documenttype|.
+\end{itemize}
+
+\section{Languages}
+The class option \texttt{lang} takes \texttt{en} (the default) or \texttt{es}. The same value must be given to
+\verb|\DocumentMetadata|, so that the PDF declares its language correctly.
+
+\section{LuaLaTeX Only}
+apa7x runs only with LuaLaTeX. The class uses the tagging code of the \LaTeX{} kernel, which is
+developed and tested with LuaLaTeX, and it loads system fonts through Unicode font support. Supporting
+pdfLaTeX or XeLaTeX as well would mean a second set of code paths for fonts, tagging and Unicode, so the
+class does not offer them.
+
+\section{Accessible PDF by Default}
+The output is a tagged PDF that follows the PDF/UA-2 standard. Tagged means that the PDF has a structure
+(headings, lists, tables, figures with alternative text) that screen readers can follow. Every document
+therefore starts with \verb|\DocumentMetadata| before \verb|\documentclass|. Without it the PDF is not tagged
+and the class warns you.
+
+\section{Requirements}
+\begin{itemize}
+  \item TeX Live 2026 or later, with the \texttt{lualatex} engine (LuaHBTeX).
+  \item \texttt{biber}, for the bibliography.
+  \item \texttt{latexmk}, to run the whole build with one command.
+  \item The font TeX Gyre Termes, which comes with TeX Live.
+\end{itemize}
+APA asks for Times New Roman, but you do not need it. TeX Gyre Termes looks the same and is the default
+(\verb|font=termes|). If you do have Times New Roman, you may choose \verb|font=times|.
+
+\section{Installation}
+\subsection{Install the Class}
+Clone or download the repository and run, from its main folder,
+\begin{verbatim}
+make install
+\end{verbatim}
+This copies the class files (\texttt{.cls}, \texttt{.sty} and \texttt{.def}) to
+\verb|$TEXMFHOME/tex/lualatex/apa7x|, so every document on your computer finds the class. The target stops
+with a message if \texttt{TEXMFHOME} is empty. \verb|make uninstall| removes the installed files, and
+\verb|make dist| writes a zip file to \verb|build/dist/|.
+
+\subsection{Start from a Starter}
+You do not need to install the class to try it. The folder \verb|templates/| has one complete starter for
+each mode and language (\verb|stu-en|, \verb|stu-es|, \verb|man-en|, \verb|man-es|, \verb|jou-en|,
+\verb|jou-es|, \verb|long-en| and \verb|long-es|). Copy one with
+\begin{verbatim}
+scripts/new-paper.sh <mode> <lang> <dir>
+\end{verbatim}
+where \texttt{mode} is \texttt{stu}, \texttt{man}, \texttt{jou} or \texttt{long}, \texttt{lang} is \texttt{en}
+or \texttt{es}, and \texttt{dir} is a new folder (the script refuses to use a folder that already exists). For
+example,
+\begin{verbatim}
+scripts/new-paper.sh stu en ~/papers/my-paper
+cd ~/papers/my-paper
+latexmk
+\end{verbatim}
+The script also rewrites the \texttt{latexmkrc} of the new folder so that it finds the class in the
+repository. The PDF is \verb|build/main.pdf|. Edit \verb|main.tex|, whose comments say what to write
+where, and replace the sample entries in \verb|refs.bib|.
+
+\section{Your First Document}
+The smallest useful document is shown below. The first line is \verb|\DocumentMetadata|, before
+\verb|\documentclass|, and its \texttt{lang} equals the class option \texttt{lang}.
+\begin{verbatim}
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{Sleep and Memory in College Students}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+
+\begin{document}
+\maketitle
+Students who sleep less remember less \parencite{key}.
+\printreferences
+\end{document}
+\end{verbatim}
+Here \verb|\parencite{key}| prints (Author, year) and needs an entry with the key \texttt{key} in
+\verb|refs.bib|. Build the document with \texttt{latexmk}, which runs LuaLaTeX and biber as many times as
+needed. A paper that starts with the text itself has no heading called ``Introduction'': in APA the title acts
+as the first heading. To write a long document, change the options to \verb|mode=long| and begin each
+chapter file with \verb|\chapter|, as this manual does.

@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-15: one double-spaced blank line between text and a table, on both sides of it
+% (manual 2.21, 7.6). Measured on the rendered page, not from parameter values.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+Body line one.\\ Body line two.\par
+\begin{apatable}{Gap}{tab:g}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+\tablenote{Note text.}
+\end{apatable}
+Body after one.\\ Body after two.\par
+\end{document}

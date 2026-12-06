@@ -38,7 +38,7 @@
 %     Storage is global, so notes added inside table cells survive.  \figurenote = general kind.
 %  Typesetting.  \apax@float@typeset{type}{title}{label}{content}  caption + content (spacing group
 %     \apax@float@spacing) + notes.  \apax@float@place{type}{mode}{code} places that code:
-%     mode float (LaTeX float, [!htbp]), page (in place, as a block), long (same as page),
+%     mode float, page and long (all in place, as a block),
 %     landscape (own rotated page).  With floats=end the code is queued per type instead.
 %  Flush.  \apax@flushfloats  typesets the queued tables, then the figures, each on its own page
 %     (R-TABLE-8, R-APPX-1).  Run automatically at the end of the document; P2-04 (or the
@@ -82,12 +82,17 @@
 
 % --- Caption --------------------------------------------------------------------------------------
 \NewHook{apax/floatcaption/after}
+% \__apax_floatcaption_lines:nn prints the two caption lines; \__apax_floatcaption_step:nn steps the
+% counter and runs the hook and the test log.  A long table prints the lines inside its first head but
+% steps the counter once, outside, because longtable may typeset a cell more than once.
+\cs_new:Npn \__apax_floatcaption_lines:nn #1#2 {
+  \noindent\textbf{\apax@str{#1}\nobreakspace\csname the#1\endcsname}\par\nobreak
+  \noindent\textit{#2}\par\nobreak}
 \NewDocumentCommand\apax@floatcaption{m m}{%
   \par
   \refstepcounter{#1}%
   \gdef\apax@floattype{#1}\gdef\apax@floattitle{#2}%
-  \noindent\textbf{\apax@str{#1}\nobreakspace\csname the#1\endcsname}\par\nobreak
-  \noindent\textit{#2}\par\nobreak
+  \__apax_floatcaption_lines:nn {#1} {#2}%
   \UseHook{apax/floatcaption/after}%
   \apax@testlog{caption-#1}{\apax@str{#1}~\csname the#1\endcsname}}
 \NewDocumentCommand\apax@float@dolabel{m}{%
@@ -137,13 +142,10 @@
         { \apax@note@add{specific}{#2}{#3} } }}
 \NewDocumentCommand\tablenotemark{m}{\textsuperscript{\,#1}}
 
-% --- Typeset one float (caption, body, notes) -------------------------------------------------------
-\NewDocumentCommand\apax@float@typeset{m m m +m}{%
-  \begingroup
-    % R-PAGE-4: \@parboxrestore (float environments) zeroes \rightskip; restore the class's ragged right
-    \dim_set:Nn \l_tmpa_dim {\parindent}\RaggedRight\dim_set:Nn \parindent {\l_tmpa_dim}%
-    \apax@notes@reset
-    \tl_if_blank:nTF {#2}
+% Caption code (shared by every float; a long table typesets it inside its first head, see below).
+\bool_new:N \l__apax_float_inline_bool
+\cs_new_protected:Npn \__apax_float_caption:nnn #1#2#3 {
+      \tl_if_blank:nTF {#2}
       {
         % R-APPX-6: an empty title makes the appendix label and title stand in for the caption
         \apax@appx@standin{#1}%
@@ -153,6 +155,24 @@
         \apax@floatcaption{#1}{#2}%
         \apax@float@dolabel{#3}%
       }%
+}
+
+% --- Typeset one float (caption, body, notes) -------------------------------------------------------
+\NewDocumentCommand\apax@float@typeset{m m m +m}{%
+  \begingroup
+    % R-PAGE-4: \@parboxrestore (float environments) zeroes \rightskip; restore the class's ragged right
+    \dim_set:Nn \l_tmpa_dim {\parindent}\RaggedRight\dim_set:Nn \parindent {\l_tmpa_dim}%
+    \apax@notes@reset
+    \bool_if:NT \l__apax_float_inline_bool { \tl_if_blank:nT {#2} { \bool_set_false:N \l__apax_float_inline_bool } }
+    \bool_if:NTF \l__apax_float_inline_bool
+      {
+        \par\refstepcounter{#1}%
+        \gdef\apax@floattype{#1}\gdef\apax@floattitle{#2}%
+        \UseHook{apax/floatcaption/after}%
+        \apax@testlog{caption-#1}{\apax@str{#1}~\csname the#1\endcsname}%
+        \apax@float@dolabel{#3}%
+      }
+      { \__apax_float_caption:nnn {#1} {#2} {#3} }%
     \begingroup\apax@float@spacing #4\par\endgroup
     \apax@notes@print
   \endgroup}
@@ -176,7 +196,6 @@
     {
       \str_case:nnF {#2}
         {
-          {float}     { \begin{#1}[!htbp]#3\end{#1} }
           {landscape} { \apax@float@wrap{landscape}{#3} }
         }
         { \apax@float@gap #3\apax@float@gap }
@@ -205,9 +224,46 @@
   { \apax@float@place{table}{float}{\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
 \NewDocumentEnvironment{apatable*}{m m +b}
   { \apax@float@place{table}{landscape}{\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
+% apalongtable: the caption is the first row of the table's first head, so longtable's own page-break
+% decision (head plus one row must fit) includes it and the caption is never left alone at a page foot
+% (R-TABLE-9).  The user's head (everything before \endhead) is repeated after the caption in the first
+% head and kept as the continuation head; without \endhead only the caption is the first head.
+\cs_new:Npn \__apax_lt_caprow:n #1 {
+  \LT@mcol\LT@cols {@{}l@{}}
+    { \hbox_to_zero:n { \parbox[t]{\linewidth}
+        {
+          \edef\baselinestretch{\apax@docstretch}\normalsize
+          \__apax_floatcaption_lines:nn {table} {#1}
+        } \hss } }
+  \\*
+}
+\cs_new_protected:Npn \__apax_lt_split:nnw #1#2 #3\endhead #4\q_stop {
+  \begin{longtable}{#1}
+    \__apax_lt_caprow:n {#2} #3 \endfirsthead #3 \endhead #4
+  \end{longtable}
+}
+\cs_new_protected:Npn \__apax_lt_table:nnn #1#2#3 {
+  % longtable steps the counter named by \LTcaptype itself; the caption was already numbered (or an
+  % empty title means no number, R-APPX-6), so an empty \LTcaptype keeps one number per table.
+  \def\LTcaptype{}%
+  \bool_if:NTF \l__apax_float_inline_bool
+    {
+      \tl_set:Nn \l_tmpa_tl {#3}
+      \tl_if_in:NnTF \l_tmpa_tl {\endhead}
+        { \__apax_lt_split:nnw {#1} {#2} #3 \q_stop }
+        {
+          \begin{longtable}{#1}
+            \__apax_lt_caprow:n {#2} \endfirsthead #3
+          \end{longtable}
+        }
+    }
+    { \begin{longtable}{#1}#3\end{longtable} }
+}
 \NewDocumentEnvironment{apalongtable}{m m m +b}
   { \apax@float@place{table}{long}
-      {\apax@float@typeset{table}{#2}{#3}{\begin{longtable}{#1}#4\end{longtable}}} }{}
+      {\group_begin: \bool_set_true:N \l__apax_float_inline_bool
+       \apax@float@typeset{table}{#2}{#3}{\__apax_lt_table:nnn {#1} {#2} {#4}}%
+       \group_end:} }{}
 
 \apax@testlog{floats}{\apax@opt{floats}}
 \ExplSyntaxOff

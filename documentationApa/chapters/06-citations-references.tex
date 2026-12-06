@@ -1,0 +1,76 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Citations, references and appendices}
+
+\section{How citing works}
+apa7x does not format citations or references itself. It loads \texttt{biblatex-apa} with the \texttt{biber}
+backend and only configures it: language strings, a 0.5 in hanging indent, double spacing, the heading and sorting
+(rule R-REF-8). Everything about how a source is written, such as author names, dates, DOIs and sentence case, is
+the work of \texttt{biblatex-apa}. You write three things:
+
+\begin{verbatim}
+\addbibresource{references.bib}    % in the preamble
+...
+Sleep supports learning \parencite{grady2019}.
+...
+\printreferences                   % where the list goes
+\end{verbatim}
+
+\section{The bib file}
+Sources live in a \texttt{.bib} file in biblatex format, loaded with \verb|\addbibresource| in the preamble.
+Write titles in sentence case and protect proper nouns with braces. Write a DOI as the bare identifier, without
+the link. Write a group author in double braces, for example \verb|author = {{World Health Organization}}|.
+The file \texttt{docs/citations.tex} in the apa7x repository is the full guide: one entry for each source type, the
+citation and reference output in English and Spanish, and the common mistakes.
+
+\section{Citation commands}
+The commands are those of \texttt{biblatex-apa}; apa7x adds none.
+
+\begin{verbatim}
+\parencite{jackson2019}                (Jackson, 2019)
+\textcite{jackson2019}                 Jackson (2019)
+\parencite[12]{jackson2019}            (Jackson, 2019, p. 12)
+\parencite[see][]{jackson2019}         (see Jackson, 2019)
+\parencite{jackson2019,two2016}        several sources, one citation
+\citeauthor{jackson2019}               Jackson
+\citeyear{jackson2019}                 2019
+\end{verbatim}
+
+\verb|\autocite| behaves as \verb|\parencite|, and \verb|\cite| gives the citation without parentheses.
+Use \verb|\nocite{key}| to list a source that is not cited, and \verb|\nocite{*}| to list the whole file.
+Do not retype author names. A personal communication has no \texttt{.bib} entry and no reference-list entry; type
+it by hand in the text.
+
+\section{The reference list}
+\verb|\printreferences| starts a new page, prints the bold centered label (``References'' or ``Referencias'',
+following the \texttt{lang} option) and the list. It then prints any pending end footnotes and queued tables and
+figures, so the end matter follows the APA order. Only cited sources appear in the list. Call it before
+\verb|\appendix|; the class warns if it comes after.
+
+\section{Building with biber}
+The starters include a \texttt{latexmkrc} that selects LuaLaTeX and biber, so one command is enough:
+
+\begin{verbatim}
+latexmk main.tex
+\end{verbatim}
+
+latexmk runs LuaLaTeX, biber and LuaLaTeX again as many times as needed. The first run after adding a new citation
+shows question marks until biber has run.
+
+\section{Appendices}
+After \verb|\printreferences|, write \verb|\appendix| and then one \verb|\section| for each appendix.
+
+\begin{verbatim}
+\printreferences
+
+\appendix
+\section{Questionnaire Items}\label{app:items}
+\section{Scoring Key}\label{app:key}
+\end{verbatim}
+
+Each appendix starts on a new page with a bold centered label and its title on the next line. The label is
+``Appendix'' when there is only one appendix, and ``Appendix A'', ``Appendix B'' and so on when there are several,
+in order of appearance. Tables, figures, equations and footnotes inside an appendix are numbered with its letter
+(A1, B2). Headings inside an appendix start again at level 2, with \verb|\subsection|. Refer to an appendix with
+\verb|\ref|, never by typing the word; the count of appendices is stored in the \texttt{.aux} file, so after a
+change a second run settles the label. An appendix that holds only a table or a figure takes an empty title,
+as in \verb|\begin{apatable}{}{tab:key}|, and the appendix label and title stand in for the table number and title.

@@ -1,0 +1,32 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{apa7x User Manual}
+\author{The apa7x Project}
+\affiliation{apa7x, a LuaLaTeX class for APA 7th edition papers}
+\documenttype{User manual}
+\keywords{APA 7, LuaLaTeX, LaTeX class, accessibility, Spanish}
+
+\begin{document}
+\maketitle
+\frontmatter
+\begin{abstract}
+apa7x is a LuaLaTeX class that typesets papers in the style of the seventh edition of the APA Publication Manual. It offers four modes (student, professional, journal and long-form) and supports both English and Spanish. Documents are produced as tagged, accessible PDF files. This manual, itself written with apa7x, explains the options, the title page and front matter, the body, tables and figures, citations and references, and accessibility.
+\end{abstract}
+\tableofcontents
+\listoftables
+\mainmatter
+
+\input{chapters/01-introduction}
+\input{chapters/02-modes-options}
+\input{chapters/03-front-matter}
+\input{chapters/04-body}
+\input{chapters/05-tables-figures}
+\input{chapters/06-citations-references}
+\input{chapters/07-accessibility-spanish}
+
+\backmatter
+\printreferences
+\end{document}

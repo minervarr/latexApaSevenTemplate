@@ -1,0 +1,107 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Modes and options}
+\label{ch:modes-options}
+
+Every apa7x document starts from a mode. The mode decides the page layout,
+the title page, the running head and which structural commands exist. Language,
+font, paper size and the other options are independent of the mode.
+
+\section{The four modes}
+\label{sec:modes}
+
+Choose the mode with \verb|\documentclass[mode=...]{apa7x}|. The default is
+\verb|stu|.
+
+\begin{description}
+  \item[\texttt{stu}] Student paper. It has a student title page (author,
+    affiliation, course, instructor and due date) and, by default, no running
+    head. Use it for class assignments and short papers.
+  \item[\texttt{man}] Professional paper, also called a manuscript. It has a
+    professional title page, an author note, a running head and an abstract
+    with keywords. Use it for work prepared for publication or submission.
+    With \verb|floats=end|, tables and figures move after the references.
+  \item[\texttt{jou}] Journal-style preprint. It is typeset in two columns and
+    single spaced. Wide figures and tables can span both columns.
+  \item[\texttt{long}] Long document with chapters: a thesis, a dissertation, a
+    report or a book. It adds a title page of its own, front matter, a table
+    of contents and chapter commands.
+\end{description}
+
+Pick the first description that fits your document. If it has chapters and
+front matter, use \verb|long|. If it is a two-column preprint, use \verb|jou|.
+If it is meant for publication or submission, use \verb|man|. Otherwise use
+\verb|stu|.
+
+The kind of long document is free text. Do not expect the class to know
+whether you are writing a thesis, a dissertation or a report: name it yourself
+with \verb|\documenttype{...}|, for example
+\verb|\documenttype{Technical report}|, and the title page prints that text.
+
+\section{Class options}
+\label{sec:class-options}
+
+Options are written as \verb|key=value| pairs in the brackets of
+\verb|\documentclass|, for example
+\verb|\documentclass[mode=man,lang=es,paper=a4]{apa7x}|. A key that is not in
+the list below stops compilation with an error. A value outside the allowed set
+also produces an error that lists the allowed values.
+
+Boolean options accept \verb|true| and \verb|false|; writing the bare key
+(\verb|twoside|) means \verb|true|. The last four options, marked with an
+asterisk, apply to \verb|mode=long| only.
+
+\begin{apalongtable}{@{}p{0.2\textwidth}p{0.28\textwidth}p{0.14\textwidth}p{0.3\textwidth}@{}}{Configuration Options}{tab:options}
+\toprule
+Option & Allowed values & Default & What it does \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{mode} & \texttt{stu}, \texttt{man}, \texttt{jou}, \texttt{long} & \texttt{stu} & Selects the kind of paper. \\
+\texttt{lang} & \texttt{en}, \texttt{es} & \texttt{en} & Sets the language of the generated text such as headings, labels and the title page. \\
+\texttt{font} & \texttt{termes}, \texttt{times}, \texttt{cm}, \texttt{arial}, \texttt{calibri}, \texttt{georgia}, \texttt{lucida} & \texttt{termes} & Chooses the text font among the typefaces APA 7 accepts. \\
+\texttt{paper} & \texttt{letter}, \texttt{a4} & \texttt{letter} & Sets the paper size. \\
+\texttt{floats} & \texttt{intext}, \texttt{end} & \texttt{intext} & Places tables and figures in the text or after the references. \\
+\texttt{footnotes} & \texttt{page}, \texttt{end} & \texttt{page} & Places footnotes at the foot of the page or at the end of the document. \\
+\texttt{runninghead} & \texttt{true}, \texttt{false}, \texttt{auto} & \texttt{auto} (false for \texttt{stu}, true for the other modes) & Turns the running head on or off. \\
+\texttt{decimal} & \texttt{point}, \texttt{comma}, \texttt{auto} & \texttt{point} & Chooses the decimal separator in numbers. \\
+\texttt{thousands} & \texttt{comma}, \texttt{point}, \texttt{thinspace}, \texttt{auto} & \texttt{comma} & Chooses the thousands separator in numbers. \\
+\texttt{quotes} & \texttt{curly}, \texttt{guillemets} & \texttt{curly} & Chooses the quotation marks. \\
+\texttt{frontnumbers} & \texttt{roman}, \texttt{arabic} & \texttt{roman} & Numbers the front matter pages with Roman or Arabic numerals. \\
+\texttt{twoside} & \texttt{true}, \texttt{false} & \texttt{false} & Switches to a two-sided (book) page layout. \\
+\texttt{tagged} & \texttt{true}, \texttt{false} & \texttt{true} & Turns accessibility tagging of the PDF on or off. \\
+\texttt{chapternumbers} & \texttt{true}, \texttt{false} & \texttt{false} & Prints a numbered chapter label above each chapter title. \\
+\texttt{draft} & \texttt{true}, \texttt{false} & \texttt{false} & Switches on draft behavior. \\
+\texttt{chapterstart}* & \texttt{auto}, \texttt{any}, \texttt{right} & \texttt{auto} & Decides on which page a chapter starts; \texttt{auto} means a right-hand page when \texttt{twoside=true}. \\
+\texttt{tocdepth}* & an integer & \texttt{3} & Sets how many heading levels the table of contents lists (3 is chapters, sections and subsections). \\
+\texttt{headingnumbers}* & an integer (the \texttt{secnumdepth} value; \texttt{-2} means no numbers) & \texttt{-2} & Sets how many heading levels are numbered. \\
+\texttt{innermargin}* & a dimension, such as \texttt{1.5in} & \texttt{1.5in} & Sets the inner margin when \texttt{twoside=true}. \\
+\end{apalongtable}
+
+\section{Setting options with \texttt{\textbackslash apaxsetup}}
+\label{sec:apaxsetup}
+
+The command \verb|\apaxsetup{key=value,...}| accepts the same keys as the
+class options. It is useful in a profile, a small \texttt{.sty} file shared by
+several documents, and for the long-document options.
+
+\begin{verbatim}
+\apaxsetup{chapternumbers=true, tocdepth=2, headingnumbers=0}
+\end{verbatim}
+
+In the class source, the fifteen general options (\texttt{mode} through
+\texttt{draft}) and the four long-mode options are all declared as keys of the
+same family, and \verb|\apaxsetup| sets keys of that family. In practice the
+two ways differ in two points.
+
+\begin{itemize}
+  \item The four long-mode options (\texttt{chapterstart}, \texttt{tocdepth},
+    \texttt{headingnumbers} and \texttt{innermargin}) are declared only when
+    the long-mode file is loaded, which happens after the class options are
+    processed. Set them with \verb|\apaxsetup| in the preamble, not in the
+    brackets of \verb|\documentclass|.
+  \item The class reads \texttt{mode} while it loads, to decide which mode file
+    to load. Give \texttt{mode} (and, to be safe, \texttt{lang}, \texttt{font}
+    and \texttt{paper}) in the \verb|\documentclass| brackets.
+    \verb|\apaxsetup| after that point only stores a new value.
+\end{itemize}

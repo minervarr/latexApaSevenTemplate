@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-APPX-6: a long table with an empty title takes no table number (longtable must not step the
+% counter), so the next titled table of the appendix is Table B1.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=long,lang=en]{apa7x}
+\begin{document}
+Intro.
+
+\appendix
+\section{First Appendix}
+Text.
+
+\section{Long Standin}
+\begin{apalongtable}{@{}l@{}}{}{tab:lo}
+  \toprule Alpha \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Row 1 \\
+\end{apalongtable}
+\begin{apatable}{Titled}{tab:ti}
+  \begin{tabular}{@{}l@{}}\toprule Beta \\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}
