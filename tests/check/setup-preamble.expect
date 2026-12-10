@@ -1,0 +1,3 @@
+# \apaxsetup{check=strict} in the preamble, after the class is loaded
+build: fail
+log-has: Package apa7x Error: Conformance check failed

@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-floats-en.def -- English messages of the table, figure and cross-reference checks (P6-14).
+% Rules: R-TABLE-7, R-FIG-21, R-TABLE-16, R-TABLE-P601-c, R-CAP-7, R-LANG-2, R-TABLE-19, R-TABLE-3, R-TABLE-13,
+% R-TABLE-18, R-TABLE-14, R-FIG-8, R-FIG-12.
+% Plain text only (the Lua core prints it as it is). The quote of a finding names the table or figure.
+\ProvidesFile{apa7x-lang-check-floats-en.def}[2026/12/08 v0.1.0 apa7x check strings, floats (en)]
+\apax@defstr{chk-floats-w-table}{Table}
+\apax@defstr{chk-floats-w-figure}{Figure}
+\apax@defstr{chk-floats-order-table}{A table with a larger number is mentioned in the text before a table with a smaller number: number tables in the order of their first mention.}
+\apax@defstr{chk-floats-order-figure}{A figure with a larger number is mentioned in the text before a figure with a smaller number: number figures in the order of their first mention.}
+\apax@defstr{chk-floats-nocallout}{This table or figure is never called out in the text: refer to it by its number and say what the reader should look for.}
+\apax@defstr{chk-floats-place}{Refer to tables and figures by number, not by place (the table above, on page 5, place Table 1 here).}
+\apax@defstr{chk-floats-lower}{Capitalize a noun followed by a numeral or letter that marks its place in a series (Table 2, Figure 3, Appendix B, Chapter 4).}
+\apax@defstr{chk-floats-foreign}{In a Spanish paper write Tabla, Figura and Apéndice before the number, not the English words.}
+\apax@defstr{chk-floats-subtable}{Do not number sub-tables with letters (Table 1A): number related tables separately (Table 1, Table 2).}
+\apax@defstr{chk-floats-rules}{Table rules: a horizontal rule at the top, under the column headings and at the bottom; no vertical rules, no cell borders, shading only if the note explains it.}
+\apax@defstr{chk-floats-notes}{Specific-note marks run a, b, c in reading order; every mark has a specific note and every specific note has a mark; no note mark or footnote in the table title.}
+\apax@defstr{chk-floats-cilevel}{This table shows confidence intervals but does not state the confidence level (for example 95 percent) in the table or its notes.}
+\apax@defstr{chk-floats-attrib}{The copyright attribution in the note is incomplete or mixes reprinted and adapted wording: use From with Reprinted with permission, and Adapted from with Adapted with permission.}
+\apax@defstr{chk-floats-errorbars}{Say what the error bars or intervals represent (standard deviation, standard error, confidence limits or range) and the size of the interval.}

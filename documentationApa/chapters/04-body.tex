@@ -1,5 +1,5 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
-\chapter{Writing the body}
+\chapter{Writing the Body}
 
 This chapter covers what you type between the title material and the references: headings, lists, quotations, the
 typographic options of the text, the macros for statistics, and seriation. All of it is implemented by the modules
@@ -10,14 +10,19 @@ typographic options of the text, the macros for statistics, and seriation. All o
 APA defines five heading levels. The class maps them to the standard sectioning commands, so you write ordinary
 \LaTeX{} and the class supplies the look.
 
+Table~\ref{tab:headings} shows the command and the look of each level.
+
 \begin{apatable}{Heading Levels and Their Look}{tab:headings}
-\begin{tabular}{lll}
-Level & Command & Look \\
+\begin{tabular}{@{}lll@{}}
+\toprule
+\stubhead{Level} & \multicolumn{1}{c}{Command} & \multicolumn{1}{c}{Look} \\
+\midrule
 1 & \texttt{\textbackslash section} & centered, bold \\
 2 & \texttt{\textbackslash subsection} & flush left, bold \\
 3 & \texttt{\textbackslash subsubsection} & flush left, bold italic \\
 4 & \texttt{\textbackslash paragraph} & indented 0.5 in, bold, run-in \\
 5 & \texttt{\textbackslash subparagraph} & indented 0.5 in, bold italic, run-in \\
+\bottomrule
 \end{tabular}
 \end{apatable}
 
@@ -28,7 +33,7 @@ period (rules R-HEAD-1 to R-HEAD-5).
 \section{Method}
 \subsection{Participants}
 \subsubsection{Recruitment Procedure}
-\paragraph{Inclusion criteria}
+\paragraph{Inclusion Criteria}
 The text continues on the same line as the heading.
 \end{verbatim}
 
@@ -48,7 +53,7 @@ The text continues on the same line as the heading.
 \item The first section of a paper must not be titled ``Introduction''; the class warns about it (R-TEXT-3).
 \end{itemize}
 
-Headings are not section labels. ``Abstract'', ``References'' and similar labels are bold centered lines that do
+Headings are not section labels. ``Abstract,'' ``References'' and similar labels are bold centered lines that do
 not take part in the heading levels (R-HEAD-8); the class produces them for you.
 
 Capitalization is yours: write title case in English and sentence case in Spanish. The class never changes the case
@@ -79,7 +84,7 @@ Each step has its own sentence, so a numbered list is used:
 lowercase. Choose one punctuation style per list (R-LIST-5). For a list inside a single sentence, see the section on
 seriation below.
 
-\section{Block quotations}
+\section{Block Quotations}
 
 A quotation of fewer than 40 words stays in the paragraph, inside quotation marks (R-QUOTE-1). Use \verb|\textquote|:
 
@@ -112,9 +117,9 @@ Direct quotations always carry a page or another locator (R-QUOTE-9). Words you 
 emphasis you add is followed by ``[emphasis added]'' (R-QUOTE-7). These two points are for the author; the class
 does not check them.
 
-\section{Typographic options of the text}
+\section{Typographic Options of the Text}
 
-\subsection{Quotation marks}
+\subsection{Quotation Marks}
 
 The option \texttt{quotes} chooses the style of the quotation marks, in both languages (R-QUOTE-5).
 
@@ -126,16 +131,22 @@ The option \texttt{quotes} chooses the style of the quotation marks, in both lan
 \texttt{guillemets} gives angle marks with curly marks nested inside, a Spanish author choice. The class never mixes both
 styles in one document.
 
-\subsection{Decimal and thousands separators}
+\subsection{Decimal and Thousands Separators}
 
 Two options set how numbers are written (R-LANG-3). Both default to \texttt{auto}, which gives a decimal point and a
-comma for thousands in English and in Spanish, as the Spanish APA manual does.
+comma for thousands in English and in Spanish. The comma between groups of three digits is the one the Spanish APA
+manual prints \parencite[Section~6.38]{apa2021es}.
+
+Table~\ref{tab:separators} gives the values each option accepts.
 
 \begin{apatable}{Separator Options}{tab:separators}
-\begin{tabular}{ll}
-Option & Values \\
+\begin{tabular}{@{}ll@{}}
+\toprule
+\stubhead{Option} & \multicolumn{1}{c}{Values} \\
+\midrule
 \texttt{decimal} & \texttt{point}, \texttt{comma}, \texttt{auto} \\
 \texttt{thousands} & \texttt{comma}, \texttt{point}, \texttt{thinspace}, \texttt{auto} \\
+\bottomrule
 \end{tabular}
 \end{apatable}
 
@@ -145,20 +156,24 @@ Option & Values \\
 
 \noindent The no-leading-zero rule applies with either decimal mark (R-NUM-2).
 
-\subsection{Footnotes and equations}
+\subsection{Footnotes and Equations}
 
 Footnotes use superscript Arabic numbers (R-FOOT-1). The \texttt{footnotes} option chooses the page bottom or a
 ``Footnotes'' page after the references (R-FOOT-2). Equations are centered with the number flush right
 (R-EQ-1); the \texttt{amsmath} package is loaded for you.
 
-\section{Statistics macros}
+\section{Statistics Macros}
 
 Statistical symbols are italic in text and in math (R-EQ-2). The class provides macros so that you do not switch
 fonts by hand. All of them take no argument unless noted.
 
+Table~\ref{tab:macros} lists each macro, what it prints and what the symbol means.
+
 \begin{apatable}{Statistical Symbol Macros}{tab:macros}
-\begin{tabular}{lll}
-Macro & Prints & Note \\
+\begin{tabular}{@{}lll@{}}
+\toprule
+\stubhead{Macro} & \multicolumn{1}{c}{Prints} & \multicolumn{1}{c}{Note} \\
+\midrule
 \texttt{\textbackslash M} & \emph{M} & mean \\
 \texttt{\textbackslash SD} & \emph{SD} & standard deviation \\
 \texttt{\textbackslash tstat} & \emph{t} & \\
@@ -168,6 +183,7 @@ Macro & Prints & Note \\
 \texttt{\textbackslash nsize} & \emph{n} & subsample size \\
 \texttt{\textbackslash chisq} & upright $\chi^2$ & Greek letters stay upright \\
 \texttt{\textbackslash statsym\{x\}} & \emph{x} & any other symbol, in text or math \\
+\bottomrule
 \end{tabular}
 \end{apatable}
 

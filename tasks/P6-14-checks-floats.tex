@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-14
+% title: Checks: tables, figures and cross-references
+% phase: P6
+% status: done
+% depends_on: [P6-12, P6-01, P6-02, P6-12.1]
+% owned_files:
+%   - tex/apa7x-check-floats.lua
+%   - tex/apa7x-lang-check-floats-en.def
+%   - tex/apa7x-lang-check-floats-es.def
+%   - tests/check-floats/
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-14 --- Checks: tables, figures and cross-references}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Implement the A2/A3 items of P6-01 and P6-02.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Candidates: a table or figure that is never called out in the text; numbers not in the order of first mention (the class already numbers by order of appearance; check the callout order); specific-note letters out of order; a table without a general-note abbreviation definition (opt-in); copyright attribution helper for reprinted or adapted material (A2); landscape table wider than the page (the open R-TABLE-10 limit, at least a warning).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Each check has a test that warns and a test that stays silent.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-08 worker-p6-14: claimed.
+2026-12-08 worker-p6-14: implemented tex/apa7x-check-floats.lua (plugin of the checker, area floats, loaded by default) with messages in apa7x-lang-check-floats-en.def and -es.def and tests in tests/check-floats/ (16 tests: order-en, place-en/es, lower-en/es, subtable-en, rules-en, longrules-en, longhline-en, notes-en, cilevel-en, attrib-en, silent-en/es, strict-en, off-en).
+2026-12-08 worker-p6-14: checks implemented (all severity warn, the provisional IDs are those of the reviews). R-TABLE-7 and R-FIG-21 (C1 of P6-01 and P6-02): first mention of floats in the running text not in number order; silent for appendix floats (numbers with a letter prefix), fewer than two floats of the kind, mentions inside floats, footnotes, quotations, tables of other works (``Table 2 in Smith''), lists of tables. R-TABLE-16 (C2): float number never mentioned; counts mentions anywhere (also in another float's note), but not the caption label; also catches lists such as ``Tables 1 and 2'' and ranges ``1 to 3''. R-TABLE-P601-c (C3 of P6-01 and C4 of P6-02, merged): ``the table above/below'', ``table on page N'', ``place Table 1 here'' and the Spanish forms; silent when above or below is a preposition (``the table below the line''), in quotations, code, floats. R-CAP-7 (request 11 of P6-08): lowercase table, figure, appendix, chapter before a numeral (appendix also before a capital letter other than I); R-LANG-2: English Table, Figure, Appendix before a number in Spanish text. R-TABLE-19 (C9): ``Table 1A''. R-TABLE-3 (C4): \verb|\hline|, \verb|\vline|, vertical bar in a column specification, no \verb|\toprule| or no \verb|\bottomrule| in a body with a tabular, colored cells with no word for shading in the notes; silent for bodies without a tabular, and the rules of \verb|\endhead| and \verb|\endfoot| count. R-TABLE-13 (C5): letters of \verb|\tablenotemark| not a, b, c in order of first appearance, a mark without \verb|\tablenote[x]|, a note without mark, a mark or footnote in the title; silent when marks are not single lowercase letters or there are no marks. R-TABLE-18 (C7): CI/IC, ``confidence interval'' or a bracket pair of decimals without a level (digits and percent sign, ``percent'', ``confidence level''). R-TABLE-14 and R-FIG-8 (request 3 of P6-11): general note with Copyright, public domain, Creative Commons, CC BY or a permission formula but no From or Adapted from (Spanish De, Adaptado de, Los datos proceden de), or From with Adapted with permission, or Adapted from with Reprinted with permission. R-FIG-12 (C5 of P6-02): error bars in a figure note with none of standard deviation, standard error, SD, SE, CI, range and similar; confidence interval without a level.
+2026-12-08 worker-p6-14: requests skipped, with reasons. C6 of P6-01 (undefined abbreviations in a table, R-TABLE-17, advisory): needs the standard list of P6-13 and the cell text with math; ambiguous, skipped. C8 and C6 of P6-02 (title case of float titles): the class never changes case and the manual is inconsistent in Spanish ([VERIFY] in P6-08); skipped. C10 of P6-01 (probability thresholds across tables): needs the marks as units; skipped. C11 of P6-01 (attribution helper): a class change (P6-11.4), not a check. C12 (leading zero in tables): belongs to the text plugin of P6-13 (cell paragraphs are already read by it). C13 and F-P601-2 (table wider than the page): the core has no event for the box width; needs a class change (a hook after the tabular is boxed) or an Overfull event; skipped. C3 of P6-02 (callout before the figure in floats=intext): the raw wrapper runs at placement time and with floats=end at flush time, so the source order is not reliable; skipped. C7 of P6-02 (attribution last in the general note): the notes are sorted by the class and the pattern is ambiguous; skipped. C8 and C9 of P6-02 (alt text equal to title, size of \verb|\figurefont|): the alt text is not an argument of \verb|\apax@float@typeset| and the font size is a class value; skipped (the alt text check needs the apafigure environment arguments in an event).
+2026-12-08 worker-p6-14: API requests for P6-12 or the class owner. (1) The core has no event with the raw float arguments, so this plugin wraps \verb|\apax@float@typeset| (it is installed with tex.sprint when the plugin loads; the wrapper calls \verb|apax_check.rawfloat| and then the original macro with the same four arguments; check=off never loads it). A real event float (type, title, label, raw body, alt text) in apa7x-floats.sty would replace the wrapper. (2) A hook after the tabular box would allow the table width check (C13).
+2026-12-08 worker-p6-14: starters and manual. The 8 starters (jou, long, man, stu; EN and ES) built with the checker at the default level: 0 findings in all. documentationApa/main.tex: 0 findings. tests/table and tests/fig (37 tests, all pass with the wrapper): the only findings are R-TABLE-16 on the test documents that do not call out their table or figure (true findings; those files are test fixtures, not documents to fix). The directory templates/types is not a starter and failed to build in this run for a reason outside this task.
+2026-12-08 worker-p6-14: verification: make lint (no finding in my files; other files of the working tree fail lint: tex/apa7x-figures.sty, tests/fig/oversize.tex, and scripts/check_ui_strings.py names tex/apa7x-check-structure.lua:444, none owned by this task); with APAX\_TEST\_OUT=build/P6-14/tests: T=check-text, T=check-floats (16 tests) and T=smoke pass; T=check has 3 failed checks in two tests owned by P6-12 that I may not edit: tests/check/code-silent.tex and tests/check/float-once.tex each have an apatable whose label is never referenced, so R-TABLE-16 (a true finding) now appears in their reports (code-silent expects no finding; float-once expects exactly one finding). Request to the owner of those files: add a callout such as Table~\verb|\ref{tab:codesilent}| in the text of both fixtures (or pass nocheck=R-TABLE-16). Status set to review.
+2026-12-09 worker-p6-14: rework after the independent review (false alarms), all fixed in tex/apa7x-check-floats.lua: (1) R-TABLE-3 no longer flags \verb|\hline| (a plain \verb|\hline| counts as top and bottom rule); only \verb|\vline|, vertical bars (also in apalongtable column specs), missing top or bottom rule and unexplained shading remain; rules-en now uses \verb|\vline|. (2) R-TABLE-18 needs CI, IC or the words confidence interval; the bare decimal bracket pair is dropped. (3) ``Table 2 in Experiment 1/Study 2/Chapter 3/Appendix B/Section/Part/Phase'' (and the Spanish words) are no longer taken as another work's table. (4) R-TABLE-7, R-FIG-21 and R-TABLE-16 stay silent when the text still holds ``??'' (unresolved references). (5) R-FIG-12 accepts desviaci, t\'{\i}pic, DT, ET. (6) Spanish location words keep only the forms of the ES manual (arriba, abajo, de la p\'agina N, poner la Tabla N aqu\'{\i}). (7) above and below count only at the end of the phrase or before punctuation or a conjunction or verb (``the figure above average'' is silent); ``page 5 of the manual'' is silent. (8) R-CAP-7 needs the numeral to be followed by end, punctuation or a verb or conjunction from a closed list (``a table 3 meters long'', ``figure 8 shape'', ``chapter 4 times'' are silent); the broken times exemption was removed. New silent fixtures: fp-en, fp-es, fp-unresolved-en. Also: in Spanish text the English words Table and Figure count as callouts, so R-LANG-2 is the only finding there. T=check-floats (19 tests) and T=check pass.
+2026-12-09 worker-p6-14: remaining findings in fixtures I do not own (all true findings; the fixtures need a callout or the Spanish words): tests/mode-jou/full-en-end.tex, full-en-intext.tex (tab:wide is never called out: add Table~\verb|\ref{tab:wide}| near line 21); tests/mode-jou/full-es-intext.tex, tests/mode-man/full-es-end.tex, full-es-intext.tex, tests/mode-stu/full-es.tex (the text writes the English words ``See Table~\verb|\ref{...}| and Figure~\verb|\ref{...}|'' in a Spanish paper: write Tabla and Figura; full-es-intext of mode-jou also needs a callout for tab:wide); tests/appx/order.tex (Queued Table is only followed by an appendix \verb|\ref|, so it is never called out: add Table~\verb|\ref{tab:q}| to the first paragraph; a mention in the appendix text does count, the finding is right). The failed builds seen in tests/fig during the rework were caused by a concurrent edit of tex/apa7x-figures.sty and pass again; tests/api/mode-stu fails on \verb|\unit| missing in docs/api.json (not this task).
+2026-12-09 orchestrator: glue for the new callout checks. Added callouts (Table~2 for tab:wide) to tests/mode-jou/full-en-end, full-en-intext, full-es-intext and tests/appx/order; the Spanish fixtures (mode-jou full-es-intext, mode-man full-es-*, mode-stu full-es) now write Tabla/Figura (R-LANG-2). Goldens tests/golden/mode-jou/*-p1.png rewritten on purpose (the callout sentence on page 1 changed).
+2026-12-09 reviewer-p6-14: second review. 8 of 8 false alarms fixed; new EN/ES probes clean; T=check-floats (19), check (31), appx (14), mode-jou (3) pass. APPROVE.
+2026-12-09 orchestrator: approved by the second review. Done.
+\end{document}

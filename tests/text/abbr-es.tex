@@ -1,0 +1,36 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=man,lang=es,check=warn]{apa7x}
+\title{Abreviaturas}
+\author{Ana Lopez}
+\begin{abstract}
+Absfirst: \abbr{TDAH}{trastorno por déficit de atención con hiperactividad} and Abslater: \abbr{TDAH}{trastorno por déficit de atención con hiperactividad}.
+\end{abstract}
+\begin{document}
+\maketitle
+% R-ABBR-2: first use defines, later uses abbreviate. R-ABBR-3: plural without apostrophe.
+\section{Estudiar \abbr{TDAH}{trastorno por déficit de atención con hiperactividad} en la escuela}
+Headingcheck: \abbr{TDAH}{trastorno por déficit de atención con hiperactividad} appears first.
+Laterone: \abbr{TDAH}{trastorno por déficit de atención con hiperactividad} again.
+
+Parencheck (véase \abbr[paren]{MT}{memoria de trabajo}) and Parenlater \abbr{MT}{memoria de trabajo} here.
+
+Wmthird: \abbr{MT}{memoria de trabajo} once more.
+
+Plurfirst: \abbr*[longplural=cocientes intelectuales]{CI}{cociente intelectual} and Plurlater: \abbr*{CI}{cociente intelectual}.
+
+\begin{apatable}{Puntajes por grupo}{t:a}
+\begin{tabular}{@{}lC@{}}\toprule \stubhead{Grupo} & Media\\ \midrule A & 1.5\\ \bottomrule\end{tabular}
+\tablenote{Tabfirst: \abbr{TDAH}{trastorno por déficit de atención con hiperactividad} and Tablater: \abbr{TDAH}{trastorno por déficit de atención con hiperactividad}.}
+\end{apatable}
+
+\begin{apatable}{Puntajes de \abbr{IMC}{índice de masa corporal}}{t:b}
+\begin{tabular}{@{}lC@{}}\toprule X & Y\\ \midrule A & 1\\ \bottomrule\end{tabular}
+\tablenote{Titlenote: \abbr{IMC}{índice de masa corporal}.}
+\end{apatable}
+
+Bodybmi: \abbr{IMC}{índice de masa corporal} in the body.
+
+Afterfloat: \abbr{TDAH}{trastorno por déficit de atención con hiperactividad} en el texto.
+\end{document}

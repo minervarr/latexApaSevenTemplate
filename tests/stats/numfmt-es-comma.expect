@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-NUM-9, R-LANG-3: public number formatter; R-STAT-3, R-STAT-P604-a: confidence interval macro
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+text: Numbers: 1.234,5; −0,35; 1.234.567; 1234.
+text: Interval: IC 95% [0,35; 0,95]; repeated: [−2,43; 4,31].

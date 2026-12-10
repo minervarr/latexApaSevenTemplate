@@ -1,0 +1,120 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11 --- Review: legal references and publishing (Chapters 11 and 12)}
+\date{2026-12-07}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-11-review-legal-publishing.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN \S11.1--11.10 and \S12.1--12.24 (ES the same numbers, plus ES-only \S11.11 and \S11.12), and the shared rows \S7.7 and \S8.34. Compiled documents reviewed in \verb|build/P6-11/|: \verb|legal-en|, \verb|legal-es|, \verb|fin-en|, \verb|fin-es|, \verb|leg-en|, \verb|leg-es| (the 29 legal examples of Chapter 11 as \verb|.bib| entries), \verb|attr-en|, \verb|attr-es| (reprint attributions in a table, a figure and a footnote), \verb|plain/| (the same entries with plain biblatex-apa, to separate upstream behaviour from the class) and \verb|lg/| (long to man conversion). Manuals used: EN and ES local copies (not copied here). Chapter 11 and 12 have one sample image in the EN manual (Figure 12.1, \verb|PublicationManual...APA_images/000070.jpg|; ES \verb|ManualdepublicacionesdelaAPA..._images/000012.jpg|, the same flowchart); the rest is text.
+
+Evidence paths: compiled PDFs are in \verb|build/P6-11/out/|, PDFs and images of the plain biblatex-apa runs in \verb|build/P6-11/plain/|, page images in \verb|build/P6-11/|.
+
+Method note: whether a difference is the class or biblatex-apa was decided by compiling the same \verb|.bib| with plain \verb|style=apa| (\verb|build/P6-11/plain/|). Differences that also appear there are \emph{limit} (upstream, R-REF-8); the class only gets a fix task when its own configuration causes the difference or when it can supply a documented path.
+
+\section{Sections reviewed}
+\begin{longtable}{@{}p{0.5in}p{0.5in}p{1.2in}p{0.4in}p{3.2in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+7.7 & 7.7 & finding F-P611-13 & A2 & Shared with P6-01 (F-P601-20). Attribution by hand renders right (\verb|build/P6-11/at-en-2.png|). R-TABLE-14, R-FIG-8. \\
+8.34 & 8.34 & finding F-P611-14 & A1 & Shared with P6-04. Permission for lengthy quotations; footnote placement works (\verb|at-en-2.png|, footnote). R-QUOTE-11. \\
+11.1 & 11.1 & conforms & A1 & Parallel citations print all (Tarasoff, \verb|build/P6-11/out/legal-en.pdf|). R-LEGAL-1. \\
+11.2 & 11.2 & recorded reason & A1 & Table 11.2 abbreviations are author text; listed in recipe task P6-11.2. \\
+11.3 & 11.3 & conforms (F-P611-5 for one case) & A1 & In-text form is title and year; case names italic in text, plain in the list, as the book says. Comma lost when the title ends in a period: F-P611-5. \\
+11.4 & 11.4 & findings F-P611-4, 5, 6, 11 & A1 & Ex.\ 1--7 compiled. Court needs \verb|organization|; appeal form needs a workaround; ES uses ``vs.'' and ``E.U.'' typed by the author. \\
+11.5 & 11.5 & conforms (F-P611-9) & A1 & Ex.\ 8--13. ``1971 \& rev.\ 2009'' and 1971/2009 in text come out as in the book with \verb|origdate|. \verb|shorttitle| needed for the in-text name. \\
+11.6 & 11.6 & findings F-P611-1, 9, 10 & A1 & Ex.\ 14--18. Resolution and reports are exact with \verb|source|/\verb|type| strings in EN; Spanish prints raw keys. \\
+11.7 & 11.7 & findings F-P611-1, 10 & A1 & Ex.\ 19--21. Proposed rule: ``proposed'' stays English in ES. \\
+11.8 & 11.8 & finding F-P611-7 & A1 & Ex.\ 22. Exact with \verb|type={U.S. Patent}|; plain ``and'' in the publisher splits the name. \\
+11.9 & 11.9 & findings F-P611-1, 2, 3, 10 & A1 & Ex.\ 23--28. Bold, no space, sorted first, ES order of the words. \\
+11.10 & 11.10 & conforms (F-P611-12) & A1 & Ex.\ 29 with \verb|@legal|. ES date wording differs, upstream. \\
+--- & 11.11 & finding F-P611-12 & A1 & ES only. Mexican forms (free text). \\
+--- & 11.12 & finding F-P611-12 & A1 & ES only. Colombian forms (free text). \\
+12.1 & 12.1 & finding F-P611-16 & A1 & Long to man conversion tested (\verb|build/P6-11/lg/|); shared with P6-06. \\
+12.2--12.4 & 12.2--12.4 & recorded reason & A0 & Choice of journal, predatory journals: advice. R-PUB-1. \\
+12.5, 12.6 & 12.5, 12.6 & recorded reason & A0 & Figure 12.1 (000070 / ES 000012) is a flowchart of the editorial process: not typeset by the class, R-PUB-1. \\
+12.7 & 12.7 & finding F-P611-15 & A2 & Masked review: no option to hide the author. \\
+12.8 & 12.8 & recorded reason & A0 & Decisions. \\
+12.9--12.12 & 12.9--12.12 & finding F-P611-15 (12.9, 12.10), else recorded reason & A1 & Submission steps, cover letter, correspondence: author only. \\
+12.13 & 12.13 & recorded reason & A1 & Ethics certification; the checklist belongs to P6-10 (R-ETH-2). \\
+12.14--12.17 & 12.14--12.17 & finding F-P611-13 & A2 & What needs attribution, copyright status, permission thresholds: advice; R-PUB-3 holds the thresholds. \\
+12.18 & 12.18 & finding F-P611-13 & A2 & Tables 12.1 and 12.2 (text only, no image). Placement and wording tested by hand. \\
+12.19--12.22 & 12.19--12.22 & recorded reason & A0 & Proofs, copyright policies, open access, correction notice: after acceptance. R-PUB-4. \\
+12.23 & 12.23 & finding F-P611-17 & A1 & The posting statement for a preprint (jou mode) is not offered. \\
+12.24 & 12.24 & recorded reason & A0 & Promotion. \\
+\end{longtable}
+
+\section{Findings}
+\begin{longtable}{@{}p{0.55in}p{0.75in}p{0.65in}p{1.5in}p{0.65in}p{0.25in}p{0.9in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P611-1 & R-LEGAL-3, R-REF-9 & \S11.5--11.9 / same & ES output prints raw keys: ``amendmentXVIII'', ``repealed1933'', ``houseofrepresentativesreportN.o'', ``proposed el 23 de mayo'' (\verb|build/P6-11/out/fin-es.pdf|, \verb|build/P6-11/out/leg-es.pdf|); EN is right (\verb|build/P6-11/out/leg-en.pdf|). The class already overrides other Spanish strings in \verb|apa7x-bib.sty|. & violation & A4 & P6-11.1 \\
+F-P611-2 & R-LEGAL-3 & \S11.9 / same & A plain-text \verb|source={U.S. Const.}| prints bold with no space (``\textbf{U.S. Const.}art. I''); same with plain biblatex-apa (\verb|build/P6-11/plain/pp-1.png|), so upstream; with defined strings (\verb|usconst|) the output equals the book (\verb|build/P6-11/plain/r.pdf|). & limit & A2 & P6-11.1 (class ships the strings) \\
+F-P611-3 & R-LEGAL-3 & \S11.9 / same & Constitution entries have no title and sort first in the list (\verb|build/P6-11/out/legal-en.pdf| p.\ 3); \verb|sortkey| fixes it. Upstream. & limit & A1 & P6-11.2 \\
+F-P611-4 & R-LEGAL-3 & \S11.4 / same & The court is not printed from \verb|date| alone: ``(2001)'' instead of ``(N.D. Ohio 2001)''. \verb|organization={N.D. Ohio}| prints ``(N.D. Ohio 2001)''; the docs show only the Supreme Court case (\verb|docs/citations.tex|). The \verb|citation+an| annotations of biblatex-apa are parsed by biber but ignored in v9.20 (also plain). Workaround for ex.\ 5 reproduces the book. & limit & A1 & P6-11.2 \\
+F-P611-5 & R-LEGAL-2 & \S11.3 / same & In-text ``(Daubert v. Merrell Dow Pharmaceuticals, Inc. 1991)'' has no comma (book: with comma). Upstream (\verb|build/P6-11/plain/s.pdf|). \verb|\isdot| after the period restores it. & limit & A3 & P6-11.2 recipe; check request 1 for P6-16 \\
+F-P611-6 & R-LEGAL-3, R-CITE-10 & \S11.4, 11.5 / same & \verb|date={1981/1984}| is read as a range: ``1981--1984''. Book: ``1981/1984'' in text; both years inside the reference. \verb|origdate| gives the slash in text. & limit & A1 & P6-11.2 \\
+F-P611-7 & R-LEGAL-3 & \S11.8 / same & Patent: the standard \verb|type| strings print ``pat.''; ``U.S. Patent and Trademark Office'' without braces splits at ``and'' (``Patent; Trademark Office''). Exact with \verb|type={U.S. Patent}| and double braces (\verb|build/P6-11/plain/q.pdf|). & limit & A1 & P6-11.2 \\
+F-P611-8 & R-LEGAL-3, R-REF-9 & \S11.5, 11.8 / same & ES prints ``N.o'' where the ES manual prints ``No.'' in every legal example (H.R. Rep. No., Pub. L. No., U.S. Patent No.). \verb|build/P6-11/out/fin-es.pdf| (patent), \verb|build/P6-11/out/leg-es.pdf| (reports). The string \verb|number| is shared with reports. & violation & A4 & P6-05.1 (owns the \verb|number| string) \\
+F-P611-9 & R-LEGAL-2 & \S11.5, 11.6 / same & The in-text name is shorter than the title (``Americans With Disabilities Act''); needs \verb|shorttitle|. Works. & free choice & A1 & P6-11.2 \\
+F-P611-10 & R-LEGAL-3 & \S11.6, 11.7, 11.9 / same & Narrative forms of the book (``Senate Resolution 438'', ``Executive Order No.\ 13,676'', ``Amendment XIX to the U.S. Constitution'') are not generated; \verb|\textcite| prints the abbreviation. ES constitution order (``Enm.\ XIX Const.\ de E.U.'') cannot be reached with the driver order. The book is itself inconsistent (Example 17). Upstream. & limit & A0 & none (R-REF-8); recorded in P6-11.2 known issues \\
+F-P611-11 & R-LEGAL-3 & \S11.4 / same & ``576 U.S. \_\_\_'' typed with bare underscores stops LaTeX (``Missing \$ inserted''); needs \verb|\_\_\_|. In \verb|url| the underscore stays raw. & limit & A3 & P6-11.2 recipe; check request 2 for P6-16 \\
+F-P611-12 & R-LEGAL-3 & \S11.10 / \S11.10--11.12 & ES forms of Mexico and Colombia are free-form strings; no driver; \verb|@legal| prints ``title, el 14 de agosto de 1931'' and drops \verb|addendum| (``(México)''). ES date ``el 20 de noviembre de 1989'' versus the book ``20 de noviembre, 1989'': upstream, no task. & limit & A1 & P6-11.3 (also the request of P6-06, F-P606-11) \\
+F-P611-13 & R-TABLE-14, R-FIG-8, R-PUB-3 & \S7.7, 12.14--12.18 / same & Attribution by hand: text correct, order right if written last. Gaps: no helper, no localized ``From''/``Adapted from''/``De''/``Adaptado de'', no guard for the permission wording of Table 12.1, no placement guarantee. Output \verb|at-en-2.png|, \verb|at-es-2.png|. Covers check C11 of P6-01. & limit & A2 & P6-11.4; check request 3 for P6-14 \\
+F-P611-14 & R-QUOTE-11, R-PUB-3 & \S8.34, 12.17 / same & Long quotations over 400 words (single extract) may need permission; attribution goes in a footnote. The class prints the footnote; nothing warns. & limit & A3 & check request 4 for P6-13 \\
+F-P611-15 & R-PUB-5 (proposed) & \S12.7, 12.9, 12.10 / same & No masked-review option: author block and PDF Author metadata always written (\verb|pdfinfo build/P6-11/out/attr-en.pdf|: Author A B). Authors must conceal identity. & limit & A2 & P6-11.5 \\
+F-P611-16 & R-PUB-1 & \S12.1 / same & No guidance for long to man/jou. Changing the mode alone stops at \verb|\dedication| (\verb|build/P6-11/lg/log.txt|). & limit & A1 & P6-11.6 \\
+F-P611-17 & R-PUB-4 & \S12.23 / same & Posting statement for a preprint (``This paper is not the copy of record\dots'') is plain text for the author; jou mode has no place for it. Free text of the publisher. & free choice & A1 & none (mention in P6-11.6 recipe) \\
+\end{longtable}
+Sections with no finding (confidence): \S11.1, \S11.10 EN (compiled against all examples), \S12.2--12.8 (text only, A0).
+
+\section{Proposed rules}
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-PUB-5 & Under masked review the authors conceal their identity: no names in the manuscript, in the document properties or in self-citations (replaced by a ``citation omitted'' note), and study sites are described in general terms. & \S12.7, 12.10 / same & A2 & proposed, [VERIFY] ES \S12.9 \\
+R-LEGAL-4 & A copyright attribution for a reprinted table or figure follows Table 12.1: ``From''/``Adapted from'' (ES ``De''/``Adaptado de''), source, copyright status (year and holder, Creative Commons licence or public domain), permission statement only when permission was obtained; ``Data are from'' for reproduced data; reprinted pairs with ``Reprinted with permission'', adapted with ``Adapted with permission''. & \S12.18 / same & A2 & proposed \\
+R-PUB-6 & A single extract of 400 words or more, or a series of 800 words or more, may need permission (publisher policy governs); text under these limits needs only author-date citation. & \S12.17 / same & A3 & proposed (already inside R-PUB-3; split for the check) \\
+\end{longtable}
+
+\section{Requests to check tasks (A2 and A3)}
+\begin{itemize}
+  \item 1. R-LEGAL-2 (P6-16): in the \verb|.bib|, a \verb|title| or \verb|shorttitle| of an entry used in a citation that ends in a period (after removing braces) and has no \verb|\isdot|; advisory, since the missing comma shows in the author--date citation. Silent when the title ends in another character or already ends with \verb|\isdot|. EN ``The in-text citation of this title lacks the comma before the year; end the title with \verb|\isdot|'', ES ``La cita en el texto de este título no lleva coma antes del año; termine el título con \verb|\isdot|''.
+  \item 2. R-LEGAL-3 (P6-16): bare underscore in \verb|citation|, \verb|location|, \verb|title|, \verb|note| of a legal entry (stops LaTeX); silent in \verb|url|, \verb|doi|, \verb|file|. EN ``Write \verb|\_| for an underscore in this field'', ES ``Escriba \verb|\_| para un guion bajo en este campo''.
+  \item 3. R-TABLE-14, R-FIG-8 (P6-14): a general note of a table or figure that contains ``Copyright'', ``public domain'', ``Creative Commons'', ``CC BY'' or ``with permission'' (ES ``Derechos de autor'', ``dominio público'', ``con permiso'') but no ``From''/``Adapted from'' (ES ``De''/``Adaptado de'', ``Los datos proceden de''); or ``From'' with ``Adapted with permission'' and ``Adapted from'' with ``Reprinted with permission''. Silent for notes with no copyright wording; silent when the helper of P6-11.4 wrote the note. EN ``The attribution is incomplete or mixes reprinted and adapted wording (APA 12.18)'', ES ``La atribución está incompleta o mezcla las fórmulas de reimpresión y adaptación (APA 12.18)''.
+  \item 4. R-QUOTE-11, R-PUB-6 (P6-13): one block quotation of 400 words or more with no footnote containing ``Copyright'', ``public domain'' or ``permission'' (ES ``Derechos de autor'', ``dominio público'', ``permiso''); advisory, never strict. Silent below 400 words and when such a footnote exists. EN ``A long quotation may need permission and a copyright attribution (APA 8.34, 12.17)'', ES ``Una cita larga puede requerir permiso y atribución de derechos de autor (APA 8.34, 12.17)''.
+\end{itemize}
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-11.1-es-legal-strings.tex|: ES and EN bibliography strings for legal references (F-P611-1, 2; F-P611-8 is fixed by P6-05.1).
+  \item \verb|tasks/P6-11.2-legal-recipe.tex|: recipe, citations and known-issues text for Chapter 11 (F-P611-3 to 7, 9 to 11).
+  \item \verb|tasks/P6-11.3-es-legal-mexico-colombia.tex|: ES \S11.11--11.12 forms, with a decision (F-P611-12; the request of P6-06).
+  \item \verb|tasks/P6-11.4-copyright-attribution-helper.tex|: attribution helper (F-P611-13; the check C11 of P6-01).
+  \item \verb|tasks/P6-11.5-masked-review-option.tex|: masked review option (F-P611-15).
+  \item \verb|tasks/P6-11.6-thesis-to-article-recipe.tex|: long to man recipe (F-P611-16, 17).
+\end{itemize}
+
+\section{Summary}
+Sections owned: 36 rows (EN 34, ES 36); conforms: 4; findings: 17 (violation 2, free choice 2, publisher typesetting 0, limit 13, content rule not in spec 0 [3 proposed rules]); proposed rules: 3; fix tasks: 6; check requests: 4 (P6-13: 1, P6-14: 1, P6-16: 2). Not checked: the Spanish forms of Colombia beyond the \verb|@legal| trial, and the italic of the testimony title in the EN book (the EN Markdown lost italics; the ES text shows it italic, as the class prints).
+\end{document}

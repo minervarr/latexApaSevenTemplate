@@ -116,6 +116,7 @@ Option & Values & Default & Modes \\
 \texttt{tagged} & true, false & true & all \\
 \texttt{chapternumbers} & true, false & false & all \\
 \texttt{draft} & true, false & false & all \\
+\texttt{masked} & true, false & false & all \\
 \texttt{chapterstart} & auto, any, right & auto & long \\
 \texttt{tocdepth} & integer & 3 & long \\
 \texttt{headingnumbers} & integer (secnumdepth; -2 = no numbers) & -2 & long \\
@@ -153,10 +154,23 @@ In modes \verb|man|, \verb|jou| and \verb|long| the title page can carry an auth
 \verb|orcid|, \verb|changes|, \verb|disclosures| and \verb|correspondence|:
 \begin{verbatim}
 \authornote{orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097},
-  disclosures={We have no known conflict of interest to disclose.},
+  disclosures={I have no known conflict of interest to disclose.},
   correspondence={Ana Lopez, Department of Psychology, University of Somewhere.
   Email: ana@example.org}}
 \end{verbatim}
+
+\subsection{Masked review}
+For masked (blind) review (APA 7, \S12.7 and \S12.10) use \texttt{masked=true}. The title page then
+prints no author, affiliation, author note, course, instructor or date line, and the PDF Author metadata
+stays empty; \verb|\author|, \verb|\affiliation| and \verb|\authornote| are still accepted, so
+removing the option restores the full page. The class never edits the text: you must still leave your
+own name out of the text, describe study locations in general terms, and replace self-citations
+with ``(citation omitted)''.
+The class does not remove the matching reference-list entries either; that is also yours to do.
+Dropping course, instructor and date is the class's own policy for masked output, not a requirement of the book.
+Long-mode front pages (\verb|\approvalpage|, \verb|\dedication|, \verb|\acknowledgments|) and any author note placed elsewhere
+are your own text and the class leaves them untouched, so masking them is your duty. A
+\verb|\hypersetup{pdfauthor=...}| of your own overrides the empty Author metadata.
 
 \subsection{Abstract and keywords}
 \begin{verbatim}
@@ -295,6 +309,9 @@ several tables or figures, give each its title: they are numbered A1, A2, \ldots
 \subsection{Footnotes}
 Use \verb|\footnote{...}|. Footnotes are at the bottom of the page by default. With the class option
 \verb|footnotes=end| they are collected on a page after the references.
+A footnote is for one content idea or a copyright attribution, (APA 7, section 2.13); the class also recommends citing in the text, not in a footnote. Write
+\verb|text.\footnote{Note.}| with no space before the command, and never put one in a heading. To refer to it again,
+put \verb|\label{fn:a}| inside the note and write \verb|Footnote~\ref{fn:a}| (Spanish: \emph{v\'ease la nota a pie de p\'agina}).
 
 \subsection{Lists and seriation}
 For a list inside a sentence use \verb|\seriation|, items separated by semicolons:
@@ -307,6 +324,9 @@ This prints (a) \ldots; (b) \ldots; and (c) \ldots with the correct punctuation.
 \end{verbatim}
 For separate items (questions, steps) do not use \verb|seriate|, which writes one sentence with commas; use the
 normal \verb|enumerate| and \verb|itemize| environments (recipe 07).
+Use \verb|enumerate| when the items are complete sentences or steps (each with a capital and a final period, APA 7, section 6.51),
+and \verb|itemize| when order does not matter (section 6.52). Items that are only phrases go in a lettered list
+(\verb|\seriation|) or in \verb|itemize| in lowercase, not in a numbered list.
 
 \subsection{Statistics}
 The class has short macros for statistical symbols (italic, as APA asks):
@@ -317,6 +337,48 @@ The class has short macros for statistical symbols (italic, as APA asks):
 \verb|\stat{value}| writes a number that cannot exceed 1 without the leading zero. \verb|\pval{.0004}| prints
 p~<~.001, otherwise the exact value. Use \verb|\statsym{symbol}| for any other symbol. Numbers follow the
 language: see the next section.
+
+\verb|\stat{-0.43}| prints a real minus sign and no zero; a value that can exceed 1 keeps its zero (APA 7, sections 6.36 and 6.45).
+The confidence interval has its own macro:
+\begin{verbatim}
+\ci{95}{.35}{.95}   % 95% CI [.35, .95]  (Spanish: IC 95% [.35, .95])
+\ci*{.10}{.40}      % [.10, .40], for the next intervals of a series (APA 7, section 6.43)
+\end{verbatim}
+\verb|\apaxnum{1234.5}| prints a number in the format of the language, and \verb|\apaxnum*{1234}| prints it without the thousands
+separator, as section 6.38 asks for page numbers and degrees of freedom. Give plain digits with a point; the zero prints as typed.
+With \verb|decimal=comma| the interval limits are separated by a semicolon: this is a choice of the class, not APA.
+Numbers from 10 are numerals and numbers below 10 are words (sections 6.32 and 6.33); the class does not check it.
+Refer to a numbered equation with \verb|\eqnref{label}| (Equation 3).
+
+\subsection{Quotations}
+Never type quotation marks: use \verb|\textquote{...}| (or \verb|\enquote{...}| for a word) and \verb|\blockquote{...}|.
+Fewer than 40 words stay in the paragraph and 40 or more form a block (APA 7, sections 8.26 and 8.27). A direct quotation always has its
+locator (section 8.25), so use the forms that read the citation from the \verb|.bib| file:
+\begin{verbatim}
+... \textcquote[][5]{key}{short quotation}.
+\blockcquote[][5]{key}{a quotation of forty words or more ...}
+\end{verbatim}
+A period or comma after \verb|\textquote| moves inside the closing mark; a colon or semicolon stays outside (section 8.26 for the period and comma; section 6.7 for the other marks). Add
+\verb|\sic| after a source error and \verb|\emphadded| after words you put in italics (sections 8.29 and 8.31); both print their
+own space. \verb|\epigraph{text}{credit}| writes an epigraph before the first line of text (section 8.35; an epigraph from a scholarly source or used with permission also gets a reference entry). Recipe 13 shows all of them.
+
+\subsection{Abbreviations}
+\verb|\abbr{ADHD}{attention-deficit/hyperactivity disorder}| defines at first use and abbreviates afterwards (APA 7, section 6.25).
+\verb|\abbr*| adds a lowercase s without an apostrophe (IQs, section 6.26); an initialism that does not change in the plural, such as the
+Spanish \emph{las ONG} (the class's own example), uses plain \verb|\abbr|. Inside parentheses write \verb|\abbr[paren]{WM}{working memory}|.
+Headings print the full term. Each table and figure defines its abbreviations again, title included (section 7.15). The abstract
+has its own scope, so the text defines the term again at its first use; that is a decision of the class, because the manuals are silent.
+
+\subsection{Writing style and bias-free language}
+Chapters 4 and 5 of the manual are the author's job; the class types no words for you. Recipe 20 and the guide
+(\verb|docs/ai-guide.tex|, section ``Writing style and bias-free language'') list the points: ``I'' for a sole author and ``we'' for
+coauthors (section 4.16), singular ``they'' (section 4.18), specific and respectful labels (sections 5.1 to 5.10). The class
+option \verb|checktiers={style}| switches on advisory notes for some strings the book itself prints as a thing to avoid; it is off by default
+and it never replaces reading the chapters.
+
+\subsection{Spacing after a sentence}
+The class puts one space after a period, in both languages (APA 7, section 6.1). \verb|\apaxsetup{sentencespace=tex}| in the
+preamble brings back the wider TeX space.
 
 \subsection{Language}
 \verb|lang=en| is the default. For Spanish write \verb|lang=es| in the class options and
@@ -360,6 +422,39 @@ make_path("$out_dir/chapters");
 If you build with your own settings (another \verb|latexmkrc|, an editor, or \verb|lualatex| by hand), create
 the folder first: \verb|mkdir -p build/chapters|. The same applies to any other subfolder you \verb|\include| from.
 Using \verb|\input| instead of \verb|\include| avoids the problem but does not start a new page.
+
+\subsection{From a long document to a journal article}
+Recipe 19 turns a \verb|mode=long| document into a manuscript (APA 7, section 12.1, second strategy; the first strategy is to write
+the dissertation as a set of papers from the start). Changing \verb|mode=long| to \verb|mode=man| alone fails: \verb|\dedication|
+is undefined in \verb|man|. Do this:
+\begin{enumerate}
+  \item Change the mode (\verb|mode=jou| for the two-column look). Remove \verb|chapternumbers|, \verb|chapterstart|,
+    \verb|frontnumbers|, \verb|headingnumbers|, \verb|tocdepth|, \verb|twoside| and \verb|innermargin|.
+  \item Delete \verb|\documenttype|, \verb|\submissionnote|, \verb|\duedate|, \verb|\dedication|, \verb|\acknowledgments|,
+    \verb|\approvalpage|, \verb|\tableofcontents|, \verb|\listoftables|, \verb|\listoffigures|, \verb|\frontmatter|,
+    \verb|\mainmatter| and \verb|\backmatter|.
+  \item Add \verb|\shorttitle|, \verb|\keywords| and an author note. Say in the note that the article is based on the dissertation
+    (section 2.7); do not cite the dissertation in the text (section 1.16).
+  \item \verb|\chapter| becomes \verb|\section|, \verb|\section| becomes \verb|\subsection|, and so on (five levels at most). The
+    introduction has no heading. Replace \verb|\include| by one file or by \verb|\input|.
+  \item Shorten the text. That is the author's decision, the class does not do it. Section 12.1 lists what to adjust: length
+    (cut text or sections, one paper per research question); references (only the pertinent ones); introduction (end with the
+    questions, aims or hypotheses); Method (enough to understand how the data were collected, the rest to supplemental
+    materials); Results and Discussion (only what answers the questions); tables and figures (essential, not repeating the text).
+\end{enumerate}
+The class does not print a preprint posting statement (section 12.23) or a cover letter; they belong to the preprint server and the
+journal portal. A \verb|\ref| to a section prints nothing in \verb|man| (no heading numbers): name the section in words.
+
+\section{Supplemental materials and local rules}
+\textbf{Supplemental materials} (APA 7 \S2.15; in the Spanish manual, ``Materiales suplementarios'') are files
+published online only, next to the article. The class does not produce them. Describe them briefly in the text or in
+a footnote, and follow the manual's accessibility guidance and file-format advice. A table or figure sent there is
+only called out in the text (\S7.6).
+
+For student papers, theses and dissertations, APA sets no formal rules: the instructor or the institution decides
+(\S1.10). \verb|mode=long| is a convention of this class. If your university has its own profile, add it with
+\verb|\apaxsetup{...}| and leave the class as it is. \verb|mode=jou| is a preprint layout and is not for submission;
+use \verb|mode=man| for a manuscript.
 
 \section{Journal mode}
 \verb|mode=jou| sets two columns. Things to know:

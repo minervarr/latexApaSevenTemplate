@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-11.3
+% title: Recipe for Spanish legal forms of Mexico and Colombia (ES 11.11, 11.12)
+% phase: P6
+% status: review
+% depends_on: [P6-11.2]
+% owned_files:
+%   - docs/recipes/18-legal-es-mexico-colombia.tex
+%   - docs/recipes/legal-es.bib
+%   - docs/known-issues.tex
+%   - docs/ai-guide.tex
+%   - tests/citations/legal-es.tex
+% rules: [R-LEGAL-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11.3 --- Recipe for Spanish legal forms of Mexico and Colombia (ES 11.11, 11.12)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P611-12 (and F-P606-11 of P6-06). ES \S11.11--11.12 give Bluebook-based free-form strings (court in brackets, \textless Código\textgreater\ [C.P.F.] Reformado, Diario Oficial de la Federación [D.O.F.], 14 de Agosto de 1931 (México)'', Ley 1060 de 2006. \dots\ DO. N°46341.''). biblatex-apa has no driver. \verb|@legal| prints title, then the date after a comma (el 14 de agosto de 1931'') and drops \verb|addendum|, so (México)'' at the end cannot be reached. The book gives no in-text form for them.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-11.tex| (findings and evidence); \verb|docs/spec/apa7-rules.tex|
+  \item test documents of the review: \verb|build/P6-11/| (\verb|fin-en.tex|, \verb|fin.bib|, \verb|attr-en.tex|)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Orchestrator decision first, recorded in the Log: (a) documentation only: \verb|@legal| with the whole string in \verb|title|, the country in \verb|titleaddon|, \verb|shorttitle| for the in-text name, and the known differences; or (b) a new entry type with a driver that prints the title verbatim followed by the date (a driver for a type that biblatex-apa lacks; it does not change an existing driver, R-REF-8).
+  \item Implement the chosen path with the nine examples of ES 11.11 and 11.12 and a test.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The decision is in the Log; the recipe or driver reproduces the ES examples or lists each remaining difference.
+  \item[$\boxtimes$] The test fails without the change; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-11: created by the review P6-11.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-09 worker-p6-11-3: claimed.
+2026-12-09 worker-p6-11-3: decision (a), documentation only (no new driver, R-REF-8; recorded here for the orchestrator to confirm). Tried in a scratch build: \verb|@legal| always writes ``, en <year>.'' after the title (also ``en s.f.'' without date), \verb|titleaddon| is bracketed and \verb|addendum| is dropped, so the country stays in the title; a final period in the title stays before the comma (``(Colombia)., en 1887''), \verb|\isdot| keeps it too, so the period is dropped. Added docs/recipes/legal-es.bib (9 entries: ES 11.11 ex.\ 30, 32, 33; 11.12 constitution and ex.\ 34, 35, 36 three times; item 31 is a list of abbreviations), docs/recipes/18-legal-es-mexico-colombia.tex (compiles clean, Spanish student paper), known-issues entries (differences a to d; the manual gives no in-text form and nothing on other countries), two rows in docs/ai-guide.tex, entry in tests/recipes/build_recipes.py (shared append). The test is a new pair tests/citations/legal-es-mxco.tex/.expect (legal-es.expect belongs to P6-11.1); it pins in-text strings and the reference lines; with the final period back in the title the lines ``(Colombia), en 1887.'' fail. Evidence: APAX\_TEST\_OUT=build/P6-11.3/tests make test T=citations (22 ok), T=recipes (ok), T=smoke; make lint ok. Open: the date appears twice and ``en <year>'' is not in the book (documented, upstream).
+\end{document}

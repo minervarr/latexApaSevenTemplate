@@ -1,0 +1,175 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-10 --- Review: scholarly principles and reporting standards (Chapters 1 and 3)}
+\date{2026-12-06}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-10-review-jars.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN \S1.1--1.25 and \S3.1--3.18 with the reporting-standard Tables 3.1 to 3.3 and Figure~3.1; shared: \S8.2, \S8.3, \S8.36 (with P6-05 and P6-04), \S12.13 (with P6-11), \S1.10 (with P6-06), \S1.20--1.22 and \S3.3 (with P6-03). ES: the same numbers (Chapters 1 and 3 are numbered alike in both manuals). Compiled documents reviewed: all eight starters in \verb|templates/| (source), and test documents in \verb|build/P6-10/|: \verb|t1.tex| (author note with registration, previous report and funding paragraphs; page \verb|build/P6-10/pg-1.png|), \verb|t2.tex| (professional paper with no author note and no keywords), \verb|t3.tex| (three authors; citations inside the author note and inside the abstract, with biber). Manuals used: the EN and ES local copies, read in full for these sections (not copied here). Images seen: ES \verb|..._images/000018.jpg| (Figure~3.1, flowchart of the quantitative tables) and EN \verb|..._images/000071.jpg| (Figure~2.3, sample author note, used for the author-note content of \S1.14, \S1.16, \S1.20 and the JARS tables). The JARS tables of the book are text in both manuals (no sample images in Chapters 1 and 3 other than Figure~3.1).
+
+\section{What the class and the guides do today}
+\begin{itemize}
+  \item No code in \verb|tex/| implements R-ETH-* or R-JARS-* (search of \verb|tex/|, \verb|scripts/|, \verb|tests/|: the IDs appear only in the spec and the coverage map). The rules are documentation rules.
+  \item The author note supports what \S2.7 and the JARS tables ask: \verb|orcid|, \verb|changes|, \verb|disclosures| (several paragraphs with \verb|\par|) and \verb|correspondence|; citations work inside it (test \verb|t3|: ``based on data published in Grady et al. (2019)'', and the cited work reaches the reference list). Output matches Figure~2.3 (\verb|pg-1.png|).
+  \item With no author note, no keywords and no Method section the compile is silent (\verb|t2|): nothing checks that a professional paper carries the disclosures the JARS tables ask for, or that an empirical paper has Method, Results and Discussion.
+  \item All eight starters are the same empirical paper (Method, Results, Discussion). The guides (\verb|docs/ai-guide.tex|, section ``Decide the mode'') choose a \emph{mode} (stu, man, jou, long) but never a \emph{type of article}, and name neither the JARS nor the ethics checklist.
+  \item The abstract word count is a draft-mode warning with a literal English string inside \verb|tex/apa7x-abstract.sty| (see F-P610-12).
+\end{itemize}
+
+\section{Sections reviewed}
+Every section owned in \verb|coverage.tex| appears once. ``Level'' is the confirmed automation level (the provisional one of \verb|coverage.tex| is in brackets when changed). The ES column repeats the same number (ES titles differ only by translation).
+\begin{longtable}{@{}p{0.45in}p{0.45in}p{1.0in}p{0.55in}p{3.35in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (images seen, rule IDs checked)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.1 & 1.1 & finding F-P610-6 & A2 (A1) & Quantitative articles: sequence Introduction, Method, Results, Discussion; multiple-study reports (``Study 1'' headings with Method and Results under them). R-ETH-1. Skeleton per type (P6-10.2); section check F-P610-8. \\
+1.2 & 1.2 & finding F-P610-6 & A2 (A1) & Qualitative: structure varies, may be thematic or chronological, first person allowed. The class must not force Results and Discussion (F-P610-13). \\
+1.3 & 1.3 & finding F-P610-6 & A2 (A1) & Mixed methods: structure varies with the design and balance of the two parts. \\
+1.4 & 1.4 & finding F-P610-6 & A2 (A1) & Replication: the paper states the type (direct, approximate, conceptual). Abstract and Method content in the skeleton and the checklist. \\
+1.5 & 1.5 & finding F-P610-11 & A2 (A1) & Meta-analysis: included studies in the reference list with an indicator (asterisk, \S9.52, owner P6-05). Request to P6-16. \\
+1.6 & 1.6 & finding F-P610-6 & A2 (A1) & Literature review: define the problem, summarize, identify gaps, suggest next steps; no Method required. Skeleton. \\
+1.7 & 1.7 & finding F-P610-6 & A2 (A1) & Theoretical article. Skeleton. \\
+1.8 & 1.8 & finding F-P610-6 & A2 (A1) & Methodological article; technical material goes in appendices or supplemental materials (class supports appendices, R-APPX-*). Skeleton. \\
+1.9 & 1.9 & recorded reason & A1 & Other types (brief reports, comments, book reviews, obituaries, letters): the journal's instructions rule. A guide line only (request to P6-18). \\
+1.10 & 1.10 & finding F-P610-14 & A1 (A2) & Student papers, dissertations, theses: the book sets no formal requirements; the instructor or institution decides. Modes \verb|stu| and \verb|long| exist (R-MODE-1, R-LONG-*, owner P6-06). Assignment types (annotated bibliography, essays, pr\'ecis, reaction paper) are free choices: no skeleton. \\
+1.11 & 1.11 & finding F-P610-4 & A1 & Plan ethics before the study; report institutional approvals in the text (Method, \S3.6, \S3.14). R-ETH-2 (see F-P610-16, R-ETH-13). Prompt in starters and checklist. \\
+1.12 & 1.12 & finding F-P610-4 & A1 & Report fully and accurately; no fabrication or omission of troublesome observations; hypotheses in three groups (planned primary, planned secondary, exploratory). R-ETH-3. No check built (see the decision in the section on checks). \\
+1.13 & 1.13 & recorded reason & A0 & Corrections and retractions after publication: a process with the editor and publisher (R-ETH-4; correction notice \S12.22, owner P6-11). Nothing to do in a paper. \\
+1.14 & 1.14 & conforms & A1 & Data retention and sharing. The author note carries the data-sharing statement and cites the data set (\S2.7); \verb|t3| shows citations work there. R-ETH-5. Checklist item. \\
+1.15 & 1.15 & conforms & A1 & Extra considerations for sharing qualitative data (confidentiality, consent, researcher perspective). Author only; checklist item. \\
+1.16 & 1.16 & finding F-P610-16 & A1 (A0) & Duplicate and piecemeal publication. R-ETH-6 names the principle but not the conditions for re-presenting earlier material (small amount; acknowledged in the author note and the relevant sections; cited; copyright attribution; original in the reference list). The class supports each element (author note, citation, attribution R-TABLE-14). Level changed to A1 because the author note is the required place. \\
+1.17 & 1.17 & recorded reason & A0 & Plagiarism and self-plagiarism: a judgement on the author's own words; the class never decides. R-CITE-2 (owner P6-05). \\
+1.18 & 1.18 & conforms & A1 & Rights and welfare of participants and animals: consent, minimum harm, data protection, animal care committee. R-ETH-7. Checklist. \\
+1.19 & 1.19 & conforms & A1 & Protecting confidentiality; case studies; participants as authors; disguising identifying material; de-identification of data. R-ETH-7. Checklist. \\
+1.20 & 1.20 & finding F-P610-9 & A1 (A3 advisory) & Conflict of interest: disclose in an author note the interests that might be seen as a conflict, even if the author sees none; consider also circumstances that bias against a product. R-ETH-8 lacks the author-note placement (F-P610-16). Starter placeholder: F-P610-5. \\
+1.21 & 1.21 & conforms & A1 & Publication credit: authorship for substantial contributions; lesser contributions in the author note or acknowledgments; written confirmation by each author on acceptance. R-ETH-9. \\
+1.22 & 1.22 & finding F-P610-16 & A1 & Order of authors: reflects relative contribution, not status; doctoral student first author of a paper based on the dissertation; student group assignments in any order; equal roles may be noted in the author note. The class prints authors in the order given and never sorts (\verb|t3|: Ana, Ben, Cy as written). R-ETH-9 lacks the student cases (R-ETH-14). \\
+1.23 & 1.23 & recorded reason & A0 & Authors' rights during review: confidentiality duties of editors and reviewers. R-ETH-10. \\
+1.24 & 1.24 & recorded reason & A0 & Copyright of unpublished manuscripts (US law); the copyright notice is optional on unpublished work. R-ETH-10. \\
+1.25 & 1.25 & finding F-P610-7 & A1 & The nine-item ethical compliance checklist. Deliverable: \verb|docs/checklists/ethics.tex| (P6-10.3). R-ETH-2. \\
+3.1 & 3.1 & finding F-P610-13 & A1 & JARS principles. Information on where things go is flexible except title page, abstract and author note. Free choice, no forcing. R-JARS-1 (R-JARS-4 proposed). \\
+3.2 & 3.2 & conforms & A1 & Terminology (glossary on the JARS website). Nothing to build. \\
+3.3 & 3.3 & finding F-P610-1 & A1 (A3) & Abstract standards: qualities; content by article type (empirical, replication, meta-analysis, review, theoretical, methodological). Starters contradict \S3.3 (F-P610-1, F-P610-2). Content stays A1/A2 (prompts); only the word count is a check (F-P610-12). R-ABS-4 covers only length, so R-JARS-2 is proposed. \\
+3.4 & 3.4 & finding F-P610-4 & A1 & Introduction standards: frame the problem, history, state aims; quantitative papers give primary, secondary and exploratory hypotheses and how they were derived. R-JARS-3 proposed. \\
+3.5 & 3.5 & finding F-P610-15 & A1 & Basic expectations for quantitative reporting, Table 3.1 plus at least one more table (Figure~3.1, ES \verb|000018.jpg|). The three sets of standards may be intermixed in the paper. R-JARS-5 proposed. \\
+3.6 & 3.6 & finding F-P610-4 & A1 & Quantitative Method (inclusion, sampling, sample size and power, measures, data collection, quality of measurement, conditions and design, analytic strategy; ethics approval and payments). Skeleton and checklist. \\
+3.7 & 3.7 & finding F-P610-4 & A1 & Quantitative Results (participant flow, recruitment, statistics with effect sizes and confidence intervals). R-STAT-3 states the rule. A check for ``p without effect size'' is not recommended (see checks). \\
+3.8 & 3.8 & finding F-P610-4 & A1 & Quantitative Discussion (support for hypotheses, similarity to other results, interpretation, generalization, implications, limitations). Skeleton prompt. \\
+3.9 & 3.9 & finding F-P610-7 & A1 & Experimental and non-experimental designs (random assignment, non-random assignment, clinical trials; Table~2 modules A, B, C and Table~3 on the JARS site). Checklist pointer in \verb|jars-special.tex|. Registration goes in the author note (\S2.7). \\
+3.10 & 3.10 & finding F-P610-7 & A1 & Special designs: longitudinal, N-of-1, replication. Checklist. \\
+3.11 & 3.11 & finding F-P610-7 & A1 & Analytic approaches (structural equation modeling, Bayesian techniques). Checklist. \\
+3.12 & 3.12 & finding F-P610-11 & A1 (A2) & Quantitative meta-analysis. Included studies marked in the reference list (\S9.52). Request to P6-16. \\
+3.13 & 3.13 & finding F-P610-13 & A1 & Basic expectations for qualitative reporting (Table 3.2); authors choose the sections; Results and Discussion may be combined; headings such as ``Findings''. Drives the silence rules of the section check (F-P610-8). \\
+3.14 & 3.14 & finding F-P610-7 & A1 & Qualitative Method (design, participants or sources, recruitment, data collection, analysis, researcher reflexivity). Checklist \verb|jars-qual.tex|. \\
+3.15 & 3.15 & finding F-P610-7 & A1 & Qualitative findings. Checklist. Quotation formatting is P6-04 (\S8.36). \\
+3.16 & 3.16 & finding F-P610-7 & A1 & Qualitative Discussion. Checklist. \\
+3.17 & 3.17 & finding F-P610-11 & A1 (A2) & Qualitative meta-analysis (table on the JARS site). Checklist; asterisk marking as for \S3.12. \\
+3.18 & 3.18 & finding F-P610-6 & A1 (A2) & Mixed methods (Table 3.3): design named in abstract and keywords, integration of the two parts. Skeleton and checklist. \\
+\S\S3.1--3.3 tables & same & finding F-P610-7 & A1 & Tables 3.1, 3.2 and 3.3 (JARS--Quant, --Qual, --Mixed): same headings as the proposed checklists; the Spanish manual prints them as text (ES Tabla 3.1 to 3.3). Deliverables of P6-10.3. \\
+8.2 & 8.2 & recorded reason & A0 & Plagiarism (shared with P6-05). R-CITE-2. \\
+8.3 & 8.3 & recorded reason & A0 & Self-plagiarism (shared with P6-05); the disclosure part is covered by \S1.16 (F-P610-16). \\
+8.36 & 8.36 & conforms & A1 & Quotations from research participants (owner of the format: P6-04). Ethics side: respect consent and confidentiality; pseudonyms (R-ETH-7, R-QUOTE-13). Checklist item for qualitative papers. \\
+12.13 & 12.13 & recorded reason & A1 & Certifying ethical requirements at submission (owner P6-11): the author certifies, the class does not. Stated in each checklist. R-ETH-2. \\
+\end{longtable}
+
+\section{Findings}
+\begin{longtable}{@{}p{0.55in}p{0.75in}p{0.65in}p{1.55in}p{0.65in}p{0.35in}p{0.8in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P610-1 & R-JARS-2 (proposed) & \S3.3 / \S3.3 & Book: abstract ``accurate'': if the study extends or replicates earlier work, cite it with an author--date citation. Starters \verb|stu|, \verb|man|, \verb|jou|, \verb|long| EN (\verb|main.tex| line 21 to 26) and \verb|man|, \verb|jou|, \verb|long| ES say ``without citations'' / ``sin citas''. Class prints citations in the abstract correctly (\verb|build/P6-10/t3.tex|, page 2). & violation & A1 & P6-10.1 \\
+F-P610-2 & R-ABS-4 & \S2.9 / \S2.9 & Book: abstracts ``typically no more than 250 words''. Starters say ``150 to 250 words'': the lower bound is not in the book (reclassified by the orchestrator review: the book forbids no minimum, so this is misleading guidance, not a violation). & limit & A1 & P6-10.1 \\
+F-P610-3 & R-HEAD-10 & \S2.27 / \S2.27 & \verb|stu|, \verb|man|, \verb|jou| EN and ES: \verb|\section{Method}|, \verb|\subsection{Participants}|, \verb|\subsubsection{Procedure}|; Procedure becomes a part of Participants and a lone Level~3. \verb|long| starter has them as siblings. & violation & A1 & P6-10.1 \\
+F-P610-4 & R-ETH-2, R-ETH-3, R-STAT-3, R-JARS-3 (proposed) & \S1.11, \S1.12, \S3.4, \S3.6--3.8 / same & Book: approvals reported in Method; effect sizes and intervals; three groups of hypotheses; limitations. Starters contain none of these prompts (the Method, Results and Discussion paragraphs are one line each). & limit & A1 & P6-10.1, P6-10.2 \\
+F-P610-5 & R-ETH-8 & \S1.20, \S2.7 / same & The author-note placeholder already holds the sentence ``We have no known conflict of interest to disclose.'' (the book's Figure~2.3 wording, EN \verb|000071.jpg|). It is the author's declaration; a starter should not make it by default. Free choice: keep the wording, add a comment. & free choice & A1 & P6-10.1 (comment only) \\
+F-P610-6 & R-ETH-1 & \S1.1--1.9 / same & One starter shape for nine article types; the book gives each type its own sections (\S1.1 sequence, \S1.2 free structure, \S1.6 to \S1.8 no Method). Guides choose a mode, never a type. & limit & A2 & P6-10.2 \\
+F-P610-7 & R-JARS-1, R-ETH-2 & \S1.25, \S3.5--3.18, Tables 3.1--3.3 / same & Book: ethical compliance checklist and JARS tables. No checklist in the repository (search of \verb|docs/|). & limit & A1 & P6-10.3 \\
+F-P610-8 & R-JARS-5 (proposed) & \S1.1--1.5, \S3.5, \S3.13 / same & Test \verb|t2|: a professional paper without a Method, Results or Discussion section compiles silently. A check is possible only when the author declares the article type (see requests). & limit & A3 (opt-in) & P6-15 (request C1) \\
+F-P610-9 & R-JARS-6 (proposed), R-ETH-8 & \S1.20, \S2.7, Tables 3.1--3.3 (Author Note) / same & Test \verb|t2|: no author note, compile silent. The JARS tables list what the author note carries when it applies (registration, previous reports, funding, conflicts of interest, change of affiliation, contact). A missing statement can only be an advisory. & limit & A3 (advisory) & P6-15 (request C2) \\
+F-P610-10 & R-TITLE-9 & \S2.7 / \S2.7 & Book: do not write ``No.'' or ``\#'' before a grant number in the author note. Test \verb|t1| (``Grant No. A-123'') compiles silently. A narrow pattern: safe check. Shared with P6-03 (owner of \S2.7). & limit & A3 & P6-13 (request C3) \\
+F-P610-11 & R-JARS-7 (proposed), R-REF-8 & \S1.5, \S3.12, \S3.17, \S9.52 / same & The class has no support for the asterisk and the explanation statement for studies included in a meta-analysis (search of \verb|tex/|, \verb|docs/citations.tex|). Owner of \S9.52 is P6-05; the article type depends on it. & limit & A2 / A3 & P6-16 (request C4) and P6-05 \\
+F-P610-12 & R-ABS-4 & \S2.9 / \S2.9 & \verb|tex/apa7x-abstract.sty| lines 40 to 44: the warning ``The abstract has N words; APA suggests at most 250'' is a literal English string outside \verb|apa7x-lang-*.def| (AGENTS \S6.6), and only in draft mode, so a Spanish paper gets an English message. & limit (project rule AGENTS \S6.6, not a book rule; reclassified by the orchestrator review) & A3 & P6-15 (request C5; replaces the string by a bilingual check) \\
+F-P610-13 & R-JARS-4 (proposed) & \S3.1, \S3.5, \S3.13 / same & Book: where JARS information goes is flexible; qualitative authors may combine Results and Discussion and use headings such as Findings; Method, Results and Discussion content may be intermixed. The class does not force a structure and must not. & free choice & A0 & none (rule for the silent cases of C1) \\
+F-P610-14 & R-ETH-1, R-MODE-1 & \S1.10 / \S1.10 & Student assignments (annotated bibliography, causal, comparative, expository, narrative and persuasive essays, pr\'ecis, reaction paper): the book sets no formal requirements; the instructor decides. Mode \verb|stu| is generic. Free choice: no skeleton per assignment. A guide line says which mode to use and that a reaction paper may use the first person (\S4.16, owner P6-09). & free choice & A1 & none; guide line for P6-18 \\
+F-P610-15 & R-JARS-2 to R-JARS-8 (proposed) & \S3.1--3.18 / same & R-JARS-1 is one sentence. The abstract content by type, the hypothesis groups, the flexibility, the ``Table 3.1 plus one more table'' rule, the author-note content and the meta-analysis marker are not rules in the spec. & content rule not in spec & A1 & Proposed rules below \\
+F-P610-16 & R-ETH-11 to R-ETH-14 (proposed) & \S1.11, \S1.16, \S1.20, \S1.22 / same & R-ETH-6 and R-ETH-8, R-ETH-9 are correct but incomplete: conditions for re-presenting published material, the author-note placement and bias-against disclosure, the student authorship cases, institutional review in Method. & content rule not in spec & A1 & Proposed rules below \\
+\end{longtable}
+
+\section{Existing rules re-checked against the book}
+\begin{itemize}
+  \item R-ETH-1, R-ETH-2, R-ETH-3, R-ETH-4, R-ETH-5, R-ETH-7, R-ETH-10: wording agrees with the book (EN and ES).
+  \item R-ETH-6: agrees but is a one-line summary of a long section (conditions and exceptions of \S1.16 missing; see R-ETH-11).
+  \item R-ETH-8: agrees; adds nothing about \emph{where} (author note) or about bias against a product (R-ETH-12).
+  \item R-ETH-9: agrees; the student cases of \S1.22 are missing (R-ETH-14).
+  \item R-JARS-1: agrees as an index; it has no content rules (R-JARS-2 to R-JARS-8).
+  \item Coverage map: R-ABS-4 is listed for \S3.3 but covers only the word limit of \S2.9; the abstract content rule of \S3.3 is R-JARS-2 (proposed). Row \S1.10 (A2) and \S1.16 (A0) change level as shown above.
+\end{itemize}
+
+\section{Proposed rules}
+Wording is mine, short, with the section; none copies the book at length.
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-JARS-2 & The abstract of an empirical paper states the problem and main hypotheses, the participants or data sources, the method (design, analytic strategy, data collection, sample size, materials, whether the data are secondary), the findings (with effect sizes and confidence intervals for quantitative work) and the conclusions and implications. A replication abstract states the type of replication, its scope, the original study and the conclusions; a meta-analysis abstract states the question, inclusion criteria, synthesis methods, main results, limitations and implications; review, theoretical and methodological abstracts follow the lists of \S3.3. An abstract may cite earlier work with an author--date citation when the study extends or replicates it. & \S3.3 / \S3.3 & A1 & proposed \\
+R-JARS-3 & The Introduction frames the problem, reviews the relevant work, and states aims. A quantitative paper states primary, secondary and exploratory hypotheses and says how each was derived and whether exploratory ones came from planned or unplanned analyses; a mixed-methods paper states the aims of every component and why they appear in the paper in that order. & \S3.4, \S1.12 / same & A1 & proposed \\
+R-JARS-4 & Where JARS information goes in the paper is flexible, except what must be on the title page, in the abstract and in the author note. Method, Results and Discussion content may be intermixed for readability; qualitative authors choose their own sections, may combine Results and Discussion and may use headings such as ``Findings''. The class does not force a section structure. & \S3.1, \S3.5, \S3.13 / same & A0 & proposed \\
+R-JARS-5 & Every quantitative empirical study follows Table 3.1 and at least one additional table chosen by design and analysis (Figure~3.1); Table 3.1 alone is not enough. Qualitative studies follow Table 3.2, mixed-methods studies Table 3.3 (with Tables 3.1 and 3.2). & \S3.5, \S3.9--3.13, \S3.18 / same & A1 & proposed \\
+R-JARS-6 & The author note carries, where applicable, the registration of the study, the use of data that appeared in earlier reports, dissertations or conference papers (with a citation), funding, relationships that may be seen as conflicts of interest, changes of affiliation and contact information. Paragraphs that do not apply are left out. Do not write ``No.'' or ``\#'' before a grant number. & Tables 3.1--3.3, \S2.7, \S1.16, \S1.20 / same & A3 (advisory) & proposed \\
+R-JARS-7 & Studies included in a meta-analysis (quantitative or qualitative) are in the reference list, in the one alphabetical list, marked with an indicator (asterisk) explained by a statement under the section label; they need not be cited in the text. & \S1.5, \S3.12, \S3.17, \S9.52 / same & A2 & proposed, shared with R-REF owner \\
+R-JARS-8 & A replication paper tells the reader the type of replication (direct, approximate, conceptual) and compares recruitment, procedures, measures and results with the original study. & \S1.4, \S3.10 / same & A1 & proposed \\
+R-ETH-11 & Re-presenting previously published material is allowed only when the amount is small, the author note and the relevant sections say it was published, the earlier work is cited and listed, copyright attribution (and permission when needed) is given for tables and figures, and, when the authors differ, all original authors give permission and credit. Reports of one large project cite its earlier reports; a journal article republished as a book chapter says which parts were published before. & \S1.16, \S12.14--12.18 / same & A1 & proposed \\
+R-ETH-12 & Disclose in an author note any activity or relationship that others might see as a conflict of interest, even if the author sees none; significance depends on circumstances (a stake through a mutual fund usually need not be disclosed; salary, grants, consulting fees, stock should be). Consider also disclosing circumstances that could bias against a product or person. & \S1.20, \S2.7 / same & A1 & proposed \\
+R-ETH-13 & Institutional review (and consent procedures) is reported in the Method section; authors must be ready to answer editors on consent, assent, debriefing and animal care, and certify compliance on submission. & \S1.11, \S1.18, \S1.25, \S12.13 / same & A1 & proposed \\
+R-ETH-14 & Relative status does not decide the order of authors. A doctoral student is first author of a multi-author paper substantially based on the dissertation (rare exceptions); for master's work the contributions decide; in student group assignments the order is free. Authors who played equal roles may say so in the author note. & \S1.22, \S2.7 / same & A1 & proposed \\
+\end{longtable}
+
+\section{Requests to check tasks (A2 and A3)}
+General rule for all of them: stay silent unless the author asked for the check; never change a word; severity advisory, never \verb|strict| (method, level A3); bilingual message from the \verb|apa7x-lang-check-*.def| files.
+\begin{itemize}
+  \item \textbf{C1, R-JARS-5 (proposed), section presence, for P6-15.} Pattern: the author declares the article type (an opt-in option or key owned by P6-12; values \verb|quant|, \verb|qual|, \verb|mixed|, \verb|replication|, \verb|meta|; others declare nothing). With a declared empirical type, scan all heading texts (any level, chapters included) for evidence of each part: Method = a heading containing \emph{method}, \emph{m\'etod}, \emph{metodolog}, or \emph{participants}/\emph{participantes}, \emph{procedure}/\emph{procedimiento}; Results = \emph{results}, \emph{resultados}, \emph{findings}, \emph{hallazgos}; Discussion = \emph{discussion}, \emph{discusi\'on}, \emph{conclusions}, \emph{conclusiones}. Case-insensitive, no accents needed. Warn once per missing part. \textbf{Silent when:} no type declared (the default); mode \verb|stu| (\S1.10); the type is \verb|qual| and one heading contains both a Results and a Discussion word (combined sections, \S3.13), or Discussion is missing from a \verb|qual| or \verb|mixed| paper that has Findings (authors choose sections); a part is present at Level~2 under a ``Study 1'' or ``Experiment 1'' heading (multi-study reports, \S1.1); any other type (review, theory, method, other). Message EN ``The paper is declared as <type> but has no heading that looks like <part>; the reporting standards (JARS, \S3.5--3.18) expect it. Silence this if your sections have other names.'' ES ``El escrito est\'a declarado como <tipo> pero no tiene un encabezado que parezca <parte>; los est\'andares de presentaci\'on (JARS, \S3.5--3.18) lo esperan. Ignore el aviso si sus secciones tienen otros nombres.'' Test: a paper with Method and Discussion only and \verb|type=quant| warns for Results; the same paper with no type, a \verb|qual| paper with ``Findings and Discussion'', and a literature review stay silent.
+  \item \textbf{C2, R-JARS-6 (proposed), author-note disclosures, for P6-15.} Pattern: declared empirical type, mode \verb|man| or \verb|jou| (or \verb|long|), and the \verb|disclosures| key empty or the author note absent. \textbf{Silent when:} no declared type; \verb|disclosures| has any text (the class never judges the content); mode \verb|stu| (the author note is ignored there, R-MODE-1). Advisory note: EN ``No disclosures in the author note. If they apply, give the study registration, earlier reports of these data, funding and conflicts of interest, or state that there are none (\S2.7, \S1.20, JARS tables).'' ES ``La nota del autor no tiene declaraciones. Si corresponde, indique el registro del estudio, publicaciones previas de los datos, financiamiento y conflictos de inter\'es, o diga que no los hay (\S2.7, \S1.20, tablas JARS).''
+  \item \textbf{C3, R-JARS-6 / \S2.7, grant wording, for P6-13 (shared with P6-03).} Pattern in the author-note text: the word Grant, Award, Beca, Subvenci\'on or Proyecto followed by ``No.'', ``No'', ``\#'', ``N\'um.'' or ``N.$^{\circ}$'' and a digit or letter code. \textbf{Silent when} the author note has no such sequence, or in student mode, and in the body text (the rule is for the author note only). EN ``Write the grant number without ``No.'' or ``\#'' (\S2.7).'' ES ``Escriba el n\'umero de la subvenci\'on sin ``N.$^{\circ}$'' ni ``\#'' (\S2.7).'' [VERIFY the Spanish manual wording of \S2.7 before fixing the ES word list.]
+  \item \textbf{C4, R-JARS-7 (proposed), meta-analysis references, for P6-16 (with P6-05, which owns \S9.52).} A2: a bibliography flag (for example a field or keyword on the entry) prints the asterisk before the entry and the explanation statement under the ``References'' label (indented paragraph). A3: with the declared type \verb|meta|, warn if no reference carries the flag; warn if flagged entries exist and the statement is missing. \textbf{Silent when:} the type is not \verb|meta|; no flagged entry and the type undeclared. In-text citations never carry the asterisk (\S9.52).
+  \item \textbf{C5, R-ABS-4, abstract length, for P6-15 (and P6-12).} Move the word-count warning of \verb|tex/apa7x-abstract.sty| to the checker with bilingual text, severity advisory, silent at 250 words or fewer and when there is no abstract or the journal limit option is set. Remove the literal English string (AGENTS \S6.6).
+  \item \textbf{Not recommended: ``inferential test without effect size'' (R-STAT-3).} The coverage map lists P6-13 for \S1.12 and \S3.7. A pattern such as a $p$ value in a sentence without ``$d$'', ``$r$'' or an interval is a guess: effect sizes may be in a table, in the next sentence or in a supplement (\S3.7 allows it), and a false alarm on every result is worse than the miss. Keep it A1 (starter prompt, checklist).
+  \item \textbf{Not recommended: words in a mixed-methods title (\S3.18 guidance) and abstract content by keywords.} The book gives examples, not lists; keep them in the checklist.
+\end{itemize}
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-10.1-starter-jars-wording.tex|: abstract placeholder (no ``without citations'', no ``150 to''), Method siblings, ethics and reporting prompts, COI comment; all eight starters; F-P610-1 to F-P610-5. Owned: \verb|templates/*/main.tex|, \verb|templates/long-*/chapters/|, \verb|tests/jars/|.
+  \item \verb|tasks/P6-10.2-paper-type-skeletons.tex|: eight article-type skeletons in EN and ES and \verb|new-paper.sh| type argument; F-P610-6. Owned: \verb|templates/types/|, \verb|scripts/new-paper.sh|, \verb|tests/jars/|, \verb|tests/recipes/|. Depends on P6-10.1.
+  \item \verb|tasks/P6-10.3-reporting-checklists.tex|: bilingual checklists (ethics, JARS quantitative, qualitative, mixed, special designs, abstract content); F-P610-7. Owned: \verb|docs/checklists/|, \verb|tests/jars/|.
+  \item Requests to P6-18 (it owns the guides): add a section ``Decide the article type'' to \verb|docs/ai-guide.tex| (after ``Decide the mode''), pointing to the skeletons and checklists and saying that JARS headings are suggestions; a line in \verb|docs/usage.tex| on the author-note content (\verb|disclosures| with \verb|\par| for registration, earlier reports, funding, conflicts); a line that \S1.10 sets no requirements for student papers; a line that \S1.9 other article types follow the journal's instructions.
+  \item Needs the orchestrator: P6-10.1 and the \verb|templates/| edits of P6-01 to P6-06 and P5-03.7 touch the same eight files; run them one after another. P6-10.2 needs the marker comments in the starters.
+\end{itemize}
+
+\section{What I could not check}
+\begin{itemize}
+  \item The JARS tables on the APA website (Tables 2 to 9 of JARS--Quant, the qualitative meta-analysis table): the books only print Tables 3.1 to 3.3 and describe the rest in \S3.9--3.12 and \S3.17; the checklists of P6-10.3 can only point to them.
+  \item The disguise strategies of \S1.19 and the exact limits of \S1.16 exceptions were read, not rewritten as rules; marked as author-only.
+  \item The ES word list in C3 is not verified against the Spanish \S2.7 (marked [VERIFY]).
+\end{itemize}
+
+\section{Summary}
+Sections owned: 48 rows (25 of Chapter 1, 18 of Chapter 3, the JARS tables row, and the shared \S8.2, \S8.3, \S8.36, \S12.13); conforms: 7 rows (1.14, 1.15, 1.18, 1.19, 1.21, 3.2, 8.36); recorded reason (author only or process): 8 rows (1.9, 1.13, 1.17, 1.23, 1.24, 8.2, 8.3, 12.13); rows that carry a finding: 33. Findings: 16 (violation 2, free choice 3, publisher typesetting 0, limit 9, content rule not in spec 2); proposed rules: 11 (R-JARS-2 to R-JARS-8, R-ETH-11 to R-ETH-14); fix tasks: 3 (P6-10.1, P6-10.2, P6-10.3); check requests: 5 (C1 to C5, plus two recorded as not recommended).
+\end{document}

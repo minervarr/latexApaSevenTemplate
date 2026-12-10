@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-NUM-9: invalid input to \apaxnum warns and prints as typed
+tagged: yes
+log-has: Package apax Warning: .*apaxnum expects plain digits
+text: Bad: 1,234 and abc and .

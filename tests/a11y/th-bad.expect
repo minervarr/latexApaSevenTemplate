@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-A11Y-5
+log-has: Package apax Warning: .*is not a positive number of rows
+log-no: ^! 
+tagged: yes
+script: python3 tests/a11y/check_pdf.py th-bad th=2

@@ -1,0 +1,12 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-core-es.def -- Spanish messages of the checker core and its demo check (P6-12).
+% Rules: R-NUM-4. Plain text only (the Lua core prints it as it is); @1@ and @2@ are placeholders.
+\ProvidesFile{apa7x-lang-check-core-es.def}[2026/12/06 v0.1.0 apa7x check strings (es)]
+\apax@defstr{chk-page}{en página}
+\apax@defstr{chk-sec-en}{Manual EN §}
+\apax@defstr{chk-sec-es}{Manual ES §}
+\apax@defstr{chk-more}{más hallazgos de esta regla están en @1@.}
+\apax@defstr{chk-summary}{Verificación de conformidad: @1@ hallazgo(s); archivo de informe: @2@.}
+\apax@defstr{chk-strict}{Falló la verificación de conformidad (check=strict), hallazgos:}
+\apax@defstr{chk-strict-help}{Corrija los hallazgos listados arriba (vea también el archivo .apax-report), desactive una regla con nocheck={<ID de regla>}, o use check=warn.}
+\apax@defstr{chk-core-numpct}{Signo de porcentaje separado de su numeral por un espacio; escriba el símbolo inmediatamente después del numeral, sin espacio.}

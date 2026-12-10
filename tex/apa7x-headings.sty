@@ -31,6 +31,7 @@
 \str_new:N \l__apax_head_intro_str
 \NewDocumentCommand \apax@checklevel { m m }
   {
+    \apax@check@emit { heading } {#1} { \exp_not:n {#2} } { } % conformance checker (P6-12), no output
     \int_compare:nNnT {#1} > { \apax@lastlevel + 1 }
       {
         \PackageWarning { apa7x }
@@ -78,7 +79,7 @@
 % L1: centered. L2, L3: flush left. L4, L5: run-in, indented 0.5 in, text continues on the
 % same line (a negative afterskip makes \@startsection run the heading in; levels 1-3 use a
 % 1sp afterskip because \@startsection runs in only when it is not positive).
-\newcommand\apax@headstyle{\normalfont\normalsize\bfseries}
+\newcommand\apax@headstyle{\apax@ctx@flag{heading}\normalfont\normalsize\bfseries}
 \renewcommand\section{\apax@levelcmd{1}{section}{\apax@headstyle\centering}{0pt}{1sp}}
 \renewcommand\subsection{\apax@levelcmd{2}{subsection}{\apax@headstyle\RaggedRight}{0pt}{1sp}}
 \renewcommand\subsubsection{\apax@levelcmd{3}{subsubsection}{\apax@headstyle\itshape\RaggedRight}{0pt}{1sp}} % chktex 6

@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.6
+% title: \stat keeps the leading zero of negative values (-0.45 instead of -.45)
+% phase: P6
+% status: blocked:merged-into-P6-04.1
+% depends_on: [P6-01, P6-04.1]
+% owned_files:
+%   - tex/apa7x-text.sty (taken over from P1-10)
+%   - tests/stats/ (new test)
+% rules: [R-NUM-2, R-TABLE-12]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.6 --- \stat keeps the leading zero of negative values (-0.45 instead of -.45)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P601-7. EN \S6.36 and \S7.13, ES \S6.36 and \S7.13: no zero before the decimal point for a value that cannot exceed 1 (correlations, proportions, \emph{p} values); the minus sign is kept (``$-$.08'' in Table 7.10). \verb|\stat{0.45}| gives ``.45'' but \verb|\stat{-0.45}| gives ``$-$0.45'': \verb|\apax@nolead| only looks for a leading ``0.''. Negative correlations are the usual content of a correlation table, so the helper fails the case the book shows. This also touches P6-04 (\S6.36); if P6-04 writes the same fix, do it once.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|build/P6-01/t5.tex|, output: \verb|\stat{-0.45}| gives \verb|-0.45|, \verb|\stat{-.45}| gives \verb|-.45|, \verb|\stat{0.45}| gives \verb|.45|. Book: EN images \verb|000031.jpg|, \verb|000032.jpg| (``$-$.08**'', ``$-$.05'').
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|\apax@nolead| strip one ``0'' after an optional sign: \verb|-0.45| to \verb|-.45|, \verb|+0.45| to \verb|+.45|. Values such as \verb|-10.5| and \verb|0.0| rules: keep the current behaviour for anything that is not sign, ``0'', ``.'', digits.
+  \item Check that \verb|\pval{...}| (never negative) is unchanged.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Test: \verb|\stat{-0.45}| prints a true minus sign followed by \verb|.45|; fails without the change; the existing stats tests still pass.
+  \item[$\square$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.6; APAX_TEST_OUT=build/P6-01.6 make test T=stats
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+2026-12-07 worker-p6-01: Duplicate of P6-04.1 (superset). Status blocked:merged-into-P6-04.1; do not schedule separately.
+\end{document}

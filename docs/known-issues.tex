@@ -41,13 +41,53 @@ apa7x only configures biblatex-apa (R-REF-8); the points below are limits of the
   in the citation (A.~Smith and Jones, 2016) as APA 8.19 requires; this is correct, not a bug.
 \item[Database.] The data file must be given with \verb|\addbibresource| in the preamble; relative paths are
   resolved from the directory where biber runs (the project root for \verb|make test|).
-\item[Magazine article with a volume.] \verb|@suppperiodical| with \verb|volume| prints ``Vol.~51, 50'' instead of
-  ``51(3), 50''. Use \verb|@article| (the list then shows the year only) or accept the output (P2-05, \verb|tests/citations/pitfalls-*|).
-\item[Newspaper written as \texttt{@article}.] Only the year is shown; use \verb|@suppperiodical| for the full date.
-\item[\texttt{entrysubtype}.] The value is printed literally (for example ``[newspaper]''); do not set it.
+\item[Magazine article with a volume.] \verb|@suppperiodical| with \verb|volume| prints ``Vol.~51, 50'' (issue lost) or, with \verb|number|, a merged ``Vol.~3636422''. Write the
+  article as \verb|@article| with \verb|entrysubtype = {nonacademic}|: it prints the full date and ``363(6422)'' as APA 10.1 Example 15 requires
+  (\verb|docs/citations.tex|, entry \verb|science2019|).
+\item[Newspaper written as \texttt{@article}.] Only the year is shown; use \verb|@suppperiodical| (or \verb|entrysubtype = {nonacademic}|) for the full date.
+\item[\texttt{entrysubtype}.] Only the values \verb|nonacademic|, \verb|tvepisode|, \verb|podcastepisode| and \verb|videopodcastepisode|
+  are meaningful for biblatex-apa; any other value (for example \verb|newspaper|) is printed literally as ``[newspaper]''.
+\item[Roles, source and account names.] \verb|@video| and \verb|@audio| ignore \verb|organization|: give the site or studio in \verb|publisher|.
+  The roles ``(Director)'', ``(Host)'' need \verb|author+an:role = {1=director}| (see the guide). A social media account
+  ``Name [@handle]'' needs \verb|author+an:username = {1="@handle"}| (the value in quotes); a double-braced author prints the bracket but gives a wrong in-text citation.
 \item[DOI given as a link.] Write the DOI as \verb|10.xxxx/...| in the \verb|doi| field; a full \verb|https://doi.org/| link is doubled.
 \item[Missing entry types.] There is no driver for \verb|@music|, \verb|@letter|, \verb|@artwork| or \verb|@movie|; use
   \verb|@misc| or \verb|@video| with \verb|titleaddon| as shown in \verb|docs/citations.tex|.
+\item[Sentence case lowers more than proper nouns (P6-05.3, F-P605-13).] The conversion also lowers the first word after a
+  period, question mark or exclamation mark (``life? think'', ``Game on! integrating''), acronyms and all-caps words, and
+  it applies to \verb|title|, \verb|titleaddon| and the titles of related entries (``[Tv series]'').
+  \emph{Workaround:} protect the letter or word with braces, \verb|{E}ffects|, \verb|{TV}| (APA 9.19).
+\item[In-text title of a work without author (F-P605-14).] The citation prints the title in sentence case and the comma
+  after the closing quotation mark of the title; the manual (8.14) wants title case and the comma inside the quotation
+  marks. Upstream behavior of biblatex-apa (R-REF-8), no fix. \emph{Workaround:} none needed for correctness; type the citation by hand if
+  the exact form matters.
+\item[Ellipsis in a list of 21 authors (F-P605-15).] The ellipsis is the single character U+2026 and not spaced periods
+  (``. . .'') as in APA 9.8, Example 4. Upstream, no fix.
+\item[Position of ``(Vol.~7)'' (F-P605-16, Example 27).] For a book with a translated title, ``(Vol.~7)'' is printed before the bracket with the
+  translation, and not after it.
+\item[Volume in a chapter of a multivolume work (F-P605-11, Example 45).] The list prints ``(7th ed., pp.~339--380, Vol.~2)'' where the book
+  prints ``Vol.~2. Title (7th ed., pp.~339--380)''; \verb|volumetitle| is ignored. \emph{Workaround:} write the volume and its title inside
+  \verb|booktitle| (see the multivolume recipe of \verb|docs/citations.tex|).
+\item[Symposium contribution (F-P605-16, Example 63).] The chairs are printed twice, after the contribution and after the symposium title.
+\item[Review of a film (F-P605-16, Example 67).] The bracket reads ``[Review of Title, by E. Brodsky]''; the book writes ``[Review of the
+  film Title, by E. Brodsky]'' with ``Dir.'' for the director. Upstream, no fix.
+\item[Mobile app, entry in a work (F-P605-16, Example 80).] The form with the entry inside the app loses ``In \dots''.
+\item[Ancient works (F-P605-17).] A negative \verb|origdate| prints ``350 B.C.E.''; the book prints ``ca.\ 350 B.C.E.'' for an approximate
+  date, and ``ca.'' cannot be produced. The ES form is ``350 A.E.C.'' (F-P605-24).
+\item[\texttt{pubstate = \{forthcoming\}} (F-P605-9).] It prints ``forthcoming'' (ES ``prox.'') in the citation and the list; the manual
+  says ``in press'' (``en prensa'', \S8.5). \emph{Workaround:} use \verb|pubstate = {inpress}|, or \verb|date| with
+  \verb|howpublished = {Advance online publication}| when the year is known.
+\item[Date ranges in Spanish.] A range inside one month prints ``12 de julio-15'' where the Spanish manual writes ``12-15 de julio'' (ES \S10.5,
+  Examples 60 and 62; a range across two months, ``30 de marzo-2 de abril'', is right). The format comes from
+  biblatex-apa. No workaround gives the book form; the tests pin the printed form with a comment.
+\item[Spanish strings of the style (P6-05.3, P6-05.5).] The class sets, in a Spanish paper, the wording of the Spanish manual where
+  \verb|spanish-apa.lbx| differs: ``Guionista'', ``Anfitri\'on'', ``[Episodio de serie de TV]'', ``Reimpreso de''
+  and the edition ``7a ed.''. The executive producers print ``Productores ejecutivos'' (series example of the book); the episode example (Example 87) writes ``Directores ejecutivos'' and stays a known difference. One case is kept on purpose: a data set prints ``Versi\'on V1'' where the book example keeps ``Version V1'',
+  because the manual itself writes ``Versi\'on 1.2'' in its template and the software examples (the same string serves both).
+\item[Comma after a reprinted title.] In the reprint form the comma follows the closing quotation mark of the original title in EN and ES
+  (\dots\ States'', 1981); the book puts it inside. Upstream, no fix.
+\item[Comment on an article.] \verb|relatedtype = {commenton}| prints the year only and ``[Comment on ``Title'']'' without ``the article'';
+  write the comment as a \verb|nonacademic| article with the description in \verb|titleaddon| (see the guide).
 \end{description}
 
 \section{Tagging limits (P5-01)}
@@ -70,6 +110,12 @@ tagging=on}|. What is known to work and what is not (LuaLaTeX, TeX Live 2026):
 \item[Tables.] Header rows are tagged as header cells only for the standard \verb|tabular|/\verb|longtable| markup
   the kernel understands; \verb|\multicolumn|/\verb|\multirow| spans and \verb|\rotatebox| content may give
   veraPDF warnings.
+\item[Table heading rows (P6-06.2).] The first heading row of \verb|apatable|, \verb|apatable*| and
+  \verb|apalongtable| is tagged as header cells (TH); \verb|\apaxheaderrows{n}| tags $n$ rows (a value below 1
+  warns and gives 1; a value above the row count is not checked). Not done: row headers for the stub column, and a
+  Caption element for the table number and title (a plain paragraph in \verb|apatable|). In \verb|apalongtable| the
+  number-and-title row is tagged as one TH cell (ColSpan, no Scope), which is wrong for a screen reader, and a stray
+  Private element with two empty TD cells sits between the head and the body; both are older than this task.
 \item[Mathematics.] Equations get MathML associated files through the kernel (luamml); very unusual macros inside
   math may be tagged as plain text.
 \item[Links.] Links have no colored boxes (\verb|hidelinks|). \verb|\apaxlinkcolor{blue}| colors the link text
@@ -77,6 +123,100 @@ tagging=on}|. What is known to work and what is not (LuaLaTeX, TeX Live 2026):
 \item[veraPDF.] Not run by \verb|make test| (the tool is not installed in the default environment); see
   \verb|tests/guide.tex| for the commands. The PDF/UA-2 result depends on the TeX Live version: re-check after each
   TeX Live update.
+\end{description}
+
+\section{Manual tables without rules (documentationApa)}
+Found while reviewing the result of the project. \textbf{Status: fixed} (2026-12-06) in the three tables of \verb|04-body.tex|; the manual was rebuilt and pages 17 and 21 were checked.
+
+\begin{description}
+\item[Symptom.] In the compiled manual, Table~2 ``Heading Levels and Their Look'' (printed page 17, PDF page 24)
+  has no horizontal lines: no line at the top, none beneath the column headings and none at the bottom.
+  Table~3 ``Separator Options'' and Table~4 ``Statistical Symbol Macros'' (printed page 21) have the same defect.
+\item[Rule.] R-TABLE-3 (APA 7, \S7.12): horizontal lines only, at the top and bottom of the table and beneath the
+  column headings. The tables break this rule. Vertical lines and cell borders are the forbidden ones, and none
+  appear here.
+\item[Cause.] It is in the manual source, not in the class. \verb|apatable| builds the float (number, title, notes) and
+  draws no rules; the author writes them with booktabs, as \verb|docs/ai-guide.tex| says. The three tables in
+  \verb|documentationApa/chapters/04-body.tex| (lines 13, 134 and 159) are bare \verb|tabular| environments with
+  no \verb|\toprule|, \verb|\midrule| or \verb|\bottomrule|. The other tables of the manual
+  (\verb|02-modes-options.tex|, \verb|05-tables-figures.tex|) use them correctly.
+\item[Fix applied.] In each of the three tables add \verb|\toprule| before the header row, \verb|\midrule| after it
+  and \verb|\bottomrule| before \verb|\end{tabular}|, with \verb|@{}| at the column edges as in the Table~1
+  source. Then rebuild the manual and check pages 17 and 21.
+\item[What APA leaves free inside a table.] The body, headings included, may be single, 1.5 or double spaced
+  (APA 2.21, 7.9, 7.13; ES the same sections). No manual gives a font size or typeface for tables; sans serif at
+  8--14~pt is a rule for the image part of figures only. The notes use the same font as the paper.
+\item[What APA fixes.] Number, title and notes are double spaced; number bold and flush left; title italic in title
+  case; headings centered and in sentence case; stub heading centered, stub entries flush left; other cells centered,
+  or flush left if that reads better for longer entries; hanging indent of 0.15~in (one em).
+\item[What the sample images show (EN Tables 7.1 and the 7.3 and 7.5 samples).] Thin horizontal lines at the top,
+  under the header row, under each level of decked heads, above totals and around table spanners, at the bottom; no
+  vertical lines. A text-only table has exactly three lines. Flush-left text cells with a centered short column are
+  used in the multipage sample. In a table longer than a page the heading row and its lines repeat on each page, and
+  the bottom line and the note appear only on the last one. Subordinate stub entries are indented.
+\item[Open limit: stub column does not repeat on a too-wide table.] APA 7.18 (ES 7.18): if a table in landscape is
+  still too wide for one page, the stub column repeats on each page it continues on. \verb|apatable*| only rotates the
+  page (\verb|pdflscape|, \verb|apa7x-floats.sty|); nothing splits a table sideways, so a table wider than the
+  landscape page overflows with no warning. R-TABLE-10 states the rule, the code does not implement it.
+  \emph{Workaround:} split the table in two, each with the stub column and its own number (APA also allows this when a
+  table is too wide and too long). A real implementation would be a separate task.
+\item[Position and width.] APA fixes the position, not the width: tables are flush left (never centered or indented),
+  embedded after a full paragraph, with one double-spaced blank line from any text on the page (7.6;
+  R-TABLE-8, R-TABLE-15). A table need not fill the text width; its rules end where the table ends. Headings should
+  not be much wider than their column (7.12).
+\item[Possible guard.] A warning from the class when an \verb|apatable| body has no \verb|\toprule| would catch this
+  automatically. It is a separate task.
+\item[Open limit: a work whose author list is the start of a longer list prints every name.] Task P6-05.4, APA 7
+  8.18 (ES the same). If work A has authors Smith, Jones, Lee, Park (2019) and work B (2018) has the same four
+  authors plus a fifth, biber's \verb|uniquelist| (computed by biblatex-apa's \verb|uniquelist=minyear|) cannot tell
+  A from a shortened B, so A is printed in full, ``(Smith, Jones, Lee, \& Park, 2019)'', while B is
+  ``Smith et al., 2018a''. Same behavior before the task. Disambiguation among works that differ in a listed
+  name works (``Smith, Wang, et al., 2019''). \emph{Workaround:} none needed for correctness (the full list is
+  unambiguous); a short form is typed by hand with \verb|\cite[prenote]{}|.
+\item[Narrative forms of legal materials (P6-11.2, F-P611-10).] APA 11.6, 11.7, 11.9 (ES the same). The in-text citation in
+  parentheses is as in the book for all 29 examples of Chapter 11; the narrative one (\verb|\textcite|) differs in
+  these cases: an executive order prints ``Exec.\ Order No.\ 13,676 (2014)'' (book: ``Executive Order No.\ 13,676''); a
+  constitution prints ``Amendment XIX to the U.S.\ Const.'' and ``Article I, Section 3, of the U.S.\ Const.'' (book: ``U.S.\
+  Constitution''; ``Amendments I--X'' in the plural for the Bill of Rights; ``the United Nations Charter''). The style
+  writes the abbreviation of the list and the driver cannot change the words (R-REF-8). The book is also
+  inconsistent (Example 17 gives ``S.\ Resolution 438'' in parentheses and ``Senate Resolution 438'' in the text, which the style does
+  print). In Spanish the order of the words of a constitution (``Enm.\ XIX Const.\ de E.U.'') cannot be reached with
+  the driver order. \emph{Workaround:} write the narrative sentence by hand (``Amendment XIX to the U.S.\ Constitution
+  protects\dots'') and cite in parentheses with \verb|\parencite|; \verb|tests/citations/legal-en.expect| pins the printed form.
+\item[Space before ``;'' and ``.'' after a narrative constitution (P6-11.2).] The narrative form of a constitution or charter is
+  followed by a space before ``;'' and ``.'' (``U.S.\ Const.\ ;'') in English as well as in Spanish; found in the review of
+  P6-11.1, recorded for P6-18. \emph{Workaround:} write the narrative sentence by hand.
+\item[Legal entries: the field devices (P6-11.2, F-P611-3 to 7, 9, 11).] Each of these is the data, not a defect, and the
+  recipe \verb|docs/recipes/17-legal-references.tex| uses them: the court in \verb|organization| (it is not printed
+  from \verb|date|); \verb|origdate| and \verb|date| for ``1981/1984'' and ``1971 \& rev.\ 2009'' (\verb|date = {1981/1984}| is read
+  as a range, ``1981--1984''); \verb|\isdot| after a title that ends in a period (``Inc.''), otherwise the comma before the
+  year is lost in the citation; \verb|\_\_\_| for the blank page number (a bare underscore stops LaTeX); \verb|type = {U.S. Patent}|
+  with the office in double braces (``U.S. Patent and Trademark Office'' is split at ``and'' otherwise); \verb|shorttitle| for
+  a shorter in-text name; \verb|sortkey| for an entry with no title (constitution, resolution, report), which sorts first
+  otherwise. The \verb|citation+an| annotations are read by biber but ignored by biblatex-apa 9.20.
+\item[Warning for constitutions (P6-11.2).] Every \verb|@constitution| entry gives a biblatex warning that a bibliography string with an
+  empty name is undefined (the driver prints the empty \verb|type| field as a string). The output is not affected; any value given to the field changes the output (R-REF-8), so it is left empty.
+\item[State constitutions and other abbreviations (P6-11.2).] The class defines the strings \verb|usconst| and \verb|unchart|; a state
+  constitution (APA 11.9, Example 24) needs one in the preamble (\verb|\NewBibliographyString|, see the recipe). The
+  abbreviations of Table 11.2 are free text, never checked.
+\item[Spanish legal recipe (P6-11.2, P6-11.3).] The recipe \verb|17-legal-references.tex| and \verb|legal.bib| are in English only. The Spanish strings
+  of the legal entry types are tested in \verb|tests/citations/legal-es.tex|. The Spanish forms of Mexico and Colombia (ES 11.11, 11.12)
+  are in \verb|18-legal-es-mexico-colombia.tex| with \verb|legal-es.bib| (next item).
+\item[Legal forms of Mexico and Colombia (P6-11.3, F-P611-12).] ES 11.11 and 11.12 give free-form strings based on the Bluebook
+  (court in brackets, code with its abbreviation, ``Diario Oficial de la Federación [D.O.F.], 14 de Agosto de 1931 (México)'').
+  biblatex-apa has no driver for them and the class adds none (R-REF-8). The recipe writes the whole string in \verb|title| of an
+  \verb|@legal| entry, the year in \verb|date| and the in-text name in \verb|shorttitle|. Differences from the book: (a) the driver
+  adds ``, en 1931.'' after the title, so the date is printed twice; (b) the final period of the string is dropped, because
+  a period stays before the comma (``(Colombia)., en 1887''); (c) \verb|titleaddon| and \verb|addendum| are not printed, so the
+  country is part of the string; (d) the Spanish date reads ``en 1931'', not ``1931'' or the day. The manual gives no in-text
+  form for these sources and, for Mexico and Colombia, no more than the nine examples (items 30, 32, 33 and the Colombian
+  forms 34, 35, 36 with the constitution); the in-text citation uses \verb|shorttitle| and the year, as for any legal source.
+  Other national legal materials are not covered by the Spanish manual.
+\item[Long and short forms of legal strings (P6-11.2).] \verb|\DefineBibliographyStrings| sets the long and the short form of a
+  string from one value, so the class prints the abbreviation in both (``U.S.\ Const.'' also in the narrative, where the book spells
+  ``U.S.\ Constitution''). A long form needs another mechanism and is not offered (see the narrative forms above).
+\item[Amendment word order (F-P611-10).] The words of an amendment follow the order of the driver (``U.S.\ Const.\ amend.\ XIX''); the
+  Spanish manual puts the number first in some examples. Upstream limit.
 \end{description}
 
 \end{document}

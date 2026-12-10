@@ -1,0 +1,5 @@
+# every check of the plugin stays silent: callouts in order (list and range), quotations, code, \apaxcheckignore,
+# other works' tables, complete tables and figures
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py silent-en --none

@@ -4,3 +4,4 @@ log-no: Warning
 pages: 2
 text-order: Memory and Attention in Young Adults < Memory and Attention in Young Adults < Body text starts here
 apatest: textstart = 2
+log-no: Keywords are not printed

@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x checklist (task P6-10.3): Abstract content by article type (Section 3.3)
+% Rules: R-JARS-1, R-ABS-4 (R-JARS-2 proposed). Plain article source, read as text, never compiled. Each item is \ck{English}{Spanish}{section}{place EN}{place ES}.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,array,amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4\baselineskip}
+\newcommand{\ck}[5]{$\square$ & #1 & #2 & #3 & #4 / #5 \\}
+\newcommand{\ckgroup}[2]{\multicolumn{5}{@{}l}{\textbf{#1 / #2}} \\}
+
+\title{Abstract content by article type (Section 3.3)}
+\date{}
+
+\begin{document}
+\maketitle
+\section*{Read this first / Lea esto primero}
+\textbf{English.} Abstract content for each type of article (\S3.3). Length and format are in \S2.9 (a limit of 250 words is typical; the journal decides). An abstract reports; it does not evaluate, it adds nothing absent from the paper and cites the work it extends or replicates. This list is the author's own tool. It does not replace the instructions of the journal, the publisher, the instructor or the institution, and it does not certify anything: the author, not the class, certifies that the requirements are met (\S12.13). Where the information goes in the paper is flexible (\S3.1), except the title page, the abstract and the author note. The items are short paraphrases; the full wording is in the APA manual at the section named in each row.
+
+\textbf{Español.} Contenido del resumen para cada tipo de artículo (\S3.3). La extensión y el formato están en la \S2.9 (lo habitual es un máximo de 250 palabras; decide la revista). Un resumen informa, no evalúa, no añade nada que falte en el escrito y cita el trabajo que extiende o replica. Esta lista es una herramienta del propio autor. No reemplaza las instrucciones de la revista, de la editorial, del profesor ni de la institución, y no certifica nada: el autor, no la clase, certifica que se cumplen los requisitos (\S12.13). El lugar donde va la información en el escrito es flexible (\S3.1), salvo la página de título, el resumen y la nota del autor. Los puntos son paráfrasis breves; el texto completo está en el manual de la APA, en la sección que indica cada fila.
+
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+ & \textbf{English} & \textbf{Español} & \textbf{\S} & \textbf{Place / Lugar} \\
+\endhead
+\ckgroup{Qualities of a good abstract}{Cualidades de un buen resumen}
+\ck{Accurate: it matches the paper and cites earlier work that is extended or replicated.}{Exacto: coincide con el escrito y cita el trabajo previo que se extiende o replica.}{\S3.3}{abstract}{resumen}
+\ck{Nonevaluative, coherent and readable, concise; it does not repeat the title.}{No evaluativo, coherente y legible, conciso; no repite el título.}{\S3.3}{abstract}{resumen}
+\ckgroup{Empirical article (quantitative, qualitative or mixed)}{Artículo empírico (cuantitativo, cualitativo o mixto)}
+\ck{The problem, with the main hypotheses, questions or theories.}{El problema, con las hipótesis, preguntas o teorías principales.}{\S3.3, \S1.1--1.3}{abstract}{resumen}
+\ck{Participants or data sources and their relevant characteristics.}{Participantes o fuentes de datos y sus características pertinentes.}{\S3.3}{abstract}{resumen}
+\ck{Essential features of the method: design, analytic strategy, data gathering, sample size or volume of data, materials or central measures; a statement if the study is a secondary data analysis.}{Rasgos esenciales del método: diseño, estrategia analítica, recolección de datos, tamaño de la muestra o volumen de datos, materiales o medidas centrales; una indicación si es un análisis de datos secundarios.}{\S3.3}{abstract}{resumen}
+\ck{Basic findings: effect sizes and confidence intervals (quantitative), or main findings in their context (qualitative).}{Hallazgos básicos: tamaños del efecto e intervalos de confianza (cuantitativo), o hallazgos principales en su contexto (cualitativo).}{\S3.3}{abstract}{resumen}
+\ck{Conclusions and implications or applications.}{Conclusiones e implicaciones o aplicaciones.}{\S3.3}{abstract}{resumen}
+\ckgroup{Replication article}{Artículo de replicación}
+\ck{Type of replication (direct, approximate, conceptual), its scope, the original study or studies, and the general conclusions.}{Tipo de replicación (directa, aproximada, conceptual), su alcance, el estudio o estudios originales y las conclusiones generales.}{\S3.3, \S1.4}{abstract}{resumen}
+\ckgroup{Meta-analysis (quantitative or qualitative)}{Meta-análisis (cuantitativo o cualitativo)}
+\ck{Problems, questions or hypotheses; criteria for including studies; methods of synthesis.}{Problemas, preguntas o hipótesis; criterios de inclusión de estudios; métodos de síntesis.}{\S3.3, \S1.5}{abstract}{resumen}
+\ck{Main results: number of studies and participants or sources, main effect sizes and moderators or main findings; conclusions with limitations; implications.}{Resultados principales: número de estudios y de participantes o fuentes, tamaños del efecto y moderadores principales o hallazgos principales; conclusiones con limitaciones; implicaciones.}{\S3.3}{abstract}{resumen}
+\ckgroup{Literature review article}{Artículo de revisión de la literatura}
+\ck{Scope of the literature (sources and number of items), period covered, and the general conclusions.}{Alcance de la literatura (fuentes y número de elementos), periodo cubierto y conclusiones generales.}{\S3.3, \S1.6}{abstract}{resumen}
+\ckgroup{Theoretical article}{Artículo teórico}
+\ck{How the theory or model works or its principles, which phenomena it explains and its links to empirical results.}{Cómo funciona la teoría o el modelo o sus principios, qué fenómenos explica y sus vínculos con resultados empíricos.}{\S3.3, \S1.7}{abstract}{resumen}
+\ckgroup{Methodological article}{Artículo metodológico}
+\ck{The class, essential features and range of applications of the methods discussed, with their robustness, power or trustworthiness.}{La clase, los rasgos esenciales y el rango de aplicaciones de los métodos tratados, con su robustez, potencia o confiabilidad.}{\S3.3, \S1.8}{abstract}{resumen}
+\end{longtable}
+\end{document}

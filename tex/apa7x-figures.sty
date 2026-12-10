@@ -17,7 +17,8 @@
 %   \figuregraphic{code}   wraps non-image content (TikZ, pgfplots, a picture) as a tagged
 %        Figure structure carrying the alt text of the enclosing apafigure.
 %   \figurefont = \apax@figurefont  font setup for text inside drawn figures (R-FIG-5): sans serif,
-%        10 pt by default; redefine with \renewcommand (keep it within 8--14 pt).
+%        10 pt by default; with pgfplots loaded the axis style `apax figure' applies it to ticks and labels,
+%        automatically for every axis inside apafigure (set locally), by name elsewhere; redefine with \renewcommand (keep it within 8--14 pt).
 %
 % Making a pgfplots/TikZ figure with APA text (R-FIG-5): put the drawing in \figuregraphic and
 % start the picture with the font hook, e.g.
@@ -26,7 +27,7 @@
 %         \begin{tikzpicture} ... \end{tikzpicture}}
 %       \figurenote{Error bars show 95\% confidence intervals.}
 %     \end{apafigure}
-% For pgfplots add  tick label style={font=\apax@figurefont}, label style={font=\apax@figurefont}.
+% For pgfplots use the style  \begin{axis}[apax figure, ...]  (sans serif ticks and labels).
 \ProvidesPackage{apa7x-figures}[2026/12/05 v0.1.0 apa7x module figures]
 
 \ExplSyntaxOn
@@ -34,25 +35,124 @@
 
 % PDF structure type name (not a UI string).
 \cs_new:Npn \__apax_figtag: { Figure } % lint-ok: not-ui
-\newcommand\apax@figurefont{\sffamily\fontsize{10}{12}\selectfont}
+% R-FIG-5 (P6-02.1): pgfplots sets tick numbers in math mode, which would be serif.  The style
+% `apax figure' (defined when pgfplots is loaded) sets ticks and labels in \figurefont in text mode
+% (assume math mode), so they come out sans serif.  Math written with $...$ inside a drawn figure
+% stays in the document math font (a unicode-math range override cannot be limited to one math
+% version, so body math would change); see docs/known-issues.
+\newcommand\apax@figurefont{\mode_if_math:F{\sffamily\fontsize{10}{12}\selectfont}}
+% A tick label or axis number in text mode: figure font, and the hyphen that pgf prints for a
+% negative number becomes the true minus sign U+2212 (Heros has it).  Used by the style below.
+\box_new:N \l__apax_tick_box
+\NewDocumentCommand\apax@tick@text{m}
+  {%
+    \hbox_set:Nn \l__apax_tick_box { \apax@figurefont #1 }%
+    \lua_now:e
+      {
+        local~function~fix(h)~
+        if~not~h~then~return~end~
+        for~n~in~node.traverse(h)~do~
+          if~n.id==node.id('glyph')~then~if~n.char==45~then~n.char=8722~end~
+          elseif~n.id==node.id('disc')~then~fix(n.pre)~fix(n.post)~fix(n.replace)~elseif~n.head~then~fix(n.head)~end~
+        end~end~
+        fix(tex.box[\int_use:N \l__apax_tick_box].head)
+      }%
+    \box_use:N \l__apax_tick_box
+  }
+\AtBeginDocument
+  {
+    \cs_if_exist:NT \pgfplotsset
+      {
+        \pgfplotsset
+          {
+            apax~figure / .style =
+              {
+                tick~label~style = { /pgf/number~format/assume~math~mode = true , font = \apax@figurefont } ,
+                /pgfplots/typeset~ticklabel / .code = { \apax@tick@text { ##1 } } ,
+                /pgfplots/log~number~format~basis / .code~2~args = { ##1 \textsuperscript { \pgfmathprintnumber { ##2 } } } ,
+                /pgfplots/xtick~scale~label~code / .code = { \apax@tick@text { \textperiodcentered 10 \textsuperscript { ##1 } } } ,
+                /pgfplots/ytick~scale~label~code / .code = { \apax@tick@text { \textperiodcentered 10 \textsuperscript { ##1 } } } ,
+                /pgfplots/ztick~scale~label~code / .code = { \apax@tick@text { \textperiodcentered 10 \textsuperscript { ##1 } } } ,
+                label~style = { font = \apax@figurefont } ,
+                legend~style = { font = \apax@figurefont } ,
+                every~axis~title / .append~style = { font = \apax@figurefont } ,
+              }
+          }
+      }
+  }
 \newcommand\figurefont{\apax@figurefont}
+% Inside apafigure every pgfplots axis gets the style (local to the group of the figure body).
+\newcommand\apax@fig@axisstyle
+  {%
+    \cs_if_exist:NT \pgfplotsset
+      { \pgfplotsset { every~axis / .append~style = { apax~figure } } }%
+  }
 
 \NewDocumentCommand\figurenote{+m}{\apax@note@add{general}{}{#1}}
 
 \tl_new:N \l__apax_figure_opts_tl
+\box_new:N \l__apax_figure_probe_box
+\msg_new:nnn { apax } { image-scaled }
+  { The~image~'#1'~is~larger~than~the~text~block:~scaled~down~to~#2~percent~(R-FIG-6).~Give~width,~height~or~scale~to~choose~the~size. }
+% R-FIG-6 (P6-02.3): the figure should fit on one page.  When the author gave no width, height or
+% scale, an image larger than the line width or than the page height left for the caption and the
+% notes is scaled down (never up) keeping the aspect ratio, and the class says so.  The natural size
+% (\intextsep is one line of the double-spaced document, 9 of them are kept for the number, a title of
+% up to two lines, the gaps and a short note; \baselineskip here is the single-spaced one of the float.)
+% The natural size is read from a discarded probe box (artifact, so nothing is tagged).  Options of the author win.
+\cs_new_protected:Npn \__apax_figure_fit:nn #1 #2
+  {
+    \bool_set_true:N \l_tmpa_bool
+    \clist_map_inline:nn { width , height , totalheight , scale }
+      { \tl_if_in:nnT { #1 } { ##1 } { \bool_set_false:N \l_tmpa_bool } }
+    \bool_if:NT \l_tmpa_bool
+      {
+        \tl_set:Nn \l_tmpa_tl { artifact }
+        \tl_if_blank:nF {#1} { \tl_put_right:Nn \l_tmpa_tl { , #1 } }
+        \tl_put_left:Nn \l_tmpa_tl { [ } % chktex 9
+        \tl_put_right:Nn \l_tmpa_tl { ] } % chktex 9
+        \hbox_set:Nn \l__apax_figure_probe_box
+          { \exp_last_unbraced:NV \includegraphics \l_tmpa_tl {#2} }
+        \dim_compare:nNnT { \box_wd:N \l__apax_figure_probe_box } > { 0pt }
+          {
+            \fp_set:Nn \l_tmpa_fp
+              {
+                min(1 ,
+                  \dim_to_fp:n { \linewidth } / \dim_to_fp:n { \box_wd:N \l__apax_figure_probe_box } ,
+                  \dim_to_fp:n { \textheight - 9 \intextsep }
+                    / \dim_to_fp:n { \box_ht:N \l__apax_figure_probe_box + \box_dp:N \l__apax_figure_probe_box })
+              }
+            \fp_compare:nNnT { \l_tmpa_fp } < { 1 }
+              {
+                \fp_set:Nn \l_tmpa_fp { trunc(\l_tmpa_fp - 0.00005 , 4) }
+                \tl_put_right:Nx \l__apax_figure_opts_tl { , scale = \fp_to_decimal:N \l_tmpa_fp }
+                \msg_warning:nnxx { apax } { image-scaled } { \tl_to_str:n {#2} } { \fp_eval:n { round(100 * \l_tmpa_fp , 1) } }
+              }
+          }
+      }
+  }
 \NewDocumentCommand\figureimage{o m}{%
   \tl_set:Nn \l__apax_figure_opts_tl { artifact }
   \tl_if_empty:NF \g__apax_figure_alt_tl
-    { \tl_set:Nx \l__apax_figure_opts_tl { alt = { \exp_not:V \g__apax_figure_alt_tl } } }
-  \IfNoValueF{#1}{ \tl_put_left:Nn \l__apax_figure_opts_tl { #1 , } }
+    {
+      % inside apafigure the Figure element (with the alt text) is opened by \apax@float@typeset
+      \bool_if:NTF \l__apax_float_figtag_bool
+        { \tl_set:Nn \l__apax_figure_opts_tl { tagging-setup = { mode = off } } }
+        { \tl_set:Nx \l__apax_figure_opts_tl { alt = { \exp_not:V \g__apax_figure_alt_tl } } }
+    }
+  \IfNoValueTF{#1}{ \__apax_figure_fit:nn { } {#2} }{ \tl_put_left:Nn \l__apax_figure_opts_tl { #1 , } \__apax_figure_fit:nn {#1} {#2} }
   \tl_put_left:Nn \l__apax_figure_opts_tl { [ } % chktex 9
   \tl_put_right:Nn \l__apax_figure_opts_tl { ] } % chktex 9
   \exp_last_unbraced:NV \includegraphics \l__apax_figure_opts_tl {#2}}
 
 \NewDocumentCommand\figuregraphic{+m}{%
-  \tl_if_empty:NTF \g__apax_figure_alt_tl
-    { \tagstructbegin{tag=\__apax_figtag:,alt={}}\tagmcbegin{tag=\__apax_figtag:}#1\tagmcend\tagstructend }
-    { \tagstructbegin{tag=\__apax_figtag:,alt={\g__apax_figure_alt_tl}}\tagmcbegin{tag=\__apax_figtag:}#1\tagmcend\tagstructend }}
+  \bool_if:NTF \l__apax_float_figtag_bool
+    { \tagmcbegin{tag=\__apax_figtag:}#1\tagmcend }
+    {
+      \tl_if_empty:NTF \g__apax_figure_alt_tl
+        { \tagstructbegin{tag=\__apax_figtag:,alt={}}\tagmcbegin{tag=\__apax_figtag:}#1\tagmcend\tagstructend }
+        { \tagstructbegin{tag=\__apax_figtag:,alt={\g__apax_figure_alt_tl}}\tagmcbegin{tag=\__apax_figtag:}#1\tagmcend\tagstructend }
+    }}
 
 \NewDocumentEnvironment{apafigure}{m m o +b}
   {
@@ -60,7 +160,7 @@
       {
         \IfNoValueTF{#3}{ \tl_gclear:N \g__apax_figure_alt_tl }{ \tl_gset:Nn \g__apax_figure_alt_tl {#3} }%
         \apax@testlog{figure-alt}{\IfNoValueTF{#3}{none}{\detokenize{#3}}}%
-        \apax@float@typeset{figure}{#1}{#2}{\noindent #4}%
+        \apax@float@typeset{figure}{#1}{#2}{\apax@fig@axisstyle\noindent #4}%
         \tl_gclear:N \g__apax_figure_alt_tl
       }
   }{}

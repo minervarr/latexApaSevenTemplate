@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+log-no: Missing character
+tagged: yes
+script: python3 tests/fig/nomath.py mathsym-georgia --allow-math --allow-cm

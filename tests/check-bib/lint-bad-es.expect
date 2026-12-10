@@ -1,0 +1,5 @@
+# the Spanish messages (--lang es); sentence case is checked in Spanish documents only for langid english
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/lint_has.py lint-bad.bib --lang es "Escriba" "Una comunicación personal" "Un autor corporativo" "un guion bajo"
+script: python3 tests/check-bib/lint_has.py lint-bad.bib --lang es --absent "R-LANG-4/caps"

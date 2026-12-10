@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-text-es.def -- Spanish messages of the text checks (P6-13).
+% Rules: R-NUM-1, R-NUM-2, R-NUM-9, R-NUM-10, R-STAT-5, R-STAT-P604-a, R-STAT-P604-b, R-EQ-4, R-ABBR-1 to R-ABBR-6,
+% R-QUOTE-1, R-QUOTE-2, R-QUOTE-5, R-QUOTE-9, R-QUOTE-11, R-PUNCT-1, R-PUNCT-6, R-PUNCT-7, R-PUNCT-8, R-TITLE-9, R-CAP-1.
+% Plain text only (the Lua core prints it as it is).
+\ProvidesFile{apa7x-lang-check-text-es.def}[2026/12/07 v0.1.0 apa7x check strings, text (es)]
+\apax@defstr{chk-text-num1}{Estilo de números (R-NUM-1): cifras desde 10 y para medidas, palabras por debajo de 10 en conteos simples, y ninguna cifra al comienzo de una oración.}
+\apax@defstr{chk-text-zero}{No escriba cero antes del punto decimal en valores que no pueden superar 1, como p o r (escriba .03, no 0.03).}
+\apax@defstr{chk-text-longnum}{Un número de 1,000 o más lleva separador entre grupos de tres dígitos; revise este (los números de página y de serie son excepciones).}
+\apax@defstr{chk-text-decade}{El plural de un número lleva s sin apóstrofo (los años 1960, no los 1960's).}
+\apax@defstr{chk-text-minus}{Un valor negativo lleva signo menos, no un guion (use un signo menos verdadero).}
+\apax@defstr{chk-text-ci}{Indique el nivel de confianza antes de IC y ponga los límites entre corchetes: IC 95 por ciento y luego los límites entre corchetes.}
+\apax@defstr{chk-text-meansym}{Con un operador use el símbolo (M = 3.2, DE = 1.1); use la palabra solo en el texto narrativo.}
+\apax@defstr{chk-text-eq}{Remita a una ecuación con la palabra completa (Ecuación 3), no con Ec. 3.}
+\apax@defstr{chk-text-abbr1}{Solo conviene definir una abreviatura si se usa al menos tres veces; esta se usa menos.}
+\apax@defstr{chk-text-abbr2}{Defina la abreviatura en su primer uso en el texto (término completo y luego la abreviatura entre paréntesis), no en un encabezado ni después de usarla.}
+\apax@defstr{chk-text-abbr3}{Los símbolos de unidades no llevan s de plural (3 cm, no 3 cms).}
+\apax@defstr{chk-text-abbr4}{Escriba un espacio entre el número y el símbolo de la unidad (5 cm) y use el símbolo del idioma del documento (h para hora).}
+\apax@defstr{chk-text-abbr5}{No abrevie día, semana, mes ni año, ni siquiera con un número.}
+\apax@defstr{chk-text-latin}{Las abreviaturas del latín (e.g., i.e., etc., cf., viz., vs.) se usan solo entre paréntesis; en el texto escriba la expresión completa; nunca use ibid.}
+\apax@defstr{chk-text-quotelong}{Una cita de 40 palabras o más va en un bloque sin comillas.}
+\apax@defstr{chk-text-quoteshort}{Una cita de menos de 40 palabras va en el texto entre comillas, no en un bloque.}
+\apax@defstr{chk-text-straight}{Se escribió una comilla recta y se imprime como comilla de cierre; use las macros de comillas (enquote).}
+\apax@defstr{chk-text-locator}{Una cita textual necesita un localizador (p. o pp., número de párrafo o encabezado) en la citación.}
+\apax@defstr{chk-text-permission}{Una cita muy larga puede requerir permiso escrito y atribución de derechos de autor.}
+\apax@defstr{chk-text-space}{Deje un espacio después de una coma o un punto y coma.}
+\apax@defstr{chk-text-dash}{Escriba la raya sin espacios alrededor y use el guion largo en un intervalo de páginas.}
+\apax@defstr{chk-text-punct}{Las comas y los puntos van dentro de las comillas de cierre.}
+\apax@defstr{chk-text-paren}{No anide paréntesis ni ponga dos grupos seguidos; use corchetes dentro de paréntesis o una los grupos.}
+\apax@defstr{chk-text-grant}{Escriba el número de la subvención sin N.º ni el signo de número (Subvención A-123).}
+\apax@defstr{chk-text-lower}{Una oración comienza con un nombre en minúscula; considere reformularla para que empiece con mayúscula.}

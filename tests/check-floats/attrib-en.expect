@@ -1,0 +1,6 @@
+# R-TABLE-14 and R-FIG-8: attribution without a source or with mixed wording; R-FIG-12: error bars, interval level
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py attrib-en "^warn\\tR-TABLE-14\\t.*\\tTable 1: source" "^warn\\tR-TABLE-14\\t.*\\tTable 2: mixed" "^warn\\tR-FIG-12\\t.*\\tFigure 1: error bars" "^warn\\tR-FIG-12\\t.*\\tFigure 2: confidence interval"
+script: python3 tests/check-floats/report_has.py attrib-en --absent "R-TABLE-14\\t.*\\tTable 3" 
+script: python3 tests/check-floats/report_has.py attrib-en --absent "R-FIG-8"

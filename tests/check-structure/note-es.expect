@@ -1,0 +1,5 @@
+# R-ETH-8 in Spanish
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py note-es "^advisory\\tR-ETH-8\\t"
+script: python3 tests/check-structure/report_has.py note-es "La nota de autoría debe declarar"

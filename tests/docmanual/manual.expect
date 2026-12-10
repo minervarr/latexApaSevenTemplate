@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P6-07.1 (R-PAGE-3): the built user manual prints one page number per page.
+# --overflow (R-FONT-7): no code line past the right margin (P6-07.2).
+# P6-07.3 (R-CAP-5): every heading in the chapter sources is in title case (also runs inside the script below).
+# P6-07.4 (R-TABLE-16): every table and figure of the chapters is called out by its number (also runs inside the script below).
+# P6-07.6 (R-NUM-1): no spelled-out number of 10 or more in the chapters (also runs inside the script below).
+# P6-07.7 (R-LIST-5): one punctuation style per list in the chapters (also runs inside the script below).
+log-no: ^! 
+script: python3 -I scripts/check_manual.py --build @test --overflow

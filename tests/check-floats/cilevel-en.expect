@@ -1,0 +1,5 @@
+# R-TABLE-18: confidence intervals without a level (Table 1 states 95\%, Table 2 does not; Table 3 has only a bracket pair, which is silent)
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py cilevel-en "^warn\\tR-TABLE-18\\t.*\\tTable 2\\t"
+script: python3 tests/check-floats/report_has.py cilevel-en --absent "R-TABLE-18\\t.*\\tTable [13]\\t"

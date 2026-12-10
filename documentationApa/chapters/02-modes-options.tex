@@ -1,12 +1,12 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
-\chapter{Modes and options}
+\chapter{Modes and Options}
 \label{ch:modes-options}
 
 Every apa7x document starts from a mode. The mode decides the page layout,
 the title page, the running head and which structural commands exist. Language,
 font, paper size and the other options are independent of the mode.
 
-\section{The four modes}
+\section{The Four Modes}
 \label{sec:modes}
 
 Choose the mode with \verb|\documentclass[mode=...]{apa7x}|. The default is
@@ -37,22 +37,21 @@ whether you are writing a thesis, a dissertation or a report: name it yourself
 with \verb|\documenttype{...}|, for example
 \verb|\documenttype{Technical report}|, and the title page prints that text.
 
-\section{Class options}
+\section{Class Options}
 \label{sec:class-options}
 
 Options are written as \verb|key=value| pairs in the brackets of
 \verb|\documentclass|, for example
 \verb|\documentclass[mode=man,lang=es,paper=a4]{apa7x}|. A key that is not in
-the list below stops compilation with an error. A value outside the allowed set
+Table~\ref{tab:options} stops compilation with an error. A value outside the allowed set
 also produces an error that lists the allowed values.
 
 Boolean options accept \verb|true| and \verb|false|; writing the bare key
-(\verb|twoside|) means \verb|true|. The last four options, marked with an
-asterisk, apply to \verb|mode=long| only.
+(\verb|twoside|) means \verb|true|. Table~\ref{tab:options} lists every option; its note marks the long-mode ones.
 
 \begin{apalongtable}{@{}p{0.2\textwidth}p{0.28\textwidth}p{0.14\textwidth}p{0.3\textwidth}@{}}{Configuration Options}{tab:options}
 \toprule
-Option & Allowed values & Default & What it does \\
+\multicolumn{1}{c}{Option} & \multicolumn{1}{c}{Allowed values} & \multicolumn{1}{c}{Default} & \multicolumn{1}{c}{What it does} \\
 \midrule
 \endhead
 \bottomrule
@@ -76,9 +75,10 @@ Option & Allowed values & Default & What it does \\
 \texttt{tocdepth}* & an integer & \texttt{3} & Sets how many heading levels the table of contents lists (3 is chapters, sections and subsections). \\
 \texttt{headingnumbers}* & an integer (the \texttt{secnumdepth} value; \texttt{-2} means no numbers) & \texttt{-2} & Sets how many heading levels are numbered. \\
 \texttt{innermargin}* & a dimension, such as \texttt{1.5in} & \texttt{1.5in} & Sets the inner margin when \texttt{twoside=true}. \\
+  \tablenote{An asterisk marks the options that apply to \texttt{mode=long} only.}
 \end{apalongtable}
 
-\section{Setting options with \texttt{\textbackslash apaxsetup}}
+\section{Setting Options With \texttt{\textbackslash apaxsetup}}
 \label{sec:apaxsetup}
 
 The command \verb|\apaxsetup{key=value,...}| accepts the same keys as the
@@ -89,7 +89,7 @@ several documents, and for the long-document options.
 \apaxsetup{chapternumbers=true, tocdepth=2, headingnumbers=0}
 \end{verbatim}
 
-In the class source, the fifteen general options (\texttt{mode} through
+In the class source, the 15 general options (\texttt{mode} through
 \texttt{draft}) and the four long-mode options are all declared as keys of the
 same family, and \verb|\apaxsetup| sets keys of that family. In practice the
 two ways differ in two points.

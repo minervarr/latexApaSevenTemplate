@@ -35,6 +35,7 @@
   {
     \apax@wordcount { }
     \apax@testlog { abstractwords } { \apax@words }
+    \apax@check@emit { abstract } { \apax@words } { } { } % conformance checker (P6-12), no output
     \str_if_eq:eeT { \apax@opt{draft} } { true }
       {
         \int_compare:nNnT { \apax@words } > { 250 }
@@ -44,10 +45,12 @@
           }
       }
   }
+\newif\ifapax@kwprinted
 % Draft mode only: a keyword starting with a capital may be a proper noun (R-ABS-5).
 \seq_new:N \l__apax_kw_seq
 \cs_new_protected:Npn \apax_keywords_check:
   {
+    \global\apax@kwprintedtrue
     \str_if_eq:eeT { \apax@opt{draft} } { true }
       {
         \seq_set_split:NnV \l__apax_kw_seq { , } \apax@keywords
@@ -78,10 +81,13 @@
 \newcommand\apax@typesetabstract{%
   \clearpage
   \apax@sectionlabel{\apax@str{abstract}}%
+  \begingroup\apax@ctx@flag{abstract}% conformance checker context (P6-12), no output
   \noindent\apax@abstracttext\par
   \@ifundefined{apax@keywords}{}{%
     \apax@keywordscheck
+    \apax@check@emit{keywords}{\apax@keywords}{}{}%
     \indent\textit{\apax@str{keywords}:} \apax@keywords\par}%
+  \endgroup
 }
 
 \RenewDocumentEnvironment{abstract}{+b}{%
@@ -115,6 +121,22 @@
   \def\apax@envname{#2}\def\apax@abstractname{abstract}%
   \ifx\apax@envname\apax@abstractname\else \apax@starttext \fi
   #1{#2}}
+
+% Keywords that no mode printed (R-ABS-5, F-P603-3): the book prints the keywords line only
+% under an abstract (EN/ES 2.10), so the class does not invent a place; it warns at the end of
+% the document, which covers every mode and any placement of \keywords. Each place that prints
+% the line calls \apax@keywordscheck, which sets \ifapax@kwprinted.
+\newcommand\apax@keywordsnoabstract{%
+  \@ifundefined{apax@keywords}{}{%
+    \ifapax@kwprinted\else
+      \edef\apax@kwmode{\apax@opt{mode}}\def\apax@kwstu{stu}%
+      \ifx\apax@kwmode\apax@kwstu
+        \ClassWarning{apa7x}{\apax@str{nokeywordsabs-stu}}%
+      \else
+        \ClassWarning{apa7x}{\apax@str{nokeywordsabs}}%
+      \fi
+    \fi}}
+\AtEndDocument{\apax@keywordsnoabstract}
 
 % --- Start of the text (R-TEXT-1, R-TEXT-2) ---------------------------------
 \newcommand\apax@starttext{%

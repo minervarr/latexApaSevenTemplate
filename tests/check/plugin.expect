@@ -1,0 +1,7 @@
+# a plugin in its own directory registers rules, handlers and messages without touching the class
+build: ok
+log-has: Package apa7x Warning: \[R-TEST-1\] Sample plugin message \(en\)
+log-has: Package apa7x Info: \[R-TEST-2\] Sample advisory message \(en\)
+log-has: Package apa7x Warning: \[R-NUM-4\]
+log-has: Package apa7x Info: \[R-TEST-3\] Sample finish message \(en\)
+script: python3 tests/check/report_has.py plugin "^warn\\tR-TEST-1\\t1\\t9\.1\\t9\.2\\t" "^advisory\\tR-TEST-2\\t" "^advisory\\tR-TEST-3\\t"

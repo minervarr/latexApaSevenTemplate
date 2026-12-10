@@ -1,0 +1,71 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07.3
+% title: User manual: headings in one capitalization (title case)
+% phase: P6
+% status: done
+% depends_on: [P6-07.2]
+% owned_files:
+%   - documentationApa/chapters/02-modes-options.tex
+%   - documentationApa/chapters/03-front-matter.tex
+%   - documentationApa/chapters/04-body.tex
+%   - documentationApa/chapters/05-tables-figures.tex
+%   - documentationApa/chapters/06-citations-references.tex
+%   - documentationApa/chapters/07-accessibility-spanish.tex
+%   - scripts/check_manual.py
+%   - tests/docmanual/
+% rules: [R-HEAD-1, R-HEAD-2, R-HEAD-3, R-CAP-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07.3 --- User manual: headings in one capitalization (title case)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Chapters 1 and 7 use title case in headings and chapters 2 to 6 use sentence case (``Modes and options'', ``Writing the body'', ``Errors and fixes''). English headings are in title case at every level (R-HEAD-1 to R-HEAD-3). Finding F-P607-3 of \verb|docs/review/P6-07.tex|. Depends on P6-07.2 (which depends on P6-08.6) only to avoid two workers on the same chapter files.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-07.tex| (the findings and the evidence); \verb|docs/spec/apa7-rules.tex| (R-HEAD-1, R-HEAD-2, R-HEAD-3, R-CAP-5)
+  \item the local EN and ES manuals (\verb|docs/spec/sources.tex|), sections EN \S2.27 (headings), \S6.17 (title case)
+\end{itemize}
+
+\section{Evidence}
+Table of contents, printed pages ii to v (\verb|build/P6-07/pg-03.png| to \verb|pg-06.png|): \verb|\section|, \verb|\subsection| and \verb|\chapter| titles in chapters 2 to 6 and in ``Errors and fixes'' are sentence case; chapters 1 and 7 are title case. About 45 headings; list them with \verb|grep -n 'section\|chapter' documentationApa/chapters/*.tex|.
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|documentationApa/chapters/03-front-matter.tex| (about line 106), replace the advice to write the abstract ``without citations'' with the \S3.3 wording used by the starters after P6-03.6 (cite only the work the study extends or replicates).
+  \item Rewrite every heading and chapter title in title case (R-CAP-5): major words and all words of four letters or more capitalized; articles, short conjunctions and short prepositions lower case; the word after a colon capitalized. Keep macro and option names in \verb|\texttt| as they are. Examples: ``Modes and Options'', ``The Four Modes'', ``Writing the Body'', ``Citations, References, and Appendices'', ``Errors and Fixes''.
+  \item Extend \verb|scripts/check_manual.py| with a source check: in the chapter files, a \verb|\chapter|, \verb|\section|, \verb|\subsection| or \verb|\subsubsection| argument whose words of four or more letters (outside \verb|\texttt| and math) begin with a lower-case letter fails; add it to \verb|tests/docmanual/|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The source check fails on the current chapters and passes after the edit.
+  \item[$\boxtimes$] Table of contents and running headings show title case at all levels.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+cd documentationApa; latexmk main.tex   # then the new check, see the acceptance criteria
+rm -rf build/P6-07.3; APAX_TEST_OUT=build/P6-07.3 make test
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-07: created from the review of P6-07 (user manual page by page).
+2026-12-07 worker-p6-07-3: all headings in chapters 1 to 7 rewritten in title case (R-CAP-5); macro and environment names in \verb|\texttt|; abstract advice now ``cite only the work the study extends or replicates'' (\S3.3). Added heading_problems() and \verb|--headings| to scripts/check_manual.py; it also runs in the docmanual build check. Before the edit the check listed about 75 failing words; after it passes. \verb|make test T=docmanual| ok (manual builds, no overflow). Open: none; full make test left to the orchestrator.
+2026-12-07 orchestrator: glue edit in 03-front-matter.tex line 106: ``no more than 250 words'' (the book gives only a maximum) and no ``only'' before the citation advice (P6-10.1 review).
+2026-12-07 orchestrator (review): independent reviewer approved; orchestrator glue: ``Inclusion Criteria'' (04-body.tex:34, Level 4 example) and ``Recall by Group'' (07-accessibility-spanish.tex:54). Gap left for P6-18: --headings cannot detect wrongly capitalized minor words. Done.
+\end{document}

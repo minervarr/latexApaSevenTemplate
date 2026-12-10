@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-structure-es.def -- Spanish messages of the structure checks (P6-15).
+% Rules: R-RHEAD-1, R-RHEAD-4, R-TITLE-6, R-TITLE-12, R-TITLE-13, R-ETH-8, R-TITLE-14, R-ABS-3, R-ABS-4,
+% R-ABS-5, R-TEXT-3, R-HEAD-6, R-HEAD-P604-a, R-CAP-5, R-APPX-7, R-APPX-2, R-A11Y-6, R-TEXT-1, R-LONG-2.
+% Plain text only (the Lua core prints it as it is).
+\ProvidesFile{apa7x-lang-check-structure-es.def}[2026/12/08 v0.1.0 apa7x check strings, structure (es)]
+\apax@defstr{chk-struct-rhead1}{Un manuscrito necesita título abreviado: añada un shorttitle (si no, el encabezado solo muestra el número de página).}
+\apax@defstr{chk-struct-rhead4}{APA 7 no usa la etiqueta “Título abreviado:”; escriba solo el título abreviado.}
+\apax@defstr{chk-struct-stutitle}{A la hoja de título estudiantil le falta un elemento (número y nombre del curso, docente, fecha de entrega) salvo que el docente indique otra cosa; la cita nombra los que faltan.}
+\apax@defstr{chk-struct-name}{La línea de autoría da el nombre sin títulos profesionales ni grados (Dr., Dra., Lic., PhD) y escribe el sufijo con un espacio, no con coma (Roland J. Thorpe Jr.).}
+\apax@defstr{chk-struct-affil}{Dé a cada autor como máximo dos afiliaciones, y haga coincidir los números de afiliación de los autores con los de las líneas de afiliación.}
+\apax@defstr{chk-struct-disclosure}{La nota de autoría debe declarar los conflictos de interés, o decir que no hay ninguno (clave disclosures).}
+\apax@defstr{chk-struct-note}{Nota de autoría: dé el párrafo de contacto (correspondence o email); escriba el correo sin punto final y el iD de ORCID como URL completa y válida.}
+\apax@defstr{chk-struct-abspar}{El resumen es un solo párrafo sin sangría; este tiene más de uno.}
+\apax@defstr{chk-struct-abswords}{APA sugiere un resumen de 250 palabras como máximo; este es más largo.}
+\apax@defstr{chk-struct-keywords}{Las palabras clave se separan con comas, sin punto tras la última; para revistas de APA dé de tres a cinco.}
+\apax@defstr{chk-struct-intro}{El trabajo no empieza con un encabezado “Introducción”; el título que lo precede hace de encabezado de la introducción.}
+\apax@defstr{chk-struct-headnum}{No numere ni rotule con letras los encabezados.}
+\apax@defstr{chk-struct-lone}{Una sección necesita dos subsecciones o ninguna; esta tiene una sola subsección.}
+\apax@defstr{chk-struct-case}{En español los encabezados van en mayúsculas de oración (no copie las mayúsculas del inglés: De, Del, En, Para); en inglés van en mayúsculas de título; la cita muestra la palabra.}
+\apax@defstr{chk-struct-appx}{Este apéndice no se menciona en el texto; remita a cada apéndice al menos una vez por su rótulo.}
+\apax@defstr{chk-struct-appxorder}{Los apéndices se rotulan en el orden de su primera mención en el texto; la cita da el orden de mención.}
+\apax@defstr{chk-struct-pdflang}{El idioma del PDF difiere de la opción lang de la clase; ponga ambos en el mismo idioma.}
+\apax@defstr{chk-struct-order}{Primero va el texto, luego la lista de referencias y luego los apéndices: un encabezado sigue a la lista de referencias, o la lista se imprime dos veces.}
+\apax@defstr{chk-struct-frontmatter}{El comando de preliminares después de la portada reinicia la numeración: la portada y la página siguiente tendrán el mismo número; llámelo antes de la portada.}
+\apax@defstr{chk-struct-q-course}{número y nombre del curso}
+\apax@defstr{chk-struct-q-instructor}{nombre del docente}
+\apax@defstr{chk-struct-q-duedate}{fecha de entrega del trabajo}

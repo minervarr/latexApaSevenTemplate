@@ -2,10 +2,10 @@
 \chapter{Introduction}\label{chap:introduction}
 
 \section{What apa7x Is}
-apa7x is a LuaLaTeX document class for papers in APA 7th edition style. It writes the title page, the
-headings, the running head, the tables and figures, the citations and the reference list as the APA manual asks,
+The apa7x class is a LuaLaTeX document class for papers in the American Psychological Association (APA) 7th edition style. It writes the title page, the
+headings, the running head, the tables and figures, the citations and the reference list as the APA manual asks \parencite{apa2020},
 so that the author writes the content and the class takes care of the format. The text is
-available in English and in Spanish, and every word the class prints (``Table'', ``Figure'', ``Appendix'',
+available in English and in Spanish, and every word the class prints (``Table,'' ``Figure,'' ``Appendix,''
 ``References'' and so on) comes from the language you choose.
 
 The class is for students who must hand in an APA paper, for researchers who prepare a manuscript for a
@@ -15,19 +15,20 @@ used by AI assistants that draft papers, which is why its rules are strict and i
 \section{The Four Modes}
 The class option \texttt{mode} selects the kind of document. The default is \texttt{stu}.
 \begin{itemize}
-  \item \texttt{stu}: student paper, with the title page for courses (course, instructor and due date).
-  \item \texttt{man}: professional manuscript, with the title page for authors, author note and a required abstract.
-  \item \texttt{jou}: journal-style article in two columns.
-  \item \texttt{long}: long documents with chapters (theses, dissertations and reports). The kind of document
+  \item \texttt{stu}: student paper, with the title page for courses (course, instructor and due date);
+  \item \texttt{man}: professional manuscript, with the title page for authors, author note and a required abstract;
+  \item \texttt{jou}: journal-style article in two columns;
+  \item \texttt{long}: long documents with chapters (theses, dissertations and reports), whose kind of document
     is free text, set with \verb|\documenttype|.
 \end{itemize}
+
 
 \section{Languages}
 The class option \texttt{lang} takes \texttt{en} (the default) or \texttt{es}. The same value must be given to
 \verb|\DocumentMetadata|, so that the PDF declares its language correctly.
 
 \section{LuaLaTeX Only}
-apa7x runs only with LuaLaTeX. The class uses the tagging code of the \LaTeX{} kernel, which is
+The apa7x class runs only with LuaLaTeX. The class uses the tagging code of the \LaTeX{} kernel, which is
 developed and tested with LuaLaTeX, and it loads system fonts through Unicode font support. Supporting
 pdfLaTeX or XeLaTeX as well would mean a second set of code paths for fonts, tagging and Unicode, so the
 class does not offer them.
@@ -40,12 +41,13 @@ and the class warns you.
 
 \section{Requirements}
 \begin{itemize}
-  \item TeX Live 2026 or later, with the \texttt{lualatex} engine (LuaHBTeX).
-  \item \texttt{biber}, for the bibliography.
-  \item \texttt{latexmk}, to run the whole build with one command.
-  \item The font TeX Gyre Termes, which comes with TeX Live.
+  \item TeX Live 2026 or later, with the \texttt{lualatex} engine (LuaHBTeX), is required.
+  \item The program \texttt{biber} builds the bibliography.
+  \item The program \texttt{latexmk} runs the whole build with one command.
+  \item The font TeX Gyre Termes comes with TeX Live.
 \end{itemize}
-APA asks for Times New Roman, but you do not need it. TeX Gyre Termes looks the same and is the default
+
+APA accepts several fonts, among them 12-point Times New Roman \parencite[Section~2.19]{apa2020}, but you do not need it. TeX Gyre Termes looks the same and is the default
 (\verb|font=termes|). If you do have Times New Roman, you may choose \verb|font=times|.
 
 \section{Installation}
@@ -79,15 +81,16 @@ commit and push first. Nothing is compiled, so there is a single package for all
 
 The package installs these files:
 \begin{itemize}
-  \item \verb|/usr/share/texmf-dist/tex/lualatex/apa7x|: the class, its packages and the language files.
-  \item \verb|/usr/share/apa7x/templates|: the eight starters.
-  \item \verb|/usr/share/doc/apa7x|: the documentation sources.
+  \item \verb|/usr/share/texmf-dist/tex/lualatex/apa7x|: the class, its packages and the language files;
+  \item \verb|/usr/share/apa7x/templates|: the eight starters;
+  \item \verb|/usr/share/doc/apa7x|: the documentation sources;
   \item \verb|/usr/bin/apa7x-new-paper|: the command that copies a starter (see the next section).
 \end{itemize}
+
 The pacman hook of TeX Live updates the filename database after the installation, so \texttt{lualatex}
 finds the class at once. To remove the package, run \verb|sudo pacman -R apa7x-git|.
 
-\subsection{Start from a Starter}
+\subsection{Start From a Starter}
 You do not need to install the class to try it. The folder \verb|templates/| has one complete starter for
 each mode and language (\verb|stu-en|, \verb|stu-es|, \verb|man-en|, \verb|man-es|, \verb|jou-en|,
 \verb|jou-es|, \verb|long-en| and \verb|long-es|). Copy one with

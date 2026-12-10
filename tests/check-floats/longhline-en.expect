@@ -1,0 +1,4 @@
+# apalongtable with \hline and a vertical rule in the column specification
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py longhline-en "^warn\\tR-TABLE-3\\t.*\\tTable 1: "

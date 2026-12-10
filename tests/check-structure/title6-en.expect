@@ -1,0 +1,5 @@
+# R-TITLE-6: student page without course and due date
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py title6-en "^advisory\\tR-TITLE-6\\t"
+script: python3 tests/check-structure/report_has.py title6-en "course number and name, due date of the paper"

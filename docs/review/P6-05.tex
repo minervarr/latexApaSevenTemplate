@@ -1,0 +1,205 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-05 --- Review: citations and reference list}
+\date{2026-12-07}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-05-review-references.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN \S2.12, \S8.1--8.24, \S9.1--9.52, \S10.1--10.16 and the same ES numbers. Compiled documents reviewed (folder \verb|build/P6-05/|): \verb|ch10.bib| (about 110 of the 114 examples of Chapter 10 as \texttt{.bib} entries, with the field choices of biblatex-apa), \verb|ch10en.tex| and \verb|ch10es.tex| (reference lists, EN and ES, \verb|mode=stu|), \verb|citeen.tex| and \verb|citees.tex| (parenthetical and narrative citation of every entry), \verb|ch10c.bib|, \verb|ch10d.bib|, \verb|ch10e.bib| (variants), \verb|cmp.py| (compares the rendered list with the book's example text) and \verb|cmpcite.py| (compares the citations with the book's lists). The sample page of the list is \verb|page-01.png| (EN) and \verb|pagees-01.png| (ES). Manuals used: EN and ES local copies (not copied here). Chapter 10 samples are text in both manuals, there are no sample images for them; \S2.12 has none either.
+
+\textbf{Method.} Every example was written as a \texttt{.bib} entry in the way the \texttt{docs/citations.tex} guide teaches, then fixed with the device biblatex-apa really supports (read from \verb|apa.bbx| and tested) when the first output differed. A difference is a finding only if it remains after the right device is used or if the guide teaches the wrong one. R-REF-8: a difference that comes from the formatting of biblatex-apa is a \emph{limit (upstream)}; a difference that comes from our strings or from the guide is a violation. Not repeated here (reported elsewhere): ampersand in cell notes (P6-01.2, P6-02.5), meta-analysis asterisk (P6-10 C4), legal references (P6-11).
+
+\textbf{Result in short.} Citations (\S8.10--8.20) and the order and punctuation of the list (\S9.5, \S9.43--9.50) conform in both languages; about 80 of the 110 examples print exactly as the book in EN. The violations are in the Spanish strings (F-P605-1 to 4, 23) and in the guide, which teaches field choices that drop required elements (roles, site name, magazine date; F-P605-5 to 8). The rest are upstream limits and data pitfalls that nothing warns about yet (checks for P6-16).
+
+\section{Sections reviewed}
+Levels are confirmed as in \verb|coverage.tex| (typography A4, data side A3 via the linter of P6-16, author-only A0).
+\begin{longtable}{@{}p{0.4in}p{0.4in}p{1.05in}p{0.35in}p{3.6in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (rule IDs checked)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2.12 & 2.12 & conforms & A4 & Page after text; label bold centered; double spaced; hanging indent (build/P6-05/page-01.png, ES pagees-01.png). R-REF-1, R-REF-2. \\
+8.1 & 8.1 & recorded reason & A0 & Author only: level of citation is the author's judgement (R-CITE-1). \\
+8.2 & 8.2 & recorded reason & A0 & Author only; plagiarism (R-CITE-2). Shared with P6-10. \\
+8.3 & 8.3 & recorded reason & A0 & Author only; self-plagiarism (R-CITE-2). Shared with P6-10. \\
+8.4 & 8.4 & finding F-P605-19 & A3 & Citations and references in both directions. biblatex already warns for a cited key without entry; the reverse (entry in \nocite never cited) and the exceptions are not checked. Request C1/C2 to P6-16. Meta-analysis asterisk is P6-10 C4. \\
+8.5 & 8.5 & finding F-P605-9 & A1 & Advance online and in press: \texttt{pubstate=forthcoming} prints ``(forthcoming)'' in the citation instead of the year (build/P6-05/citeen.txt, e007); \texttt{howpublished} gives the right entry and the year. Recipe in P6-05.3. \\
+8.6 & 8.6 & conforms & A2 & Secondary source typed by hand, only the secondary source in the list; documented in docs/citations.tex section ``Secondary source''. R-CITE-4. Optional A2 macro not requested (words are the author's). \\
+8.7 & 8.7 & recorded reason & A1 & Documented rule R-CITE-5; published interview is any periodical or audiovisual entry (Ex. 15 to 18, 95 build ok). \\
+8.8 & 8.8 & recorded reason & A1 & Same as 8.7; classroom resources use the generic entries (Ex. 102 builds). \\
+8.9 & 8.9 & finding F-P605-20 & A2 & Personal communication: guide shows the typed form EN and ES (docs/citations.tex line 200). Request A2 macro and A3 check (entry in .bib for a personal communication) to P6-16. \\
+8.10 & 8.10 & conforms & A4 & Author-date in all 114 example citations: every example citation equals the book except where the book cites several works and my test data held only one of them, and F-P605-9 and F-P605-18. R-CITE-7, R-REF-8. \\
+8.11 & 8.11 & conforms & A4 & Parenthetical and narrative citations compared with the book list of Ex. 1 to 114 (build/P6-05/cmpcite.py): ``\&'' parenthetical, ``and'' narrative EN, ``y'' narrative ES (citees.txt). R-REF-7. \\
+8.12 & 8.12 & conforms & A4 & Several works: alphabetical, semicolons, same author by year (Ex. 3, 12, 15, 103 and d505). R-REF-11. \\
+8.13 & 8.13 & conforms & A2 & Locators p., pp., para., Chapter, Table via optional argument (build/P6-05/d.pdf); ES keeps ``pp.'' and hyphen (R-REF-9). Slide and time stamp are typed by the author. \\
+8.14 & 8.14 & finding F-P605-14 & A3 & No author: title in the author position; in-text title is sentence case and the comma is outside the quotation marks; book wants title case, comma inside. Upstream limit. \\
+8.15 & 8.15 & conforms & A4 & Original/translated years ``1970/1972'' and ``1981/2014'' from \texttt{origdate} (Ex. 10, 11, 28, 29, 42, 46). Ancient work: F-P605-17. R-CITE-10. \\
+8.16 & 8.16 & recorded reason & A1 & Omitting the year in repeated narrative citations is the author's (A1, guide mentions \verb|\cite| without parentheses). \\
+8.17 & 8.17 & conforms & A4 & Two authors both names; three or more ``et al.'' from the first citation (Ex. 2, 5 to 9). EN ``\&''/``and'', ES ``\&''/``y'' (citees.txt). R-REF-6, R-REF-7. Ambiguous case: F-P605-18. \\
+8.18 & 8.18 & finding F-P605-18 & A4 & Disambiguation with three or more authors prints all names with ``\&''; APA 7 wants ``Smith, Jones, Lee et al.''. Task P6-05.4. \\
+8.19 & 8.19 & conforms & A3 & Same author and year get a, b (d505, ``Lee, 2018a, 2018b''), also in the list. R-CITE-12. Check of the a/b letters beyond biblatex: none needed. \\
+8.20 & 8.20 & conforms & A4 & Initials for same surname (``J. M. Taylor \& Neimeyer, 2015; T. Taylor, 2014''), d506. R-CITE-13. \\
+8.21 & 8.21 & conforms & A2 & Group author written out; abbreviation by hand or \texttt{shortauthor}; list not abbreviated. Documented. R-CITE-14. A2 helper not requested. \\
+8.22 & 8.22 & recorded reason & A1 & General mention needs no entry: typed by the author (R-CITE-15); silent in any check. \\
+8.23 & 8.23 & recorded reason & A0 & Author only (R-CITE-16). \\
+8.24 & 8.24 & recorded reason & A0 & Author only (R-CITE-16). \\
+9.1 & 9.1 & finding F-P605-9 & A3 & Category by entry type: the guide shows about 30 entry patterns; the missing ones are in P6-05.3. Check C5 (type/field mismatch) to P6-16. \\
+9.2 & 9.2 & finding F-P605-9 & A3 & Webpage versus other category: \texttt{@online} without \texttt{organization} prints no site name. Check C6 to P6-16. \\
+9.3 & 9.3 & conforms & A1 & Online and print forms print the same; DOI and URL only when present (Ex. 1 to 3). R-REF-4, R-REF-12. \\
+9.4 & 9.4 & finding F-P605-21 & A3 & Four elements: no check that author, date, title and source exist. Check C6 to P6-16. ES ``s.f.'' and ``Recuperado el'' conform (Ex. 33, 82, 114 in citees/es.txt). \\
+9.5 & 9.5 & conforms & A4 & Punctuation of all 114 entries compared with the book text (cmp.py): periods, commas, brackets, parentheses equal except findings listed. R-REF-8. \\
+9.6 & 9.6 & recorded reason & A1 & Accuracy of the data is the author's (A1). \\
+9.7 & 9.7 & recorded reason & A1 & Definition of author; author only (A1). \\
+9.8 & 9.8 & finding F-P605-15 & A3 & Up to 20 authors with ``\&''; 21 or more: 19, ellipsis, last (Ex. 4). The ellipsis is U+2026, the book prints spaced periods. R-REF-5. Name lint C7 to P6-16. \\
+9.9 & 9.9 & finding F-P605-22 & A3 & Name spelling; ALL CAPS surname and unbraced institutional name are not detected. Check C7 to P6-16. \\
+9.10 & 9.10 & finding F-P605-6 & A3 & Roles: (Ed.), (Eds.) work; (Director), (Host), (Executive Producers) only with the name annotation, which the guide does not teach; the guide film example lacks (Director). Task P6-05.2. \\
+9.11 & 9.11 & conforms & A3 & Group authors in double braces; full name in the list (Ex. 5, 32, 50, 111). Missing double braces: guide section ``Group authors need double braces''. Check C7 to P6-16. \\
+9.12 & 9.12 & finding F-P605-14 & A3 & No author: title moves up (d503, d504 conform in the list); see 8.14 for the citation. \\
+9.13 & 9.13 & conforms & A3 & Dates: year, year-month, full date, range (``2015--2020'', ``2015--present'') as in Ex. 56, 86, 93. \\
+9.14 & 9.14 & conforms & A4 & Date format per category (Ex. 15 to 17). Magazine and newspaper: F-P605-7. \\
+9.15 & 9.15 & conforms & A3 & Updated or reviewed online works: date of last update in the date field; retrieval date (Ex. 14) prints. R-REF-4. A3 for missing urldate in C6. \\
+9.16 & 9.16 & conforms & A3 & ``Retrieved Month D, YYYY, from URL'' only with \texttt{urldate}; ES ``Recuperado el D de mes de YYYY, de URL'' (es.txt). R-REF-4, R-REF-9. \\
+9.17 & 9.17 & conforms & A3 & No date: ``n.d.'' EN, ``s.f.'' ES, with -a, -b suffix (Ex. 33). Missing date without \texttt{pubstate} is the author's: C6 [VERIFY the output]. \\
+9.18 & 9.18 & recorded reason & A1 & Definition of title; author only. \\
+9.19 & 9.19 & finding F-P605-13 & A4 & Sentence case is done by biblatex-apa and lowers the first word after a period, question mark or exclamation mark, and unprotected proper nouns and abbreviations (Ex. 5, 18, 109, 86). Limit, workaround braces; check C9 to P6-16. \\
+9.20 & 9.20 & finding F-P605-11 & A3 & Series and multivolume: \texttt{volumetitle} ignored; volume and chapter order differ (Ex. 30, 45). Task P6-05.3 and limit. \\
+9.21 & 9.21 & finding F-P605-12 & A1 & Bracketed descriptions: from \texttt{titleaddon}; also sentence-cased (``[Tv series]'', ``[Film; ... dvd]''); for episodes \texttt{entrysubtype} adds the bracket itself, so \texttt{titleaddon} doubles it. Tasks P6-05.2, P6-05.3. \\
+9.22 & 9.22 & conforms & A3 & No title: description in brackets alone from \texttt{titleaddon} (Ex. 76, 100, 101, 102; d076, d101, d033). The text is sentence-cased: F-P605-13. \\
+9.23 & 9.23 & finding F-P605-5 & A3 & Source: \texttt{organization} is dropped for \texttt{@video} and \texttt{@audio} (needs \texttt{publisher}); the guide uses \texttt{organization}. Task P6-05.2. \\
+9.24 & 9.24 & conforms & A4 & Source element format (journal italic, volume italic, issue, pages) equals the book (Ex. 1, 2, 9). \\
+9.25 & 9.25 & finding F-P605-7 & A3 & Periodical sources: magazine with volume and issue and full date only with \texttt{entrysubtype=nonacademic}; the guide and known-issues say it is not possible. Task P6-05.2. \\
+9.26 & 9.26 & conforms & A3 & Missing volume, issue or pages are omitted (Ex. 3, 16). \\
+9.27 & 9.27 & conforms & A3 & ``Article e0209899'' EN; ``Art\'{\i}culo e0209899'' ES (Ex. 6). \\
+9.28 & 9.28 & conforms & A3 & Chapters: ``In G. Y. Iwamasa \& P. A. Hays (Eds.), Title (2nd ed., pp. 287--314)''; ES ``En ... (Eds.)'' and ``pp. 287-314''. Multivolume form: F-P605-11. \\
+9.29 & 9.29 & finding F-P605-10 & A3 & Publisher: several publishers need ``and'' between them; an ``and'' inside one name splits it (``Arts; Culture''). Pitfall to P6-05.3; check C3 to P6-16. \\
+9.30 & 9.30 & conforms & A3 & Database information is omitted unless needed (Ex. 3, 13, 14, 65, 83). Database name via \texttt{institution} or \texttt{organization}. \\
+9.31 & 9.31 & finding F-P605-9 & A3 & Works with specific locations: conferences via \texttt{@presentation} with \texttt{venue} print as the book (Ex. 60 to 62); not in the guide. Museums (Ex. 97): \texttt{@misc} with \texttt{organization}. \\
+9.32 & 9.32 & finding F-P605-8 & A3 & Social media: ``Name [@handle].'' needs a double-braced author with initials; a person name loses the bracket. Task P6-05.2. \\
+9.33 & 9.33 & conforms & A3 & Website sources: site name from \texttt{organization}; omitted when equal to the author (Ex. 111, 114). \\
+9.34 & 9.34 & finding F-P605-21 & A3 & When to include DOIs and URLs: A3 check for \texttt{@online}, \texttt{@software}, \texttt{@dataset} without url or doi (C6). \\
+9.35 & 9.35 & conforms & A4 & DOI as https://doi.org/..., no ``DOI:'', no final period (Ex. 1, 4). DOI given as a link doubles it (known issue; lint C3). R-REF-12. \\
+9.36 & 9.36 & recorded reason & A1 & Shorteners: a short DOI typed as given prints (Ex. 4 http://doi.org/fg6rf9 with \texttt{doi = fg6rf9} gives https://doi.org/fg6rf9 [VERIFY]); advice only. \\
+9.37 & 9.37 & conforms & A1 & No source: the entry ends after the title (Ex. 3 print, 21, 81, d503). \\
+9.38 & 9.38 & finding F-P605-16 & A3 & Other language: translation bracket from \texttt{titleaddon} (Ex. 9, 41, 85 conform); for books ``(Vol. 7)'' is printed before the bracket (Ex. 27). \\
+9.39 & 9.39 & conforms & A3 & Translated works: ``(J. Bliss \& H. Furth, Trans.)'', ES ``Trad.'', citation 1970/1972 (Ex. 10, 28, 29, 42). \\
+9.40 & 9.40 & finding F-P605-1 & A3 & Reprinted works: \texttt{related} with \texttt{reprintfrom} prints the parenthesis (Ex. 11); ES string ``Fecha inicial de publicaci\'on'' differs. Task P6-05.1; the comma outside the quotation mark is upstream (F-P605-14). \\
+9.41 & 9.41 & finding F-P605-1 & A3 & Republished works: ``(Original work published 1900)'' EN conforms; ES string differs. Task P6-05.1. \\
+9.42 & 9.42 & finding F-P605-17 & R-CITE-10 & \S9.42, 8.13 / same & ``(Aristotle, ca. 350 B.C.E./1994)'' in the book; output ``350 B.C.E.'' (negative \texttt{origdate} works, ``ca.'' cannot be given) & limit (upstream) & A1 & known-issues (P6-05.3), no fix \\
+F-P605-23 & R-REF-9 & \S10.4, 10.6, 9.50 / same & the ES manual never prints ``N.o'' (``Reporte No.'', ``Pub. L. No.''); build/P6-05/es.txt lines 86, 289, 358 print ``N.o''; \texttt{tests/citations/reports-es.expect} line 7 pins ``Technical report N.o 18-04'' & violation & A4 & P6-05.1 \\
+F-P605-24 & R-REF-9 & \S9.42, 10.2 / same & ES era suffix ``ca. 350 A.E.C.''; output ``a.e.c.'' (build/P6-05/ch10ctes.pdf) & limit (configuration) & A4 & P6-05.1 \\
+9.43 & 9.43 & conforms & A4 & Reference list format (see 2.12). R-REF-1, R-REF-2. \\
+9.44 & 9.44 & conforms & A4 & Alphabetical order of 119 entries; ``nothing precedes something'' and group authors (build/P6-05/en.txt). R-REF-10. \\
+9.45 & 9.45 & conforms & A4 & Surnames with spaces (De Vries, Del Vecchio, Martin Lillie) ordered letter by letter as the book (en.txt). \\
+9.46 & 9.46 & conforms & A4 & Same first author: single author first, then by year (d500, d501). R-REF-10. \\
+9.47 & 9.47 & conforms & A4 & Same author and year ordered by title with a, b (Lee 2018a, 2018b; Hollander 2017a, 2017b). R-CITE-12. \\
+9.48 & 9.48 & conforms & A4 & Same surname, different initials by initials (Taylor, J. M. before Taylor, T.). \\
+9.49 & 9.49 & conforms & A4 & No author: title in author position, alphabetized by it (``No author book title'' after ``ISO''). R-REF-10. \\
+9.50 & 9.50 & conforms & A4 & Abbreviations: ``Ed.'', ``Eds.'', ``Trans.'', ``pp.'', ``Vol.'', ``Rev. ed.''; ES ``Trad.'', ``Dir.'', ``pp.'' (es.txt). R-REF-9. \\
+9.51 & 9.51 & recorded reason & A1 & Annotated bibliographies: biblatex-apa has \texttt{annotation}; not a conformance target. A1 only, not tested. \\
+9.52 & 9.52 & recorded reason & A1 & Meta-analysis asterisk: biblatex-apa prints it with keyword \texttt{meta}; check request is P6-10 C4, not duplicated. \\
+10.1 & 10.1 & finding F-P605-7 & A3 & Ex. 1 to 19: all print as the book once the data are right; fixes: Ex. 15, 16 (nonacademic), 7 (howpublished), 12 (@article with editor), 18 (date shows year only unless nonacademic), 11 (related), 5 (sentence case). Tasks P6-05.2, P6-05.3. \\
+10.2 & 10.2 & finding F-P605-6 & A3 & Ex. 20 to 37: 20, 21, 23, 24, 25, 26, 28, 29, 31, 32, 34, 35, 37 print as the book; narrator (22, 29) with \texttt{narrator}; multivolume (30) F-P605-11; Ex. 27 F-P605-16; Ex. 36 F-P605-17; ``Henry Holt and Co.'' F-P605-10. \\
+10.3 & 10.3 & finding F-P605-11 & A3 & Ex. 38 to 49: 38 to 42, 46 to 49 conform; 43 and 44 need \texttt{related} reprint; 45 F-P605-11. \\
+10.4 & 10.4 & finding F-P605-12, 23 & A3 & Ex. 50 to 59 (ES ``N.o'' F-P605-23): 50, 51, 53, 54, 55, 59 conform; 52, 57 and 56 need the report number written without ``No.'' or ``Issue'' words in \texttt{type}; the grant has no role field for ``(Principal Investigator)'' (limit, Ex. 56). \\
+10.5 & 10.5 & finding F-P605-9 & A3 & Ex. 60 to 63: conform with \texttt{@presentation} (dates ``July 12--15'', event, place); Ex. 63 chairs repeated (F-P605-16). \\
+10.6 & 10.6 & finding F-P605-4, 23 & A3 & Ex. 64 to 66 conform EN (``[Doctoral dissertation, University of Wisconsin--Madison]'' and database); ES ``(Publicaci\'on No.'') string untranslated. Task P6-05.1. \\
+10.7 & 10.7 & finding F-P605-3 & A3 & Ex. 67 to 69: review as related entry prints; ``the film''/``Dir.'' missing (F-P605-16); ES ``Revisi\'on de'' versus ``Rese\~na del''. Task P6-05.1. \\
+10.8 & 10.8 & conforms & A3 & Ex. 70 to 74 conform (unpublished, in preparation, submitted, preprint server, ERIC) with \texttt{titleaddon}, \texttt{institution}, \texttt{organization}. \\
+10.9 & 10.9 & finding F-P605-12 & A3 & Ex. 75, 76: data set conform except ``(ICPSR 37080; Version Version V1)'' when \texttt{version} starts with ``Version''; raw data without title works with \texttt{titleaddon} only. \\
+10.10 & 10.10 & finding F-P605-16 & A3 & Ex. 77 to 80: software, apparatus, app conform; the entry-in-app form (80) loses ``In ...''; ES ``Ver.'' versus ``Versi\'on'' (task P6-05.1). \\
+10.11 & 10.11 & conforms & A3 & Ex. 81 to 83 conform (manual, test, database record). \\
+10.12 & 10.12 & finding F-P605-6 & A3 & Ex. 84 to 90: roles missing without annotation (Director, Guest Expert, Host, Executive Producers, Writer \& Director); source needs \texttt{publisher}; episode forms need \texttt{entrysubtype} and \texttt{maintitle}. Tasks P6-05.2, P6-05.3. \\
+10.13 & 10.13 & finding F-P605-6 & A3 & Ex. 91 to 96: albums, songs, podcasts need \texttt{@audio} (no driver for \texttt{@music}), role (Host) by annotation, \texttt{publisher} for the label. \\
+10.14 & 10.14 & conforms & A3 & Ex. 97 to 102 conform with \texttt{@misc} or \texttt{@online} and \texttt{organization}; sentence-case lowering of the bracket text is F-P605-13. \\
+10.15 & 10.15 & finding F-P605-8 & A3 & Ex. 103 to 109: tweet, profile, Facebook, Instagram, forum conform except the account name (F-P605-8) and sentence case (F-P605-13). \\
+10.16 & 10.16 & conforms & A3 & Ex. 110 to 114 conform: news site, group author, individual author, no date, retrieval date (``Retrieved July 3, 2019, from''; ES ``Recuperado el 3 de julio de 2019, de''). \\
+\end{longtable}
+
+\section{Findings}
+Fields are defined in \verb|docs/review/method.tex|. Evidence is the book text by section and example number (the manuals have no images for these sections) and the rendered output or file in \verb|build/P6-05/|.
+\begin{longtable}{@{}p{0.5in}p{0.6in}p{0.7in}p{1.75in}p{0.65in}p{0.25in}p{0.85in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+F-P605-1 & R-REF-9 & \S9.40--9.41, 10.2 / same & ES manual Ex. ``(Obra original publicada en 1900)'' and ``ca. 350 A.E.C.''; build/P6-05/es.txt prints ``(Fecha inicial de publicaci\'on 1900)'', ``a.e.c.'' & limit (configuration) & A4 & P6-05.1 \\
+F-P605-2 & R-REF-9 & \S10.10 / same & ES ``(Versi\'on 3.3.070)''; build/P6-05/ch10ctes.pdf prints ``Ver.'' (also docs/citations.tex line 630) & limit (configuration) & A4 & P6-05.1 \\
+F-P605-3 & R-REF-9 & \S10.7 / same & ES ``[Rese\~na del libro ...]''; output ``[Revisi\'on de ...]'' & limit (configuration) & A4 & P6-05.1 \\
+F-P605-4 & R-REF-9 & \S10.6 / same & ES ``(Publicaci\'on No. 10289373)''; output ``(publicationN.o 10289373)'' and a biblatex warning ``string publication untranslated'' & violation & A4 & P6-05.1 \\
+F-P605-5 & R-REF-8 (guide) & \S9.23, 10.12 / same & Ex. 88, 90 ``... [Video]. YouTube. URL''; docs/citations.tex line 692 uses \texttt{organization}, output drops it (tests/citations/web-en.expect line 13) & violation & A1 & P6-05.2 \\
+F-P605-6 & R-REF-13 (proposed) & \S9.10, 10.12, 10.13 / same & Ex. 84 ``Forman, M. (Director).'', Ex. 93 ``(Host)''; guide film example prints no role; \texttt{author+an:role = \{1=director\}} gives it (build/P6-05/e.pdf) & content rule not yet in the spec & A1 & P6-05.2 \\
+F-P605-7 & R-REF-8 (guide) & \S9.25, 10.1 / same & Ex. 15 ``(2019, January 4). Science, 363(6422)''; known-issues says impossible; \texttt{entrysubtype=nonacademic} prints it (ch10en.pdf) & violation (documentation) & A1 & P6-05.2 \\
+F-P605-8 & R-REF-13 (proposed) & \S9.32, 10.15 / same & Ex. 103 ``White, B. [@BettyMWhite].''; guide tweet example has no account name; person name loses the bracket & violation (documentation) & A1 & P6-05.2 \\
+F-P605-9 & R-REF-8 & \S8.5, 9.1, 10.1, 10.5, 10.12 / same & patterns that print as the book only with the right data device (presentation, special issue, advance online, narrator, episodes, related) none of them in the guide; \texttt{pubstate=forthcoming} makes the citation ``(forthcoming)'' & limit (documentation) & A1 & P6-05.3 \\
+F-P605-10 & R-REF-8 & \S9.29 / same & ``Henry Holt and Co.'' prints ``Henry Holt; Co.''; \verb|\#| in a title becomes \verb|#| and stops LaTeX (``Illegal parameter number''); \verb|\%| in a url prints ``\%5C\%''; Jr. suffix & limit (data pitfalls) & A3 & P6-05.3, check C3 (P6-16) \\
+F-P605-11 & R-REF-8 & \S9.20, 10.2, 10.3 / same & Ex. 30, 45 ``Handbook ...: Vol. 2. Cognitive processes (7th ed., pp. 339--380)''; output ``(7th ed., pp. 339--380, Vol. 2)'' and \texttt{volumetitle} ignored & limit (upstream) & A1 & P6-05.3 \\
+F-P605-12 & R-REF-8 & \S9.21, 10.4, 10.9 / same & Ex. 52, 57, 75 ``(NIH Publication No. 18-2424)'', ``(ICPSR 37080; Version V1)''; ``No.'' and ``Version'' typed in the data print twice & limit (data pitfalls) & A3 & P6-05.3, check C4 (P6-16) \\
+F-P605-13 & R-REF-8, R-LANG-4 & \S9.19, 6.17 / same & first word after ``.'', ``?'', ``!'' and proper nouns, acronyms in \texttt{title}, \texttt{titleaddon}, related titles are lowered (``life? think'', ``[Tv series]'', ``Game on! integrating''); known issue lists only proper nouns & limit (upstream) & A3 & check C5 (P6-16) and known-issues (P6-05.3) \\
+F-P605-14 & R-CITE-9 & \S8.14, 9.12 / same & ``(Understanding Sensory Memory,'' 2018)'' title case, comma inside; build/P6-05/d.pdf prints sentence case and ``\textquotedblright, 2018'' & limit (upstream) & A4 & known-issues (P6-05.3) \\
+F-P605-15 & R-REF-5 & \S9.8 / same & Ex. 4 ``Leetmaa, A., . . . Joseph, D.''; output U+2026 without spaces & limit (upstream) & A4 & known-issues (P6-05.3) \\
+F-P605-16 & R-REF-8 & \S9.38, 10.5, 10.7, 10.10 / same & Ex. 27 (Vol. 7) order, Ex. 63 chairs twice, Ex. 67 ``the film''/``Dir.'' missing, Ex. 80 ``In'' lost, Ex. 56 role & limit (upstream) & A4 & known-issues (P6-05.3) \\
+F-P605-17 & R-CITE-10 & \S9.42, 8.13 / same & ``(Aristotle, ca. 350 B.C.E./1994)'' in the book; output ``350 B.C.E.'' (negative \texttt{origdate} works, ``ca.'' cannot be given) & limit (upstream) & A1 & P6-05.3 \\
+F-P605-18 & R-CITE-11 & \S8.18 / same & four authors with the same first three: book ``Smith, Jones, Lee et al., 2019''; output ``Smith, Jones, Lee, \& Park, 2019'' (build/P6-05/d2.pdf); \texttt{uniquelist=false} gives ``Smith et al., 2019a'' & limit (upstream) & A3 & P6-05.4 \\
+F-P605-19 & R-CITE-3 & \S8.4 / same & citation without entry: biblatex warns; entry via \verb|\nocite| never cited: silent & content rule (check) & A3 & request C1, C2 (P6-16) \\
+F-P605-20 & R-CITE-6 & \S8.9 / same & typed by hand; nothing stops an entry in the \texttt{.bib} for a personal communication & content rule (check) & A2 & request C8 (P6-16) \\
+F-P605-21 & R-REF-8 & \S9.4, 9.34 / same & required elements (author, date, title, source), DOI or URL for online works not checked & content rule (check) & A3 & request C6 (P6-16) \\
+F-P605-22 & R-REF-8 & \S9.9, 9.11 / same & group author without double braces parses as a person; all-caps surname & content rule (check) & A3 & request C7 (P6-16) \\
+
+\end{longtable}
+The ``Class'' column uses the method's five classes; the text in parentheses says the cause: our strings (configuration), biblatex-apa (upstream, R-REF-8, no fix), or a behavior that authors avoid with the right data, which only the guide and the linter can teach (documentation, data pitfalls). Counts are in the summary.
+
+\section{Proposed rules}
+Not edited in the spec; the orchestrator or P6-18 merges them.
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-REF-13 & A specialized role of a person in the author position (Director, Host, Writer, Executive Producer, Guest Expert, Chair, Principal Investigator, Narrator after the title) is written after the name in parentheses; with biblatex-apa it is given by the name annotation \texttt{author+an:role} and, for a social media account, by the bracketed username in a literal author. & \S9.10, 10.12, 10.13, 10.15 / same & A1 & proposed \\
+R-REF-14 & Spanish strings that differ from \texttt{spanish-apa.lbx} and are overridden: ``Obra original publicada en'', ``Versi\'on'', ``Rese\~na del/de la'', ``Publicaci\'on No.'', ``A.E.C.''. Amends R-REF-9. & \S9.40, 10.6, 10.7, 10.10 ES & A4 & proposed, wording by P6-05.1 [VERIFY] \\
+R-REF-15 & Every reference has the four elements author, date, title, source (or the documented replacements: title moved up, ``n.d.'', description in brackets, no source); an online work has a DOI or URL; a work whose content changes has a retrieval date. & \S9.4, 9.12, 9.17, 9.22, 9.34 / same & A3 & proposed \\
+R-REF-16 & Data written for biblatex must protect what biblatex-apa would change or split: proper nouns, acronyms and the first word after end punctuation in titles; ``and'' inside a publisher name; \verb|\#| as \verb|{\#}|; group authors in double braces. & \S9.19, 9.29, 9.11 / same & A3 & proposed \\
+\end{longtable}
+
+\section{Requests to check tasks (A2 and A3)}
+All for P6-16 (bibliography linter and compile checks). Message pattern: one rule ID and one manual section per message, English and Spanish. A false alarm is worse than a miss: each item says what stays silent.
+\begin{itemize}
+  \item \textbf{C1 R-CITE-3 (\S8.4), entry never cited.} In the compile: a key in the list through \verb|\nocite{key}| that no \verb|\cite|, \verb|\parencite|, \verb|\textcite| or \verb|\autocite| uses. Silent when \verb|\nocite{*}| is used, for keys with keyword \texttt{meta} (asterisk list, \S9.52), and for entries given as \texttt{related} of another. EN ``Reference list entry `\%s' is not cited in the text (APA 8.4)'', ES ``La entrada `\%s' de la lista de referencias no se cita en el texto (APA 8.4)''.
+  \item \textbf{C2 R-CITE-3, citation without entry.} biblatex already warns (``Citation undefined''); wrap it with the rule ID. Silent for text typed by hand (personal communications, general mentions of websites; \S8.9, \S8.22), which are not \verb|\cite| commands.
+  \item \textbf{C3 R-REF-16, \S9.29, \S9.35 data pitfalls (linter on the \texttt{.bib}).} (a) \verb|\#| outside braces in any field (biber turns it into a bare \verb|#|); (b) \verb|\%| in \texttt{url}; (c) ``\,and\,'' in \texttt{publisher}, \texttt{organization}, \texttt{institution}, \texttt{location} outside braces when the part after it is a company suffix or begins with a lower-case word (``Henry Holt and Co.'', ``Arts and Culture''); silent for a second publisher that is a proper name (Ex. 24 uses it on purpose); (d) \texttt{doi} starting with \texttt{http} (known issue); (e) author written \verb|Family, Given, Jr.| (suffix must come second: \verb|Family, Jr., Given|); (f) \texttt{pubstate = forthcoming} on an \texttt{@article} that has a \texttt{date} (the citation shows ``forthcoming'' instead of the year).
+  \item \textbf{C4 R-REF-8, redundant words biblatex-apa adds.} \texttt{version} starting with ``Version'', ``Ver.'' or ``Versi\'on''; \texttt{type} ending with ``No.'', ``N.\textordmasculine'' or ``Issue'' when \texttt{number} is also given; \texttt{edition} that is not an integer and does not end with ``ed.'' (printed as typed). Silent for an integer edition.
+  \item \textbf{C5 R-LANG-4, \S9.19 (case).} In \texttt{title}, \texttt{subtitle}, \texttt{titleaddon}, \texttt{booktitle}: a capital letter after ``.'', ``?'' or ``!'' not inside braces; a word of two or more capitals (``TV'', ``ADHD'', ``DVD'') not inside braces; a capitalized word after the first that is a month, weekday or in a short list of country names. Silent after a colon (biblatex-apa capitalizes it), in braces, at the beginning of a title, for Roman numerals and for single letters (``A'', ``I''). Advisory level only, never \texttt{strict}.
+  \item \textbf{C6 R-REF-15 (\S9.4, \S9.34, \S9.17).} Per entry type: \texttt{@article} without \texttt{journaltitle}; \texttt{@incollection} without \texttt{booktitle} or \texttt{editor}; \texttt{@online}, \texttt{@software}, \texttt{@dataset}, \texttt{@video}, \texttt{@audio} without \texttt{url} or \texttt{doi}; entry with neither \texttt{date} nor \texttt{pubstate} (\texttt{nodate}, \texttt{inpress}) [VERIFY how biblatex-apa prints it before wording the message]; \texttt{@online} with \texttt{pubstate = nodate} and no \texttt{urldate} (retrieval date for changing content, \S9.16); \texttt{@video} or \texttt{@audio} with \texttt{organization} and no \texttt{publisher} (the site name is dropped, F-P605-5). Silent for a \texttt{@misc} (unpublished raw data, descriptions without title) and for entries with \texttt{titleaddon} only.
+  \item \textbf{C7 R-REF-5 (\S9.8, \S9.9, \S9.11).} A single-braced author whose text contains Association, Institute, Center, Bureau, Organization, Commission, Department, University, Council, Society or Ministerio/Instituto/Universidad (parsed as a person: double braces needed); a person name written in all capitals; \texttt{@article} with \texttt{editor} and no \texttt{author} is silent (special issues, Ex. 12). Also: the Twitter form \verb|Name [@user]| in a person name (loses the bracket; use a literal author).
+  \item \textbf{C8 R-CITE-6 (\S8.9) A2 and A3.} A2: a macro \verb|\personalcomm{A. Smith}{May 1, 2020}| printing ``(A. Smith, personal communication, May 1, 2020)'' and ES ``(A. Smith, comunicaci\'on personal, 1 de mayo de 2020)'' as the guide already shows, so the words follow the language. A3: warn when a \texttt{.bib} entry has \texttt{note} or \texttt{title} containing ``personal communication'' or ``comunicaci\'on personal''. Silent otherwise.
+  \item \textbf{C9 \S8.17--8.18 test only.} Keep tests for the cases verified here (two authors, three or more, \&/and/y): the compile of \verb|build/P6-05/citeen.tex| and \verb|citees.tex| is the model. The ambiguity case is task P6-05.4.
+\end{itemize}
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-05.1-es-bib-strings.tex|: Spanish strings (original work, version, review, publication number, ``N.o'', era); F-P605-1 to 4, 23, 24. Owned: \texttt{tex/apa7x-bib.sty}, \texttt{tex/apa7x-lang-es.def}, tests.
+  \item \verb|tasks/P6-05.2-guide-wrong-examples.tex|: guide examples that drop required elements (video site name, roles, magazine, social media account) and the wrong known-issues statements; F-P605-5 to 8. Owned: \texttt{docs/citations.tex}, \texttt{docs/known-issues.tex}, \texttt{tests/citations/}.
+  \item \verb|tasks/P6-05.3-guide-missing-patterns.tex|: recipes for the patterns that need the right data device, data pitfalls and the upstream limits for known-issues; F-P605-9 to 17.
+  \item \verb|tasks/P6-05.4-et-al-disambiguation.tex|: test configurations of \texttt{uniquelist} and the name counts for \S8.18, or record the limit; F-P605-18.
+\end{itemize}
+\textbf{Could not be checked.} Examples 87, 94 (episodes) and 63 (symposium) were built but not matched line by line with the book (the text of the book depends on the roles); the six books of ES Chapter 10 examples were compared only for the strings above (the ES list uses the EN examples as data); the shortDOI form of Ex. 4 was not rebuilt; hyphenation and line breaks of URLs (known issue).
+
+\section{Summary}
+Sections owned: 93; conforms: 41; finding: 37 (several sections share a finding); recorded reason: 15. Findings: 24 (violation 5: F-P605-4, 5, 7, 8, 23; limit 14: configuration 4 (F-P605-1 to 3, 24) and guide, data pitfalls or upstream 10 (F-P605-9 to 18); content rule not yet in the spec or check 5: F-P605-6, 19 to 22; free choice 0; publisher typesetting 0). Proposed rules: 4. Fix tasks: 4. Check requests: 9.
+\end{document}

@@ -1,0 +1,29 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+
+\section{Results}
+Tables~\ref{tab:a} and~\ref{tab:b} and~\ref{tab:c} show the effects.
+
+\begin{apatable}{Letters Out of Order}{tab:a}
+\begin{tabular}{@{}lll@{}}\toprule A & B\tablenotemark{b} & C\tablenotemark{a} \\ \midrule 1 & 2 & 3 \\ \bottomrule\end{tabular}
+\tablenote[a]{First note.}
+\tablenote[b]{Second note.}
+\end{apatable}
+\begin{apatable}{Marks Without Notes}{tab:b}
+\begin{tabular}{@{}lll@{}}\toprule A & B\tablenotemark{a} & C\tablenotemark{b} \\ \midrule 1 & 2 & 3 \\ \bottomrule\end{tabular}
+\tablenote[a]{First note.}
+\tablenote[c]{Orphan note.}
+\end{apatable}
+\begin{apatable}{Note Mark in Title\tablenotemark{a}}{tab:c}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote[a]{Note on the title.}
+\end{apatable}
+\end{document}

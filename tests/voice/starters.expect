@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: apa7x Warning
+tagged: yes
+script: python3 scripts/check_starter_voice.py

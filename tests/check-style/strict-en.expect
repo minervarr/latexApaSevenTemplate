@@ -1,0 +1,4 @@
+# check=strict never fails on the advisory style tier: the findings are listed and the build is ok
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py strict-en "^advisory\\tR-BIAS-3\\t" "^advisory\\tR-STYLE-3\\t" "^advisory\\tR-STYLE-6\\t" "^advisory\\tR-STYLE-26\\t" "^advisory\\tR-SPELL-3\\t"

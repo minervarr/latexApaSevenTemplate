@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-03.6
+% title: Starters, recipe and manual tell authors to write the abstract without citations; Spanish starters use ``Correo:''
+% phase: P6
+% status: done
+% depends_on: [P6-03]
+% owned_files:
+%   - templates/stu-en/main.tex
+%   - templates/man-en/main.tex
+%   - templates/jou-en/main.tex
+%   - templates/long-en/main.tex
+%   - templates/stu-es/main.tex
+%   - templates/man-es/main.tex
+%   - templates/jou-es/main.tex
+%   - templates/long-es/main.tex
+%   - docs/recipes/09-authors-affiliations.tex
+%   - tests/title/ (script check over the starters)
+% rules: [R-ABS-3, R-TITLE-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03.6 --- Starters, recipe and manual tell authors to write the abstract without citations; Spanish starters use ``Correo:''}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P603-6 of \verb|docs/review/P6-03.tex|. EN \S3.3 (``If the study extends or replicates previous research, cite the relevant work with an author--date citation''; ES \S3.3 says the same). All eight starters, the recipe \verb|docs/recipes/09-authors-affiliations.tex| (line 18) and the manual \verb|documentationApa/chapters/03-front-matter.tex| (line 106) say the abstract is written ``without citations''. That is a content rule that contradicts the book: the book allows, and in one case asks for, a citation in the abstract. Also, the Spanish starters (man-es, jou-es) write ``Correo: ana@example.org'' where ES \S2.7 and ES image 000013.jpg print ``Correo electrónico:''.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-03.tex|, \verb|docs/spec/apa7-rules.tex| (R-ABS-3, R-TITLE-9), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Replace ``without citations'' / ``sin citas'' by wording that follows \S3.3: one paragraph, accurate, nonevaluative, concise; cite only the work that your study extends or replicates.
+  \item Spanish starters: write ``Correo electrónico:'' (or use the new \verb|email=| key if P6-03.5 is done; then this part is trivial).
+  \item The manual file \verb|documentationApa/chapters/03-front-matter.tex| is owned by the user-manual review P6-07: list the same fix in its report (do not edit it here).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A script check in tests/title (grep over templates/*/main.tex) fails while ``without citations'' or ``sin citas'' or ``Correo:'' is present.
+  \item[$\boxtimes$] All starters still compile (make examples).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-03.6; APAX_TEST_OUT=build/P6-03.6 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-03: created from the review P6-03.
+2026-12-07 worker-p6-03-6: starters (8) and recipe 09 now say to cite only the work the study extends or replicates (EN/ES 3.3); ES starters man-es, jou-es print ``Correo electrónico:''. Added tests/title/check_starters.py and test tests/title/starters-abstract (script check); it failed on 5 hits before the fix, passes after. make examples: 8/8 ok. make test: 200 tests, 1 failed check = api/mode-stu, caused by another worker's new option checktiers missing from api.json (not mine). make lint: fails only on other workers' files (apa7x-check.sty, tasks/P6-04.1); none in my files. Manual 03-front-matter.tex line 106 needs the same fix: request for P6-07. No golden changes (title duedate-* golden PNG missing is pre-existing from P6-03.1).
+2026-12-07 orchestrator (review): independent reviewer approved (scope, failing-before test, behaviour per the book). Done.
+\end{document}

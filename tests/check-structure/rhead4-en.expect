@@ -1,0 +1,4 @@
+# R-RHEAD-4: APA 6 label in the running head
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py rhead4-en "^warn\\tR-RHEAD-4\\t"

@@ -1,0 +1,4 @@
+# ctx.text() reads explicit hyphens and ff ligatures as typed (P6-12.1)
+build: ok
+script: python3 tests/check/report_has.py runs "has pp\. 4-7" "has 2020-12-07" "has effect" "has office" "has Wolff-Ofsted" "has shelf-life"
+script: python3 tests/check/report_has.py runs --absent "ligature char"

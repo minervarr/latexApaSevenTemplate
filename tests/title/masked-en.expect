@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-PUB-5 (EN 12.7, 12.10): masked=true leaves out author, affiliation and author note, and the PDF Author metadata.
+log-no: ^! 
+tagged: yes
+apatest: masked = true
+text: Masked Review Paper
+text: Body text of the paper.
+script: python3 tests/title/check_masked.py

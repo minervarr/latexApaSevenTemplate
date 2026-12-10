@@ -1,0 +1,4 @@
+# R-RHEAD-1: a manuscript without shorttitle
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py rhead1-en "^warn\\tR-RHEAD-1\\t"

@@ -1,0 +1,6 @@
+build: ok
+tagged: yes
+log-has: Package apa7x Warning: \[R-NUM-4\] Signo de porcentaje separado de su numeral
+log-has: \(en página 1; Manual EN §6\.32, 6\.44; Manual ES §6\.33, 6\.44\)
+log-has: Verificación de conformidad: 1 hallazgo\(s\)
+script: python3 tests/check/report_has.py demo-warn-es R-NUM-4 "6\.33, 6\.44"

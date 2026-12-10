@@ -1,0 +1,4 @@
+# R-ABBR-6 outside parentheses and ibid.
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py latin-en "^warn\\tR-ABBR-6\\t.*e\.g\." "^warn\\tR-ABBR-6\\t.*etc\." "^warn\\tR-ABBR-6\\t.*cf\." "^warn\\tR-ABBR-6\\t.*ibid"

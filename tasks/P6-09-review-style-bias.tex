@@ -1,0 +1,59 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-09
+% title: Review: writing style and bias-free language (Chapters 4 and 5)
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-09.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-09 --- Review: writing style and bias-free language (Chapters 4 and 5)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Decide, rule by rule, which rules of Chapters 4--5 can be assisted or checked, using only what the book says.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Chapter 4: continuity, conciseness, tone, contractions and colloquialisms, jargon, anthropomorphism, verb tense, voice, pronouns (singular ``they'', ``we''), modifiers, parallel construction. Chapter 5: labels, age, disability, gender, participation in research, race and ethnicity, sexual orientation, socioeconomic status, intersectionality.
+  \item Most are A0 (judgment). Only the ones with a determinate pattern are candidates for an \emph{opt-in advisory} check (A3), each citing its section, never auto-correcting: for example contractions (\S4.8), the manual's own preferred and avoided terms in Ch.~5 (tables of examples), ``subjects'' versus ``participants'' (\S5.6). Take word lists from the manual only; mark anything unsure \verb|[VERIFY]|.
+  \item Spanish: use the ES manual's own lists; do not translate the EN ones.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every section of Ch.~4--5 has a level; the A3 candidates have a list with section references.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-09: claimed; reading Ch. 4-5 EN and ES.
+2026-12-07 worker-p6-09: report docs/review/P6-09.tex. 40 EN sections: 16 conform, 1 recorded reason, 23 with findings; 24 findings (violation 2, free choice 2, limit 7, content rule not in spec 13). 10 proposed rules (R-STYLE-24..27, R-BIAS-11..16) and 7 amendments (A-1..A-7). Fix tasks P6-09.1 (single-author starters use We) and P6-09.2 (A1 guide). 25 check requests for P6-17 with tier 1/2 term lists from the book (EN and ES), plus a framework request for P6-12. Notable: the book says subjects is acceptable (no check); ES manual items excluded from checks (travesti, humanidad, capitalization of group names, redactar/ir). Corpus scan of project sources: no false alarms from tier 1 lists. Verified: chktex clean on report and new task files (make lint not run over whole tree). Open: confirm highlighted words of the EN redundancy list in the printed book.
+2026-12-07 worker-p6-09: review rejected, fixed: (1) F-P609-1 now only man-en and man-es (jou starters have two authors); P6-09.1 owned files and steps corrected, depends_on [P6-09, P6-10.1]. (2) Term lists reduced to counts and at most 3 short examples per list; P6-17 reads the local manual at implementation time. (3) Recipe name has no number (P6-09.2). chktex clean.
+2026-12-07 orchestrator (review): independent reviewer findings fixed and verified (provisional rule IDs, citations, test criteria; for P6-09 also the jou-author error and the shortened term lists). Done.
+\end{document}

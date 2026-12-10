@@ -1,0 +1,5 @@
+# R-ABS-4 over 250 words; R-ABS-3 two paragraphs
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py abs-en "^warn\\tR-ABS-4\\t" "^warn\\tR-ABS-3\\t"
+script: python3 tests/check-structure/report_has.py abs-en "R-ABS-4.*26[0-9] words" "R-ABS-3.*2 paragraphs"

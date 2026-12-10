@@ -1,0 +1,33 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+
+\section{Results}
+Table~\ref{tab:b} shows the second group first, and Table~\ref{tab:a} shows the first. Figure~\ref{fig:y} and Figure~\ref{fig:x} follow.
+
+\begin{apatable}{First Table}{tab:a}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\begin{apatable}{Second Table}{tab:b}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\begin{apatable}{Third Table}{tab:c}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\begin{apafigure}{First Figure}{fig:x}[Gradient.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\end{apafigure}
+\begin{apafigure}{Second Figure}{fig:y}[Gradient.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\end{apafigure}
+\end{document}

@@ -1,0 +1,39 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Esqueleto: meta-análisis, cuantitativo o cualitativo (manual \S1.5, \S3.12, \S3.17, \S9.52). Sustituye el cuerpo de una plantilla; véase scripts/new-paper.sh.
+% Un meta-análisis cuantitativo suele seguir la estructura de un estudio cuantitativo: introducción, Método, Resultados y Discusión (\S1.5). Uno cualitativo se parece a un informe cualitativo (\S3.13) y puede unir Hallazgos y Discusión. Los encabezados son sugerencias.
+% Resumen (\S2.9, \S3.3): edítelo en el preámbulo. Da las preguntas o hipótesis, los criterios de inclusión de los estudios, los métodos de síntesis, los resultados principales (número de estudios y de participantes, tamaños del efecto o hallazgos principales) y las conclusiones.
+% Desde aquí empieza el texto del trabajo.
+% Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
+% Citas: \parencite{clave} da (Autor, año); \textcite{clave} da Autor (año). Las claves vienen de refs.bib.
+% El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1, \S2.27).
+Escriba aquí el párrafo inicial. Plantee el problema y las preguntas o hipótesis de la síntesis.
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, un estudio aislado pocas veces resuelve una cuestión.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
+\section{Método}
+\subsection{Criterios de inclusión}
+% Criterios de inclusión: el resumen de un meta-análisis los enuncia (\S3.3): variables y diseños en uno cuantitativo, tema y diseño en uno cualitativo.
+Indique qué estudios eran elegibles y por qué.
+\subsection{Estrategia de búsqueda}
+% Estrategia de búsqueda (sugerencia propia del esqueleto): dónde y cómo se buscaron los estudios, y cuántos se encontraron y se conservaron.
+Describa las fuentes, los términos de búsqueda y las fechas.
+\subsection{Codificación de los estudios}
+% Codificación de los estudios (sugerencia propia del esqueleto, no del manual).
+Describa qué se codificó de cada estudio y cómo se comprobó el acuerdo.
+\subsection{Síntesis}
+% Síntesis: el resumen enuncia los métodos de síntesis (\S3.3) y el \S3.17 describe la agregación interpretativa de hallazgos en un meta-análisis cualitativo.
+Describa cómo se combinaron los estudios \parencite{garcia2020}.
+\section{Resultados}
+% Resultados (Hallazgos en un meta-análisis cualitativo, \S3.17): el número de estudios, participantes y fuentes de datos y sus características, y los tamaños del efecto principales y los moderadores o los hallazgos principales (\S3.3). Un meta-análisis cualitativo puede informar también la posición de los autores de los estudios primarios (\S3.17).
+Informe lo que encontró la síntesis.
+\section{Discusión}
+% Discusión (el \S1.5 dice que un meta-análisis cuantitativo suele tenerla): el resumen enuncia las conclusiones, incluidas las limitaciones, y las implicaciones para la teoría, las políticas o la práctica (\S3.3).
+Interprete los resultados, indique las limitaciones y sugiera qué hacer después.
+% Los estudios incluidos en el meta-análisis (\S1.5, \S9.52): van en la única lista de referencias, en orden alfabético, cada uno marcado con un asterisco al principio. Bajo el rótulo de Referencias, un primer párrafo dice qué significa el asterisco; el texto del manual es: "Las referencias marcadas con un asterisco indican estudios incluidos en el meta-análisis."
+% La clase aún no tiene una ayuda para el asterisco; póngalo a mano hasta que exista.
+Véase el~\ref{app:a} para el manual de codificación.
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra (Apéndice); la letra aparece solo con dos o más apéndices (Apéndice A). No escriba usted la palabra.
+\appendix
+\section{Manual de codificación}\label{app:a}
+Ponga aquí el material demasiado largo para el texto (el manual de codificación, la lista de cadenas de búsqueda).

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-FIG-7, R-A11Y-3
+log-no: ^! 
+log-no: Overfull
+log-no: Package tagpdf Warning
+tagged: yes
+script: python3 tests/a11y/check_pdf.py figcaption figcaption=2

@@ -1,0 +1,15 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-21 (7.6): number, title, body and note of an in-place table stay together. With 18 filler
+% lines the number and title fit at the page foot but the table does not: the whole block moves.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\title{T}\author{A}\affiliation{U}\course{C}\instructor{I}\duedate{2026-03-03}
+\begin{document}
+\maketitle
+\newcounter{k}\loop\ifnum\value{k}<18 \stepcounter{k}Filler \thek\par\repeat
+\begin{apatable}{Keepcaption}{tab:k}
+  \begin{tabular}{@{}lC@{}}\toprule \stubhead{G} & M\\ \midrule Firstrow & 1.5\\ B & 2\\ \bottomrule\end{tabular}
+\tablenote{Tablenotetext.}
+\end{apatable}
+End.
+\end{document}

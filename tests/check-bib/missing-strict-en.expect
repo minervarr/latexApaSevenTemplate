@@ -1,0 +1,3 @@
+# a warn-level finding of the bibliography plugin fails check=strict
+build: fail
+log-has: Package apa7x Error: Conformance check failed \(check=strict\), findings: 1\.

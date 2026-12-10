@@ -34,7 +34,7 @@ A LuaLaTeX class \verb|apa7x| (written from scratch; references through \verb|bi
 
 \section{2. Out of scope}
 \begin{itemize}
-  \item Writing style and grammar checks (bias-free language, number words, etc.). The class formats; it does not edit text.
+  \item Editing the author's text. The class may \emph{check} and \emph{assist} (warnings, helpers, checklists; see section 3b) but never rewrites words, numbers or citations silently.
   \item Re-implementing reference formatting. \verb|biblatex-apa| does that (R-REF-8).
   \item pdfLaTeX / XeLaTeX support.
   \item Institution-specific rules for theses or reports. The \verb|long| mode is configurable (\verb|\documenttype|, \verb|\apaxsetup|) so a university profile can be added later as its own task.
@@ -53,8 +53,19 @@ A LuaLaTeX class \verb|apa7x| (written from scratch; references through \verb|bi
 \textbf{P3} Modes & stu, man, jou, long, end to end & Partly & A full paper per mode × language compiles and is reviewed \\
 \textbf{P4} Starters \& docs & Starters, human guide, AI guide, api.json drift test, validation with a fresh agent & Partly & Fresh-agent validation passes \\
 \textbf{P5} Hardening & Accessibility checks, CI, APA audit, release & Yes & Audit has no open failures \\
-\bottomrule
+\textbf{P6} Conformance review (whole book) & Compare the class and the compiled documents with what the book says (text \emph{and} sample images, EN and ES, chapters 1--12) and build the checks and helpers that make authors follow the content rules & Reviews in parallel after P6-00, then the checker & Every section of both manuals has a done task or a recorded reason; no open violations \\
 \end{longtable}
+
+\section{3b. Principle of the review phase (P6, set by the owner on 2026-12-06)}
+\textbf{The class must follow what the book says, not only how a page looks.} Layout is not enough: the content rules of the manual (numbers, statistics, abbreviations, quotations, citations, capitalization, headings, tables and figures as content, bias-free language, reporting standards, references) count as much. Where a rule can be programmed or assisted, the class does it.
+\begin{itemize}
+  \item \textbf{Scope:} the whole book, chapters 1--12, English and Spanish, text \emph{and} sample images. \verb|docs/review/coverage.tex| (P6-00) maps every section to a task or to a recorded reason.
+  \item \textbf{Automation levels:} A0 author only, A1 documented (checklist or recipe), A2 assisted (macro or starter), A3 checked (warning), A4 automatic. Use the highest level that is safe.
+  \item \textbf{Safety:} the class never rewrites the author's words, numbers or citations silently. Ambiguous patterns stay silent: a false alarm is worse than a miss. Style and bias checks are opt-in advisory and take their lists from the manual only.
+  \item \textbf{One mechanism:} the checker of P6-12 (\verb!check=off|warn|strict!; report file; bilingual messages; one rule ID and manual section per finding). CI and submission can use \verb|strict|.
+  \item \textbf{No invented rules:} every check cites its section; unsure ones are marked \verb|[VERIFY]| (AGENTS.md \S7). New rules are added to the spec (add only).
+  \item \textbf{Dogfood:} the user manual \verb|documentationApa/| must compile clean with the checker on.
+\end{itemize}
 
 \section{4. Task index}
 \begin{longtable}{@{}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
@@ -105,6 +116,25 @@ P5-03.7 & New table/appendix API in starters, recipes, guides & P5-03.5, P5-03.6
 P4-05.1 & Ragged-right titles and notes in floats (dogfood fix) & P4-05 & apa7x-floats.sty \\
 P4-05.2 & Stacked headings kept together at a page bottom (dogfood fix) & P4-05 & apa7x-headings.sty \\
 P4-05.3 & AI guide: answers to the dogfood agents' questions & P4-05, P4-05.1 & docs/ai-guide.tex, docs/usage.tex \\
+P6-00 & Review method and coverage map of the whole book & --- & docs/review/method.tex, \dots \\
+P6-01 & Review: tables (R-TABLE-*), text and sample images & P6-00 & docs/review/P6-01.tex \\
+P6-02 & Review: figures (R-FIG-*), text and sample images & P6-00 & docs/review/P6-02.tex \\
+P6-03 & Review: title page, running head, abstract, start of text & P6-00 & docs/review/P6-03.tex \\
+P6-04 & Review: body, numbers, statistics, equations, lists, quotations & P6-00 & docs/review/P6-04.tex \\
+P6-05 & Review: citations and reference list & P6-00 & docs/review/P6-05.tex \\
+P6-06 & Review: appendices, modes, Spanish, accessibility & P6-00 & docs/review/P6-06.tex \\
+P6-07 & Review: the user manual (documentationApa) page by page & P6-00 & docs/review/P6-07.tex \\
+P6-08 & Review: mechanics of style (Chapter 6, §6.1–6.31) & P6-00 & docs/review/P6-08.tex \\
+P6-09 & Review: writing style and bias-free language (Chapters 4 and 5) & P6-00 & docs/review/P6-09.tex \\
+P6-10 & Review: scholarly principles and reporting standards (Chapters 1 and 3) & P6-00 & docs/review/P6-10.tex \\
+P6-11 & Review: legal references and publishing (Chapters 11 and 12) & P6-00 & docs/review/P6-11.tex \\
+P6-12 & Conformance checker framework (architecture and API) & P6-00 & tex/apa7x.cls, \dots \\
+P6-13 & Checks: text content (numbers, statistics, abbreviations, quotations, punctuation) & P6-12, P6-04, P6-08 & tex/apa7x-check-text.lua, \dots \\
+P6-14 & Checks: tables, figures and cross-references & P6-12, P6-01, P6-02 & tex/apa7x-check-floats.lua, \dots \\
+P6-15 & Checks: document structure (headings, front matter, appendices) & P6-12, P6-03, P6-06 & tex/apa7x-check-structure.lua, \dots \\
+P6-16 & Bibliography: linter and citation/reference consistency & P6-12, P6-05, P6-11 & scripts/apax-bib-lint.py, \dots \\
+P6-17 & Advisory checks: writing style and bias-free language (opt-in) & P6-12, P6-09 & tex/apa7x-check-style.lua, \dots \\
+P6-18 & Review wrap-up: fixes, spec, guides, audit, release & P6-01..P6-17 & docs/review/summary.tex, \dots \\
 \bottomrule
 \end{longtable}
 
@@ -123,6 +153,10 @@ Wave 10: P4-01 ║ P4-04 ║ P5-01
 Wave 11: P4-02 ║ P4-03 ║ P5-03
 Wave 12: P4-05 ║ P5-04 ║ P5-03.1..4, P5-03.6 (audit fixes)
 Wave 13: P5-03.5 → P5-03.7 ║ P4-05.1 ║ P4-05.2 → P4-05.3
+Wave 14: P6-00
+Wave 15: P6-01 ║ P6-02 ║ P6-03 ║ P6-04 ║ P6-05 ║ P6-06 ║ P6-07 ║ P6-08 ║ P6-09 ║ P6-10 ║ P6-11 ║ P6-12
+Wave 16: P6-13 ║ P6-14 ║ P6-15 ║ P6-16 ║ P6-17 (each after P6-12 and its review)
+Wave 17: P6-18 (and any P6-xx.n fix tasks)
 \end{verbatim}
 The waves are a guide. The real rule is: a task is ready when all its dependencies are \verb|done| (\verb|make ready|).
 Bug-fix tasks found by audits get IDs like \verb|P5-03.1| and are added as new files in \verb|tasks/|.
@@ -160,6 +194,28 @@ You review task <ID> on the apa7x repo at <path>. You did not write it.
 4. Check that only owned files were changed (`git status`, `git diff --stat`).
 5. Set status to done, or back to todo with a numbered list of problems in the Log.
 \end{verbatim}
+
+\section{6c. Handoff for phase P6 (2026-12-06)}
+\begin{itemize}
+  \item \textbf{State:} P0--P5 done (43 tasks). P6 (19 tasks, \verb|tasks/P6-*.tex|) is \verb|todo|; only P6-00 is ready (\verb|make ready|).
+  \item \textbf{Start here:} read section 3b (the principle), then \verb|tasks/P6-00-review-method.tex|. The local EN and ES manuals are listed in \verb|docs/spec/sources.tex|.
+  \item \textbf{Why P6 exists:} reviewing the user manual found Tables 2--4 without rules (fixed, \verb|documentationApa/chapters/04-body.tex|); the P5-03 audit had compared layout with the rules text only, never the sample images or the content rules. Details and the open stub-column limit are in \verb|docs/known-issues.tex|.
+  \item \textbf{Uncommitted:} the table fix, \verb|docs/known-issues.tex|, the P6 tasks and this roadmap. The owner commits (never commit during orchestration).
+  \item \textbf{State 2026-12-07:} P6-00 and the eleven reviews P6-01--P6-11 are done or in review (each checked by an independent reviewer against the book). They created about 60 fix tasks \verb|P6-xx.n|. P6-12 (checker) is being extended with the events and context flags the check tasks need.
+  \item \textbf{State 2026-12-07 (later):} P6-12 done. Fix tasks done: P6-03.1, P6-03.2, P6-03.6, P6-04.1, P6-04.2, P6-04.3, P6-04.7, P6-05.1, P6-05.2, P6-06.3, P6-07.1, P6-07.2, P6-08.6. In review (reviewer still to run): P6-03.4, P6-04.4, P6-06.1, P6-08.2, P6-10.1, P6-13 (a usage-limit cut-off stopped P6-03.4, P6-08.2 and P6-13 near the end: check that their Logs and tests are complete before review). Claimed, unfinished: P6-11.1. Follow-ups for P6-18 are in its Log (literal English class warnings in fonts/abstract modules; footnote \verb|\ref| anchor with \verb|footnotes=end|). Worker prompts: workers never run git commands that change the tree, write chktex-safe quotes in Logs, run test groups only; the orchestrator runs the full suite once per wave.
+  \item \textbf{State 2026-12-09 (paused by the owner; resume here):} 69 of 82 P6 tasks are closed (67 done, 2 merged), about 84\%. Done this round: the checkers P6-13 to P6-17; the helpers P6-08.3 (\verb|\tabref|, \verb|\figref|), P6-08.5 (\verb|\apaxunit|) and P6-01.7 (\verb|\SD|, \verb|\CI| and the other ES abbreviations); P6-02.7 (Caption inside Figure); the guides P6-06.4 and P6-09.2. Nothing is committed: the whole P6 work is in the working tree.
+  \item \textbf{How to resume (13 tasks left):}
+    \begin{enumerate}
+      \item \textbf{Two reviews} (the workers finished, the reviewer was not started): P6-11.3 (ES legal recipe 18, \verb|docs/recipes/legal-es.bib|, test \verb|tests/citations/legal-es-mxco|; decision (a) for the owner to confirm: \verb|@legal| entries with the manual string in \verb|title|, limits in \verb|docs/known-issues.tex|) and P6-11.6 (recipe 19, thesis to article).
+      \item \textbf{Table and figure chain} (one file lane, strictly in this order): P6-02.5 $\rightarrow$ P6-01.2 $\rightarrow$ P6-01.3 $\rightarrow$ P6-01.5 $\rightarrow$ P6-01.8 $\rightarrow$ P6-01.4 $\rightarrow$ P6-02.4 $\rightarrow$ P6-11.4 $\rightarrow$ P6-01.1. In parallel: P6-02.6 (figure guide; add the pgfplots notes from P6-02.3).
+      \item \textbf{Wave check:} full \verb|make test|, \verb|make lint|, \verb|make examples|, \verb|python3 scripts/roadmap_status.py --check|.
+      \item \textbf{P6-18 last.} \verb|make status| already lists it as ready (its dependencies are the parent reviews), but it must wait for every fix task. Its Log holds the follow-ups: the older items and (a)--(f) of 2026-12-09 (check-text quote masking, \verb|$DE$| in ES starters, the amssymb \verb|\eth| clash, the guide's ``never type Table~1'', \verb|\tabref| in headings and with a wrong label type, wording in recipe 20).
+    \end{enumerate}
+  \item \textbf{Method (unchanged):} one worker per task (prompts \verb|~/.claude/plans/apa7x-fix-prompt.txt| and \verb|apa7x-check-prompt.txt|), then an independent reviewer against the EN and ES manuals; a rejection goes back to the same worker; the orchestrator sets \verb|done| with a Log line. At most 4--5 agents at a time. Workers run test groups only; reviewers write probes outside the repo (check the repo root for stray \verb|*.log|, \verb|*.tex| files after reviews). False alarms in checks are worse than misses.
+  \item \textbf{Orchestrator glue this round:} callouts added to the mode-jou, mode-man, mode-stu and appx fixtures for the P6-14 checks (Spanish fixtures now write Tabla/Figura), and the mode-jou goldens rewritten on purpose (logged in P6-14); the \verb|\apaxunit| entry in \verb|docs/ai-guide.tex|. A \verb|documentationApa.pdf| of 2026-12-06 sits in the repo root: delete it or move it before a commit.
+  \item \textbf{Scheduling of fix tasks:} tasks that edit the same file are chained with \verb|depends_on| in lanes (floats and figures; text and lang; title page; bib; citation guide; starters; user manual). \verb|scripts/roadmap_status.py| reports a shared file only when two open tasks are unordered. Shared-append files (the two language \verb|.def| files, \verb|docs/ai-guide.tex|, \verb|docs/usage.tex|, \verb|docs/known-issues.tex|, \verb|docs/api.json|, the guide and API check scripts, new test files under \verb|tests/|) need no order: tasks only add to them. New recipes are numbered 13--20 (assigned in the task files).
+  \item \textbf{Decisions:} the Spanish manual is ambiguous on the ampersand in citations inside tables and figures (ES \S7.13 makes it conditional on writing in English), so Spanish keeps ``y'' (\verb|[VERIFY]|). Proposed rule IDs in the review reports are provisional; P6-18 assigns final IDs when it merges them into the spec (known collisions: R-TABLE-21, R-STAT-6). A merged duplicate task gets \verb|status: blocked:merged-into-<ID>|.
+\end{itemize}
 
 \section{6b. Status and handoff (2026-12-05)}
 \textbf{Goal: end the roadmap} (every task \verb|done|). Live status is \verb|make status|.

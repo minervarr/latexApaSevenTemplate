@@ -1,0 +1,3 @@
+# R-CITE-3: a nocite key that is in no .bib file is the business of biblatex (missing key), not an uncited entry
+build: ok
+script: python3 tests/check-bib/report_has.py uncited-nokey-en --absent "R-CITE-3"

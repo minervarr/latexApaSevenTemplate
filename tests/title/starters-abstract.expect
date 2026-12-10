@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-ABS-3, R-TITLE-9: starters/recipe do not say "without citations"; ES starters use "Correo electronico:"
+log-no: ^! 
+script: python3 tests/title/check_starters.py

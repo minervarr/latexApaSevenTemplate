@@ -1,0 +1,38 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\begin{document}
+
+\section{Resultados}
+Las Tablas~\ref{tab:a} y~\ref{tab:b} muestran las medias, y las Figuras~\ref{fig:a} y~\ref{fig:b} los mismos datos; véase también la Tabla~\ref{tab:c}.
+\apaxcheckignore{Mal a propósito: la tabla de arriba, tabla 2, Tabla 1A.}
+Ella escribió \enquote{la tabla de arriba} y \enquote{figura 3 en la página 4}. Los puntajes de arriba de 10, la tabla de contenido, la Tabla 9 de Smith (2020) es de otro trabajo. La página 3 está bien, igual que la fila 2 y el grupo 3.
+
+\begin{apatable}{Primera tabla}{tab:a}
+\begin{tabular}{@{}lll@{}}\toprule A & B\tablenotemark{a} & C\tablenotemark{b} \\ \midrule 1 & 2 & 3 \\ \bottomrule\end{tabular}
+\tablenote{De Smith (2020). Derechos de autor 2020 de la editorial. Reimpreso con permiso. IC 95\% [.12, .34].}
+\tablenote[a]{Primera nota.}
+\tablenote[b]{Segunda nota.}
+\end{apatable}
+\begin{apatable}{Segunda tabla}{tab:b}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Adaptado de Smith (2020). Derechos de autor 2020 de la editorial. Adaptado con permiso.}
+\end{apatable}
+\begin{apatable}{Tercera tabla}{tab:c}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\end{apatable}
+\begin{apafigure}{Primera figura}{fig:a}[Degradado.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Las barras de error muestran intervalos de confianza de 95\%.}
+\end{apafigure}
+\begin{apafigure}{Segunda figura}{fig:b}[Degradado.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Las barras de error son errores estándar.}
+\end{apafigure}
+\end{document}

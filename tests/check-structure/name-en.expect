@@ -1,0 +1,5 @@
+# R-TITLE-12 title and suffix with comma; R-TITLE-13 three affiliations, unused affiliation
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py name-en "^warn\\tR-TITLE-12\\t" "^warn\\tR-TITLE-13\\t"
+script: python3 tests/check-structure/report_has.py name-en "R-TITLE-12.*Dr\. Ben Smith" "R-TITLE-12.*Bo Chen, Jr" "R-TITLE-13.*Bo Chen, Jr\. \(1,2,3\)" "R-TITLE-13.*affiliation 4"

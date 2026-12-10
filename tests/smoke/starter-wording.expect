@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P6-06.3, R-LANG-2, R-APPX-2: starter wording (Correo electronico, "Vease el \ref", sole-appendix comment)
+log-no: ^! 
+script: python3 tests/smoke/check_wording.py

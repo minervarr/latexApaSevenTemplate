@@ -7,12 +7,14 @@
 %   R-TITLE-6 (student: course, instructor, due date), R-TITLE-7 (date per language),
 %   R-TITLE-8 (professional: author note in the bottom half), R-TITLE-9 (author note paragraphs
 %   in order, empty ones left out), R-TITLE-10 (page style apax only: page number, running
-%   head when on).
+%   head when on); R-PUB-5 (masked=true: author identity left out, P6-11.5); also R-TITLE-1/R-TITLE-8: the title moves up for a long author note (P6-03.4);
+%   R-TITLE-9 helpers (P6-03.5): \orcidid{name}{id} (one ORCID line with the iD symbol) and the
+%   author note key email= (``Email: address'' without final period).
 % Packages: none (kernel only).
 %
 % Reads the metadata stored by the class: \g_apax_authors_seq (items {ids}{name}),
 % \g_apax_affiliations_seq (items {id}{text}), \@title, \apax@course, \apax@instructor,
-% \apax@duedate, \apax@authornote (key list: orcid, changes, disclosures, correspondence).
+% \apax@duedate, \apax@authornote (key list: orcid, changes, disclosures, correspondence, email).
 %
 % Interface for the mode modules (P3-*):
 %   \apax@settitlepage{student|professional}  choose the variant used by \maketitle.
@@ -105,6 +107,25 @@
   }
 
 % --- Parts ------------------------------------------------------------------------
+% R-PUB-5 (EN 12.7, 12.10): masked=true hides who wrote the paper.  At \begin{document} the
+% stored identity (authors, affiliations, author note, course, instructor, date) is cleared, so
+% every title layout (student, professional, long, journal) prints none of it and the PDF Author
+% metadata (apa7x-a11y) stays empty.  \author and friends are still accepted.  The text of the
+% paper is never edited: names, places and self-citations in the body stay the author's duty.
+\AtBeginDocument
+  {
+    \str_if_eq:eeT { \apax@opt { masked } } { true }
+      {
+        \seq_gclear:N \g_apax_authors_seq
+        \seq_gclear:N \g_apax_affiliations_seq
+        \tl_gclear:N \apax@authornote
+        \tl_gclear:N \apax@course
+        \tl_gclear:N \apax@instructor
+        \tl_gclear:N \apax@duedate
+        \apax@testlog { masked } { true }
+      }
+  }
+
 \cs_new_protected:Npn \__apax_tp_line:n #1
   { \par \begingroup \normalfont \normalsize \centering \parindent \z@ #1 \par \endgroup }
 
@@ -152,12 +173,61 @@
 \tl_new:N \l__apax_an_changes_tl
 \tl_new:N \l__apax_an_disclosures_tl
 \tl_new:N \l__apax_an_correspondence_tl
+\tl_new:N \l__apax_an_email_tl
 \keys_define:nn { apax / authornote }
   {
     orcid          .tl_set:N = \l__apax_an_orcid_tl ,
     changes        .tl_set:N = \l__apax_an_changes_tl ,
     disclosures    .tl_set:N = \l__apax_an_disclosures_tl ,
     correspondence .tl_set:N = \l__apax_an_correspondence_tl ,
+    email          .tl_set:N = \l__apax_an_email_tl ,
+  }
+
+% P6-03.5 (R-TITLE-9, EN 2.7 Figure 2.3): the iD symbol, a small green disc with a white ``iD'',
+% drawn with PDF operators; it is not marked as an artifact (that shifted the following lines); it sits inside the link, whose text carries the meaning.
+\fp_new:N \l__apax_an_r_fp
+\cs_new_protected:Npn \__apax_an_icon:
+  {
+    \group_begin:
+      \fp_set:Nn \l__apax_an_r_fp { 0.34 * \f@size }
+      \hbox_to_wd:nn { \fp_eval:n { 0.68 * \f@size } pt }
+        {
+          \pdfextension literal ~
+            {
+              q ~ 0.651 ~ 0.808 ~ 0.224 ~ rg ~
+              \fp_eval:n { 2 * \l__apax_an_r_fp } ~ \fp_eval:n { \l__apax_an_r_fp } ~ m ~
+              \fp_eval:n { 2 * \l__apax_an_r_fp } ~
+                \fp_eval:n { 1.5523 * \l__apax_an_r_fp } ~
+                \fp_eval:n { 1.5523 * \l__apax_an_r_fp } ~
+                \fp_eval:n { 2 * \l__apax_an_r_fp } ~
+                \fp_eval:n { \l__apax_an_r_fp } ~
+                \fp_eval:n { 2 * \l__apax_an_r_fp } ~ c ~
+              \fp_eval:n { 0.4477 * \l__apax_an_r_fp } ~
+                \fp_eval:n { 2 * \l__apax_an_r_fp } ~
+                0 ~ \fp_eval:n { 1.5523 * \l__apax_an_r_fp } ~
+                0 ~ \fp_eval:n { \l__apax_an_r_fp } ~ c ~
+              0 ~ \fp_eval:n { 0.4477 * \l__apax_an_r_fp } ~
+                \fp_eval:n { 0.4477 * \l__apax_an_r_fp } ~ 0 ~
+                \fp_eval:n { \l__apax_an_r_fp } ~ 0 ~ c ~
+              \fp_eval:n { 1.5523 * \l__apax_an_r_fp } ~ 0 ~
+                \fp_eval:n { 2 * \l__apax_an_r_fp } ~
+                \fp_eval:n { 0.4477 * \l__apax_an_r_fp } ~
+                \fp_eval:n { 2 * \l__apax_an_r_fp } ~
+                \fp_eval:n { \l__apax_an_r_fp } ~ c ~ f ~ Q
+            }
+          \hss
+          \raise \fp_eval:n { 0.27 * \f@size } pt \hbox
+            { \color_group_begin: \color_select:n { white } \fontsize { \fp_eval:n { 0.42 * \f@size } } { \fp_eval:n { 0.42 * \f@size } } \selectfont \sffamily \bfseries iD \color_group_end: }
+          \hss
+        }
+    \group_end:
+  }
+\NewDocumentCommand \orcidid { m m }
+  {
+    \par \indent #1 ~
+    \href { https://orcid.org/#2 }
+      { \__apax_an_icon: \nobreak\hskip 0.25em \nolinkurl { https://orcid.org/#2 } }
+    \par
   }
 \ExplSyntaxOff
 % Test probe: is the label in the bottom half? (savepos and write both run at shipout)
@@ -169,40 +239,146 @@
         tex.dimen.paperheight / 2 - 65536) and 'true' or 'false')}}%
   \fi}
 \ExplSyntaxOn
-\NewDocumentCommand \apax@tp@authornote { }
+\bool_new:N \l__apax_an_any_bool
+\dim_new:N \l__apax_an_note_dim
+\dim_new:N \l__apax_an_top_dim
+\box_new:N \l__apax_an_box
+\box_new:N \l__apax_an_topbox
+\msg_new:nnn { apax } { note-overflow }
+  { The~author~note~does~not~fit~on~the~title~page;~it~continues~on~the~next~page. }
+% Contact paragraph: the ``addressed to'' sentence when there is a correspondence text, then
+% ``Email: address'' (no final period, EN 2.7). The old style, with the words typed by hand
+% inside the correspondence key, keeps working.
+\cs_new_protected:Npn \__apax_an_contact:
   {
-    \tl_clear:N \l__apax_an_orcid_tl
-    \tl_clear:N \l__apax_an_changes_tl
-    \tl_clear:N \l__apax_an_disclosures_tl
-    \tl_clear:N \l__apax_an_correspondence_tl
-    \tl_if_in:NnTF \apax@authornote { = }
-      { \keys_set:nV { apax / authornote } \apax@authornote }
-      { \tl_set_eq:NN \l__apax_an_disclosures_tl \apax@authornote }
     \tl_if_empty:NF \l__apax_an_correspondence_tl
       {
         \tl_set:Nx \l__apax_an_correspondence_tl
           { \apax@str{correspondence} ~ \exp_not:V \l__apax_an_correspondence_tl }
       }
-    \bool_lazy_any:nT
+    \tl_if_empty:NF \l__apax_an_email_tl
       {
-        { ! \tl_if_empty_p:N \l__apax_an_orcid_tl }
-        { ! \tl_if_empty_p:N \l__apax_an_changes_tl }
-        { ! \tl_if_empty_p:N \l__apax_an_disclosures_tl }
-        { ! \tl_if_empty_p:N \l__apax_an_correspondence_tl }
+        \tl_if_empty:NTF \l__apax_an_correspondence_tl
+          { \tl_set:Nx \l__apax_an_correspondence_tl { \__apax_an_email: } }
+          {
+            \tl_set:Nx \l_tmpa_tl { \tl_item:Nn \l__apax_an_correspondence_tl { -1 } }
+            \str_if_eq:VnF \l_tmpa_tl { . }
+              { \tl_put_right:Nn \l__apax_an_correspondence_tl { . } }
+            \tl_set:Nx \l__apax_an_correspondence_tl
+              { \exp_not:V \l__apax_an_correspondence_tl \c_space_tl \__apax_an_email: }
+          }
+      }
+  }
+\cs_new:Npn \__apax_an_email:
+  {
+    \exp_not:N \apax@str { email } : ~
+    \exp_not:N \href { mailto: \exp_not:V \l__apax_an_email_tl }
+      { \exp_not:N \nolinkurl { \exp_not:V \l__apax_an_email_tl } }
+  }
+% Read \apax@authornote into the four lists; set the flag "any".
+\cs_new_protected:Npn \__apax_an_parse:
+  {
+    \tl_clear:N \l__apax_an_orcid_tl
+    \tl_clear:N \l__apax_an_changes_tl
+    \tl_clear:N \l__apax_an_disclosures_tl
+    \tl_clear:N \l__apax_an_correspondence_tl
+    \tl_clear:N \l__apax_an_email_tl
+    \tl_if_in:NnTF \apax@authornote { = }
+      { \keys_set:nV { apax / authornote } \apax@authornote }
+      { \tl_set_eq:NN \l__apax_an_disclosures_tl \apax@authornote }
+    \__apax_an_contact:
+    \bool_set:Nn \l__apax_an_any_bool
+      {
+        \bool_lazy_any_p:n
+          {
+            { ! \tl_if_empty_p:N \l__apax_an_orcid_tl }
+            { ! \tl_if_empty_p:N \l__apax_an_changes_tl }
+            { ! \tl_if_empty_p:N \l__apax_an_disclosures_tl }
+            { ! \tl_if_empty_p:N \l__apax_an_correspondence_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \__apax_an_paragraphs:
+  {
+    \tl_if_empty:NF \l__apax_an_orcid_tl { \l__apax_an_orcid_tl \par }
+    \tl_if_empty:NF \l__apax_an_changes_tl { \l__apax_an_changes_tl \par }
+    \tl_if_empty:NF \l__apax_an_disclosures_tl { \l__apax_an_disclosures_tl \par }
+    \tl_if_empty:NF \l__apax_an_correspondence_tl { \l__apax_an_correspondence_tl \par }
+  }
+% Number of blank lines (0 to 3) above the title: 3, fewer when the note needs the room (the title
+% moves up first); 0 when even the half-page start of the label would not leave room for the note.
+\cs_new:Npn \__apax_an_lead:
+  {
+    \dim_compare:nNnTF { \textheight / 2 + \l__apax_an_note_dim } > { \textheight }
+      { 0 }
+      {
+        \int_min:nn { 3 }
+          { \int_max:nn { 0 }
+            { \int_div_truncate:nn
+              { \dim_to_decimal_in_sp:n
+                  { \textheight - \l__apax_an_note_dim - \l__apax_an_top_dim - \baselineskip } }
+              { \dim_to_decimal_in_sp:n { \baselineskip } } } }
+      }
+  }
+% R-TITLE-1, R-TITLE-8 (EN 2.4: move the title up for a longer author note). With a note, the
+% title block is set in a box, the note in a trial box (tagging stopped), and the space above
+% the title is three blank lines unless label and note would not fit below the title; then it
+% shrinks one line at a time, down to the margin; only then does the label rise above the half page.
+\cs_new_protected:Npn \__apax_tp_top_note:
+  {
+    \thispagestyle { apax }
+    \__apax_an_parse:
+    \bool_if:NTF \l__apax_an_any_bool
+      {
+        \group_begin:
+          \tag_stop:
+          \vbox_gset:Nn \l__apax_an_box
+            { \apax@sectionlabel { \apax@str{authornote} } \__apax_an_paragraphs: }
+        \group_end:
+        \dim_set:Nn \l__apax_an_note_dim
+          { \baselineskip + \box_ht:N \l__apax_an_box + \box_dp:N \l__apax_an_box }
+        \vbox_set:Nn \l__apax_an_topbox
+          { \prevdepth \c_zero_dim \apax@tp@title \apax@tp@byline \apax@tp@affiliations }
+        \dim_set:Nn \l__apax_an_top_dim
+          { \box_ht:N \l__apax_an_topbox + \box_dp:N \l__apax_an_topbox }
+        % the title block occupies its height plus one line more on the page (measured, see P6-03.4)
+        \dim_add:Nn \l__apax_an_top_dim { \baselineskip }
+        \vspace* { \__apax_an_lead: \baselineskip }
+        \nointerlineskip
+        \box_use_drop:N \l__apax_an_topbox
       }
       {
-        % R-TITLE-8: the label starts in the bottom half (at least one blank line below the affiliation).
-        \par
-        \dim_set:Nn \l_tmpa_dim { \textheight / 2 - \pagetotal }
+        \vspace* { 3 \baselineskip }
+        \apax@tp@title
+        \apax@tp@byline
+        \apax@tp@affiliations
+      }
+    \apax@tp@authornote
+  }
+\NewDocumentCommand \apax@tp@authornote { }
+  {
+    \__apax_an_parse:
+    \bool_if:NT \l__apax_an_any_bool
+      {
+        % R-TITLE-8: the label starts in the bottom half (at least one blank line below the affiliation),
+        % earlier only when a long note needs the room.
+        \par \penalty 10000 % flush the page, so that \pagetotal is exact
+        \dim_set:Nn \l_tmpa_dim
+          {
+            \dim_min:nn { \textheight / 2 }
+              { \textheight - \baselineskip - \box_ht:N \l__apax_an_box - \box_dp:N \l__apax_an_box }
+            - \pagetotal
+          }
         \dim_compare:nNnTF { \l_tmpa_dim } > { \baselineskip }
           { \vskip \l_tmpa_dim }
           { \vskip \baselineskip }
+        \dim_compare:nNnT
+          { \pagetotal + \dim_max:nn { \l_tmpa_dim } { \baselineskip } + 0.7 \baselineskip + \box_ht:N \l__apax_an_box + \box_dp:N \l__apax_an_box }
+          > { \textheight }
+          { \msg_warning:nn { apax } { note-overflow } }
         \apax@tp@noteprobe
         \apax@sectionlabel { \apax@str{authornote} }
-        \tl_if_empty:NF \l__apax_an_orcid_tl { \l__apax_an_orcid_tl \par }
-        \tl_if_empty:NF \l__apax_an_changes_tl { \l__apax_an_changes_tl \par }
-        \tl_if_empty:NF \l__apax_an_disclosures_tl { \l__apax_an_disclosures_tl \par }
-        \tl_if_empty:NF \l__apax_an_correspondence_tl { \l__apax_an_correspondence_tl \par }
+        \__apax_an_paragraphs:
       }
   }
 
@@ -230,14 +406,16 @@
 
 \NewDocumentCommand \apax@titlepage@professional { }
   {
-    \__apax_tp_top:
-    \apax@tp@authornote
+    \__apax_tp_top_note:
   }
 
 % --- \maketitle ----------------------------------------------------------------------
 \RenewDocumentCommand \maketitle { }
   {
     \begingroup
+      % conformance checker (P6-12): context flag and event, no output
+      \apax@ctx@flag { front }
+      \apax@check@emit { titlepage } { \int_eval:n { \seq_count:N \g_apax_authors_seq } } { \int_eval:n { \seq_count:N \g_apax_affiliations_seq } } { }
       \apax@testlog { title-variant } { \g__apax_tp_variant_tl }
       \use:c { apax@titlepage@ \g__apax_tp_variant_tl }
     \endgroup

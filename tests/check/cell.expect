@@ -1,0 +1,5 @@
+# table cells are scanned (they are boxes, not paragraphs); the report says so in the context column
+build: ok
+log-has: Package apa7x Warning: \[R-NUM-4\]
+script: python3 tests/check/report_has.py cell "^warn\\tR-NUM-4\\t[0-9]+\\t.*40 %\\tcell,float"
+script: python3 tests/check/report_has.py cell --absent "35"

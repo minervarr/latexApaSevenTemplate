@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x checklist (task P6-10.3): JARS-Mixed checklist (Table 3.3, Section 3.18)
+% Rules: R-JARS-1 (also R-ETH-2, R-ETH-7). Plain article source, read as text, never compiled. Each item is \ck{English}{Spanish}{section}{place EN}{place ES}.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,array,amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4\baselineskip}
+\newcommand{\ck}[5]{$\square$ & #1 & #2 & #3 & #4 / #5 \\}
+\newcommand{\ckgroup}[2]{\multicolumn{5}{@{}l}{\textbf{#1 / #2}} \\}
+
+\title{JARS-Mixed checklist (Table 3.3, Section 3.18)}
+\date{}
+
+\begin{document}
+\maketitle
+\section*{Read this first / Lea esto primero}
+\textbf{English.} Mixed methods research. Table 3.3 points to the quantitative and qualitative lists for common elements (jars-quant.tex, jars-qual.tex) and adds what is specific to mixing (\S3.18). This list is the author's own tool. It does not replace the instructions of the journal, the publisher, the instructor or the institution, and it does not certify anything: the author, not the class, certifies that the requirements are met (\S12.13). Where the information goes in the paper is flexible (\S3.1), except the title page, the abstract and the author note. The items are short paraphrases; the full wording is in the APA manual at the section named in each row.
+
+\textbf{Español.} Investigación de métodos mixtos. La Tabla 3.3 remite a las listas cuantitativa y cualitativa para los elementos comunes (jars-quant.tex, jars-qual.tex) y añade lo propio de la mezcla (\S3.18). Esta lista es una herramienta del propio autor. No reemplaza las instrucciones de la revista, de la editorial, del profesor ni de la institución, y no certifica nada: el autor, no la clase, certifica que se cumplen los requisitos (\S12.13). El lugar donde va la información en el escrito es flexible (\S3.1), salvo la página de título, el resumen y la nota del autor. Los puntos son paráfrasis breves; el texto completo está en el manual de la APA, en la sección que indica cada fila.
+
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+ & \textbf{English} & \textbf{Español} & \textbf{\S} & \textbf{Place / Lugar} \\
+\endhead
+\ckgroup{Title page and abstract}{Página de título y resumen}
+\ck{The title names the mixed methods design and the qualitative and quantitative methods, and avoids words tied to only one tradition.}{El título menciona el diseño de métodos mixtos y los métodos cualitativos y cuantitativos, y evita palabras propias de una sola tradición.}{\S3.18, Table 3.3}{title page}{página de título}
+\ck{Author note: follow the quantitative and qualitative lists.}{Nota del autor: siga las listas cuantitativa y cualitativa.}{\S3.18}{author note}{nota del autor}
+\ck{The abstract states the type of mixed design, participants or sources, analytic strategy, main findings and implications.}{El resumen indica el tipo de diseño mixto, los participantes o fuentes, la estrategia analítica, los hallazgos principales y las implicaciones.}{\S3.3, \S3.18}{abstract}{resumen}
+\ck{Keywords: consider one for the type of mixed design and one for the problem.}{Palabras clave: considere una para el tipo de diseño mixto y otra para el problema.}{\S3.18}{abstract}{resumen}
+\ckgroup{Introduction}{Introducción}
+\ck{The problem is framed, showing why both kinds of data are needed.}{Se enmarca el problema y se muestra por qué hacen falta ambos tipos de datos.}{\S3.18, \S3.4}{Introduction}{Introducción}
+\ck{Three kinds of objectives are stated (qualitative, quantitative and mixed) in the order of the design; the approaches to inquiry and how they were combined.}{Se declaran tres tipos de objetivos (cualitativos, cuantitativos y mixtos) en el orden del diseño; los enfoques de investigación y cómo se combinaron.}{\S3.18}{Introduction}{Introducción}
+\ckgroup{Method}{Método}
+\ck{Why mixed methods suits the aims; the design type named and defined; the qualitative approach and the quantitative design used inside it.}{Por qué los métodos mixtos son adecuados para las metas; el tipo de diseño nombrado y definido; el enfoque cualitativo y el diseño cuantitativo usados en él.}{\S3.18}{Method}{Método}
+\ck{Reason for collecting both kinds of data and the added value of integrating the results.}{Razón para recolectar ambos tipos de datos y el valor añadido de integrar los resultados.}{\S3.18}{Method}{Método}
+\ck{Sources of qualitative and quantitative data, their characteristics and how they relate, in the order of the design; a table of sources helps.}{Fuentes de datos cualitativos y cuantitativos, sus características y su relación, en el orden del diseño; una tabla de fuentes ayuda.}{\S3.18}{Method}{Método}
+\ck{Researcher description, including reflexivity and experience with both traditions.}{Descripción del investigador, con la reflexividad y su experiencia en ambas tradiciones.}{\S3.18, \S3.14}{Method}{Método}
+\ck{Sampling, selection and recruitment described separately for each strand.}{Muestreo, selección y reclutamiento descritos por separado para cada vertiente.}{\S3.18}{Method}{Método}
+\ck{Data collection and recording follow the quantitative and qualitative lists.}{La recolección y el registro de datos siguen las listas cuantitativa y cualitativa.}{\S3.18}{Method}{Método}
+\ck{Separate sections for qualitative analysis, quantitative analysis and the mixed analysis.}{Secciones separadas para el análisis cualitativo, el cuantitativo y el análisis mixto.}{\S3.18}{Method}{Método}
+\ck{Integrity, validity and reliability of each strand, and the legitimacy of the mixing.}{Integridad, validez y confiabilidad de cada vertiente, y la legitimidad de la mezcla.}{\S3.18}{Method}{Método}
+\ckgroup{Findings and Discussion}{Hallazgos y Discusión}
+\ck{Qualitative findings, quantitative results and mixed results, and how the two were integrated (joint display, graph, transformation).}{Hallazgos cualitativos, resultados cuantitativos y resultados mixtos, y cómo se integraron (exhibición conjunta, gráfica, transformación).}{\S3.18}{Results}{Resultados}
+\ck{Discussion states what the integration adds, and the limits of each strand and of the whole.}{La discusión indica lo que añade la integración y los límites de cada vertiente y del conjunto.}{\S3.18}{Discussion}{Discusión}
+\end{longtable}
+\end{document}

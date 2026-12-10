@@ -1,0 +1,45 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/check/events.bib}
+\apaxcheckload{tests/check/events}
+\title{Events}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, Some University}
+\course{PSI 201: Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\keywords{memory, sleep}
+\begin{document}
+\maketitle
+\begin{abstract}
+First abstract paragraph with PROBEabstract here.
+
+Second paragraph.
+\end{abstract}
+
+\section{Method}
+Plain text PROBEplain with a footnote.\footnote{PROBEfoot note text.} And \texttt{PROBEcode} and $\mathrm{PROBEmath}$ and \foreignlanguage{spanish}{PROBEspanish texto}.
+
+\blockquote[p. 3]{PROBEblock w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44.}
+
+\subsection{Procedure}
+\parencite{doe2020} and \textcite{roe2019} and again \parencite{doe2020}.
+
+\begin{apatable}{A table caption}{tab:ev}
+\begin{tabular}{l}
+PROBEcell \\
+\end{tabular}
+\end{apatable}
+
+STYLEWORD sits here.
+
+\printreferences
+\appendix
+\section{Materials}
+Appendix text.
+\end{document}

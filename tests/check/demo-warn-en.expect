@@ -1,0 +1,10 @@
+build: ok
+tagged: yes
+apatest: check-mode = warn
+apatest: check-loaded = 1
+log-has: Package apa7x Warning: \[R-NUM-4\] Percent sign separated
+log-has: \(on page 1; EN manual §6\.32, 6\.44; ES manual §6\.33, 6\.44\): "[^"]*12 %"
+log-has: Package apa7x Info: Conformance check: 2 finding\(s\); report file: demo-warn-en\.apax-report
+log-no: ^! 
+script: python3 tests/check/report_has.py demo-warn-en "^warn\\tR-NUM-4\\t1\\t6\\.32, 6\\.44\\t6\\.33, 6\\.44\\t" "12 %\\t" "5 %\\t"
+script: python3 tests/check/report_has.py demo-warn-en --absent "7.,.%"

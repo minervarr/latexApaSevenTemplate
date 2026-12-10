@@ -1,0 +1,107 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{Review method for phase P6 (conformance with the whole book)}
+\date{}
+
+\begin{document}
+\maketitle
+This file explains how every review task of phase P6 works. The review tasks are P6-01 to P6-11 (P6-07 reads the compiled user manual); the \emph{check tasks} P6-12 (checker framework) and P6-13 to P6-17 build the A2/A3 helpers and warnings the reviews ask for; the \emph{fix tasks} \verb|P6-xx.n| are written by a review for each violation or limit; P6-18 closes the phase. It is self-contained: a reviewer needs this file, \verb|docs/review/coverage.tex| (what to read), \verb|docs/review/template.tex| (what to write) and \verb|docs/spec/apa7-rules.tex| (the rule IDs). The principle is in \verb|ROADMAP.tex| section 3b: \textbf{the class must follow what the book says, not only how a page looks}.
+
+\section{Why this phase exists}
+The earlier audit (P5-03) compared the layout with the rules text. It never compared the sample \emph{images} of the book and never covered the \emph{content} rules (numbers, statistics, abbreviations, quotations, capitalization, style, bias, reporting standards). The user manual (\verb|documentationApa/|), written with apa7x, then showed tables without rules (Tables 2 to 4; see \verb|docs/known-issues.tex|, finding of 2026-12-06), which the class and its tests had not caught. A rule can be implemented, tested and still be wrong against the book's pictures, and a content rule that is not in the spec is not checked by anyone. P6 closes both gaps for the whole book, English and Spanish, chapters 1--12.
+
+\section{Sources and what to read}
+\begin{itemize}
+  \item The local manuals (see \verb|docs/spec/sources.tex|; they are copyrighted: read them locally, never copy long passages into the repository and never commit them). EN section headings look like \verb|**2.27 Heading Levels**| in the Markdown; the ES manual uses \verb|### 2.27 ...|. Sample images sit next to each Markdown file, in the folder with the suffix \verb|_images|, and are referenced in the text as \verb|![Image n](..._images/00xxxx.jpg)|.
+  \item \verb|docs/review/coverage.tex| lists every section of both manuals with its owner task, its provisional automation level and its rule IDs. Read the \emph{text} of each section you own and look at \emph{every sample image} of those sections.
+  \item The spec \verb|docs/spec/apa7-rules.tex| is the source of truth for what the class does. P6-00 added rules for the parts of the book that were missing (see the section ``Rules missing from the spec'' of the coverage map).
+\end{itemize}
+
+\section{Automation levels A0--A4}
+Every section of the book, and every finding, gets a level. Choose the \emph{highest level that is safe}; the class never rewrites the author's words, numbers or citations silently (principle of ROADMAP 3b), and an ambiguous pattern stays silent (a false alarm is worse than a miss).
+\begin{description}[style=nextline,leftmargin=2em]
+  \item[A0 Author only] The class cannot know. Examples: logical comparisons (\S4.10), plagiarism (\S8.2), most punctuation choices. Record the reason; nothing to build. The guides may still mention it.
+  \item[A1 Documented] A checklist, recipe or guide paragraph tells the author what to do (\verb|docs/ai-guide.tex|, \verb|docs/usage.tex|, the user manual, \verb|docs/recipes/|). Example: the ethical compliance checklist (\S1.25).
+  \item[A2 Assisted] A macro, option or starter makes the right thing the easy thing: for example a statistics macro that prints \emph{p}~=~.043 without leading zero, a helper for ``[emphasis added]'', a copyright attribution macro. The author may still type it by hand.
+  \item[A3 Checked] The class warns when the text breaks the rule, through the checker of P6-12 (\verb|check=off|, \verb|warn| or \verb|strict|): bilingual message, one rule ID and one manual section per finding, report file. Style and bias checks are \emph{opt-in advisory}, take their word lists from the book only, and are never \verb|strict|.
+  \item[A4 Automatic] The class does it and it is safe because it never changes the author's words: layout, numbering, spacing, label text, reference formatting through biblatex-apa. A4 is not used where the author supplies the content (data, words, capitalization, the choice of quotation or list type, titles and cell contents): those rows are A3 when a check covers them, otherwise A1 or A2. A row is never both A4 and owned by a checker.
+\end{description}
+The level in \verb|coverage.tex| is provisional (written by P6-00 from the section titles and the spec). The review task that owns the section confirms or changes it in its findings table and says why.
+
+\section{Classes of difference}
+Each difference found between the class (or a compiled document) and the book has exactly one class:
+\begin{description}[style=nextline,leftmargin=2em]
+  \item[violation] The book says X and the class or document does Y. Needs a fix task and a test that fails without the fix.
+  \item[free choice] The book allows more than one practice (``may'', ``either''), and the class makes one of them. Record the choice; if it is not yet in the spec as \verb|[DECISION]|, propose it.
+  \item[publisher typesetting] A rule for the production of a published article (what a publisher does after acceptance), not for papers, theses or manuscripts. Example: how a publisher sets a figure. No fix; record the section so nobody reopens it.
+  \item[limit] The rule is real and applies to papers, but the class does not implement it (yet). Needs a task or a recorded reason (for example the stub column that does not repeat on an over-wide landscape table, R-TABLE-10).
+  \item[content rule not yet in the spec] The book has a rule (usually on content) that \verb|apa7-rules.tex| does not have. Propose the rule ID and wording (see below); the orchestrator merges it.
+\end{description}
+
+\section{What a finding contains}
+Every finding is one row of the findings table in the review file of the task, with all of these fields:
+\begin{enumerate}
+  \item \textbf{Id}: \verb|F-<task>-<n>|, for example \verb|F-P601-3|.
+  \item \textbf{Rule ID}: an existing \verb|R-...| or a \emph{proposed} one (for example \verb|R-TABLE-21 (proposed)|).
+  \item \textbf{Manual section}: EN and ES (for example \S7.12 / ES \S7.12; see the numbering differences in \verb|coverage.tex|, chapter 4 in particular).
+  \item \textbf{Evidence}: the image file of the book (for example \verb|PublicationManual...APA_images/000062.jpg|) \emph{and} the rendered page of the class output (for example \verb|build/P6-01/page-03.png|), or, for a text-only rule, the book passage by section and the source line of the class or document.
+  \item \textbf{Class}: one of the five classes above.
+  \item \textbf{Level}: A0--A4 (confirmed).
+  \item \textbf{Fix or check task}: the new task file (\verb|P6-xx.n|), a check task (P6-13 to P6-17), or the recorded reason when nothing is built.
+\end{enumerate}
+A finding with the class ``publisher typesetting'' or ``free choice'' still has all fields; its fix field says ``none'' with the reason.
+
+\section{How to compare sample images}
+\begin{enumerate}
+  \item Build a test document that reproduces the book's sample (a table or figure of \S7.21 or \S7.36, a sample paper page). Put the output in \verb|build/<task-id>/| so parallel reviews do not overwrite each other.
+  \item Render the page: \verb|pdftoppm -r 110 -png build/<task-id>/x.pdf build/<task-id>/page|. For a numeric comparison of two renderings of the class (before and after a fix) use \verb|compare| (ImageMagick); the book's image is a different resolution and typeface, so \emph{compare it visually}, not by pixels.
+  \item Open the book image (it is a JPEG next to the Markdown file) and the rendered page. Compare, in this order: (a) number, title and note text and their style; (b) rules (which horizontal lines exist, none vertical); (c) alignment of headings, stub and body; (d) spacing and order of the elements; (e) things the picture shows that the rules text does not say (that is where the Table~2 problem was found).
+  \item Record each difference as a finding. A difference that comes only from the typeface (Times New Roman versus TeX Gyre Termes) or from the book's reduced image size is not a finding.
+\end{enumerate}
+
+\section{Rows without a counterpart}
+\begin{itemize}
+  \item \textbf{EN-only rows} (EN \S4.3 and \S4.19, English grammar; EN \S7.9 has no numbered ES section): review the English text only and record ``no ES counterpart'' in the ES column and the note; for \S7.9 also say where the Spanish text treats the topic.
+  \item \textbf{ES-only rows} (ES \S11.11 and \S11.12, examples for Mexico and Colombia): review the Spanish text only (EN column ``---'', note ``ES only'').
+  \item Where the numbering differs (chapter 4), always record both numbers; the map is in \verb|coverage.tex|.
+  \item Rows with level \textbf{target} (sample papers, sample tables and figures, reference examples) are conformance targets: compare the picture with the output (see below) and record each difference as a finding.
+\end{itemize}
+
+\section{Compiled output is reviewed too}
+Review the \emph{compiled documents}, not only the class: starters (\verb|templates/|), test documents, and above all \verb|documentationApa/|, the user manual written with apa7x in \verb|mode=long|, which must obey what it teaches. P6-07 reads every page of its PDF with the rules at hand. A defect that the class could not have avoided (bad content written by hand) is still a finding: its fix is in the document and, when the same mistake can recur, a check (A3) or a guide line (A1).
+
+\section{Rules and who may edit the spec}
+\begin{itemize}
+  \item Review tasks (P6-01 to P6-11) do \textbf{not} edit \verb|docs/spec/apa7-rules.tex|. Parallel reviews editing one file would collide. Each review lists its proposed rules in its own \verb|docs/review/P6-xx.tex| (section ``Proposed rules'': ID, wording, manual section EN/ES, level, marked \verb|[VERIFY]| if unsure). The orchestrator, or P6-18 at the end, merges them into the spec.
+  \item P6-00 itself added the rules for the parts of the book that were missing (listed in \verb|coverage.tex|). The rule ID format is \verb|R-<AREA>-<n>|, IDs are never renumbered, existing rules are never changed without a task.
+  \item Do not invent rules (AGENTS.md \S7): every rule cites its section and takes its wording from the book. If unsure, write \verb|[VERIFY]| and say so.
+\end{itemize}
+
+\section{From finding to fix}
+A fix found by a review is \emph{not} done inside the review task. The review task writes a new task file \verb|tasks/P6-xx.n-<short-name>.tex| (for example \verb|P6-01.1-...|), in the usual task format, with: the finding Id, owned files (the files to change, including the test), acceptance criteria (a test that fails without the fix; snapshots updated on purpose), \verb|depends_on| \verb|[P6-xx]| and, if it needs a file owned by P0-03 (\verb|tex/apa7x.cls|, \verb|docs/api.json|), the note that this is a separate task. The orchestrator schedules these tasks. Checks and helpers (A2, A3) go to the check tasks P6-13 to P6-17 as a written request in the review file (rule ID, pattern, message text in English and Spanish, silent cases).
+
+\section{Order of work in a review task}
+\begin{enumerate}
+  \item Claim the task (AGENTS.md \S3). Copy \verb|docs/review/template.tex| to \verb|docs/review/P6-xx.tex|.
+  \item For each section you own in \verb|coverage.tex|: read the text of EN and ES, look at every image, compare with the spec rule and with the compiled output.
+  \item Fill the findings table and the sections-reviewed table (every owned section appears with ``conforms'', ``finding Id'' or ``recorded reason'').
+  \item List proposed rules and follow-up tasks; write the fix tasks.
+  \item Verify (\verb|make test|, \verb|make lint|), set the task to \verb|review| and fill the Log. A reviewer other than the author checks it (AGENTS.md \S2).
+\end{enumerate}
+
+\section{Definition of done for a review task}
+\begin{itemize}
+  \item Every section owned in \verb|coverage.tex| has a row in the review file: conforms, finding, or recorded reason. No section is silently skipped.
+  \item Every finding has all seven fields; every violation \emph{and every limit} has a fix task or a recorded reason; every A2/A3 item has a written request to a check task.
+  \item Proposed rules are in the review file, not in the spec.
+  \item No file outside \verb|docs/review/P6-xx.tex|, the new task files and the task file itself was edited.
+\end{itemize}
+\end{document}

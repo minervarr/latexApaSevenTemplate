@@ -1,0 +1,63 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04.5
+% title: Helpers for [sic], [emphasis added] and full-word equation references
+% phase: P6
+% status: done
+% depends_on: [P6-04.4]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tex/apa7x-lang-en.def (taken over from P1-07)
+%   - tex/apa7x-lang-es.def (taken over from P1-07)
+%   - tests/text/ (new test files)
+% rules: [R-QUOTE-7, R-QUOTE-10, R-EQ-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04.5 --- Helpers for [sic], [emphasis added] and full-word equation references}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+EN/ES \S8.29, \S8.31, \S6.47. (1) ``[\emph{sic}]'' is italic inside brackets; ``[emphasis added]'' follows the italic words (ES ``[énfasis añadido]''); the Spanish words must come from the language file. (2) A numbered equation is referred to by the full word (``Equation 3'', ES ``Ecuación 3'', never ``Eq. 3''); \verb|\eqref| prints only ``(3)''.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-04.tex| (F-P604-6, F-P604-7), \verb|docs/spec/apa7-rules.tex| (R-QUOTE-7, R-QUOTE-10, R-EQ-4), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\sic| (prints [\emph{sic}]), \verb|\emphadded| (prints [emphasis added] with a leading space, language string key \verb|emphasisadded|) and \verb|\eqnref{label}| (prints the word from string key \verb|equation| and a non-breaking space and the number, linked like \verb|\eqref| without the parentheses). Append the two keys to both \verb|.def| files; \verb|make lint| checks UI strings.
+  \item Check names do not collide with loaded packages.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Test EN and ES: output text of the three macros; \verb|\eqnref| of a labelled equation prints ``Equation 1'' / ``Ecuación 1''. Fail now.
+  \item[$\boxtimes$] \verb|make lint| (UI strings) passes.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-04.5; APAX_TEST_OUT=build/P6-04.5 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-04: created from the review P6-04.
+
+2026-12-07 worker-p6-04-5: claimed. Added \verb|\sic|, \verb|\emphadded|, \verb|\eqnref| to tex/apa7x-text.sty (each prints a leading space except \verb|\eqnref|) and string keys \verb|equation|, \verb|emphasisadded| to both .def files. Tests tests/text/sic-en and sic-es (new). Without the change the macros are undefined (``Undefined control sequence'', checked with a copy of tex/ lacking them), so the tests fail. Verified: make lint ok; make test T=text 16 tests 0 failed; T=smoke 2 tests 0 failed. No golden changes. Note: \verb|\sic| and \verb|\emphadded| add the space themselves, so the author writes \verb|late\sic|.
+
+2026-12-07 worker-p6-04-5: review rejected; claimed again. Fixed: \verb|\sic| and \verb|\emphadded| now start with \verb|\unskip\space|, so a typed space before them gives one space, not two (before: gap of one interword space). sic-en and sic-es now test both forms (text and a box-width difference, expected 0pt; with the old \verb|\space| the difference was non-zero in a copy), and sic-es has Spanish sentences. ai-guide and api.json tell the author to write \verb|\sic{}| and \verb|\emphadded{}| with braces when text follows. T=text 16 ok, T=api ok, make lint ok.
+2026-12-07 orchestrator (review): rejected once (double space, English text in the ES test, braces advice); fixes checked by the orchestrator. Done.
+\end{document}

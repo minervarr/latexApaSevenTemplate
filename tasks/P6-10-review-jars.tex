@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-10
+% title: Review: scholarly principles and reporting standards (Chapters 1 and 3)
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-10.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-10 --- Review: scholarly principles and reporting standards (Chapters 1 and 3)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Chapters 1 and 3 define what a paper must contain (ethics, JARS for quantitative, qualitative, mixed-methods, replication and meta-analysis).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Map the JARS tables to section structures and checklists. Candidates: starters or snippets per article type with the headings and prompts JARS lists (A2), a printable JARS checklist as a document the author fills in (A1), a check that the expected top-level sections exist (A3, opt-in).
+  \item Ethics, data sharing, authorship (Ch.~1) stay A0/A1: record them in a checklist, do not automate.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every section of Ch.~1 and 3 has a level and, where A1/A2, a deliverable proposed.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-10: claimed.
+2026-12-06 worker-p6-10: review done; report docs/review/P6-10.tex. 48 rows; findings 16 (violation 4, free choice 3, limit 7, content rule not in spec 2, publisher typesetting 0); 11 proposed rules (R-JARS-2..8, R-ETH-11..14); fix tasks P6-10.1 (starter wording), P6-10.2 (article-type skeletons), P6-10.3 (checklists); check requests C1..C5 for P6-13, P6-15, P6-16 (and P6-12). Verified: chktex clean on my files (make lint fails on other workers' files: tex/apa7x-check.sty, tasks/P6-02.3); make test not run (orchestrator). Open: JARS website tables not available locally; ES word list in C3 marked VERIFY. Status review; needs a reviewer other than the author.
+2026-12-07 orchestrator (review): independent reviewer approved with fixes, applied by the orchestrator: F-P610-2 and F-P610-12 reclassified as limit (the book sets no minimum; F-P610-12 is a project rule), F-P610-10 rule ID cell repaired, counts now violation 2, limit 9. Check requests C3 and C5 duplicate P6-03 requests (P6-15 takes both). Done.
+\end{document}

@@ -1,0 +1,32 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+% chktex-file 44
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\begin{document}
+
+\section{Resultados}
+La Tabla~\ref{tab:a} y la Figura~\ref{fig:a} muestran los datos. Los datos están en la tabla de contenidos. El tamaño de la tabla siguiente es claro. Como se indica en la tabla anterior. Cada figura anterior a ese año. La página 5 del cuestionario. En la tabla 7 del manual.
+
+La Tabla~\ref{tab:b} en el Experimento 1 y la Tabla~\ref{tab:c} en el Estudio 2 y en el Capítulo 3.
+
+\begin{apatable}{Primera}{tab:a}
+\begin{tabular}{@{}ll@{}}\hline A & B \\ \hline 1 & 2 \\ \hline\end{tabular}
+\tablenote{Rango de puntajes [0,0, 1,0].}
+\end{apatable}
+\begin{apatable}{Segunda}{tab:b}
+\begin{tabular}{@{}ll@{}}\hline A & B \\ \hline 1 & 2 \\ \hline\end{tabular}
+\end{apatable}
+\begin{apatable}{Tercera}{tab:c}
+\begin{tabular}{@{}ll@{}}\hline A & B \\ \hline 1 & 2 \\ \hline\end{tabular}
+\end{apatable}
+\begin{apafigure}{Título de la figura}{fig:a}[Degradado.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Las barras de error representan la desviación típica.}
+\end{apafigure}
+\end{document}

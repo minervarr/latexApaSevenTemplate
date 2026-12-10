@@ -1,0 +1,5 @@
+# R-A11Y-6: PDF language en with lang=es
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py a11y6-es "^warn\\tR-A11Y-6\\t"
+script: python3 tests/check-structure/report_has.py a11y6-es "en / es"

@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04.6
+% title: Public number formatter and confidence-interval macro
+% phase: P6
+% status: done
+% depends_on: [P6-04.5, P6-08.1]
+% owned_files:
+%   - tex/apa7x-lang.sty (taken over from P1-07)
+%   - tex/apa7x-text.sty
+%   - tests/stats/ (new test files)
+% rules: [R-NUM-9, R-LANG-3, R-STAT-3, R-STAT-P604-a]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04.6 --- Public number formatter and confidence-interval macro}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+EN/ES \S6.38, \S6.43. The options \verb|decimal=| and \verb|thousands=| only act through the internal \verb|\apax@num|, used by \verb|\stat| and \verb|\pval|; a number typed by hand (``1,234.5'', ``0.35'') never follows the options, and \verb|\stat| cannot print values that may exceed 1 (it removes the zero). Confidence intervals (\S6.43: ``95\% CI [LL, UL]'') have no helper.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-04.tex| (F-P604-8), \verb|docs/spec/apa7-rules.tex| (R-NUM-9, R-LANG-3, R-STAT-3, R-STAT-P604-a), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add a public \verb|\apaxnum{value}| that formats with the language separators, keeps a leading zero, uses the real minus sign for a negative value and applies the exceptions of \S6.38 only to what the author passes (it never guesses).
+  \item Add \verb|\ci{level}{LL}{UL}| printing ``95\% CI [LL, UL]'' with \verb|\apaxnum| and a non-breaking space; also \verb|\ci*{LL}{UL}| for the repeated form without the level (\S6.43). Percent without space (R-NUM-4).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Tests (EN, ES, decimal=comma): \verb|\apaxnum{1234.5}|, \verb|\apaxnum{-0.35}|, \verb|\ci{95}{0.35}{0.95}|, \verb|\ci*{-2.43}{4.31}|. Fail now.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-04.6; APAX_TEST_OUT=build/P6-04.6 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-04: created from the review P6-04.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-04-6: claimed and done. Developed in build/P6-04.6/work (copy of tex/ with its own latexmkrc), written back after it compiled. tex/apa7x-lang.sty: public \verb|\apaxnum{v}| (over \verb|\apax@num|; leading zero kept, \verb|\textminus|) and \verb|\apaxnum*{v}| (no thousands separator: the author marks the 6.38 exceptions, the class never guesses). tex/apa7x-text.sty: \verb|\ci{level}{LL}{UL}| and \verb|\ci*{LL}{UL}|; the pattern ``95\% CI [LL, UL]'' (EN) and ``IC 95\% [LI, LS]'' (ES, book 6.43) is \verb|\apax@cipattern| in the lang defs (appended), non-breaking spaces, percent without space. [DECISION] with decimal=comma the separator inside the brackets is a semicolon (a comma would clash with the decimal mark); the book does not cover it. Spec: R-STAT-P604-a added to apa7x-rules.tex; api.json and ai-guide.tex entries added. Tests tests/stats/numfmt-en, numfmt-es, numfmt-es-comma (new): before the change the macros are undefined and compilation fails. Golden snapshots unchanged.
+2026-12-08 worker-p6-04-6: review fixes. (1) The semicolon under decimal=comma is a class [DECISION], not APA, in R-STAT-P604-a, api.json and ai-guide. (2) Notes say the zero prints as typed (type .35 for statistics that cannot exceed 1, or use \verb|\stat|/\verb|\pval|). (3) \verb|\apaxnum| guard: input must match plain digits with a point; else a warning (key numinput in both lang defs) and the text is printed unchanged; empty warns too; documented. Test tests/stats/numfmt-bad-en (new). T=stats, text, lang, api all pass.
+2026-12-08 orchestrator (review): rejected once (semicolon decision undocumented, leading zero note, comma input printed garbled); the three fixes checked by the orchestrator (rule text marks the semicolon as a class decision; numinput warning in both lang defs; test numfmt-bad-en). Done.
+\end{document}

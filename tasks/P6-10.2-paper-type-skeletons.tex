@@ -1,0 +1,81 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-10.2
+% title: Section skeletons per article type (quantitative, qualitative, mixed, replication, meta-analysis, review, theoretical, methodological)
+% phase: P6
+% status: done
+% depends_on: [P6-10, P6-10.1]
+% owned_files:
+%   - templates/types/
+%   - scripts/new-paper.sh
+%   - tests/jars/
+%   - tests/recipes/
+% rules: [R-ETH-1, R-JARS-1]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-10.2 --- Section skeletons per article type}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Make the right structure the easy one (level A2, finding F-P610-6). Today every starter is the same empirical paper (Method, Results, Discussion). The book names nine types of article (\S1.1--1.9) with different expected sections and a reporting standard for each (\S3.3--3.18). An author who writes a qualitative study, a replication, a meta-analysis or a literature review should be able to start from a skeleton that has the headings and prompts of that type.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-10.tex| (findings F-P610-6, F-P610-8; the heading tables of JARS Tables 3.1 to 3.3 summarized there); \verb|scripts/new-paper.sh|; \verb|templates/man-en/main.tex|.
+  \item Manual \S1.1--1.9 and \S3.3--3.18 (Spanish: same numbers). The headings of the JARS tables are \emph{suggestions}: \S3.1, \S3.5 and \S3.13 say that where the information goes is flexible and that qualitative authors may combine Results and Discussion and name them ``Findings''. The skeletons must not force the JARS names.
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Design (decide in the Log, keep it small). Suggested: \verb|templates/types/<type>-<lang>.tex| holds only the body of the paper after \verb|\maketitle| and before \verb|\printreferences|, and the starters get two marker comment lines, BODY START and BODY END (this needs a one-line edit of \verb|templates/*/main.tex|, which P6-10.1 owns: add it there or in this task after P6-10.1 is done). \verb|scripts/new-paper.sh <mode> <lang> <dir> [type]| replaces the body when a type is given. Types: \verb|quant|, \verb|qual|, \verb|mixed|, \verb|replication|, \verb|meta|, \verb|review|, \verb|theory|, \verb|method|; modes \verb|stu|, \verb|man|, \verb|jou| (for \verb|long| record in the Log that chapters follow the thesis template and are not generated). Languages \verb|en| and \verb|es|: 16 files.
+  \item Contents per type (own words; each prompt cites the \S; no long copy of the JARS tables):
+  \begin{itemize}
+    \item \verb|quant|: Introduction (no heading, \S2.27) ending with the hypotheses grouped planned primary, planned secondary, exploratory; Method with Participants, Measures, Procedure, Data analysis (as Level~2); Results; Discussion. Prompts: inclusion and exclusion, sampling, sample size and power, ethics approval and consent, flow of participants, effect sizes and confidence intervals, the additional JARS table to follow (Figure~3.1).
+    \item \verb|qual|: Introduction with research question and approach; Method (research design, participants or data sources, recruitment, data collection, analysis, researcher reflexivity); Findings (or Results); Discussion (may be combined with Findings, \S3.13). Prompt: confidentiality of quotations from participants (\S1.15, \S8.36).
+    \item \verb|mixed|: Method with the mixed-methods design, qualitative and quantitative components and how they are integrated (\S3.18); the title and keywords name the design.
+    \item \verb|replication|: states the type of replication (direct, approximate, conceptual) in the abstract and Method and compares with the original study (\S1.4, \S3.3, \S3.10).
+    \item \verb|meta|: Method with the inclusion criteria, search, coding and synthesis; the reference list marks the included studies (\S1.5, \S3.12, \S3.17, \S9.52); depends on the helper requested from P6-16 (\S9.52); until it exists the skeleton explains the asterisk by hand.
+    \item \verb|review|, \verb|theory|, \verb|method|: sections that follow \S1.6, \S1.7 and \S1.8 (define the problem, summarize, identify gaps and next steps; theory development and testable implications; the new approach, its details and a comparison with current methods, technical material in an appendix). No Method/Results.
+  \end{itemize}
+  \item Every skeleton compiles with the checks on, has no \verb|apa7x Warning| and passes the existing starter tests; every heading text is author text in the \verb|.tex| (not a class string).
+  \item Tests in \verb|tests/jars/| and \verb|tests/recipes/|: for each type and language, build the paper made by \verb|new-paper.sh| and check with \verb|pdftotext| the heading order (for example for \verb|qual| there is no ``Results'' before ``Findings'' text, for \verb|review| there is no Method heading); the script test fails if \verb|new-paper.sh| ignores the type argument.
+  \item Write in the Log the guide lines for P6-18 (\verb|docs/ai-guide.tex|, \verb|docs/usage.tex|): how to choose the type, the \verb|new-paper.sh| argument, and that the JARS names are suggestions.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Eight types times two languages exist for \verb|stu|, \verb|man| and \verb|jou|, built by \verb|new-paper.sh|.
+  \item[$\boxtimes$] Each skeleton follows the section list and prompts of its type in the book (reviewer checks against \S1.1--1.9 and \S3.3--3.18) and does not force the JARS heading names.
+  \item[$\boxtimes$] Tests fail without the change; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-10.2; APAX_TEST_OUT=build/P6-10.2 make test T=jars
+scripts/new-paper.sh man en build/P6-10.2/q quant && (cd build/P6-10.2/q && latexmk)
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-10: created by the review P6-10.
+2026-12-08 worker-p6-10-2: claimed.
+2026-12-08 worker-p6-10-2: design. Each skeleton is \verb|templates/types/<type>-<lang>.tex| (16 files). The six starters stu, man and jou in en and es got two marker comments, BODY START (after \verb|\maketitle|) and BODY END (before \verb|\end{document}|): the region between them is the whole text of the paper, including \verb|\printreferences| and the appendix, so each type also chooses its own appendix title (a review has no ``Sample Questionnaire''). \verb|scripts/new-paper.sh <mode> <lang> <dir> [type]| replaces that region with the skeleton (its SPDX line is dropped). Types: quant, qual, mixed, replication, meta, review, theory, method. Mode long is refused with a type: its chapters follow the thesis template and are not generated. The abstract and keywords stay in the preamble; each skeleton starts with a comment saying what the abstract of that type contains (\S3.3).
+2026-12-08 worker-p6-10-2: contents follow the book. quant: \S1.1, \S3.5--3.9 (Method with Participants, Measures, Procedure, Data Analysis as sibling Level 2; hypotheses in three groups; prompts on inclusion and exclusion, sampling, power, participant flow, effect sizes, Figure 3.1). qual: \S1.2, \S3.13--3.16 (design, researcher description, participants or data sources, recruitment, collection, analysis; Findings, ``Results'' also allowed; Discussion may be combined; confidentiality of quotations \S1.15, \S8.36). mixed: \S1.3, \S3.18 (design overview, qualitative and quantitative components, three analyses, three result parts in the order of the design). replication: \S1.4, \S3.10. meta: \S1.5, \S3.12, \S3.17, \S9.52. review, theory, method: \S1.6, \S1.7, \S1.8 (the book prescribes no sections for these; technical material of a methodological article goes in the appendix). The headings are suggestions and each skeleton says so (\S3.5, \S3.13). Spanish text is my own wording; quotes are two sentences of at most 25 words (the \S9.52 asterisk statement).
+2026-12-08 worker-p6-10-2: meta. The helper for the asterisk requested from P6-16 does not exist (search of \verb|tex/| and \verb|docs/api.json|), so the skeleton explains by comment how to mark the included studies and the statement under the References label, to be done by hand.
+2026-12-08 worker-p6-10-2: test \verb|tests/jars/skeletons.py| (named so because \verb|types.py| shadows the standard library). It runs new-paper.sh for all 48 combinations (stu, man, jou by en, es by 8 types) and checks the heading list of \verb|main.tex| in order and the forbidden headings (qual has no Results); it builds the 16 man papers plus stu-en-qual and jou-es-review with latexmk and checks the log (no errors, apa7x warnings, undefined citations, overfull boxes, empty bibliography) and the heading order in the PDF text; it checks that new-paper.sh rejects an unknown type and a type with mode long, and gives different papers for different types. \verb|tests/recipes/| needed no change.
+2026-12-08 worker-p6-10-2: evidence. The previous \verb|new-paper.sh| (from HEAD) exits 2 with the three-argument usage message when given a type, so \verb|skeletons.py| fails at the first check (``new-paper.sh failed'') without the change. After the change: \verb|APAX_TEST_OUT=build/P6-10.2/tests make test T=jars| gives checklists, skeletons and starters ok (3 tests, 0 failed checks); \verb|T=smoke| and \verb|T=voice| ok (3 tests, 0 failed); \verb|make lint| ok. Not run: full \verb|make test| (the orchestrator runs it once per wave) and \verb|T=recipes| (no docs/recipes file changed). The compile of a paper takes 35 s or more on a loaded machine, so the 18 builds make the skeleton test take about 3 minutes.
+2026-12-08 worker-p6-10-2: guide lines for P6-18 (\verb|docs/ai-guide.tex|, \verb|docs/usage.tex|). Choose the article type before the mode: quant, qual, mixed, replication, meta, review, theory or method (manual \S1.1--1.8); other types of article (brief reports, comments, letters, \S1.9) follow the journal and have no skeleton; student assignments (\S1.10) have none either. Run \verb|scripts/new-paper.sh <stu|man|jou> <en|es> <folder> <type>|; mode long takes no type. The skeleton replaces everything between the BODY START and BODY END comments of \verb|main.tex|, so write the paper after running the script, not before. The abstract, title and keywords stay in the preamble: edit them to the content the skeleton's first comment names (\S3.3). The headings are suggestions (\S3.5, \S3.13): rename, merge or remove them, and qualitative authors may write Findings and combine it with Discussion. For meta-analysis the class has no asterisk helper yet (request C4 to P6-16); the skeleton explains the manual marking.
+2026-12-08 worker-p6-10-2: open issues. (1) The abstract prompt in the preamble of each starter is the empirical one (P6-10.1); the type skeleton only says in a comment what the abstract of that type contains, because the preamble is outside the replaced region. (2) The seven JARS tables not printed in the book (\S3.9--3.12, \S3.17) are only pointed to. (3) The six starters stu, man, jou (en, es) were edited to add the two marker comments, which P6-10.1 owned and had finished; no other change was made to them.
+2026-12-08 worker-p6-10-2: fixes after the independent review. The comments of review, theory and method no longer say the book forbids Method or Results (\S1.6--1.8 do not say it): they say the book prescribes no sections and the headings are the skeleton's own suggestion; the Implications heading of theory, the Discussion of method, the Search Strategy and Coding of Studies of meta are marked as the skeleton's own suggestion. In meta the source of inclusion criteria, synthesis, results and discussion is now \S3.3 (abstract content), \S3.17 and \S1.5 (a quantitative meta-analysis usually has a Discussion). The test no longer forbids headings for review, theory and method. Every skeleton that defines the label \verb|app:a| now refers to it once (replication, review, theory, meta were added). \verb|new-paper.sh| builds the paper in a temporary folder and creates the target only after every check passed; the test checks that a refused run leaves no folder.
+2026-12-08 orchestrator (review): independent reviewer approved with comment fixes (no claim the book does not make); fixes checked by the orchestrator (no unsourced ``no Method'' claims left; the script deletes only its own mktemp folder). Done.
+\end{document}

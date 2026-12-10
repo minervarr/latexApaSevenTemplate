@@ -1,0 +1,4 @@
+# the heading case check is in the style tier: off by default, silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py case-off-en --absent "R-CAP-5"

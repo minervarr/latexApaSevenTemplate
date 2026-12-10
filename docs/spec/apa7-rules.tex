@@ -32,6 +32,7 @@ every task acceptance criterion points to a rule ID from here (e.g. \verb|R-HEAD
     sources disagree, and P0-02 chose one. The reason is written in the rule. A \verb|[DECISION]| may
     be changed only by a task that updates this file and the Log.
   \item No unconfirmed-rule marker remains. Rules that could only be checked from memory of the manual are listed in the Log of task P0-02.
+  \item \verb|[P6-00]| in a section title marks rules added by task P6-00 from the book (chapters 1, 3--6, 8, 11, 12 and missing parts of 2 and 7). \texttt{[VERIFY]} inside such a rule means the wording must be re-checked against the book by the reviewer of that chapter (P6-08 to P6-11) before a check is built on it.
   \item Agents must not add formatting behavior that has no rule here. If a rule is missing,
     add it in its own commit with the section reference.
 \end{itemize}
@@ -239,6 +240,206 @@ Sources: Ch. 8 (in-text citations §8.11--8.22), Ch. 9 (§9.44--9.49 ordering), 
   \apaxrule{R-REF-12}{DOIs and URLs are hyperlinks written in the form \texttt{https://doi.org/...}; no period after them; no manual line breaks (automatic breaks are fine); the label ``DOI:'' is not used (§9.34--9.36).}
 \end{rules}
 
+\section{STYLE — writing style and grammar (Ch.~4) \texttt{[P6-00]}}
+Sources: EN §4.1--4.30. The Spanish chapter 4 has 28 sections: ES §4.n corresponds to EN §4.(n+1) from EN §4.4 to §4.18, and to EN §4.(n+2) from EN §4.20 on; EN §4.3 (noun strings) and EN §4.19 (``who'' versus ``that'') have no ES counterpart (they are English grammar). These rules were added by task P6-00 from the book; they are content rules: the class may check or assist (levels A1--A3, see \verb|docs/review/method.tex|) but never rewrites the author's words.
+
+\begin{rules}
+  \apaxrule{R-STYLE-1}{Continuity and flow: ideas follow a logical order and transitions between sentences, paragraphs and ideas are clear, not abrupt (§4.1--4.2; ES §4.1--4.2). Author only (A0).}
+  \apaxrule{R-STYLE-2}{Noun strings (several nouns modifying a final noun) are untangled; hyphenation may clarify the relations but untangling is usually better (§4.3; no ES counterpart).}
+  \apaxrule{R-STYLE-3}{Conciseness and clarity: say only what needs to be said; avoid wordiness, redundancy and flowery language (§4.4--4.5; ES §4.3--4.4).}
+  \apaxrule{R-STYLE-4}{There is no minimum or maximum length for sentences or paragraphs; vary sentence length and avoid both choppy runs of short sentences and long, involved ones (§4.6; ES §4.5).}
+  \apaxrule{R-STYLE-5}{Tone: scholarly prose is professional and need not be dull; literary devices that create ambiguity, surprise or sudden shifts of topic, tense or person do not belong in it (§4.7; ES §4.6).}
+  \apaxrule{R-STYLE-6}{Contractions and colloquialisms are avoided (write ``cannot'', not ``can't''; possessive ``its'' has no apostrophe). Contractions remain correct inside a direct quotation (for example from a participant), as a linguistic example, and in an idiom or common saying that contains one (§4.8; ES §4.7 for colloquialisms). Candidate for an advisory check (A3, opt-in).}
+  \apaxrule{R-STYLE-7}{Jargon (specialized terminology unfamiliar to people outside a group) is not overused, and is not used as a euphemism (§4.9; ES §4.8).}
+  \apaxrule{R-STYLE-8}{Comparisons are expressed clearly and logically, with parallel structure and no omitted key words (§4.10; ES §4.9).}
+  \apaxrule{R-STYLE-9}{Anthropomorphism: do not attribute human characteristics to animals or to inanimate sources (§4.11; ES §4.10).}
+  \apaxrule{R-STYLE-10}{Verb tense: past tense for an action at a specific, definite time in the past (for example another researcher's work); present perfect for an action not at a definite time or one that continues to the present; tenses are used consistently, without sudden shifts in the same or adjacent paragraphs; Table 4.1 gives the tense for each part of the paper (§4.12; ES §4.11).}
+  \apaxrule{R-STYLE-11}{Voice: active and passive are both permitted, but the active voice is preferred, especially for the actions of participants; the passive is acceptable when the focus is the object or recipient of the action (§4.13; ES §4.12).}
+  \apaxrule{R-STYLE-12}{Mood: the indicative for factual statements; the subjunctive only for conditions contrary to fact or improbable (§4.14; ES §4.13).}
+  \apaxrule{R-STYLE-13}{The verb agrees in number with its subject, regardless of intervening phrases such as ``together with'', ``including'', ``plus'' or ``as well as'' (§4.15; ES §4.14).}
+  \apaxrule{R-STYLE-14}{First person for the work the authors did and their own views: ``I'' for a single author (never ``we'' for oneself), ``we'' for coauthors; never ``the author(s)'' or ``the researcher(s)'' for oneself. The third person is used for the specific contribution of one coauthor (§4.16; ES §4.15).}
+  \apaxrule{R-STYLE-15}{No editorial ``we'' meaning people in general; use a more specific noun (§4.17; ES §4.16).}
+  \apaxrule{R-STYLE-16}{Singular ``they'': always used for a person who uses ``they'' as their pronoun, and as a generic third-person singular for a person whose gender is unknown or irrelevant (§4.18). ES §4.17 (\emph{Problemas de género}) does not discuss singular ``they''; it recommends neutral or plural constructions and the person's own pronoun.}
+  \apaxrule{R-STYLE-17}{Relative pronouns: ``who'' for human beings; ``that'' or ``which'' for nonhuman animals and inanimate objects (§4.19; English only).}
+  \apaxrule{R-STYLE-18}{``Who'' is the subject of a verb and ``whom'' the object of a verb or preposition (§4.20; ES §4.18 for relative pronouns).}
+  \apaxrule{R-STYLE-19}{``That'' introduces a restrictive clause (no commas); ``which'' introduces a nonrestrictive clause (set off by commas) (§4.21; ES §4.19). Candidate for an advisory check (A3, opt-in); ambiguous cases stay silent.}
+  \apaxrule{R-STYLE-20}{Subordinate conjunctions: ``while'' and ``since'' keep their temporal meaning; otherwise use ``although'', ``despite'', ``and'', ``but'' or ``because'' (``since'' may mean ``because'' when this is unambiguous) (§4.22; ES §4.20).}
+  \apaxrule{R-STYLE-21}{Modifiers clearly refer to the word they modify: no misplaced or dangling modifiers (§4.23; ES §4.21).}
+  \apaxrule{R-STYLE-22}{Parallel ideas use parallel construction in compound sentences, series, lists (§6.49--6.52) and table stubs (§7.12); all elements of the parallelism are present before and after the conjunction (§4.24; ES §4.22).}
+  \apaxrule{R-STYLE-23}{Writing process (read for example, write from an outline, reread aloud, ask colleagues, work with copyeditors and writing centers, revise) is advice and not checkable (§4.25--4.30; ES §4.23--4.28). Author only (A0).}
+\end{rules}
+
+\section{BIAS — bias-free language (Ch.~5) \texttt{[P6-00]}}
+Sources: EN §5.1--5.10 (ES §5.1--5.10, same numbers). The class never rewrites words; any check is an opt-in advisory built only from the examples printed in the book.
+
+\begin{rules}
+  \apaxrule{R-BIAS-1}{Describe people at the appropriate level of specificity and mention only relevant characteristics; bias is a form of imprecision (for example ``individuals'', ``people'' or ``persons'' rather than ``man'' for all human beings) (§5.1).}
+  \apaxrule{R-BIAS-2}{Be sensitive to labels: call people what they call themselves, accept that designations change and that individuals in a group may disagree, and ask participants or consult self-advocacy groups when it is not clear (§5.2).}
+  \apaxrule{R-BIAS-3}{Age: report age in the Method section with ranges, means and medians; avoid open-ended definitions such as ``under 18 years'' unless they are eligibility criteria; for older people use ``older adults'' or similar and avoid ``seniors'', ``the elderly'' and ``the aged'' (§5.3).}
+  \apaxrule{R-BIAS-4}{Disability: follow the language choices of the groups concerned (for example some Deaf individuals prefer ``Deaf'' capitalized); person-first and identity-first language are both used according to group preference (§5.4). A check may use only the examples printed in §5.4: ``hard of hearing'' rather than ``hearing-impaired'', ``wheelchair user'' rather than ``wheelchair bound'' or ``confined to a wheelchair''; avoid ``special needs'', ``physically challenged'', ``handi-capable'' and ``high/low functioning''.}
+  \apaxrule{R-BIAS-5}{Gender: do not conflate gender and sex; use the terms people use for themselves; report gender identities explicitly (§5.5). Gender identity is distinct from sexual orientation and the two are not conflated (§5.5; see R-BIAS-8). A check may use only the examples printed in §5.5 and §5.3: avoid ``birth sex'' and ``natal sex''; ``cisgender'' and ``transgender'' are adjectives, not nouns; avoid ``males'' and ``females'' as nouns for people (§5.3).}
+  \apaxrule{R-BIAS-6}{Participation in research: ``participants'', ``respondents'', ``college students'', ``children'' and similar descriptive terms are acceptable; ``subjects'' and ``sample'' remain customary in established statistical terms and designs (``between-subjects design''); use active verbs for what participants did (§5.6).}
+  \apaxrule{R-BIAS-7}{Racial and ethnic identity: be specific; capitalize names of racial and ethnic groups (``Black'', ``White'', ``Indigenous'', ``Aboriginal''); do not hyphenate multiword names even as unit modifiers (``Asian American participants''); do not impose racial labels on ethnic groups (§5.7, §6.14).}
+  \apaxrule{R-BIAS-8}{Sexual orientation: use ``sexual orientation'' and not ``sexual preference''; ``sexual and gender minorities'' is the umbrella term for several minority groups (§5.8).}
+  \apaxrule{R-BIAS-9}{Socioeconomic status: report it in the Method section; use precise, person-first terms (``mothers who receive TANF benefits'' rather than ``welfare mothers'') and avoid labels such as ``the homeless'' (§5.9).}
+  \apaxrule{R-BIAS-10}{Intersectionality: be sensitive to the way identities intersect when describing personal characteristics (§5.10). Author only (A0).}
+\end{rules}
+
+\section{PUNCT — punctuation (§6.1--6.10) \texttt{[P6-00]}}
+Sources: EN and ES §6.1--6.10 (same numbers; ES uses \emph{diagonal} for the slash, \emph{raya} for the dash, \emph{guion} for the hyphen). Spanish punctuation conventions (for example placement of periods and commas relative to closing quotation marks) are in ES §6.7; see R-PUNCT-7 (a Spanish check stays silent on this).
+
+\begin{rules}
+  \apaxrule{R-PUNCT-1}{One space after periods and other end-of-sentence marks, commas, colons, semicolons, the periods that separate parts of a reference entry and the periods after initials (M.~P. Clark). No space after internal periods in abbreviations (a.m., i.e., U.S.), in identity-concealing labels (F.I.M.) and around the colon in ratios (1:4). One space after a sentence is recommended; follow the publisher or instructor if they differ (§6.1).}
+  \apaxrule{R-PUNCT-2}{Periods end a sentence and follow initials, Latin abbreviations (a.m., cf., e.g., i.e., vs.), reference abbreviations (Vol.~1, p.~6) and era designations; no periods in state or province abbreviations (NY, DC), in capital-letter abbreviations and acronyms (APA, IQ) or in academic degrees (PhD, MA) (§6.2).}
+  \apaxrule{R-PUNCT-3}{Comma between the items of a series of three or more, including before the final item (serial or Oxford comma); after an introductory phrase (optional if short); around a nonrestrictive clause (§6.3, §4.21).}
+  \apaxrule{R-PUNCT-4}{Semicolon between independent clauses not joined by a conjunction or joined by a conjunctive adverb; between list items that contain commas; between multiple parenthetical citations; between different kinds of information in one set of parentheses (§6.4).}
+  \apaxrule{R-PUNCT-5}{Colon after a grammatically complete introductory clause; a complete sentence after the colon starts with a capital letter. No colon after an introduction that is not a complete sentence (``The formula is ...''). Colon in ratios (§6.5, §6.13).}
+  \apaxrule{R-PUNCT-6}{Em dash without spaces for an added or digressive element, used sparingly; en dash for compound adjectives of equal weight and for numerical ranges; the hyphen and the minus sign are different characters (§6.6, §6.12, §6.45).}
+  \apaxrule{R-PUNCT-7}{Quotation marks other than for direct quotations: commas and periods inside the closing mark, other marks (colon, semicolon, ellipsis) outside; double marks for a letter, word, phrase or sentence used as a linguistic example or as itself, for stimuli in the text, for test items and verbatim instructions, for an ironic, slang or coined expression (quotation marks only at its first occurrence), for a label (only at first use), and for the title of an article or chapter in the text (never in the reference entry) (§6.7). ES §6.7 states the same rule as EN (commas and periods inside the closing quotation mark), but some of its examples put the comma outside; a Spanish check stays silent on this.}
+  \apaxrule{R-PUNCT-8}{Parentheses set off independent elements, in-text citations, an abbreviation, the letters (a), (b), (c) of an in-line list, mathematical groupings and equation numbers; parentheses are not nested and not placed back to back (use brackets or a semicolon) (§6.8).}
+  \apaxrule{R-PUNCT-9}{Square brackets enclose parenthetical material already inside parentheses, an abbreviation when the term is in parentheses, confidence interval limits, material inserted into a quotation by someone other than the original author, and a description of form in some references (§6.9).}
+  \apaxrule{R-PUNCT-10}{Slash for a comparison in a compound adjective with a hyphenated element, for ``either of two'' (use sparingly), for a numerator over a denominator, between units with a number (7.4~mg/kg; ``per'' without a number), for phonemes and in citations of republished works (Freud, 1923/1961) (§6.10).}
+\end{rules}
+
+\section{SPELL and CAP — spelling, hyphenation and capitalization (§6.11--6.21) \texttt{[P6-00]}}
+Sources: EN and ES §6.11--6.21 (same numbers). The class never changes the case of the author's text (R-LANG-4).
+
+\begin{rules}
+  \apaxrule{R-SPELL-1}{Spelling follows the Merriam-Webster.com Dictionary; psychological terms follow the APA Dictionary of Psychology (which wins when they differ); if no dictionary lists a word, use an unabridged Webster's; when the dictionary allows a choice, choose one and use it consistently; plurals of Latin and Greek words follow the list in §6.11 (§6.11). ES §6.11: Spanish text follows the \emph{Diccionario de la lengua española} (RAE), psychological terms the APA Dictionary; neuter Latin plurals are replaced by invariable plurals (\emph{los corpus}) or adapted \emph{-o} forms (\emph{currículos}, \emph{datos}).}
+  \apaxrule{R-SPELL-2}{Hyphenation of compounds follows the dictionary for permanent compounds (``health care'', ``self-esteem'', ``caregiver''); hyphenation is adjusted only to prevent misreading (§6.12, Table 6.1).}
+  \apaxrule{R-CAP-1}{Capitalize the first word of a complete sentence and the first word after a colon when a complete sentence follows. A name or term that begins with a lowercase letter (van~de~Vijver, iPad, \emph{t} test) is not capitalized at the start of a sentence: reword the sentence (§6.13).}
+  \apaxrule{R-CAP-2}{Capitalize proper nouns and proper adjectives, names of racial and ethnic groups, names of specific university departments, institutions and courses, and trade and brand names (``a psychology department'' stays lowercase); do not add copyright or trademark symbols to brand names in a paper (§6.14).}
+  \apaxrule{R-CAP-3}{Capitalize a job title or position only when it precedes a name (``Professor Singh'') and not when it follows the name or is general (§6.15).}
+  \apaxrule{R-CAP-4}{Do not capitalize diseases, disorders, therapies, theories, concepts, hypotheses, principles, models or statistical procedures, except personal names inside them (Alzheimer's disease, Maslow's hierarchy of needs) (§6.16).}
+  \apaxrule{R-CAP-5}{Title case capitalizes major words (nouns, verbs, adjectives, adverbs, pronouns and every word of four letters or more) and the first word of a title, subtitle and of the text after a colon, em dash or end punctuation; minor words (articles, conjunctions and prepositions of three letters or fewer) are lowercase. Sentence case lowercases all but the first word of the title or heading, the first word after a colon, em dash or end punctuation in it, proper nouns, and nouns followed by numerals or letters (§6.19) (§6.17; ES §6.17 translates the EN rule, see R-LANG-4).}
+  \apaxrule{R-CAP-6}{Capitalize the titles of tests, measures and their subscales, not generic or shortened references (``a vocabulary test'') (§6.18).}
+  \apaxrule{R-CAP-7}{Capitalize a noun followed by a numeral or letter that denotes a place in a series (Table~1, Figure~3, Appendix~B, Chapter~8); ``page'' and ``paragraph'' are not capitalized; ``numeral'' and ``letter'' used for the symbol itself are not (§6.19).}
+  \apaxrule{R-CAP-8}{Do not capitalize names of conditions or groups in an experiment (``the control group''), except labels such as Condition~A (§6.20).}
+  \apaxrule{R-CAP-9}{Do not capitalize names of effects or variables unless they appear with multiplication signs (Sex~$\times$~Age interaction); capitalize the derived variables of a factor analysis; ``factor'' and ``component'' are capitalized only before a numeral (§6.21).}
+\end{rules}
+
+\section{ITAL — italics (§6.22--6.23) \texttt{[P6-00]}}
+Sources: EN and ES §6.22--6.23.
+
+\begin{rules}
+  \apaxrule{R-ITAL-1}{Use italics for key terms on first use only (usually with a definition); titles of books, reports, webpages and other stand-alone works; titles of periodicals; genera, species and varieties; letters used as statistical symbols or algebraic variables; some test scores and scales; periodical volume numbers in references; anchors of a scale (not the associated number); the first use of a foreign word or phrase that is not in the dictionary; gene symbols (§6.22).}
+  \apaxrule{R-ITAL-2}{Do not use italics for titles of book series, for the punctuation after an italic word (but italicize punctuation that is part of an italic title), for punctuation between reference elements, for foreign terms in the dictionary (a priori, et al.), chemical and trigonometric terms, Greek letters, nonstatistical subscripts, letters used as abbreviations, gene names written in full, or for mere emphasis (use syntax instead) (§6.22).}
+  \apaxrule{R-ITAL-3}{Reverse italics: a word that would be italic inside text that is already italic is set in standard type (a book title inside an italic book title) (§6.23).}
+\end{rules}
+
+\section{ABBR — abbreviations (§6.24--6.31) \texttt{[P6-00]}}
+Sources: EN and ES §6.24--6.31 (same numbers).
+
+\begin{rules}
+  \apaxrule{R-ABBR-1}{Use an abbreviation only if it is conventional or saves considerable space; if you abbreviate a term, use the abbreviation at least three times (a standard abbreviation for a long familiar term is allowed fewer times); do not overuse abbreviations; do not use S, E and O for subject, experimenter and observer (§6.24).}
+  \apaxrule{R-ABBR-2}{Define every abbreviation at first use (full term, then the abbreviation in parentheses; in square brackets inside parentheses; with a citation after a semicolon), except those listed as dictionary terms and measurement, time, Latin and many statistical abbreviations. After defining, use only the abbreviation. In headings, define the abbreviation at the next appearance in the text. In each table and figure, define its abbreviations again (§6.25, §7.15). Candidate for a check (A3).}
+  \apaxrule{R-ABBR-3}{Plural of an abbreviation: add a lowercase ``s'' without an apostrophe (IQs, DOIs); unit abbreviations take no ``s'' (3~cm). Never begin a sentence with a lowercase abbreviation or a stand-alone symbol (§6.26).}
+  \apaxrule{R-ABBR-4}{Units: use the metric system (nonmetric values are followed by the metric equivalent in parentheses); spell out units that have no numeric value (``several kilograms''); abbreviate units that accompany a numeric value, without defining them (§6.27, Table 6.4).}
+  \apaxrule{R-ABBR-5}{Time: do not abbreviate day, week, month and year, even with a number; abbreviate hour (hr), minute (min), second (s), millisecond (ms), nanosecond (ns) when they accompany a number (§6.28).}
+  \apaxrule{R-ABBR-6}{Latin abbreviations (cf., e.g., etc., i.e., viz., vs.) are used only in parentheses; in the narrative write the translation. Exceptions: ``v.'' in legal case names and ``et al.'' in citations (§6.29).}
+  \apaxrule{R-ABBR-7}{Chemical compounds: use the common name and give the chemical name in parentheses on first mention; avoid chemical formulas; keep Greek letters as symbols (``β carotene'') (§6.30).}
+  \apaxrule{R-ABBR-8}{Genes and proteins: use the official symbols from gene databases (NCBI, HUGO); gene symbols are italic and protein symbols are not (§6.31, §6.22).}
+\end{rules}
+
+\section{NUM, STAT — more on numbers and statistics (§6.34--6.45) \texttt{[P6-00]}}
+These rules complete R-NUM-1 to R-NUM-4. Sources: EN and ES §6.34--6.45.
+
+\begin{rules}
+  \apaxrule{R-NUM-5}{Back-to-back numerical modifiers combine a numeral and a word (``2 two-way interactions'', ``ten 7-point scales''); reword if this is harder to read (§6.34).}
+  \apaxrule{R-NUM-6}{Ordinal numbers follow the rule of the cardinal base (fourth grade, 10th grade, 75th trial); the suffix is superscript or not, consistently (§6.35).}
+  \apaxrule{R-NUM-7}{A zero before the decimal point for values that can exceed 1 (\emph{t}(20)~=~0.86; Cohen's \emph{d}~=~0.70); decimals are rounded as much as possible considering use and precision (§6.36; the converse is R-NUM-2).}
+  \apaxrule{R-NUM-8}{Roman numerals only when part of established terminology (Type~II error); Arabic numerals for routine seriation (Step~1, Study~3) (§6.37).}
+  \apaxrule{R-NUM-9}{Commas between groups of three digits in numbers of 1,000 or more, with exceptions: page numbers, binary digits, serial numbers, degrees of temperature, acoustic frequencies and degrees of freedom (§6.38). Decimal and thousands separators in Spanish: R-LANG-3.}
+  \apaxrule{R-NUM-10}{Plurals of numbers add ``s'' or ``es'' without an apostrophe (the 1960s, twos and sixes) (§6.39).}
+  \apaxrule{R-STAT-1}{Choosing the presentation: three or fewer numbers in a sentence, four to 20 in a table, more than 20 in a figure; large displays may go in supplemental materials (§6.40).}
+  \apaxrule{R-STAT-2}{No reference and no formula for a statistic in common use; give a reference when the statistic is less common, used in an unconventional way or the focus of the paper, and a formula when it is new, rare or essential (§6.41--6.42).}
+  \apaxrule{R-STAT-3}{Statistics in text: give enough information (cell means, standard deviations, sample sizes, effect sizes, confidence intervals) for readers to confirm the analyses; inferential statistics come with the associated effect sizes and confidence intervals (§6.43, §3.7).}
+  \apaxrule{R-STAT-4}{Do not define the statistical symbols and abbreviations of Table 6.5 that stand for statistics (\emph{M}, \emph{SD}, \emph{F}, \emph{t}, \emph{df}, \emph{p}, \emph{N}, \emph{n}, OR, \emph{r}) or Greek letters; define the other abbreviations of that table (AIC, ANOVA, BIC, CFA, CI, RMSEA, SEM) when used (§6.44).}
+  \apaxrule{R-STAT-5}{Mathematical copy is spaced like words (\emph{a}~+~\emph{b}~=~\emph{c}); a minus sign indicating subtraction has a space on each side, a minus sign for a negative value has a space before and none after; the minus sign is not a hyphen; signs and symbols are aligned (§6.45).}
+  \apaxrule{R-STAT-P604-a}{A confidence interval is written 95\% CI [LL, UL] (ES: IC 95\% [LI, LS]) with the level stated; the level is not repeated in a series or paragraph where it stays the same; units are not repeated after a point estimate (§6.43). The class gives \texttt{\textbackslash ci}; the author decides the series. [DECISION] (class, not APA): with \texttt{decimal=comma} the limits are separated by a semicolon, because a comma would clash with the decimal mark; the book does not cover it.}
+\end{rules}
+
+\section{EQ — more on equations (§6.46--6.48) \texttt{[P6-00]}}
+\begin{rules}
+  \apaxrule{R-EQ-3}{Short, simple equations stay in the line of text, with fractions written with a slash; fences are used in the order parentheses, then square brackets, then braces (§6.46).}
+  \apaxrule{R-EQ-4}{Display complex equations and any simple equation that is numbered; number displayed equations consecutively in parentheses near the right margin; refer to them with the full word (``Equation 3'' or ``the third equation'', not ``Eq. 3'') (§6.47).}
+  \apaxrule{R-EQ-5}{Mathematical signs and symbols are typed, not drawn, when possible; a character that cannot be produced is inserted as an image (§6.48, §2.20). Publisher typesetting.}
+\end{rules}
+
+\section{TABLE and FIG — more on tables and figures (§7.1--7.7, §7.15--7.19, §7.27, §7.30) \texttt{[P6-00]}}
+\begin{rules}
+  \apaxrule{R-TABLE-16}{Every table and figure is called out in the text by its number, and the text tells readers what to look for; no table or figure is left uncalled (§7.5; ES §7.5).}
+  \apaxrule{R-TABLE-17}{In tables and figures, standard abbreviations and symbols for statistics, Greek letters and units (and ``no.'' and ``\%'') are not defined; any other abbreviation is defined in the title, body or note of that table or figure, in order of appearance, even if defined in the text (§7.15).}
+  \apaxrule{R-TABLE-18}{When a table gives point estimates (means, correlations, slopes), it includes confidence intervals when possible, either in square brackets or as lower and upper limits in separate columns, and states the confidence level in every such table (§7.16).}
+  \apaxrule{R-TABLE-19}{Tables with similar data that cannot be combined are numbered separately (Table 1, Table 2) and use the same terminology; subtables with letters (Table 1A) are not used; identical columns or rows are not repeated in two tables (§7.19).}
+  \apaxrule{R-TABLE-20}{Be selective: the number of tables and figures serves the message, and the format matches the purpose of the display (§7.1--7.3). Author only (A0).}
+  \apaxrule{R-FIG-9}{A legend (key) is part of the image, in the same lettering as the figure, in title case, placed within or below the image; only figures with symbols, line styles or shading to explain have one (§7.27).}
+  \apaxrule{R-FIG-10}{Photographs are figures: they have enough contrast to remain understandable if printed in grayscale and enough resolution; identifiable people need a signed release (§12.17); identifying details follow R-ETH-7 (§7.30).}
+\end{rules}
+
+\section{QUOTE and CITE — more on quotations and citations (Ch.~8) \texttt{[P6-00]}}
+The existing R-QUOTE and R-REF rules cover §8.11--8.12 and §8.17 (R-REF-6, R-REF-7, R-REF-11). Sources: EN and ES §8.1--8.36 (same numbers).
+
+\begin{rules}
+  \apaxrule{R-QUOTE-10}{A direct quotation matches the wording, spelling and interior punctuation of the source, even if it is wrong; a source error that could confuse readers is followed by ``[sic]'' in italic inside brackets (§8.29).}
+  \apaxrule{R-QUOTE-11}{Lengthy quotations (usually more than 800 words) of copyrighted works, and quotations of short works such as poems or songs, may need written permission, and a copyright attribution (§8.34, §12.14--12.18).}
+  \apaxrule{R-QUOTE-12}{An epigraph appears before the first line of text, indented 0.5~in like a block quotation, without quotation marks; its source is not in the reference list unless cited elsewhere, and then a credit line of an em dash, the author's full name, a comma and the title is aligned right. An epigraph from a scholarly book or journal, or used with permission, also gets a reference entry; its citation follows the end punctuation without a line break (§8.35).}
+  \apaxrule{R-QUOTE-13}{Quotations from research participants are formatted like other quotations (R-QUOTE-1, R-QUOTE-2); they are not in the reference list and are not personal communications; the text states that they come from participants; confidentiality agreements and pseudonyms are respected (§8.36).}
+  \apaxrule{R-CITE-1}{Cite the works whose ideas, theories or research directly influenced the paper; cite only works read; prefer primary sources and cite secondary sources sparingly (§8.1, §8.6). Author only (A0).}
+  \apaxrule{R-CITE-2}{Plagiarism and self-plagiarism: words, ideas and images of others, and of oneself when previously published, are credited with a citation (§8.2--8.3). Author only (A0).}
+  \apaxrule{R-CITE-3}{Each work cited in the text appears in the reference list and each reference-list entry is cited in the text, and the author spelling and dates match. Exceptions (§8.4): personal communications (R-CITE-6); general mentions of websites, periodicals and common software (R-CITE-15); the source of an epigraph (§8.35); quotations from research participants (§8.36); and studies marked with an asterisk in a meta-analysis reference list (§9.52). Candidate for a check (A3).}
+  \apaxrule{R-CITE-4}{Cite the version of the work actually used (published, advance online, in press, accepted manuscript). A secondary source is cited as in the book's examples, ``Allport's diary (as cited in Nicholson, 2003)'' and ``(Rabbitt, 1982, as cited in Lyon et al., 2014)''; only the secondary source goes in the reference list (§8.5--8.6).}
+  \apaxrule{R-CITE-5}{Interviews: a published interview is cited like a periodical, audiovisual or other source; a personal interview is a personal communication; an interview with a research participant is not cited (see R-QUOTE-13). Classroom or intranet resources are cited like other works when the audience can recover them (§8.7--8.8).}
+  \apaxrule{R-CITE-6}{Personal communications (emails, text messages, unrecorded lectures, personal interviews and similar works readers cannot recover) are cited in the text only, with the initials and surname, ``personal communication'' and the date, and are not in the reference list (§8.9).}
+  \apaxrule{R-CITE-7}{Author--date system: every cited work has an in-text citation and a reference entry; in-text citations also appear in tables, figures, footnotes and appendices; parenthetical citations at the end of a sentence precede the period, and text together with a citation in parentheses uses a semicolon, not nested parentheses (§8.10--8.11).}
+  \apaxrule{R-CITE-8}{To cite a specific part, add it to the author--date citation: page (p., pp.), paragraph (para.), chapter, table, figure, slide, time stamp or canonical part of a religious or classical work (§8.13).}
+  \apaxrule{R-CITE-9}{Unknown or anonymous author: cite the title (shortened if long) and year; italic title if the reference title is italic, otherwise double quotation marks; the title is in title case in the text; ``Anonymous'' only when the work is signed so (§8.14).}
+  \apaxrule{R-CITE-10}{Translated, reprinted, republished and reissued works are cited with both dates separated by a slash (Freud, 1923/1961); a repeated citation repeats the whole citation (``ibid.'' is not used); the year may be omitted only when several narrative citations of one work appear within a single paragraph (§8.15--8.16).}
+  \apaxrule{R-CITE-11}{When shortened citations with ``et al.'' of two or more works become identical, write as many names as needed to tell them apart followed by ``et al.''; ``et al.'' never stands for only one name (§8.18).}
+  \apaxrule{R-CITE-12}{Works with the same author and year get a lowercase letter after the year in the citation and in the reference entry (2012a, 2012b; n.d.-a); the letter is used in the citation even if the reference has a more specific date (§8.19, §9.47).}
+  \apaxrule{R-CITE-13}{First authors with the same surname: add the initials in every in-text citation (J.~M. Taylor \& Neimeyer, 2015; T.~Taylor, 2014), even if the years differ; same surname and same initials: use the standard form (§8.20).}
+  \apaxrule{R-CITE-14}{Group authors: the abbreviation is optional if it is well known, avoids repetition or will appear at least three times; the full name comes first with the abbreviation in parentheses (narrative) or square brackets (parenthetical); the reference entry is not abbreviated (§8.21).}
+  \apaxrule{R-CITE-15}{General mention of a website, periodical or common software or app needs no citation and no reference entry: give the name (italic title case for a journal) and for a website the URL in parentheses (§8.22).}
+  \apaxrule{R-CITE-16}{Paraphrase in the author's own words with a citation; in a long paraphrase cite the work on first mention and repeat the citation only when the context no longer makes clear that the same work continues (§8.23--8.24).}
+\end{rules}
+
+\section{ETH and JARS — scholarly principles and reporting standards (Ch.~1 and 3) \texttt{[P6-00]}}
+These chapters describe what a paper must contain and the ethical duties of authors. They are almost entirely the author's responsibility (A0/A1: checklists in the guides). Sources: EN and ES §1.1--1.25 and §3.1--3.18 (same numbers).
+
+\begin{rules}
+  \apaxrule{R-ETH-1}{Types of articles (quantitative, qualitative, mixed methods, replication, meta-analysis, literature review, theoretical, methodological, other) and student papers, dissertations and theses determine the expected sections and the reporting standards (§1.1--1.10).}
+  \apaxrule{R-ETH-2}{Ethical issues (institutional approval, informed consent, deception, participant protection, data sharing) are planned before the study and reported in the paper (§1.11, §1.25).}
+  \apaxrule{R-ETH-3}{Report methods and results fully and accurately; do not fabricate or falsify data or omit troublesome observations; do not present post hoc hypotheses as preplanned; report all relevant results, including those that did not support the hypotheses (§1.12).}
+  \apaxrule{R-ETH-4}{Errors found after publication are corrected through a correction notice, erratum or retraction as the case requires (§1.13, §12.22).}
+  \apaxrule{R-ETH-5}{Data are retained and shared as institution, funder, participant agreement and APA Ethics Code require; qualitative data have additional considerations (§1.14--1.15).}
+  \apaxrule{R-ETH-6}{Duplicate and piecemeal publication of data are not allowed; previous publication of the same data is disclosed (§1.16).}
+  \apaxrule{R-ETH-7}{Confidential, personally identifiable information about participants, clients and students is not disclosed; identifying details are disguised or consent is obtained (§1.19). Rights and welfare of participants and subjects are protected (§1.18).}
+  \apaxrule{R-ETH-8}{Conflicts of interest and funding are disclosed (§1.20, §2.7).}
+  \apaxrule{R-ETH-9}{Authorship credit is for substantial contributions and the order of authors reflects relative contributions; credit is not given for minor contributions, which go in the author note or acknowledgments (§1.21--1.22).}
+  \apaxrule{R-ETH-10}{A manuscript under review is confidential; unpublished manuscripts are protected by copyright (§1.23--1.24).}
+  \apaxrule{R-JARS-1}{Journal article reporting standards (JARS) are applied to the type of research: common standards for the abstract and introduction (§3.3--3.4); quantitative Method, Results and Discussion (§3.5--3.8); additional standards by design and analytic approach (§3.9--3.11); quantitative meta-analysis (§3.12); qualitative (§3.13--3.17); mixed methods (§3.18); the tables of the chapter (Tables 3.1--3.3) are the checklists (§3.1--3.2).}
+\end{rules}
+
+\section{LEGAL and PUB — legal references and publishing (Ch.~11 and 12) \texttt{[P6-00]}}
+Sources: EN and ES §11.1--11.10 and §12.1--12.24. ES adds §11.11 (Mexico) and §11.12 (Colombia). Reference formats are produced by the bibliography package (R-REF-8); the rules below are content rules.
+
+\begin{rules}
+  \apaxrule{R-LEGAL-1}{Legal references keep the legal form already used for the work (title or name, citation, jurisdiction, date, URL when useful) and need few changes; parallel citations of a court decision are all given (§11.1--11.2, Table 11.1).}
+  \apaxrule{R-LEGAL-2}{In-text citations of legal materials are formed like other citations: normally the title (or case name) and year; the abbreviation ``v.'' is used in case names (§11.3, §6.29).}
+  \apaxrule{R-LEGAL-3}{Court decisions, statutes, legislative materials, administrative and executive materials, patents (inventor as author), constitutions (a whole constitution needs no citation) and treaties (name, date, URL) each have their own reference form (§11.4--11.10). Spanish-language legal examples for Mexico and Colombia are in ES §11.11--11.12.}
+  \apaxrule{R-PUB-1}{Turning a dissertation or thesis into an article, choosing and prioritizing journals, avoiding predatory journals, and understanding editors, peer review and decisions are advice for authors (§12.1--12.8). Author only (A0).}
+  \apaxrule{R-PUB-2}{A submission follows the journal instructions and the APA Style of the manual, includes the cover letter and ethics certification the journal asks for, and uses the journal portal (§12.9--12.13). Author only (A0).}
+  \apaxrule{R-PUB-3}{Reprinting or adapting material (figures, tables, long quotations, test items) needs a copyright attribution and, unless the material is public domain or Creative Commons licensed, permission; the attribution formats are ``From'' for reprinted and ``Adapted from'' for adapted material (§12.14--12.18; see R-TABLE-14, R-FIG-8). Permission is not needed under the scholarly-use thresholds (up to three figures or tables from one work; text extracts under 400 words, or a series of extracts under 800 words) or under fair use; the attribution is still required (§12.16--12.17).}
+  \apaxrule{R-PUB-4}{After acceptance: proofs, copyright transfer, open access deposit, correction notices, sharing and promoting the article (§12.19--12.24). Author only (A0).}
+  \apaxrule{R-PUB-5}{Masked review: the authors conceal their identity, including that of the document creator (§12.7, §12.10). The class option masked=true leaves out author, affiliation and author note on the title page and leaves the PDF Author metadata empty. Dropping course, instructor and date as well is the class's own policy, not a requirement of the book. The author still removes names from the text, describes locations generally and replaces self-citations with ``(citation omitted)''; the book also says to omit the matching reference-list entries (§12.7, the reference passages), and the class does not do that. The text is never edited.}
+\end{rules}
+
+\section{MISC — front matter and supplements \texttt{[P6-00]}}
+\begin{rules}
+  \apaxrule{R-TEXT-4}{Required elements: a professional paper has title page, page header with running head and page numbers, abstract, text and reference list (keywords, footnotes, tables, figures, appendices and supplemental materials optional); a student paper has at least title page, page numbers, text and reference list, and normally no running head, author note or abstract unless the instructor asks (§2.1--2.2; implemented by R-MODE-1, R-MODE-2).}
+  \apaxrule{R-TEXT-5}{Supplemental materials are published online only and enrich the article; student papers do not typically include them; paper length follows the journal or the assignment (§2.15, §2.25). Author only (A0).}
+\end{rules}
+
 \section{LANG — language (template)}
 \begin{rules}
   \apaxrule{R-LANG-1}{One option (\texttt{lang=en} or \texttt{lang=es}) switches all fixed strings, hyphenation patterns, date format, biblatex language and quotation style.}
@@ -288,6 +489,7 @@ Accessibility is a default, not an extra. Every module must work with tagging on
   \apaxrule{R-A11Y-2}{PDF bookmarks follow the heading structure.}
   \apaxrule{R-A11Y-3}{Tagged PDF (PDF/UA-2) is \textbf{on by default} (\texttt{tagged=true}). Documents start with \texttt{\textbackslash{}DocumentMetadata\{...\}}; if it is missing, the class warns and explains what to add. \texttt{tagged=false} turns tagging off.}
   \apaxrule{R-A11Y-4}{Links (DOIs, URLs, cross-references) are clickable, with no colored boxes in print.}
+  \apaxrule{R-A11Y-5}{The heading row of a table is tagged as table header cells (TH) in the tagged PDF (WCAG 1.3.1, PDF/UA); one row by default, \texttt{\textbackslash{}apaxheaderrows\{n\}} for a decked heading. [CONVENTION: not an APA rule]}
 \end{rules}
 
 \end{document}

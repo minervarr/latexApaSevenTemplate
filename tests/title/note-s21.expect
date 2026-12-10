@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-8, F-P603-4: 21 sentences are one line more than the page holds (title at the top,
+# label one blank line below the affiliation): the class warns that the note continues.
+log-no: ^! 
+log-has: does not fit on the title page
+tagged: yes

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9: two \orcidid calls give two lines (one author per line), then the next paragraph.
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+text-order: Author Note < Carla Mora < https://orcid.org/0000-0002-1825-0097 < Bruno Diaz < https://orcid.org/0000-0001-5109-3700 < No conflicts.
+gap: Carla -> Bruno = 27.5 pt +- 2

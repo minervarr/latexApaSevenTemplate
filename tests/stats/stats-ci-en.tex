@@ -1,0 +1,12 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter
+\begin{document}
+% R-STAT-4: \CI is an abbreviation (roman, like the label of \ci); \LL and \UL are symbols (italic).
+Interval: \CI\ = \ci{95}{1.2}{3.4}; \LL\ and \UL.
+\setbox0\hbox{\CI}\setbox2\hbox{\textrm{\apax@str{stat-ci}}}\setbox4\hbox{\LL}\setbox6\hbox{\textrm{\apax@str{stat-ll}}}
+\apax@testlog{ci-roman}{\ifdim\wd0=\wd2 yes\else no\fi}
+\apax@testlog{ll-italic}{\ifdim\wd4=\wd6 no\else yes\fi}
+\end{document}

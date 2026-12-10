@@ -1,0 +1,4 @@
+# capitalized up, off, in, on, by are adverbs or particles (major words): silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py case-particles-silent-en --absent "R-CAP-5"

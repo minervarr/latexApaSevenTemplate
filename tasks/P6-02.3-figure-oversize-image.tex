@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02.3
+% title: An image larger than the text block overflows the page
+% phase: P6
+% status: done
+% depends_on: [P6-02, P6-02.1]
+% owned_files:
+%   - tex/apa7x-figures.sty (taken over from P2-02)
+%   - tests/fig/
+% rules: [R-FIG-6, R-FONT-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02.3 --- An image larger than the text block overflows the page}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Manual \S7.6: the figure should fit on one page. \verb|\figureimage{file}| with no size option puts the image at its natural size: a 3000 px wide image without resolution metadata is 41 in wide and runs off the page, with only an Overfull box in the log. Scale an image down (never up) to the text width and to the free page height when the author gave no size; an explicit size of the author is never changed.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-02.tex| (finding F-P602-3); \verb|docs/review/method.tex|
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-FIG-6, R-FONT-4
+\end{itemize}
+
+\section{Evidence (from the review P6-02)}
+\verb|build/P6-02/big.tex| (2400 by 3600 and 3000 by 600 px PNG without dpi): Overfull \hbox 2541 pt and 1939 pt, Overfull \vbox 2963 pt, the document grows to 6 pages (\verb|build/P6-02/big-*.png|).
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|\figureimage| when the options contain no \verb|width|, \verb|height| or \verb|scale|, measure the natural size (\verb|\includegraphics| in a box is not allowed with tagging; use the keys \verb|keepaspectratio| with \verb|width=\linewidth,height=<max>| only when needed, or the \verb|adjustbox| key \verb|max size|), and shrink only if the image is larger than the line width or than the text height minus the caption and notes. Never enlarge.
+  \item Options of the author win. The alt text mechanism is unchanged.
+  \item Document the behavior in the Log for \verb|docs/ai-guide.tex| (P6-02.6 or a later docs task).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The two big images of the test fit in the text block (no Overfull) and the document stays at 3 pages.
+  \item[$\boxtimes$] A small image with no size option keeps its natural size; an image with \verb|width=3in| is unchanged.
+  \item[$\boxtimes$] The new test fails without the change; \verb|make test| and \verb|make lint| pass (golden snapshots changed only on purpose, said in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-02.3; APAX_TEST_OUT=build/P6-02.3 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-02: created by the review P6-02.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-02-3: \verb|\figureimage| without width, height, totalheight or scale now reads the natural size from a discarded probe box (\verb|\includegraphics[artifact,...]|, nothing tagged) and, if the image is wider than \verb|\linewidth| or taller than \verb|\textheight| minus 8 baselines (room for caption and notes), adds \verb|scale=f| (never above 1, aspect kept) and warns ``Package apax Warning: The image ... is larger than the text block: scaled down to N percent''. Options of the author are never changed; alt text path unchanged. The warning text is a developer message in the sty like the other \verb|\msg_new| messages (not a UI string). Tests: \verb|tests/fig/oversize| (big 3000 by 600 and 2400 by 3600 PNG, small 200 by 150 PNG; widths checked by \verb|tests/fig/imgsize.py|), \verb|tests/fig/oversize-own| (small keeps 200 pt, \verb|width=3in| gives 216 pt, no warning); new assets \verb|tests/fig/assets/big-wide.png|, \verb|big-tall.png|, \verb|small.png|. Fails before: with the HEAD \verb|apa7x-figures.sty| the oversize test gives 3 Overfull boxes, 5 pages and a 3000 pt wide image. After: T=fig 18 tests ok, T=table 19 ok, T=a11y 7 ok; T=check 3 failed checks (check/code-silent, check/float-once, not images, other workers' checker work). make lint ok. No golden snapshot changed. For docs/ai-guide.tex (P6-02.6): an image with no size option is scaled down to the text block with a warning; give width= to choose.
+2026-12-08 worker-p6-02-3: review rejection handled. (1) The reserve is now 9 times \verb|\intextsep| (one line of the double-spaced document, set at begin document) instead of 8 times the single-spaced \verb|\baselineskip| of the float; the real caption and note heights are not known when the image is placed (the caption is already on the page, the notes are collected after the body), so a fixed reserve for number, a title of up to two lines, gaps and a short note is used. New assertion \verb|tests/fig/samepage.py| (pdftotext per page) in \verb|tests/fig/oversize|: number, a two-line title, and the note of the tall figure are on one page; with the old reserve the note falls on the next page (fails), with the new one it passes. Note for the guide (P6-02.6): a single \verb|height=| or \verb|width=| given by the author is not fitted (the author's size wins, even if it overflows), and \verb|\figuregraphic| content (TikZ, pgfplots, pictures) is never scaled. (3) The English \verb|\msg_new| warning follows the developer-message convention of the a11y, titlepage and floats modules (messages for the author of the document, not UI strings of the paper), so it is not in \verb|apa7x-lang-*.def|.
+2026-12-08 orchestrator (review): rejected once (height reserve in single-spaced lines split figures over pages); second review approved (stu, man, jou, long and floats=end keep number, title, image and note on one page). Guide note for P6-02.6: a single height or width from the author is not fitted, \verb|\figuregraphic| is not scaled. Done.
+\end{document}

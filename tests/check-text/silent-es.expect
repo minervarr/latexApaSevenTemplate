@@ -1,0 +1,4 @@
+# Spanish: correct text and silent contexts, no finding
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py silent-es --none

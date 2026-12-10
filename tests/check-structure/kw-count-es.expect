@@ -1,0 +1,5 @@
+# R-ABS-5 in Spanish: two keywords for an APA journal
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py kw-count-es "^advisory\\tR-ABS-5\\t"
+script: python3 tests/check-structure/report_has.py kw-count-es "2 keywords"

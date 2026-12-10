@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-06
+% title: Review: appendices, modes, Spanish, accessibility
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-06.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-06 --- Review: appendices, modes, Spanish, accessibility}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Conformance of R-APPX, R-MODE, R-LONG, R-LANG, R-A11Y for every mode and both languages.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Appendix numbering and labels, tables and figures in appendices (\S2.14, \S7.8); mode defaults. Conventions (R-MODE-3, R-LONG) are marked \verb|[CONVENTION]|: check them against their stated source, not against APA.
+  \item Check that the tagged PDF still passes after the fixes of the other reviews. Hand A3 checks to P6-15.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every mode times language was rendered and looked at.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-06: claimed.
+2026-12-06 worker-p6-06: Review done, report docs/review/P6-06.tex. Built the 8 starters (build/P6-06/), looked at every page, plus appendix, float, tagging, language and long-mode probes. 14 findings: 4 violation (F-1 caption stranded from body, F-4 tables without TH cells, F-6 ES ``Correo:'' in starters, F-7 ``Véase Apéndice'' starter text), 3 free choice, 7 limit. Fix tasks P6-06.1 to P6-06.4. Check requests: P6-15 (appendix cited/order, PDF lang vs lang option), P6-13 (straight quote), P6-11 (ES legal recipe, ES 11.11/11.12). Proposed rules R-TABLE-21, R-A11Y-5, R-A11Y-6, R-APPX-7. veraPDF not installed: tagging judged from qpdf structure. chktex clean on my files; make lint fails only on other workers files (apa7x-check.sty, P6-02.3). make test not run (orchestrator).
+2026-12-07 orchestrator (review): independent reviewer approved with fixes, applied by the orchestrator: F-P606-14 linked to P6-02.7, summary line repaired. Open: ES ampersand in tables (R-LANG-5) decided as Spanish stays ``y'' ([VERIFY], ES \S7 says the ampersand applies when writing in English). Proposed ID R-TABLE-21 collides with P6-01 and P6-02; P6-18 renumbers. Done.
+\end{document}

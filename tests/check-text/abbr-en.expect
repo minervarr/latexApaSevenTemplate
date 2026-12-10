@@ -1,0 +1,4 @@
+# R-ABBR-2 (used before definition, definition in a heading), R-ABBR-1 (defined, used fewer than three times)
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py abbr-en "^warn\\tR-ABBR-2\\t.*\\tTDS\\t" "^warn\\tR-ABBR-2\\t.*\\tMS \(heading\)\\t" "^advisory\\tR-ABBR-1\\t.*\\tBMS\\t"

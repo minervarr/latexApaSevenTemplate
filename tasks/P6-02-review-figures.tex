@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02
+% title: Review: figures (R-FIG-*), text and sample images
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-02.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02 --- Review: figures (R-FIG-*), text and sample images}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Conformance of figures with EN/ES \S7.22--7.36 and the sample figures (Figures 7.1--7.21).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Layout: number and title, alignment, notes, panels, attribution, placement, alt text with tagging on.
+  \item Content: numbered in order of first mention, called out in the text, legible lettering (author's job, A1), color and grayscale (\S7.26); hand the A2/A3 checks to P6-14.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every R-FIG-* and every \S7.22--7.36 rule has a row with evidence and a level.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-02: claimed.
+2026-12-06 worker-p6-02: Review done. Report \verb|docs/review/P6-02.tex|: 23 findings (violation 4, free choice 2, publisher typesetting 1, limit 7, content rule not in spec 9), 11 proposed rules (R-FIG-11 to R-FIG-19, R-FIG-21, R-TABLE-21), 9 check requests C1--C9 for P6-14, 7 fix tasks P6-02.1 to P6-02.7. Evidence builds in \verb|build/P6-02/|. Violations: pgfplots tick numerals in serif math font (.1); figure note can leave its image across pages (.2); duplicate hyperref anchors make Figure A1 link to Figure 1 (.4); narrative citations in figure and table notes use ``and'' instead of the ampersand (.5). Source note: the EN Markdown has no Figure 7.1 picture (000038.jpg is Table 7.1), the ES 000037.jpg was used. Verification: \verb|make lint| shows nothing for my files (it fails on other workers' files); \verb|make test| not run, as instructed. Open questions: whether the ampersand rule of \S7.26 covers the figure note (I read it as yes, together with \S8.17); P6-01 may propose the same R-TABLE-21 as me, merge. Not checked: image parts of samples, veraPDF, contrast of author figures.
+2026-12-07 worker-p6-02: reviewer rejection fixed: Spanish ampersand recorded [VERIFY] (stays y), P6-02.5 English only and cites \S7.13; R-TABLE-21 renamed R-FIG-P602-a (final ID by P6-18); P6-02.6 depends on P6-02.1; F-P602-23 reclassified; P6-02.2 merged into P6-06.1 (blocked); P6-02.7 mentions F-P606-14.
+2026-12-07 orchestrator (review): first review rejected (ES ampersand, §7.13, ID collision, deps, F-P602-23 class, duplicate keep-together); all six fixed and verified. Done.
+\end{document}

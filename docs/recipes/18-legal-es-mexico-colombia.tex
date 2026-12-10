@@ -1,0 +1,24 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: Spanish legal sources of Mexico and Colombia (ES manual 11.11 and 11.12; R-LEGAL-3, R-REF-8).
+% biblatex-apa has no driver for them; the manual gives free-form strings. The whole string goes in title of an
+% @legal entry (legal-es.bib), shorttitle is the in-text name and date the year. The reference ends in
+% ``, en <year>.'' (see known-issues). The ES manual is silent about in-text forms of these sources.
+% Build: cd docs/recipes && latexmk 18-legal-es-mexico-colombia.tex
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{legal-es.bib}
+\title{Fuentes jurídicas de México y Colombia}
+\author{Ana López}
+\affiliation{Departamento de Derecho, Universidad de Algún Lugar}
+\course{DER 201: Derecho comparado}
+\instructor{Dra. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+En México, la procedencia del amparo se apoya en la jurisprudencia \parencite{mx-amparo2001}, en el
+\textcite{mx-cpf1931} y en la \textcite{mx-lfce1992}. En Colombia se parte de la
+\textcite{co-const1991}, de la \textcite{co-ley1060} y del \textcite{co-ccc1887}; la jurisprudencia
+citada es \parencite{co-csj1977,co-cc2000,co-ce2007}.
+
+\printreferences
+\end{document}

@@ -1,0 +1,3 @@
+# a warn finding of this plugin fails check=strict (R-RHEAD-1)
+build: fail
+log-has: \[R-RHEAD-1\]

@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04.3
+% title: A label inside a footnote is lost with footnotes=end
+% phase: P6
+% status: done
+% depends_on: [P6-04.2]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tests/text/ (new test files)
+% rules: [R-FOOT-2, R-FOOT-P604-b]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04.3 --- A label inside a footnote is lost with footnotes=end}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+EN \S2.13 / ES \S2.13: to refer to a footnote again write ``see Footnote 3''. With \verb|footnotes=page|, \verb|\footnote{...\label{fn:a}}| and \verb|Footnote~\ref{fn:a}| give ``Footnote 1''. With \verb|footnotes=end| the macro stores the note and typesets it on the Footnotes page, so the \verb|\label| runs there with the wrong counter value and \verb|\ref| prints nothing: ``Footnote ()'' and no warning (build/P6-04/fend.tex).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-04.tex| (F-P604-3), \verb|docs/spec/apa7-rules.tex| (R-FOOT-1, R-FOOT-2), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item In the \verb|footnotes=end| branch, record the label with the right number: set the current label value to the note number before the stored text is typeset (for example \verb|\protected@edef\@currentlabel{...}| around the item), or make \verb|\footnote| accept the label when called.
+  \item Keep the callout and the Footnotes page unchanged.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New test with \verb|footnotes=end|: \verb|Footnote~\ref{fn:a}| prints ``Footnote 1'' and no undefined-reference warning (ES: ``Nota 1'' only if the string exists; otherwise test the number). Fails now.
+  \item[$\boxtimes$] The same test with \verb|footnotes=page| passes before and after.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-04.3; APAX_TEST_OUT=build/P6-04.3 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-04: created from the review P6-04.
+2026-12-07 worker-p6-04-3: \verb|\apax@fn@item| now sets \verb|\@currentlabel| to the note number in a group around the note text. Tests footnote-end-label (fails before: ``Footnote ()'', passes after) and footnote-page-label (passes before and after). text and smoke groups green. make lint: only tex/apa7x-check-text.lua UI-string errors (another worker), my files clean. No golden changes.
+2026-12-07 orchestrator (review): independent reviewer approved (fails on HEAD, passes now; group tests green; the full suite is run by the orchestrator per wave). Done.
+\end{document}

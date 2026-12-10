@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-06.1
+% title: Table or figure number and title stranded from the body at a page foot
+% phase: P6
+% status: done
+% depends_on: [P6-06]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tex/apa7x-figures.sty
+%   - tests/table/ (new caption-keep tests)
+%   - tests/fig/ (new caption-keep test)
+% rules: [R-TABLE-8, R-TABLE-15, R-FIG-6, R-TABLE-21 (proposed)]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-06.1 --- Table or figure number and title stranded from the body at a page foot}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P606-1. In place (\verb|floats=intext|) \verb|apatable| and \verb|apafigure| set the number and title, the body and the notes as plain vertical material with no keep. When the caption fits at the foot of a page and the body does not, the page ends with ``Table 1'' and its title and the table or image starts the next page. APA 7 \S7.6 (ES \S7.6): place the table or figure so that it fits on one page if possible. The caption must never be separated from its body.
+
+\section{Evidence (from the review P6-06)}
+Starters \verb|templates/stu-en|, \verb|stu-es|, \verb|man-es|, \verb|jou-es| page 3: ``Figura 1'' and its title end the page, the image is at the top of page 4 (\verb|build/P6-06/stu-es-m.png|). Minimal repro \verb|build/P6-06/t1/g18.tex|: 18 filler lines then an \verb|apatable| with 3 rows; page 2 ends with ``Table 1'' and the title, the table is on page 3 (\verb|build/P6-06/t1/hm.png|). \verb|apalongtable| is not affected (the caption is a row of the table's first head, R-TABLE-9).
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|\apax@float@typeset| (and so for tables, figures and landscape floats) keep the caption lines together with the body: unbreakable vertical box or \verb|\nopagebreak| plus \verb|\@nobreak|, so that number, title, body and notes go to the next page as a block when they fit on one page.
+  \item A float taller than the page must still break (do not use a box for the whole float if it cannot fit): fall back to keeping only the caption with the first part of the body.
+  \item Keep the gap rules of R-TABLE-15 and the in-place behaviour; do not move the float away from its paragraph more than needed.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A test with filler text puts the caption at the exact position where it used to be stranded: the number, the title and the first row of the body are on the same page (use the \verb|same-page:| directive) for \verb|apatable| and for \verb|apafigure|.
+  \item[$\boxtimes$] The tests fail without the change; \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-06.1; APAX_TEST_OUT=build/P6-06.1 make test T=table
+APAX_TEST_OUT=build/P6-06.1 make test T=fig
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-06: created by the review P6-06.
+
+2026-12-07 worker-p6-06-1: claimed. Cause: the label, hook and tagging whatsits after the caption are non-discardable, so the glue after them is a legal page break; the \nobreak after the title line did not reach the body. Fix in tex/apa7x-floats.sty (\apax@float@typeset): one \nobreak after the caption, and new \apax@notes@keep (a \nobreak between body and notes, only when notes exist, so the gap after a note-less float can still break). No box is used, so tagging is unchanged; the P6-12 hooks (\apax@ctx@flag, \apax@check@emit) are kept. Merges P6-02.2 (figure note stranded from image). A float taller than a page cannot be split (single tabular or image); TeX then overfills as before.
+2026-12-07 worker-p6-06-1: tests tests/table/keep (18 filler lines), tests/fig/keep (16: image fits, note does not) and tests/fig/keep18 (18: caption would be stranded), all with same-page checks. Fail without the change (compiled with the old floats.sty: Table/Figure on page 2, row/note on page 3), pass after. No golden snapshot changed.
+2026-12-07 worker-p6-06-1: make test T=table (16), fig (10), smoke, mode-jou, mode-stu, mode-man, mode-long, appx, check, a11y: all 0 failed. make lint: my files clean; failures are others' (tex/apa7x-check-text.lua UI strings Figura/Tabla, tasks/P6-04.3 chktex). make examples: a run overlapping with another make test left stale latexmk state in build/examples (jou-en, man-es, stu-en reported FAILED); rebuilt those and long-en/es in build/P6-06.1/ex: all rc=0, no stranded captions.
+
+2026-12-07 worker-p6-06-1: review rejected the keep for floats taller than the page (5 pages, blank page, note lost). Fix: \__apax_float_measure:n sets the body and notes in a discarded vbox (tagging suspended, notes list reset after) and the keep (\nobreak after caption, \apax@notes@keep) is applied only when height plus four baselines is below \textheight. New test tests/table/tall (60-row table, note must appear, pages: 4 as at HEAD; the reviewer's repro gave 5 pages with the unconditional keep). make test T=table (17) and T=fig (10): 0 failed; chktex clean.
+
+2026-12-07 worker-p6-06-1: second rejection (the trial box ran the body twice: counters, footnotes, doubled checker findings). Rewrite: \__apax_float_boxes:n typesets body and notes ONCE into two vboxes (\prevdepth carried in so the interline glue is the same), measures them, then \vbox_unpack_drop's them (lines stay breakable); the keep (\nobreak before the body and before the notes) only when height plus four baselines is below \textheight. apalongtable (bool \l__apax_float_long_bool) keeps the old unboxed path: a longtable cannot be boxed and breaks by itself. Checked against HEAD on the reviewer's side/s.tex: all three pages pixel-identical, 89 structure elements, 2 /Alt, same tagpdf log lines, Probe count 1. Only difference: the report context column reads cell,float (HEAD: cell); plugins treat both flags alike (apa7x-check-text.lua BODY/skip), so no finding changes. New test tests/check/float-once (counter prints 1, one finding); with the body typeset twice it prints 2. T=table 17, T=fig 10, T=check 30: 0 failed; chktex clean.
+
+2026-12-07 worker-p6-06-1: coordinator report of vanishing last rows of the manual's Table 1. apalongtable never enters the measure/keep logic (bool \l__apax_float_long_bool selects the old unboxed path). Not reproducible: sweeps of filler 10..23 (wrapped rows) and 14..22 (single-line rows) lose no row or note, with HEAD and with the current floats.sty alike; a full build of documentationApa with the current tex shows chapterstart, tocdepth, headingnumbers, innermargin rows. Tests tests/table/long-edge17 and long-edge21 (wrapped rows, near page foot, every row and the note via text:) added as guards. If it recurs it belongs to P6-01.5, not to this task.
+2026-12-07 orchestrator (review): independent reviewer approved (third round for P6-06.1: body typeset once, tall and long tables as at HEAD, tagging counts equal to HEAD). Done.
+\end{document}

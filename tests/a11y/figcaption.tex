@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-7, R-A11Y-3: the number and title of a figure are a Caption element, a child of the Figure.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=man,lang=en]{apa7x}
+\title{Figures}
+\author{Ana Lopez}
+\begin{document}
+\maketitle
+\begin{apafigure}{With Alt}{fig:a}[A blue gradient with a black square.]
+  \figureimage[width=1in]{tests/fig/assets/sample.png}
+  \figurenote{A note.}
+\end{apafigure}
+\begin{apafigure}{Drawn}{fig:b}[A framed word.]
+  \figuregraphic{\fbox{Drawn}}
+\end{apafigure}
+\begin{apafigure}{Without Alt}{fig:c}
+  \figureimage[width=1in]{tests/fig/assets/sample.png}
+\end{apafigure}
+\end{document}

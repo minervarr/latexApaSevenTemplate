@@ -1,0 +1,4 @@
+# an entry listed by \nocite and also cited is cited: silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/report_has.py uncited-cited-en --none

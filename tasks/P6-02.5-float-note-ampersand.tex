@@ -1,0 +1,63 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02.5
+% title: Narrative citations in figure and table notes print and instead of an ampersand
+% phase: P6
+% status: todo
+% depends_on: [P6-02, P6-08.3, P6-05.4, P6-05.5]
+% owned_files:
+%   - tex/apa7x-bib.sty
+%   - tex/apa7x-floats.sty (only the hook that switches the delimiter inside notes; shared with P6-01 fixes)
+%   - tests/citations/ (new file) and tests/fig/
+% rules: [R-REF-7, R-FIG-8, R-REF-8]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02.5 --- Narrative citations in figure and table notes print and instead of an ampersand}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+EN \S8.17: in tables and figures use an ampersand between names in both parenthetical and narrative citations; EN \S7.26 (and \S7.13 for tables): use \& for the word ``and'' in all citations in figures. The Spanish manual is ambiguous (ES \S7.13 conditional on English, ES \S7.26 silent, ES \S9.8 ``y'' in narrative citations): by the orchestrator's decision Spanish stays ``y'' and is not changed (R-LANG-5); English only. \verb|\textcite| in a figure note prints ``Smith and Jones (2020)'' (EN) and ``Smith y Jones (2020)'' (ES). Configure biblatex-apa (do not change how it formats references, R-REF-8): inside \verb|\figurenote| and \verb|\tablenote| set the delimiter used between the last two names of a narrative citation to the ampersand. Coordinate with P6-05 (owner of \S8.17) and P6-01 (tables).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-02.tex| (finding F-P602-5); \verb|docs/review/method.tex|
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-REF-7, R-FIG-8, R-REF-8
+\end{itemize}
+
+\section{Evidence (from the review P6-02)}
+\verb|build/P6-02/cit-en.tex| and \verb|cit-es.tex|: the note prints the text Data from Smith and Jones (2020); also (Smith \& Jones, 2020) and Data from Smith y Jones (2020) in ES (\verb|pdftotext|). The ES \S7.26 sentence on citations in figures lacks the ampersand sentence of EN \S7.26, but ES \S8.17 has the rule for tables and figures.
+
+\section{Steps}
+\begin{enumerate}
+  \item Find the biblatex-apa delimiter that joins the last two names in a narrative citation (\verb|finalnamedelim| in the \verb|textcite| context) and rebind it to the ampersand inside the note commands only (group-local, restored after the note). The ampersand is a configuration, not a change of the reference format.
+  \item Text outside notes keeps and''/y''. Citations in the image itself are written by the author (A0): document it in the Log for the guides.
+  \item Test EN: \verb|\textcite| in a figure note and in a table note; ES: a test that it still prints ``y''.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|\textcite| in \verb|\figurenote| and \verb|\tablenote| prints the ampersand in English; in Spanish and in the running text it still prints ``y''/``and'' (test).
+  \item[$\square$] The reference list is unchanged (R-REF-8).
+  \item[$\square$] The new test fails without the change; \verb|make test| and \verb|make lint| pass (golden snapshots changed only on purpose, said in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-02.5; APAX_TEST_OUT=build/P6-02.5 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-02: created by the review P6-02.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-9 (F-P605-1 to 4, 23, 24): Spanish strings as the ES manual 9.40, 9.41, 10.6, 10.7, 10.10 print them
+log-no: ^! 
+log-no: untranslated
+tagged: yes
+text: Aristotle. (1994). Poetics. The Internet Classics Archive. (Obra original publicada en 350 A.E.C.)
+text: (J. Strachey, Trad.). Basic Books. (Obra original publicada en 1900)
+text: (Publicación No. 10289373) [Disertación doctoral]
+text: (Reporte No. 18-04)
+text: [Reseña de The year we thought about love, de E. Brodsky]
+text: Meta-analisis completo (Versión 3.3.070)

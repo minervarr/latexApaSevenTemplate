@@ -1,0 +1,4 @@
+# journal mode has no running head requirement: silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py rhead1-silent-jou-en --absent "R-RHEAD-1"

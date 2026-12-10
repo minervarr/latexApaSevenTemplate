@@ -1,0 +1,5 @@
+# R-QUOTE-11: block quotation of 800 words or more without a copyright footnote (advisory)
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py quote11-en "^advisory\\tR-QUOTE-11\\t"
+script: python3 tests/check-text/report_has.py quote11-en --absent "R-QUOTE-1\\t"

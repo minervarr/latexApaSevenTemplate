@@ -13,16 +13,18 @@
 % Afiliación: departamento e institución.
 \affiliation{Departamento de Psicología, Universidad de Algún Lugar}
 % Nota de autoría: ORCID, declaraciones y contacto para correspondencia.
-\authornote{orcid={Ana López https://orcid.org/0000-0002-1825-0097}, disclosures={No tenemos conflictos de interés que declarar.}, correspondence={Ana López, Departamento de Psicología, Universidad de Algún Lugar. Correo: ana@example.org}}
+% Nota del autor (manual \S1.20, \S2.7): la frase sobre conflicto de intereses es un marcador; confírmela o sustitúyala. El registro del estudio, la publicación previa de los datos, la financiación y los agradecimientos también van en el texto de disclosures, en párrafos separados con \par.
+\authornote{orcid={Ana López https://orcid.org/0000-0002-1825-0097}, disclosures={No tengo conflictos de interés que declarar.}, correspondence={Ana López, Departamento de Psicología, Universidad de Algún Lugar. Correo electrónico: ana@example.org}}
 % Palabras clave: de tres a cinco, separadas por comas.
 \keywords{sueño, memoria, estudiantes}
 % Resumen: opcional en trabajos de estudiantes, obligatorio en manuscritos.
 \begin{abstract}
-Escriba aquí el resumen: un párrafo de 150 a 250 palabras que exponga el problema, el método, los resultados principales y la conclusión, sin citas.
+Escriba aquí el resumen: un párrafo de no más de 250 palabras. En un estudio empírico exponga el problema y las hipótesis principales, los participantes o las fuentes de datos, el método (diseño, estrategia analítica, recolección de datos, tamaño de la muestra, medidas, si el estudio es un análisis de datos secundarios), los hallazgos con tamaños del efecto e intervalos de confianza, y las conclusiones y sus implicaciones. Cite el trabajo que su estudio extiende o replica.
 \end{abstract}
 
 \begin{document}
 \maketitle
+% BODY START (scripts/new-paper.sh can replace everything up to BODY END with a skeleton for an article type)
 % Desde aquí empieza el texto del trabajo.
 % Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
 % El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1).
@@ -31,12 +33,15 @@ Escriba aquí el párrafo inicial. Indique el tema, por qué importa y qué hace
 El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, las diferencias entre grupos importan para interpretar los resultados.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
 % Una nota al pie: \footnote{...}. Úsela con moderación.
 Otros trabajos relacionados aparecen en \parencite{garcia2020,fernandez2018}.
+% Introducción (manual \S3.4, \S1.12): la introducción enuncia las hipótesis en tres grupos: primarias planificadas, secundarias planificadas y exploratorias (post hoc).
 \section{Método}
+% Método (manual \S1.11, \S3.6): informe la aprobación del comité de ética institucional y el consentimiento informado de los participantes.
 \subsection{Participantes}
-Participaron cincuenta estudiantes (\textcite{ortega2019} describe una muestra similar).
-\subsubsection{Procedimiento}
+Participaron 50 estudiantes (\textcite{ortega2019} describe una muestra similar).
+\subsection{Procedimiento}
 Describa lo que hicieron los participantes, en el orden en que ocurrió.
 \section{Resultados}
+% Resultados (manual \S3.7, R-STAT-3): dé un tamaño del efecto y su intervalo de confianza junto a cada prueba inferencial.
 La Tabla~\ref{tab:res} muestra las medias y la Figura~\ref{fig:res} muestra los mismos datos.
 % Una tabla: necesita título, etiqueta y nota. Se cita con Tabla~\ref{etiqueta}. No use líneas verticales.
 \begin{apatable}{Puntuaciones medias de recuerdo según la condición de sueño}{tab:res}
@@ -53,13 +58,15 @@ La Tabla~\ref{tab:res} muestra las medias y la Figura~\ref{fig:res} muestra los 
   \figureimage[width=3in]{figures/sample.png}
 \end{apafigure}
 \section{Discusión}
+% Discusión (manual \S3.8): exponga las limitaciones del estudio y sus implicaciones.
 Interprete los resultados, indique las limitaciones y sugiera qué hacer después.
-Véase~\ref{app:a} para el cuestionario.
+Véase el~\ref{app:a} para el cuestionario.
 % La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
 \printreferences
 
-% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra y la letra (Apéndice A); no escriba usted la palabra.
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra (Apéndice); la letra aparece solo con dos o más apéndices (Apéndice A). No escriba usted la palabra.
 \appendix
 \section{Cuestionario de ejemplo}\label{app:a}
 Ponga aquí el material demasiado largo para el texto (cuestionarios, instrucciones, tablas adicionales).
+% BODY END
 \end{document}

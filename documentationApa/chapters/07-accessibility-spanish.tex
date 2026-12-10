@@ -7,7 +7,7 @@ how to write a paper in Spanish and what changes in the output.
 \section{Accessibility}
 \subsection{Tagged PDF Is On by Default}
 A tagged PDF carries the structure of the document (headings, paragraphs, lists, tables, figures) in addition to
-the page image. Screen readers use that structure. apa7x expects every document to be tagged, and its starters,
+the page image. Screen readers use that structure. The apa7x class expects every document to be tagged, and its starters,
 tests and examples all begin with the same declaration.
 
 \subsection{The First Line of the File}
@@ -22,7 +22,7 @@ by itself. If \verb|\DocumentMetadata| is missing, comes late, or says \verb|tag
 at the first page, and tells you what to add. Keep the language in \verb|\DocumentMetadata| equal to the class
 option \verb|lang|, because the language of the PDF comes from the first one.
 
-\subsection{The Class Option tagged}
+\subsection{The Class Option \texttt{tagged}}
 The option \verb|tagged| takes \verb|true| (the default) or \verb|false|. With \verb|tagged=false| the missing
 \verb|\DocumentMetadata| warning is silenced, which is useful when you want an untagged PDF on purpose:
 \begin{verbatim}
@@ -51,7 +51,7 @@ read at the end of the preamble.
 Every \verb|apafigure| needs its alt text in the optional third argument, in brackets. The alt text describes
 what the figure shows, not only its topic:
 \begin{verbatim}
-\begin{apafigure}{Recall by group}{fig:recall}[Bar chart: the
+\begin{apafigure}{Recall by Group}{fig:recall}[Bar chart: the
   sleep group recalled more words than the control group.]
   \figureimage{recall.pdf}
   \figurenote{Bars show group means.}
@@ -96,7 +96,7 @@ Spanish file gives, for example, \emph{Resumen} for \verb|abstract|, \emph{Palab
 \emph{Tabla} for \verb|table|, \emph{Figura} for \verb|figure|, \emph{Referencias} for \verb|references|,
 \emph{Ap\'endice} for \verb|appendix|, \emph{Cap\'itulo} for \verb|chapter| and \emph{Tabla de contenido} for
 \verb|contents|. The same keys also carry the date pattern, the word \emph{y} used in citations, and the
-bibliography strings (keys \verb|bib-*|) such as ``s.f.'' and ``Recuperado el \dots\ de''.
+bibliography strings (keys \verb|bib-*|) such as ``s.f.'' and \apaxcheckignore{``Recuperado el \dots\ de''}.
 
 All user-interface strings are kept in these two files, and nowhere else in the class. If you need a different
 wording, the place to change it is the \verb|.def| file, not the document. Do not call the internal string
@@ -110,7 +110,8 @@ Two class options control the way numbers are printed by the statistics macros:
         \verb|comma|.
 \end{itemize}
 With the defaults, and with \verb|auto|, numbers use a decimal point and a comma for thousands in both
-languages, because that is what the Spanish APA manual prints (rule R-LANG-3). If your institution asks for the
+languages, because that is the comma the Spanish APA manual prints between groups of three digits
+\parencite[Section~6.38]{apa2021es}; this is rule R-LANG-3. If your institution asks for the
 other convention, say so explicitly:
 \begin{verbatim}
 \documentclass[lang=es, decimal=comma, thousands=point]{apa7x}
@@ -121,9 +122,9 @@ Use \verb|thousands=thinspace| for a thin space between groups of digits.
 In Spanish mode the reference list is formatted with \texttt{biblatex-apa} using the Spanish style, and apa7x
 overrides only the strings that differ from the Spanish manual (``s.f.'' and ``Recuperado el \dots\ de''). The
 option \verb|quotes=guillemets| switches to angle quotation marks if you need them. Edition and report-number
-strings (``3.\textordfeminine{} ed.'', ``N.\textordmasculine{}'') are those of \verb|spanish-apa.lbx|.
+strings (\apaxcheckignore{``3.\textordfeminine{} ed.''}, ``N.\textordmasculine{}'') are those of \verb|spanish-apa.lbx|.
 
-\section{Errors and fixes}
+\section{Errors and Fixes}
 The messages below are written by the class, or are common \LaTeX{} and biber messages. Quote them exactly when
 you search the log.
 \begin{description}

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9, R-MODE-3: the jou footnote uses the same helper and key.
+log-no: ^! 
+tagged: yes
+text-order: Author Note < Carla Mora < https://orcid.org/0000-0002-1825-0097 < Bruno Diaz < https://orcid.org/0000-0001-5109-3700 < addressed to Ana Lopez, University of X. Email: a@b.org

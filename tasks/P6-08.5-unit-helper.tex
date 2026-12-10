@@ -1,0 +1,64 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-08.5
+% title: Helper for number and unit, English and Spanish
+% phase: P6
+% status: done
+% depends_on: [P6-08, P6-08.4]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tests/text/
+% rules: [R-ABBR-4, R-ABBR-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-08.5 --- Helper for number and unit, English and Spanish}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Helper for number and unit, English and Spanish. Finding F-P608-19 of \verb|docs/review/P6-08.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/review/P6-08.tex| (the finding and the book passages); \verb|docs/spec/apa7-rules.tex| (R-ABBR-4, R-ABBR-5)
+  \item manual \S6.1--6.31 (EN and ES), local copies in \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Evidence}
+APA \S6.27--6.28: abbreviate units that follow a number, with a space and no period, no plural; hour is ``hr'' in English and ``h'' in Spanish (ES \S6.28 table). The class has no helper, so \verb|build/P6-08/es/t.pdf| prints ``5 hr'' in a Spanish paper because the author typed it.
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\apaxunit{5}{hr}|: non-breaking space between number and symbol; symbols from Table 6.4 and \S6.28; the time symbols follow the language (hr in en, h in es); angles and the percent sign without space; a compound with a centered dot (\verb|\apaxunit{}{Pa.s}| style or a documented form); no plural. Unknown symbols print as given.
+  \item Never prints a period and never changes the number. Note the name in the Log for P6-18.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Tests in en and es: \verb|\apaxunit{5}{hr}| gives ``5 hr'' and ``5 h''; \verb|\apaxunit{45}{deg}| without space; they fail without the macro.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-08.5; APAX_TEST_OUT=build/P6-08.5 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-08: created from the review of P6-08.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-08-5: added \verb|\apaxunit[*]{number}{symbol}| to \verb|tex/apa7x-text.sty| (number through \verb|\apaxnum|, non-breaking space, symbol; no plural, no period; deg and pct without space, degC with space; hr/h from \verb|\apax@str{unit-hr}|; in/pulg. from \verb|unit-in|; dot joins compound symbols with a centered dot; empty number prints the symbol alone; unknown symbols print as given). Strings unit-hr and unit-in added to the two lang defs, entry added to \verb|docs/api.json| (T=api needed it). Tests \verb|tests/text/unit-en| and \verb|unit-es| (check=warn: no checker false alarm, no warning). They fail without the macro (undefined control sequence, log-no ``!''). Verified: T=text, lang, stats, check-text, api, smoke all pass; make lint ok.
+2026-12-08 worker-p6-08-5: for P6-18 (guide text): \verb|\apaxunit{5}{hr}|, \verb|\apaxunit{45}{deg}|, \verb|\apaxunit{22}{degC}|, \verb|\apaxunit{50}{pct}|, \verb|\apaxunit{}{ms}| for headings, \verb|\apaxunit{3}{Pa.s}|. Open: the inch period (``in.'', ES ``pulg.'') followed by the sentence period prints two periods; ranges (16--30 kHz) and repeated units are typed by the author (a range in the number argument warns and prints as typed). Note: \verb|scripts/check_ui_strings.py| reports \verb|tex/apa7x-floats.sty:232| (not mine).
+2026-12-08 worker-p6-08-5: review fixes. (1) Renamed to \verb|\apaxunit| (no \verb|\unit| is defined, siunitx keeps its own); api.json, tests and this file updated. (2) After \verb|in| a following period is removed (\verb|\peek_charcode_remove:NT|), so ``3 in.'' and ``3 pulg.'' end the sentence with one period; sentence-end test in EN and ES. (3) In math the number and symbol are set inside \verb|\text| (upright; the test prints ``2 hr'' after a math italic x). T=text 20, T=api 4, T=check-text 23: all pass. Status review.
+2026-12-09 orchestrator: re-review approved (\verb|\apaxunit| rename, no double period after in., upright units in math; T=text, api, check-text pass). Done.
+\end{document}

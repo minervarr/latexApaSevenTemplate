@@ -1,0 +1,14 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FONT-6: math in the body is unchanged by the figure module (no sans serif face embedded).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+Body: $E=mc^2$, $\alpha\pm\beta\leq3$, $\sum x_i$, $\mathrm{ab}\mathit{x}$.
+
+{\mathversion{bold}$E=mc^2\ \mathbf{y}$}
+
+\begin{tikzpicture}\begin{axis}[width=4cm]\addplot coordinates {(1,2) (2,4)};\end{axis}\end{tikzpicture}
+\end{document}

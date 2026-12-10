@@ -1,0 +1,50 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x checklist (task P6-10.3): Ethics checklist (APA 7, Section 1.25 and related sections)
+% Rules: R-ETH-2, R-ETH-3, R-ETH-5, R-ETH-7, R-ETH-8 (also R-ETH-6, R-ETH-9). Plain article source, read as text, never compiled. Each item is \ck{English}{Spanish}{section}{place EN}{place ES}.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,array,amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4\baselineskip}
+\newcommand{\ck}[5]{$\square$ & #1 & #2 & #3 & #4 / #5 \\}
+\newcommand{\ckgroup}[2]{\multicolumn{5}{@{}l}{\textbf{#1 / #2}} \\}
+
+\title{Ethics checklist (APA 7, Section 1.25 and related sections)}
+\date{}
+
+\begin{document}
+\maketitle
+\section*{Read this first / Lea esto primero}
+\textbf{English.} Ethical compliance: the nine questions of \S1.25, plus the planning, reporting and authorship points of \S1.11--1.22 that a paper has to show. This list is the author's own tool. It does not replace the instructions of the journal, the publisher, the instructor or the institution, and it does not certify anything: the author, not the class, certifies that the requirements are met (\S12.13). Where the information goes in the paper is flexible (\S3.1), except the title page, the abstract and the author note. The items are short paraphrases; the full wording is in the APA manual at the section named in each row.
+
+\textbf{Español.} Cumplimiento ético: las nueve preguntas de la \S1.25, más los puntos de planeación, presentación y autoría de las \S1.11--1.22 que debe mostrar un escrito. Esta lista es una herramienta del propio autor. No reemplaza las instrucciones de la revista, de la editorial, del profesor ni de la institución, y no certifica nada: el autor, no la clase, certifica que se cumplen los requisitos (\S12.13). El lugar donde va la información en el escrito es flexible (\S3.1), salvo la página de título, el resumen y la nota del autor. Los puntos son paráfrasis breves; el texto completo está en el manual de la APA, en la sección que indica cada fila.
+
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+ & \textbf{English} & \textbf{Español} & \textbf{\S} & \textbf{Place / Lugar} \\
+\endhead
+\ckgroup{Questions of the ethical compliance checklist (\S1.25)}{Preguntas de la lista de verificación de cumplimiento ético (\S1.25)}
+\ck{Permission in writing before using another researcher's unpublished instruments, procedures or data.}{Permiso por escrito antes de usar instrumentos, procedimientos o datos inéditos de otro investigador.}{\S1.25}{author note or Method}{nota del autor o Método}
+\ck{All published and unpublished works, ideas and creations of others are cited; permissions and copyright attributions are secured where needed.}{Todas las obras publicadas o inéditas, y las ideas y creaciones de otros, están citadas; se obtuvieron los permisos y atribuciones de derechos de autor necesarios.}{\S1.25}{any section}{cualquier sección}
+\ck{The institutional review of the study is reported in the Method section.}{La revisión institucional del estudio se menciona en la sección de método.}{\S1.25, \S1.11, \S3.6}{Method}{Método}
+\ck{You can answer editors about informed consent, assent and debriefing.}{Puede responder a los editores sobre el consentimiento informado, el asentimiento y el interrogatorio posterior.}{\S1.25, \S1.18}{Method}{Método}
+\ck{If animals were used, you can answer about their humane care and treatment.}{Si hubo animales, puede responder sobre su cuidado y trato humanitario.}{\S1.25, \S1.18}{Method}{Método}
+\ck{Every author reviewed the manuscript and accepts responsibility for its content.}{Todos los autores revisaron el manuscrito y aceptan la responsabilidad por su contenido.}{\S1.25, \S1.21}{any section}{cualquier sección}
+\ck{Confidentiality of participants, clients or patients, organizations and other sources is protected.}{Se protege la confidencialidad de participantes, clientes o pacientes, organizaciones y otras fuentes.}{\S1.25, \S1.19}{any section}{cualquier sección}
+\ck{Participant data were shared only as the informed consent agreement allows.}{Los datos de los participantes se compartieron solo según el acuerdo del consentimiento informado.}{\S1.25, \S1.14}{author note}{nota del autor}
+\ck{A registered clinical trial reports its registration in the author note and in the text.}{Un ensayo clínico registrado menciona su registro en la nota del autor y en el texto.}{\S1.25, \S2.7}{author note}{nota del autor}
+\ckgroup{Planning and reporting (\S1.11--1.16)}{Planeación y presentación (\S1.11--1.16)}
+\ck{Ethical issues (approval, consent, deception, protection of participants, data sharing) were planned before the study and are reported.}{Los asuntos éticos (aprobación, consentimiento, engaño, protección de participantes, intercambio de datos) se planearon antes del estudio y se reportan.}{\S1.11}{Method}{Método}
+\ck{Methods and results are reported fully and accurately; nothing is invented, altered or left out because it is awkward.}{Los métodos y resultados se reportan de forma completa y exacta; nada se inventa, altera u omite por ser incómodo.}{\S1.12}{any section}{cualquier sección}
+\ck{Hypotheses formed after seeing the data are not presented as planned; results that did not support the hypotheses are reported.}{Las hipótesis formuladas tras ver los datos no se presentan como planeadas; se reportan los resultados que no apoyaron las hipótesis.}{\S1.12}{Results or Discussion}{Resultados o Discusión}
+\ck{Data retention and sharing follow the institution, the funder, the participant agreement and the APA Ethics Code; a data-sharing statement is given.}{La conservación e intercambio de datos siguen a la institución, al financiador, al acuerdo con los participantes y al Código de Ética de la APA; se da una declaración sobre el acceso a los datos.}{\S1.14}{author note}{nota del autor}
+\ck{For qualitative data, the extra care about identifiability, consent and the researcher's perspective is considered before sharing.}{Para datos cualitativos se consideran antes de compartir las precauciones adicionales sobre identificación, consentimiento y perspectiva del investigador.}{\S1.15}{Method}{Método}
+\ck{Earlier publication of the same data, or of part of the text, is disclosed, and the source is cited and acknowledged.}{La publicación previa de los mismos datos, o de parte del texto, se declara, y la fuente se cita y se reconoce.}{\S1.16}{author note}{nota del autor}
+\ckgroup{People, conflicts and authorship (\S1.18--1.22)}{Personas, conflictos y autoría (\S1.18--1.22)}
+\ck{Identifying details of participants, clients or students are disguised, or their consent is on file.}{Los detalles que identifican a participantes, clientes o estudiantes se disfrazan, o se tiene su consentimiento.}{\S1.19}{any section}{cualquier sección}
+\ck{Conflicts of interest and sources of funding are disclosed, even if you see no conflict.}{Los conflictos de intereses y las fuentes de financiamiento se declaran, aunque usted no vea conflicto.}{\S1.20, \S2.7}{author note}{nota del autor}
+\ck{Authorship credit goes to substantial contributions; minor help is thanked in the author note or acknowledgments.}{La autoría se da por contribuciones sustanciales; la ayuda menor se agradece en la nota del autor o en los agradecimientos.}{\S1.21}{author note}{nota del autor}
+\ck{The order of authors reflects relative contribution, not status; equal roles may be stated in the author note.}{El orden de los autores refleja la contribución relativa, no el estatus; los roles iguales pueden indicarse en la nota del autor.}{\S1.22}{author note}{nota del autor}
+\end{longtable}
+\end{document}

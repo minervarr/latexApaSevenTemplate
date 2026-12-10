@@ -1,0 +1,123 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Review report of task P6-06. Method: docs/review/method.tex. Sections and owners: docs/review/coverage.tex.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-06 --- Review: appendices, modes, Spanish, accessibility}
+\date{2026-12-06}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-06-review-modes-es.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN \S1.10 (shared with P6-10), \S2.14, \S2.15, \S12.1 (shared with P6-11); ES \S1.10, \S2.14, \S2.15, \S11.11, \S11.12 (ES only), \S12.1. Rules: R-APPX-1 to 6, R-MODE-1 to 4, R-LONG-1 to 8, R-LANG-1 to 5, R-A11Y-1 to 4.
+
+Compiled documents reviewed, all in \verb|build/P6-06/|: the eight starters (\verb|templates/|: stu, man, jou, long, each in en and es; folders \verb|stu-en| \dots \verb|long-es|, montages \verb|*-m.png|, every page looked at), a Spanish appendix test (\verb|t1/a.tex|: several appendices, footnote, equation, table, figure-only and table-only appendices), a float placement probe (\verb|t1/g14.tex| to \verb|g21.tex|, \verb|hm.png|), a tagging probe (\verb|t1/th.tex|), a language probe (\verb|t1/mm.tex|) and the long mode with \verb|twoside|, \verb|chapternumbers| and \verb|frontnumbers=arabic| (\verb|t2/|). Tagging was inspected with \verb|qpdf --json| and \verb|pdfinfo| because veraPDF is not installed (see ``Could not check''). Manuals used: EN and ES local copies (not copied here).
+
+\section{Sections reviewed}
+\begin{longtable}{@{}p{0.5in}p{0.5in}p{1.1in}p{0.4in}p{3.3in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (images seen, rule IDs checked)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.10 & 1.10 & recorded reason, F-P606-9 & A1 & Text only, no image. APA sets no formal rules for student papers, theses or dissertations; the instructor or institution rules. This justifies R-MODE-4 and R-LONG-* as \texttt{[CONVENTION]} and the profile route R-LONG-8. The guides do not say it (F-P606-9). \\
+2.14 & 2.14 & finding F-P606-3 & A3 & Text read in both languages, no sample image. R-APPX-1 to 6 conform in the compiled tests (new page, label and title bold centered on two lines, A1 numbering of tables, figures, footnotes and equations, sole appendix prints ``Apéndice'' with no letter, figure-only and table-only appendix stand in for the caption, several floats keep D1, D2). Missing: no check that each appendix is cited and that letters follow first mention. \\
+2.15 & 2.15 & finding F-P606-8 & A1 & Text only. Supplemental materials are online-only files; not produced by the class. R-TEXT-5 is A0 in the spec, A1 in the coverage map; the guides do not mention them. \\
+12.1 & 12.1 & recorded reason & A0 & Advice for authors (shorten, fewer references, one question per paper); no image. R-PUB-1. Conforms as A0; \verb|mode=long| output is not adapted automatically and must not be. \\
+--- & 11.11 & finding F-P606-11 & A1 & ES only. Mexican legal reference forms (Bluebook based: case, abbreviations of courts and reporters). Request to P6-11 (owner of R-LEGAL-3). \\
+--- & 11.12 & finding F-P606-11 & A1 & ES only. Colombian forms (constitution, laws, codes). Same request. \\
+\end{longtable}
+
+\section{Rules reviewed outside a section row}
+\begin{longtable}{@{}p{0.9in}p{0.9in}p{4.0in}@{}}
+\toprule
+\textbf{Rule} & \textbf{Result} & \textbf{Evidence} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-MODE-1 (stu) & conforms & \verb|stu-en|, \verb|stu-es|: student title page (title, author, affiliation, course, instructor, date), page number only, no author note, no running head. The starters include an abstract; it is optional (F-P606-10). \\
+R-MODE-2 (man) & conforms & \verb|man-en|, \verb|man-es|: running head in capitals on every page including the title page, author note under the affiliation, abstract and keywords, ES labels ``Resumen'', ``Palabras clave:'', ``Nota del autor''. \\
+R-MODE-3 (jou) & conforms (convention) & \verb|jou-en|, \verb|jou-es|: two columns, title block and abstract across, author note as first-page note, references and appendix on their own pages. Checked against the stated values only, as the rule says. \\
+R-LONG-1 to 4 & conforms & \verb|long-en|, \verb|long-es|: title page, dedication, acknowledgments, abstract, contents, list of tables, list of figures; roman front numbers, chapters restart at 1; contents shows levels 1 to 3 and the appendix as ``Apéndice. Título''. \\
+R-LONG-5 & conforms & \verb|t2/|: with \verb|twoside| chapters open on odd pages, a blank verso is inserted. The inner margin was not measured (not an APA rule, convention). \\
+R-LONG-6, 7, 8 & conforms & Chapters are \verb|\include| files; the document type is free text (``Informe técnico''); no ``thesis'' string in the class. \\
+R-LANG-1, 2 & conforms & All fixed strings of the eight starters were compared with the ES manual: Resumen, Palabras clave, Nota del autor (ES \S2.7), Tabla, Figura, Nota. (ES \S7.14), Referencias, Apéndice, Notas a pie de página (ES \S2.13), ``Recuperado el \dots{} de'' (ES \S9.16), ``s.f.'', ``Informe técnico N.º'', ``2.ª ed.''. ``Palabras clave'' with lower-case c is the recorded DECISION of R-LANG-2. \\
+R-LANG-3 & conforms (free choice) & ES starters print decimal point and comma thousands, as the Mexican edition does (ES \S6.36, \S6.38). Options exist for the comma. \\
+R-LANG-4 & conforms & ES titles and headings of the starters are in sentence case; the class does not touch the author's case. \\
+R-LANG-5 & conforms, F-P606-5 & Parenthetical ``\&'' in citations and in the reference list, ``y'' in narrative citations and in the journal author line (ES \S8.17, \S9.8); ES dates ``3 de marzo de 2026''; curly quotes by \verb|\enquote|. A typed straight quote gives a wrong opening mark (F-P606-12). Page ranges in the ES list use a hyphen, as the ES manual prints them (ES \S8.13; recorded in \verb|docs/known-issues.tex|). \\
+R-A11Y-1, 2, 4 & conforms & All eight PDFs: PDF 2.0, Title, Author, Keywords (when given), \verb|/Lang| equal to the \verb|\DocumentMetadata| language, bookmarks, \verb|DisplayDocTitle|, \verb|pdfuaid:part| 2, headings tagged H1 to H4 through the role map, links tagged, figure with alt text, footnotes tagged, contents tagged TOC and TOCI. \\
+R-A11Y-3 & conforms & Starters are tagged and compile without class warnings. \\
+R-A11Y (tables) & finding F-P606-4 & Table header cells are not marked. \\
+Floats in place & finding F-P606-1 & Caption stranded from the body (found in the starters). \\
+\end{longtable}
+
+\section{Findings}
+Fields are defined in \verb|docs/review/method.tex|. Manuals: EN and ES section numbers; image evidence only where the book has a picture (none of the owned sections has one).
+\begin{longtable}{@{}p{0.55in}p{0.75in}p{0.6in}p{1.6in}p{0.6in}p{0.25in}p{0.9in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P606-1 & R-TABLE-21 (proposed), R-TABLE-8, R-FIG-6 & \S7.6 / \S7.6 & EN \S7.6: ``place the table or figure so that it fits on one page if possible''. Starters stu-en, stu-es, man-es, jou-es page 3 end with ``Figura 1'' and its title, the image is at the top of the next page (\texttt{build/P6-06/stu-es-m.png}); probe \texttt{t1/hm.png} shows the same for a table (``Table 1'' and title at a page foot, body on the next page). & violation & A4 & P6-06.1 \\
+F-P606-2 & R-LANG-2 & \S2.10 / \S2.10 & ES \S2.10 writes ``Palabras Clave'' (title case, disowned by ES \S2.27 footnote); class prints ``Palabras clave:'' (\texttt{man-es} page 2). & free choice & A4 & none: DECISION already in R-LANG-2. \\
+F-P606-3 & R-APPX-2, R-APPX-7 (proposed) & \S2.14 / \S2.14 & Book: each appendix must be called out by its label at least once, letters follow the order of first mention. Probe \texttt{t1/a.tex}: an appendix never cited, or cited out of order, gives no message; letters follow the position of the \verb|\section| only. & limit & A3 & request to P6-15 (below) \\
+F-P606-4 & R-A11Y-5 (proposed), R-A11Y-3 & --- (PDF/UA, WCAG 1.3.1) & \texttt{qpdf --json} of every starter: 1 Table, 3 TR, 9 TD, 0 TH. With \verb|\tagpdfsetup{table/header-rows=1}| the kernel gives TH cells (\texttt{t1/th.tex}). & violation & A4 & P6-06.2 \\
+F-P606-5 & R-A11Y-1, R-A11Y-6 (proposed) & --- & Probe \texttt{t1/mm.tex}: class \verb|lang=es| with \verb|\DocumentMetadata{lang=en}| compiles without a message and the PDF says \verb|/Lang| en for a Spanish text. \texttt{docs/known-issues.tex} only says to keep them equal. & limit & A3 & request to P6-15 (below) \\
+F-P606-6 & R-LANG-2 & \S2.7 / \S2.7 & ES \S2.7 contact paragraph: ``Correo electrónico:''. \texttt{man-es} and \texttt{jou-es} starters print ``Correo:''. & violation & A1 & P6-06.3 \\
+F-P606-7 & R-APPX-2 & \S2.14 / \S2.14 & Starters write ``Véase~\verb|\ref{app:a}|'' and ``See~\verb|\ref{app:a}|''; a sole appendix prints only the word, giving ``Véase Apéndice para el cuestionario'' (\texttt{stu-es} page 4) and ``See Appendix for the questionnaire''. The starter comment promises ``Apéndice A''. & violation (starter text) & A1 & P6-06.3 \\
+F-P606-8 & R-TEXT-5 & \S2.15 / \S2.15 & No mention of supplemental materials in \texttt{docs/ai-guide.tex}, \texttt{docs/usage.tex}, recipes or the manual. & limit & A1 & P6-06.4 \\
+F-P606-9 & R-MODE-4, R-LONG-8 & \S1.10 / \S1.10 & APA leaves the format of student work, theses and dissertations to the instructor or institution; the guides say little about it. & limit & A1 & P6-06.4 \\
+F-P606-10 & R-MODE-1, R-TEXT-4 & \S1.10, \S2.9 / same & Student starters show an abstract page; the spec says abstract optional and normally absent in student papers. & free choice & A1 & none: optional by R-MODE-1, the starter comments say so. \\
+F-P606-11 & R-LEGAL-3 & --- / \S11.11, \S11.12 & ES only: Bluebook-style Mexican and Colombian legal forms (court in brackets, ``Tesis P./J. 4/2001'', ``Ley 1060 de 2006 \dots{} DO.''). biblatex-apa has no such driver; nothing in the docs. & limit & A1 & request to P6-11 (recipe in \texttt{docs/recipes/}); no task here \\
+F-P606-12 & R-QUOTE-5, R-LANG-5 & \S6.7 / \S6.7 & In ES (and EN) a typed straight \verb|"| compiles to a closing mark at the start of the quotation: ``Texto \verb|"a"|'' gives ``Texto ”a”'' (\texttt{tests/lang/shorthands-es.expect} records it; \texttt{t1/a.pdf}). Only \verb|\enquote| is correct. & limit & A3 & request to P6-13 (below) \\
+F-P606-13 & R-LONG-1, R-LANG-2 & --- & ES strings of the long mode (``Tabla de contenido'', ``Lista de tablas'', ``Lista de figuras'', ``Dedicatoria'', ``Capítulo'') are not defined by the ES manual (its own front matter has ``Lista de tablas y figuras''). & free choice & A4 & none: \texttt{[CONVENTION]}, strings live in \texttt{apa7x-lang-es.def}. \\
+F-P606-14 & R-A11Y-3 & --- & Table caption (number and title) and the title-page title are plain paragraphs, not a Caption or Title element; not verified with veraPDF. & limit & A4 & figure half: P6-02.7; table half and title-page Title: P6-06.2 follow-up (see ``Could not check''). \\
+\end{longtable}
+
+\section{Proposed rules}
+Not merged into the spec (task rule). Wording is mine, not copied.
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-TABLE-21 & A table or figure placed in the text is kept on one page when it fits: its number, title, body and notes are not separated by a page break (a longer table follows R-TABLE-9). Applies to figures too (R-FIG-6). & \S7.6 / \S7.6 & A4 & proposed \\
+R-A11Y-5 & The header row of a data table is tagged with header cells (TH) in the tagged PDF; decked heads mark every header row. \texttt{[CONVENTION]} (accessibility, not APA text). & --- & A4 & proposed \\
+R-A11Y-6 & The language of the PDF (from \verb|\DocumentMetadata|) equals the class option \verb|lang|; a difference is reported. \texttt{[CONVENTION]} & --- & A3 & proposed \\
+R-APPX-7 & Each appendix is called out in the text at least once by its label (``Appendix A''); with several appendices the letters follow the order of first mention. & \S2.14 / \S2.14 & A3 & proposed (the second sentence repeats R-APPX-2) \\
+\end{longtable}
+
+\section{Requests to check tasks (A2 and A3)}
+\begin{itemize}
+  \item R-APPX-7 (F-P606-3), for P6-15. Pattern: an appendix section that has a \verb|\label| and no \verb|\ref| or \verb|\pageref| to that label anywhere in the main text (collect labels at \verb|\appendix| time, test at end of document); and, when every appendix is cited, an order of first citation different from the order of the appendices. Silent when the document has no \verb|\label| on an appendix (the author may cite it by hand, which cannot be detected); silent for a sole appendix cited by any means; silent in \verb|mode=long| when the appendix is only listed in the contents. Message EN ``Appendix A is never cited in the text (R-APPX-7, \S2.14)'', ES ``El Apéndice A no se menciona en el texto (R-APPX-7, \S2.14)''; order message EN ``Appendices are not lettered in the order of first mention (R-APPX-2, \S2.14)'', ES ``Los apéndices no están rotulados en el orden de su primera mención (R-APPX-2, \S2.14)''. Level: warn only, never \verb|strict| for the order.
+  \item R-A11Y-6 (F-P606-5), for P6-15 (structure) or the checker core. Pattern: at \verb|\begin{document}| compare the language set by \verb|\DocumentMetadata| (the catalog language, \verb|\GetDocumentProperties| or the \verb|pdf| lang key) with the option \verb|lang|. Silent when tagging is off or \verb|\DocumentMetadata| is absent (R-A11Y-3 already warns). Message EN ``The PDF language (en) differs from lang=es (R-A11Y-6)'', ES ``El idioma del PDF (en) difiere de lang=es (R-A11Y-6)''.
+  \item R-QUOTE-5 (F-P606-12), for P6-13 (text checks; section owner P6-08). Pattern: a straight double quote character (catcode 12 \verb|"|) in running text, in any language. Silent inside verbatim, code, URLs, math, bibliography fields and macro arguments of \verb|\enquote|. Message EN ``Use \verb|\enquote{...}| for quotation marks; a typed \verb|"| prints a closing mark (R-QUOTE-5, \S6.7)'', ES the same text in Spanish. Check at source level (Lua pass on the input) because the glyph is already a ligature in the PDF.
+\end{itemize}
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-06.1-float-caption-keep.tex|: keep number, title and body of an in-place table or figure on one page (F-P606-1). Files: \verb|tex/apa7x-floats.sty|, \verb|tex/apa7x-figures.sty|, \verb|tests/table/|, \verb|tests/fig/|.
+  \item \verb|tasks/P6-06.2-table-header-cells.tex|: tag header rows as TH (F-P606-4). Files: \verb|tex/apa7x-floats.sty|, \verb|tests/a11y/|. Shares \verb|apa7x-floats.sty| with P6-06.1: run in order.
+  \item \verb|tasks/P6-06.3-starter-wording.tex|: ``Correo electrónico'' and ``Véase el/See the'' in the starters (F-P606-6, F-P606-7). Files: \verb|templates/*/main.tex|, two long chapters, \verb|tests/smoke/|.
+  \item \verb|tasks/P6-06.4-guide-supplemental-modes.tex|: guide text on supplemental materials and on instructor rules (F-P606-8, F-P606-9). Files: \verb|docs/ai-guide.tex|, \verb|docs/usage.tex|.
+  \item For P6-11: a recipe for Spanish legal references of ES \S11.11 and \S11.12 (F-P606-11).
+\end{itemize}
+
+\section{Could not check}
+veraPDF is not installed, so PDF/UA-2 conformance was judged from the structure tree (qpdf) only: role map (H1 to H4, L, LI, TOC, TOCI, Figure with Alt, footnote), metadata, bookmarks, DisplayDocTitle. Not verified: Caption and Title elements (F-P606-14), table scope attributes, artifact handling of the running head, reading order of the two-column \verb|jou| mode. The inner margin of \verb|twoside| was not measured. The compiled user manual is P6-07's.
+
+\section{Summary}
+Sections owned: 6 rows (EN 4, ES 6); sections with a finding: 4 (\S2.14, \S2.15, \S11.11, \S11.12), recorded reason: 2 (\S1.10 with F-P606-9, \S12.1); findings: 14 (violation 4, free choice 3, publisher typesetting 0, limit 7, content rule not in spec 0); proposed rules: 4; fix tasks: 4; check requests: 3 (P6-13: 1, P6-15: 2); request to P6-11: 1.
+\end{document}

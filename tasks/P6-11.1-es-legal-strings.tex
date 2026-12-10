@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-11.1
+% title: Spanish and English bibliography strings for legal references
+% phase: P6
+% status: done
+% depends_on: [P6-11, P6-05.1]
+% owned_files:
+%   - tex/apa7x-bib.sty
+%   - tex/apa7x-lang-es.def
+%   - tex/apa7x-lang-en.def
+%   - tests/citations/legal-es.tex
+%   - tests/citations/legal-es.expect
+%   - tests/citations/legal.bib
+% rules: [R-LEGAL-3, R-REF-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11.1 --- Spanish and English bibliography strings for legal references}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Findings F-P611-1, F-P611-2 (F-P611-8 belongs to P6-05.1). With \verb|lang=es| biblatex-apa prints the raw key of the strings that \verb|spanish-apa.lbx| lacks: \verb|amendmentXVIII|, \verb|repealed1933|, \verb|houseofrepresentativesreportN.o|, proposed el 23 de mayo''. With plain-text \verb|source| fields a constitution entry prints in bold with no space (upstream behaviour for undefined strings). The class already overrides some Spanish strings (\verb|apa7x-bib.sty|); add the legal ones. This is configuration, not a change of the formatting (R-REF-8).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-11.tex| (findings and evidence); \verb|docs/spec/apa7-rules.tex|
+  \item test documents of the review: \verb|build/P6-11/| (\verb|fin-en.tex|, \verb|fin.bib|, \verb|attr-en.tex|)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|apa7x-lang-es.def| add keys (\verb|bib-amendment|, \verb|bib-repealed|, \verb|bib-proposed|, \verb|bib-senate|, \verb|bib-house|, \verb|bib-resolution|, \verb|bib-report|, \verb|bib-usconst|, \verb|bib-unchart|, \verb|bib-section|) and in \verb|apa7x-bib.sty| map them with \verb|\DefineBibliographyStrings{spanish}|. Wording from ES \S11.5--11.9: enmienda/enm., derogada, propuesto, Senado/S., Cámara de Representantes/H.R., Resolución/Res., Reporte/Rep., Const. de E.U.'', Carta de las N.U.'', section sign for \verb|section|. Mark unsure wording \verb|[VERIFY]| in the Log.
+  \item Declare with \verb|\NewBibliographyString| and define in both languages the keys \verb|usconst| (U.S. Const.''/Const. de E.U.'') and \verb|unchart| (U.N. Charter''/Carta de las N.U.'') so that \verb|source={usconst}| works without author preamble code (English: \verb|{{U.S. Const.}{}}| form, see \verb|build/P6-11/plain/r.tex|). Keys for English that already exist in \verb|american-apa.lbx| are not redefined.
+  \item Test: a Spanish and an English constitution, repealed amendment, proposed regulation, Senate resolution and House report; the output has no raw key and no bold.
+  \item The ES \verb|number| string (``N.o'' versus the book's ``No.'', F-P611-8) is fixed by P6-05.1, which this task depends on; the test here only checks that legal entries print ``No.''.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] No Spanish legal entry prints a raw bibliography key.
+  \item[$\boxtimes$] \verb|source={usconst}| prints U.S. Const. art. I, \S\,3'' (EN) and the Spanish form (ES), not bold.
+  \item[$\boxtimes$] The test fails without the change; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-11: created by the review P6-11.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-07 worker-p6-11-1: bib.sty declares amendment, repealed, proposed, senate, houseofrepresentatives, resolution, report, section (spanish-apa.lbx lacks them) plus new usconst and unchart; ES values defined with DefineBibliographyStrings{spanish} from bib-* keys in lang-es.def; EN usconst/unchart (U.S. Const., U.N. Charter) via english and in lang-en.def. DefineBibliographyStrings takes one string for long and short, so ES uses the book's abbreviations (Enm., S., H.R., Res., Rep., section sign). Tests tests/citations/legal-es and legal-en (+ legal.bib). Evidence: before the change (copy of old tree) 10 checks failed (raw keys, bold); after, citations and smoke: 19 tests, 0 failed. make lint: my files clean; only P6-13 task file of another worker fails. [VERIFY]: ``derogada'', ``propuesto'' lowercase and ``Const. de E.U. Enm. XVIII'' order follow the driver; the book prints ``Enm. XVIII de la Const. de E.U.'' (upstream order, F-P611-10). Narrative long forms (Senado, Reporte del Senado) cannot be produced (single string).
+2026-12-07 worker-p6-11-1: review fix. Correction of the earlier Log: \verb|\DefineBibliographyStrings| sets long and short forms from one value, so long forms need another mechanism; deferred under F-P611-10. Added tothe and ofthe (raw keys in Spanish \verb|\textcite| of a constitution): both ``de la'' (ES 11.9 Ex. 26 and 28 use ``de la'' in both places, not ``a la''); declared in bib.sty, values in lang-es.def. Test legal-es now has a \verb|\textcite| line, a log-no check and the text ``de la Const. de E.U.''; citations: 17 tests, 0 failed checks.
+2026-12-07 orchestrator (review): independent reviewer approved; tothe/ofthe fix verified. The space before ``;'' and ``.'' after a narrative citation of a constitution or charter also appears in English (``U.S. Const. ;''), so it is upstream or class-wide, not this task: recorded for P6-18. Done.
+\end{document}

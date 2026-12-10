@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LEGAL-3 (F-P611-2): source={usconst} and source={unchart} work without preamble code
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: H.R. Rep. No. 114-358 (2015).
+text: S. Rep. No. 114-1 (2015).
+text: U.S. Const. art. I, § 3.
+text: U.S. Const. amend. XVIII (repealed 1933).
+text: U.N. Charter art. 1, para. 3.
+text: (proposed May 23, 2016)
+# P6-11.2 (R-LEGAL-1, R-LEGAL-2, R-LEGAL-3): the 29 examples of APA 7 Chapter 11 from docs/recipes/legal.bib.
+# In-text lines: @@key (parenthetical) || narrative. Reference lines are as in the book (URLs are not pinned, they wrap).
+text: @@brown1954 (Brown v. Board of Education, 1954) || Brown v. Board of Education (1954)
+text: @@obergefell2015 (Obergefell v. Hodges, 2015) || Obergefell v. Hodges (2015)
+# needs \isdot after the period of the title (F-P611-5): without it the comma before the year is lost
+text: @@daubert1991 (Daubert v. Merrell Dow Pharmaceuticals, Inc., 1991) || Daubert v. Merrell Dow Pharmaceuticals, Inc. (1991)
+text: @@burriola2001 (Burriola v. Greater Toledo YMCA, 2001) || Burriola v. Greater Toledo YMCA (2001)
+# origdate + date give the slash (F-P611-6); date={1981/1984} would print a range
+text: @@durflinger1984 (Durflinger v. Artiles, 1981/1984) || Durflinger v. Artiles (1981/1984)
+text: @@tarasoff1976 (Tarasoff v. Regents of the University of California, 1976) || Tarasoff v. Regents of the University of California (1976)
+text: @@morales1992 (Texas v. Morales, 1992) || Texas v. Morales (1992)
+text: @@ada1990 (Americans With Disabilities Act, 1990) || Americans With Disabilities Act (1990)
+text: @@civilrights1964 (Civil Rights Act, 1964) || Civil Rights Act (1964)
+text: @@essa2015 (Every Student Succeeds Act, 2015) || Every Student Succeeds Act (2015)
+text: @@ledbetter2009 (Lilly Ledbetter Fair Pay Act, 2009) || Lilly Ledbetter Fair Pay Act (2009)
+text: @@mink1972 (Patsy Mink Equal Opportunity in Education Act, 1972) || Patsy Mink Equal Opportunity in Education Act (1972)
+text: @@florida2009 (Florida Mental Health Act, 1971/2009) || Florida Mental Health Act (1971/2009)
+text: @@dong2016 (Federal Real Property Reform, 2016) || Federal Real Property Reform (2016)
+text: @@hearing2014 (Strengthening the Federal Student Loan Program, 2014) || Strengthening the Federal Student Loan Program (2014)
+text: @@hr1100 (Mental Health on Campus Improvement Act, 2013) || Mental Health on Campus Improvement Act (2013)
+text: @@sres438 (S. Resolution 438, 2016) || Senate Resolution 438 (2016)
+text: @@hrrep114358 (H.R. Rep. No. 114-358, 2015) || House of Representatives Report No. 114-358 (2015)
+text: @@cfr46 (Protection of Human Subjects, 2009) || Protection of Human Subjects (2009)
+text: @@fr32391 (Defining and Delimiting, 2016) || Defining and Delimiting (2016)
+# known issue (docs/known-issues.tex, narrative legal forms): the book writes ``Executive Order No. 13,676 (2014)''; pinned as printed
+text: @@eo13676 (Exec. Order No. 13,676, 2014) || Exec. Order No. 13,676 (2014)
+text: @@hiremath2016 (Hiremath et al., 2016) || Hiremath et al. (2016)
+# known issue: the book writes ``Article XI, Section 3, of the South Carolina Constitution''; pinned as printed (the state string is declared in the test document)
+text: @@scconst-art11 (S.C. Const. art. XI, § 3) || Article XI, Section 3, of the S.C. Const.
+# known issue (narrative legal forms): the book writes ``Article I, Section 3, of the U.S. Constitution'' and similar; the style prints the abbreviation; pinned as printed
+text: @@usconst-art1 (U.S. Const. art. I, § 3) || Article I, Section 3, of the U.S. Const.
+# known issue: the book writes ``Amendment XIX to the U.S. Constitution''; pinned as printed
+text: @@usconst-amend19 (U.S. Const. amend. XIX) || Amendment XIX to the U.S. Const.
+# known issue: the book writes ``... to the U.S. Constitution was repealed in 1933''; pinned as printed
+text: @@usconst-amend18 (U.S. Const. amend. XVIII, repealed 1933) || Amendment XVIII to the U.S. Const. was repealed in 1933
+# known issue: the book writes ``Amendments I--X to the U.S. Constitution'' (plural); pinned as printed
+text: @@usconst-amend1-10 (U.S. Const. amend. I–X) || Amendment I–X to the U.S. Const.
+# known issue: the book writes ``... of the United Nations Charter''; pinned as printed
+text: @@unchart (U.N. Charter art. 1, para. 3) || Article 1, paragraph 3, of the U.N. Charter
+text: @@crc1989 (United Nations Convention on the Rights of the Child, 1989) || United Nations Convention on the Rights of the Child (1989)
+# reference list (examples 1 to 29)
+text: Brown v. Board of Education, 347 U.S. 483 (1954). https://www.oyez.org/cases/1940-1955/347us483
+text: Obergefell v. Hodges, 576 U.S. ___ (2015).
+text: Daubert v. Merrell Dow Pharmaceuticals, Inc., 951 F.2d 1128 (9th Cir. 1991).
+text: Burriola v. Greater Toledo YMCA, 133 F. Supp. 2d 1034 (N.D. Ohio 2001).
+text: Durflinger v. Artiles, 563 F. Supp. 322 (D. Kan. 1981), aff’d, 727 F.2d 888 (10th Cir. 1984).
+text: Tarasoff v. Regents of the University of California, 17 Cal.3d 425, 131 Cal. Rptr. 14, 551 P.2d 334 (1976).
+text: Texas v. Morales, 826 S.W.2d 201 (Tex. Ct. App. 1992).
+text: Americans With Disabilities Act of 1990, 42 U.S.C. § 12101 et seq. (1990).
+text: Civil Rights Act of 1964, Pub. L. No. 88-352, 78 Stat. 241 (1964).
+text: Every Student Succeeds Act, 20 U.S.C. § 6301 (2015).
+text: Lilly Ledbetter Fair Pay Act of 2009, Pub. L. No. 111-2, 123 Stat. 5 (2009).
+text: Patsy Mink Equal Opportunity in Education Act, 20 U.S.C. § 1681 et seq. (1972).
+text: Florida Mental Health Act, Fla. Stat. § 394 (1971 & rev. 2009).
+text: Federal real property reform: How cutting red tape and better management could achieve billions in savings, U.S. Senate Committee on Homeland Security and Governmental Affairs, 114th Cong. (2016) (testimony of Norman Dong).
+text: Strengthening the federal student loan program for borrowers: Hearing before the U.S. Senate Committee on Health, Education, Labor & Pensions, 113th Cong. (2014).
+text: Mental Health on Campus Improvement Act, H.R. 1100, 113th Cong. (2013).
+text: S. Res. 438, 114th Cong., 162 Cong. Rec. 2394 (2016) (enacted).
+text: Protection of Human Subjects, 45 C.F.R. § 46 (2009).
+text: 81 F.R. 32391 (proposed May 23, 2016) (to be codified at 29 C.F.R. § 541).
+text: Exec. Order No. 13,676, 3 C.F.R. 294 (2014).
+text: Hiremath, S. C., Kumar, S., Lu, F., & Salehi, A. (2016). Using metaphors to present concepts across different intellectual domains (U.S. Patent No. 9,367,592). U.S. Patent and Trademark Office.
+text: U.S. Const. amend. I–X.
+text: S.C. Const. art. XI, § 3.
+text: United Nations Convention on the Rights of the Child, November 20, 1989,

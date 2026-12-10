@@ -1,0 +1,4 @@
+# a finding recorded under check=strict still fails the build after check=off; the report names the strictest mode
+build: fail
+log-has: Package apa7x Error: Conformance check failed \(check=strict\), findings: 1\.
+script: python3 tests/check/report_has.py mode-switch "^# apa7x conformance report; check=strict" "^warn\\tR-NUM-4\\t.*1 %" "^warn\\tR-NUM-4\\t.*2 %"

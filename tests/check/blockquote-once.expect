@@ -1,0 +1,4 @@
+# csquotes measures \blockquote in a box first; that copy is not reported: one finding per quotation
+build: ok
+log-has: Conformance check: 2 finding\(s\)
+script: python3 tests/check/report_has.py blockquote-once "12 %\\tquote" "8 %"

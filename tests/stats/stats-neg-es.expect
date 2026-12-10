@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-NUM-2 (ES): same, decimal comma
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+text: Negative: r = −,43; −,43; ,43; −,08; −1,5; +,2.
+apatest: nolead-neg = -.43
+apatest: nolead-neg-kept = -1.5

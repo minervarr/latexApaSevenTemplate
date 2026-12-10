@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+tagged: yes
+text-order: Figure 1 < Plot Figure < Dose < Note. Figure note text.
+script: python3 tests/fig/nomath.py pgfplots
+script: python3 tests/fig/minus.py pgfplots

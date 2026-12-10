@@ -1,0 +1,4 @@
+build: fail
+log-has: Package apa7x Warning: \[R-NUM-4\]
+log-has: Package apa7x Error: Conformance check failed \(check=strict\), findings: 1\.
+script: python3 tests/check/report_has.py strict "^warn\\tR-NUM-4"

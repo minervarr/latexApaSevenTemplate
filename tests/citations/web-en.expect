@@ -10,11 +10,11 @@ text: National Institute of Mental Health. (2018, July). Anxiety disorders. http
 text: @@nodateweb (Centers for Disease Control and Prevention, n.d.) || Centers for Disease Control and Prevention (n.d.)
 text: Centers for Disease Control and Prevention. (n.d.). About mental health. Retrieved March 4, 2021, from https://www.example.org/about-mh
 text: @@ted2018 (TED, 2018) || TED (2018)
-text: TED. (2018, June 4). The power of vulnerability [Video]. https://www.youtube.com/watch?v=abc123
+text: TED. (2018, June 4). The power of vulnerability [Video]. YouTube. https://www.youtube.com/watch?v=abc123
 text: @@podcast2019 (Vedantam, 2019) || Vedantam (2019)
-text: Vedantam, S. (2019, May 6). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
+text: Vedantam, S. (Host). (2019, May 6). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
 text: @@tweet2019 (Smith, 2019) || Smith (2019)
-text: Smith, J. (2019, May 2). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
+text: Smith, J. [@jsmith]. (2019, May 2). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
 text: @@song2017 (Sheeran, 2017) || Sheeran (2017)
 text: Sheeran, E. (2017). Shape of you [Song].
 text: @@openai2023 (OpenAI, 2023) || OpenAI (2023)
@@ -24,4 +24,6 @@ text: Self-esteem. (2019). In Merriam-Webster’s online dictionary. Retrieved M
 text: @@brown1954 (Brown v. Board of Education, 1954) || Brown v. Board of Education (1954)
 text: Brown v. Board of Education, 347 U.S. 483 (1954).
 text: @@movie2016 (Chazelle, 2016) || Chazelle (2016)
-text: Chazelle, D. (2016). La La Land [Film]. Summit Entertainment.
+text: Chazelle, D. (Director). (2016). La La Land [Film]. Summit Entertainment.
+text: @@science2019 (Bergstrom & West, 2019) || Bergstrom and West (2019)
+text: Bergstrom, C. T., & West, J. D. (2019, January 4). Magazine article with volume and issue. Science, 363(6422), 10–12.

@@ -1,0 +1,34 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+% chktex-file 44
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+
+\section{Results}
+Table~\ref{tab:a} and Figure~\ref{fig:a} show the results. We figure out the answer. A table of contents is not needed. The participants sat at the table below the window and the figure above average. On page 5 of the questionnaire, items varied. The figure on page 3 of the report was large. The sample was listed in the table at the end of the chapter 4 times. In chapter 2 we see more. The figure 2 times larger. The numbers are in table 2 of Smith. In table form, the figure 8 shape. A table 3 meters long.
+
+Table~\ref{tab:b} in Experiment 1 and Figure~\ref{fig:a} in Chapter 3 were prepared; Table~\ref{tab:c} in Study 2 and in Appendix B too.
+
+\begin{apatable}{First}{tab:a}
+\begin{tabular}{@{}ll@{}}\hline A & B \\ \hline 1 & 2 \\ \hline\end{tabular}
+\tablenote{Score range [0.0, 1.0].}
+\end{apatable}
+\begin{apatable}{Second}{tab:b}
+\begin{tabular}{@{}ll@{}}\hline A & B \\ \hline 1 & 2 \\ \hline\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\begin{apatable}{Third}{tab:c}
+\begin{tabular}{@{}ll@{}}\hline A & B \\ \hline 1 & 2 \\ \hline\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\begin{apafigure}{Figure Title}{fig:a}[Gradient.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Error bars represent 95\% CI.}
+\end{apafigure}
+\end{document}

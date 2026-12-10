@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+log-no: Package apax Warning
+tagged: yes
+text: Studying attention-deficit/hyperactivity disorder in school
+text: Headingcheck: attention-deficit/hyperactivity disorder (ADHD) appears first.
+text: Laterone: ADHD again.
+text: Parencheck (see working memory [WM]) and Parenlater WM here.
+text: Plurfirst: intelligence quotients (IQs) and Plurlater: IQs.
+text: Tabfirst: attention-deficit/hyperactivity disorder (ADHD) and Tablater: ADHD.
+text: Afterfloat: ADHD in the text.
+apatest: abbr-ADHD = 7
+apatest: abbr-WM = 3
+apatest: abbr-IQ = 2
+text: Absfirst: attention-deficit/hyperactivity disorder (ADHD) and Abslater: ADHD.
+text: Scores for body mass index (BMI)
+text: Titlenote: BMI.
+text: Bodybmi: body mass index (BMI) in the body.
+apatest: abbr-BMI = 3
+script: python3 tests/text/abbr_check.py abbr-en

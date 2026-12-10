@@ -1,0 +1,70 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-05.3
+% title: Citation guide lacks recipes for patterns of Chapter 10 that biblatex-apa supports
+% phase: P6
+% status: done
+% depends_on: [P6-05, P6-05.2]
+% owned_files:
+%   - docs/citations.tex
+%   - docs/known-issues.tex
+%   - tests/citations/guide.bib
+%   - tests/citations/patterns-en.tex
+%   - tests/citations/patterns-en.expect
+%   - tests/citations/patterns-es.tex
+%   - tests/citations/patterns-es.expect
+% rules: [R-REF-8]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-05.3 --- Citation guide lacks recipes for patterns of Chapter 10 that biblatex-apa supports}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The review built about 110 book examples (build/P6-05). Most print as in the book, but only when the \verb|.bib| data uses the right device, and the guide shows none of them. Add one recipe each (with a test that compiles it) for: conference sessions, papers and posters (\verb|@presentation| with \verb|eventtitle|, \verb|venue|, date range), special section or issue (\verb|@article| with \verb|editor| and \verb|titleaddon|; \verb|@periodical| drops the bracket), advance online publication (\verb|howpublished = {Advance online publication}|; \verb|pubstate = forthcoming| prints ``(forthcoming)'' in the citation instead of the year), narrators (\verb|narrator|), TV and podcast episodes (\verb|entrysubtype|, \verb|maintitle|, role annotation), reprints (\verb|related| with \verb|relatedtype = {reprintfrom}|), reviews (\verb|relatedtype = {reviewof}|), comments (\verb|commenton|), data sets and software (\verb|version = {V1}|, not ``Version V1'', which prints twice), reports with a number (do not write ``No.'' in \verb|type|: biblatex-apa adds it), multivolume works (the volume title goes inside the title text, ``Handbook: Vol.~2. Cognitive processes''; \verb|volumetitle| is ignored) and ancient works (\verb|origdate = {-0349}| prints ``350 B.C.E.''; ``ca.'' cannot be produced). Also add a ``data pitfalls'' list: \verb|\#| becomes a bare \verb|#| and breaks LaTeX (write \verb|{\#}|), \verb|\%| in a \verb|url| is wrong (write \texttt{\%20}), ``and'' inside a publisher splits it in two (``Arts; Culture'': use double braces), a Jr. suffix is \verb|Family, Jr., Given|, numeric editions print ``2nd ed.'' but ``Summer 2019'' needs ``Summer 2019 ed.'', and the Spanish text of bracketed descriptions is the author's (``Publicaci\'on anticipada en l\'{\i}nea'').
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-05.tex| (finding Ids F-P605-9 to F-P605-17); \verb|docs/known-issues.tex|
+  \item R-REF-8: never change how biblatex-apa formats entries; only configure it.
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Write each recipe in \verb|docs/citations.tex| with the .bib entry and the EN/ES output as compiled, and add the entries to \verb|tests/citations/guide.bib| and the two new test files.
+  \item In \verb|docs/known-issues.tex| record as limits of biblatex-apa (R-REF-8, no fix): sentence case lowers the first word after a period, question mark or exclamation mark and proper nouns, abbreviations and all-caps words in \verb|title|, \verb|titleaddon| and related titles (workaround braces); in-text titles of works without author are sentence case and the comma stays outside the quotation marks (book \S8.14: title case, comma inside); the ellipsis in a 21-author entry is the single character U+2026 and not spaced periods; ``(Vol.~7)'' is printed before and not after the translated-title bracket (Ex.\,27); chapter entries in a multivolume work print ``(7th ed., pp.~339--380, Vol.~2)'' (book Ex.\,45: ``Vol.~2. Title (7th ed., pp.~339--380)''); a symposium contribution repeats the chairs (Ex.\,63); a review of a film prints ``[Review of Title, by E. Brodsky]'' without ``the film'' and ``Dir.'' (Ex.\,67); the mobile-app entry-in-work form (Ex.\,80) loses ``In ...''; the \verb|@music| and \verb|@artwork| types have no driver (already listed).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Each recipe's EN and ES output is in the guide and checked by a test that fails when the recipe is removed.
+  \item[$\boxtimes$] The limits above are in known-issues; \verb|make test T=citations| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-05.3; APAX_TEST_OUT=build/P6-05.3 make test T=citations
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-05: created by the review P6-05.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+
+2026-12-07 worker-p6-05-3: claimed.
+2026-12-07 worker-p6-05-3: added 17 recipes (sessions, paper, poster, special section and issue, advance online, forthcoming, narrator, TV and podcast episodes, reprint, review, comment, data set, software, report number, multivolume, ancient work) to docs/citations.tex section ``Patterns of Chapter 10 that need the right data'' with EN and ES output copied from the compile, and a subsection of data pitfalls (number sign, percent in url, ``and'' in a publisher, Jr., editions, doubled ``Version'' and ``No.'', volumetitle, Spanish text of descriptions). Entries (keys pt*) added to tests/citations/guide.bib; new tests patterns-en and patterns-es (61 checks each, citations and every list entry). known-issues.tex: limits of F-P605-9, 11 to 17 plus the ES date range (``12 de julio-15''), recorded as found.
+2026-12-07 worker-p6-05-3: evidence: the test fails when an entry changes; while writing, the publisher check failed (``Henry Holt; Co.'' versus ``Henry Holt and Co.'') until the expectation matched the real output. Notes: the review said ``{Henry Holt and Co.}'' with one brace pair splits; in the .bib the field value is the text between the outer braces, so the single form splits and the double form is right. The 17 recipes only configure data (R-REF-8). Open: the ES date range and ``prox.'' for forthcoming are strings of spanish-apa.lbx, left to the orchestrator.
+2026-12-08 worker-p6-05-3: reopened after the review (rejected): outputs that differ from the book must be flagged at the recipe and in known-issues, expects that pin them get a comment; dropping the forthcoming recipe, special issue and comment data, ES recipes with Spanish data.
+2026-12-08 worker-p6-05-3: review fixes done. (1) forthcoming recipe and its entries removed; one-line warning added at ``Article in press'' and in the advance online recipe, known-issues entry rewritten. (2) ES date range flagged at the session and poster recipes, expect lines commented, the fake workaround removed (none gives the book form). (3) special issue now @article with titleaddon (periodical kept as a second entry, tested). (4) comment recipe uses nonacademic plus titleaddon (full date, ``Comment on the article''), commenton device explained as not recommended. (5) ES strings flagged at each recipe and in known-issues ``Spanish strings of the style''; every expect line that pins a book difference or an on-purpose pitfall has a comment above it. (6) TV recipe says it is shortened against Example 87. (7) new recipe ``Spanish data'' with five Spanish entries (Sesion de congreso, Audiolibro, Conjunto de datos, Software, Informe tematico), tested in patterns-es (72 checks); pitfall about the language of descriptions rewritten. (8) report url without %20, in-press wording fixed, quotes balanced and checked by a script. Entries that span a page are pinned as two text lines (the page number sits between them).
+2026-12-08 worker-p6-05-3: fixable by configuring strings in tex/apa7x-bib.sty (request, I do not own it): ES ``Escritor'' to ``Guionista y director'' (role string writer), ``[Episodio de serie de televisi\'on]'' to ``[Episodio de serie de TV]'', ``Productores ejecutivos'' to ``Directores ejecutivos'' (execproducers), ``Presentador'' to ``Anfitri\'on'' (host), ``Reimp. de'' to ``Reimpreso de'' (reprintfrom), ``Versi\'on'' to ``Version'' for data sets (needs the book check), ``7.a ed.'' to ``7a ed.'' (edition string). Not fixable by strings: date range ``12 de julio-15'', comma outside the quotation mark of a reprint, ``the film''/``Dir.'' in a review, ``ca.'' before an ancient year.
+2026-12-08 orchestrator (review): second review approved (every recipe matches the book or is flagged at the recipe and in known-issues; pinned differences commented). Spanish strings fixable by configuration moved to P6-05.5. Done.
+\end{document}

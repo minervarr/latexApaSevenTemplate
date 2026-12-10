@@ -1,0 +1,5 @@
+# R-CITE-3 (optional tier style): an entry in the list through \nocite that no citation uses; the meta entry (9.52) is exempt
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/report_has.py uncited-en "^advisory\\tR-CITE-3\\t.*\\tunused\\t"
+script: python3 tests/check-bib/report_has.py uncited-en --absent "\\tstudy\\t"

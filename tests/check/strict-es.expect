@@ -1,0 +1,2 @@
+build: fail
+log-has: Package apa7x Error: Falló la verificación de conformidad \(check=strict\), hallazgos: 1\.

@@ -1,0 +1,51 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+
+\section{Results}
+Tables~\ref{tab:a} and~\ref{tab:b} show the means, and Figures~\ref{fig:a} to~\ref{fig:b} the same data; see also Table~\ref{tab:c}.
+\apaxcheckignore{Wrong on purpose: the table above, table 2, Table 1A, place Table 1 here.}
+She called it \enquote{the table above} and \enquote{figure 3 on page 4}. The scores above 10 and the figure shown below the line of text, the table below the line, and table of contents. Smith's Table 2 in the study, and Table 9 of Smith (2020) are other works. The page 3 is right, as is row 2 and column 3 and section 4 and group 3.
+\texttt{table 2 and figure 3 above} and \verb|the table above|.
+
+\begin{verbatim}
+the table above, table 2, Table 1A
+\end{verbatim}
+
+\begin{apatable}{First Table}{tab:a}
+\begin{tabular}{@{}lll@{}}\toprule A & B\tablenotemark{a} & C\tablenotemark{b} \\ \midrule 1 & 2 & 3 \\ \bottomrule\end{tabular}
+\tablenote{From Smith (2020). Copyright 2020 by the Publisher. Reprinted with permission. Values are means; 95\% CI [.12, .34].}
+\tablenote[a]{First note.}
+\tablenote[b]{Second note.}
+\tablenote*{$p < .05$.}
+\end{apatable}
+\begin{apatable}{Second Table}{tab:b}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Adapted from Smith (2020). Copyright 2020 by the Publisher. Adapted with permission.}
+\end{apatable}
+\begin{apatable}{Third Table}{tab:c}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Public domain data. From Jones (2019). The study used Table~\ref{tab:a} and the Table 2 values.}
+\end{apatable}
+\begin{apafigure}{First Figure}{fig:a}[Gradient.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Error bars show 95\% confidence intervals. Adapted from Smith (2020). Copyright 2020 by the Publisher. Adapted with permission.}
+\end{apafigure}
+\begin{apafigure}{Second Figure}{fig:b}[Gradient.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Error bars are standard errors. Data are from Roe (2018).}
+\end{apafigure}
+\appendix
+\section{Materials}
+Appendix A has Table~\ref{tab:z}.
+\begin{apatable}{Appendix Table}{tab:z}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}

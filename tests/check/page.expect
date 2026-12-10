@@ -1,0 +1,4 @@
+# the page of a finding in a paragraph is assigned when the page is shipped out (late whatsit)
+build: ok
+apatest: check-exact = 1
+script: python3 tests/check/report_has.py page "^warn\\tR-NUM-4\\t3\\t"

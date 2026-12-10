@@ -1,0 +1,3 @@
+# strict set after the finding was made: it was recorded under warn, so the build passes and the header says warn
+build: ok
+script: python3 tests/check/report_has.py mode-late-strict "^# apa7x conformance report; check=warn"

@@ -1,0 +1,6 @@
+# R-NUM-1 (numeral at sentence start, number word, digit before a count noun), R-NUM-9, R-NUM-10 warn
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py numbers-en "^advisory\\tR-NUM-1\\t1\\t.*12 students" "^advisory\\tR-NUM-1\\t.*twenty participants" "^advisory\\tR-NUM-1\\t.*3 children" "^advisory\\tR-NUM-9\\t.*12345" "^warn\\tR-NUM-10\\t.*1960's"
+log-has: Package apa7x Warning: \[R-NUM-10\]
+log-has: Package apa7x Info: \[R-NUM-1\]

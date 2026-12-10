@@ -1,0 +1,69 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04.8
+% title: Guides: quotations, statistics, numbers, footnotes and lists
+% phase: P6
+% status: done
+% depends_on: [P6-04.7]
+% owned_files:
+%   - docs/ai-guide.tex
+%   - docs/usage.tex
+%   - docs/recipes/06-block-quote.tex
+%   - docs/recipes/13-statistics-quotes.tex
+%   - docs/api.json
+%   - scripts/check_ai_guide.py
+%   - scripts/check_api.py
+%   - tests/recipes/build_recipes.py (shared append)
+% rules: [R-QUOTE-1, R-QUOTE-9, R-QUOTE-12, R-NUM-1, R-STAT-4, R-FOOT-3, R-LIST-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04.8 --- Guides: quotations, statistics, numbers, footnotes and lists}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The guides tell authors almost nothing about the content rules of EN/ES \S6.32--6.52 and \S8.25--8.36 (A1 level): only the block-quote recipe, \verb|\seriation| and the statistics macros exist. After P6-04.1 to .7 the new macros must be in the API list.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-04.tex| (F-P604-9), \verb|docs/spec/apa7-rules.tex| (R-QUOTE-1, R-QUOTE-9, R-QUOTE-12, R-NUM-1, R-STAT-4, R-FOOT-3, R-LIST-5), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add to the guides: when to use \verb|\textquote|, \verb|\blockquote|, \verb|\textcquote|, \verb|\blockcquote| (40-word threshold, locator always, never the typed quotation marks, [sic] and [emphasis added], ellipsis form), \verb|\epigraph|, \verb|\apaxnum|, \verb|\ci|, \verb|\eqnref|, the numbers rule (numerals from 10, words below, exceptions), statistics spelling (italic symbols, spaces around =, real minus, no zero for p and r), footnote rules (no callout in headings, no space before it, ``Footnote 3''), list choice (numbered for sentences, bulleted or lettered for phrases).
+  \item Add a recipe \verb|13-statistics-quotes.tex| that builds with \verb|latexmk|; update the \verb|\blockquote| recipe to show the \verb|\blockcquote| form. Sync \verb|docs/api.json| with the new macros (see \verb|docs/worker-notes.tex| for how it is synced).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every new macro appears in \verb|docs/api.json| and \verb|docs/ai-guide.tex|; the recipe compiles (\verb|make test T=recipes|).
+  \item[$\boxtimes$] Test that fails without the change: \verb|scripts/check_ai_guide.py| (and \verb|scripts/check_api.py|) must fail when \verb|\epigraph|, \verb|\sic|, \verb|\emphadded|, \verb|\eqnref|, \verb|\apaxnum| or \verb|\ci| is missing from the guide or the API list; extend those scripts or their test group if they do not yet cover macros defined in \verb|apa7x-text.sty|. (Edit \verb|scripts/| only after adding it to \verb|owned_files| of this task.)
+  \item[$\square$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-04.8; APAX_TEST_OUT=build/P6-04.8 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-04: created from the review P6-04.
+2026-12-08 worker-p6-04-8: claimed. Read the logs of P6-04.1 to .7 and P6-08.1, .2, .4 and the manual sections (6.24 to 6.26, 6.32 to 6.45, 6.49 to 6.52, 7.15, 8.25 to 8.36, 2.13) in the local EN and ES manuals.
+2026-12-08 worker-p6-04-8: docs/ai-guide.tex: new section ``Content rules'' (quotations, numbers and statistics, abbreviations, footnotes, lists, spaces); each claim cites the manual section and class decisions are marked [class decision] (semicolon in \verb|\ci| under decimal=comma, abstract scope of \verb|\abbr|). Added the API item \verb|\abbr| (it was the only macro missing from the guide) and two recipe rows. docs/usage.tex: footnote, list, statistics, quotation, abbreviation and spacing notes. docs/api.json: \verb|\abbr| note completed (invariable siglas, float and abstract scope); the other entries (\verb|\epigraph|, \verb|\sic|, \verb|\emphadded|, \verb|\eqnref|, \verb|\apaxnum|, \verb|\ci|) were already complete; no duplicate.
+2026-12-08 worker-p6-04-8: recipes: 06-block-quote now also shows \verb|\blockcquote| and \verb|\textcquote| (needs refs.bib and \verb|\printreferences|); new 13-statistics-quotes.tex (epigraph, footnote, apaxnum, stat, pval, ci, abbr with star, paren and longplural, textcquote, sic, emphadded, enumerate). tests/recipes/build_recipes.py (shared append): EXPECT for 13 and the extra strings of 06.
+2026-12-08 worker-p6-04-8: scripts: check_ai_guide.py and check_api.py got REQUIRED_MACROS (epigraph, sic, emphadded, eqnref, apaxnum, ci, abbr, stat, pval, seriation), so a macro removed from the guide AND from api.json, or from tex/ and api.json, is still a failure; check_ai_guide.py also requires the guide to name the star forms and the csquotes forms (REQUIRED_MENTIONS). Evidence: with a copy of the guide without the \verb|\emphadded| item, check_ai_guide fails (rc 1); with an api.json copy without \verb|\epigraph| both scripts fail (rc 1); with the real files both pass.
+2026-12-08 worker-p6-04-8: verification: make lint ok; make test T=recipes (see the report); T=api: mode-long, mode-man, mode-stu ok, mode-jou fails with R-RHEAD-1 (check=strict, ``A manuscript needs a running head'') from the conformance checker of another worker, not from these files. No golden changes. Note for the orchestrator: the full make test is not run here.
+2026-12-08 worker-p6-04-8: review fixes. (1) Epigraph item: reference entry for an epigraph from a scholarly source or used with permission (EN 8.35). (2) Colon, semicolon and the other marks outside the closing mark cite section 6.7 (EN and ES), the period and comma cite 8.26, in ai-guide and usage. (3) ``A citation is not a footnote'' is now labelled a class recommendation (2.13 does not say it), in ai-guide and usage. (4) \verb|\ci| limits follow the \verb|\apaxnum| input rules and print with the document decimal mark and a true minus (ai-guide, api.json). The ONG example is labelled as the class's own; recipe 13 row moved after 12. chktex clean; T=recipes and T=api rerun.
+2026-12-08 orchestrator (review): rejected once (epigraph reference entry, \S6.7 vs \S8.26, unsupported footnote claim, \verb|\ci| input wording); the fixes were checked by the orchestrator against the reviewer's points. The full make test runs at the end of the wave. Done.
+\end{document}

@@ -1,0 +1,4 @@
+# \apaxsetup{} takes the same keys as the class options (both set after \begin{document})
+build: ok
+log-no: Package apa7x (Warning|Info: \[R-)
+apatest: check-mode = warn

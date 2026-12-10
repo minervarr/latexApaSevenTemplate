@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07.7
+% title: User manual: one punctuation style per list
+% phase: P6
+% status: done
+% depends_on: [P6-07.6]
+% owned_files:
+%   - documentationApa/chapters/01-introduction.tex
+%   - documentationApa/chapters/07-accessibility-spanish.tex
+%   - scripts/check_manual.py
+%   - tests/docmanual/
+% rules: [R-LIST-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07.7 --- User manual: one punctuation style per list}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Three bulleted lists mix capital and lower-case starts, or give each item that is a phrase its own period. Finding F-P607-11 of \verb|docs/review/P6-07.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-07.tex| (the findings and the evidence); \verb|docs/spec/apa7-rules.tex| (R-LIST-5)
+  \item the local EN and ES manuals (\verb|docs/spec/sources.tex|), sections EN \S6.51 to 6.52 (lists)
+\end{itemize}
+
+\section{Evidence}
+Page 1 (the four modes): phrases begin in lower case after the term and each ends with a period. Page 2 (Requirements): ``TeX Live 2026 or later\dots'' and ``The font TeX Gyre Termes\dots'' begin with a capital while ``biber, for\dots'' and ``latexmk, to run\dots'' are lower case; all end with a period. Page 3 (the package installs): phrases, each with a period. R-LIST-5: complete sentences get a capital and a period; phrases start in lower case with no punctuation, or with semicolons and a final period, one option per list. Evidence \verb|build/P6-07/pg-09.png|, \verb|pg-10.png|, \verb|pg-11.png|.
+
+\section{Steps}
+\begin{enumerate}
+  \item For each list decide: complete sentences (capital, period) or phrases (lower case, no punctuation, or semicolons and a final period). Rewrite the three lists accordingly (the lists of complete sentences on pages 18 and 34 already conform).
+  \item Extend \verb|scripts/check_manual.py| with a source check of the itemize and enumerate environments in the chapter files: it fails when the items mix capital and lower-case first letters (a macro or \verb|\texttt| at the start counts as lower case when its text does), or when every item starts in lower case and each one ends with a period. It stays silent for one-item lists and for lists of complete sentences. Add it to \verb|tests/docmanual/|. The check mirrors the request C-P607-7 for P6-13 in the review file.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The list check fails on the current sources (lists of pages 1, 2 and 3) and passes after the edit.
+  \item[$\boxtimes$] The three lists follow one style each; the manual compiles.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+cd documentationApa; latexmk main.tex   # then the new check, see the acceptance criteria
+rm -rf build/P6-07.7; APAX_TEST_OUT=build/P6-07.7 make test
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-07: created from the review of P6-07 (user manual page by page).
+2026-12-08 orchestrator: also in scope: the 9 advisory R-PUNCT-7 findings of the user manual built with check=warn (pages 1, 18, 24, 32, 33, 37, 38): typed quotes followed by a comma or period; write the comma or period inside the closing mark, or use \verb|\enquote| (P6-08.1 moves the period inside), or \verb|\apaxcheckignore| for literal UI strings.
+2026-12-08 worker-p6-07-7: claimed. Added list_problems() and the option --lists to scripts/check_manual.py (also runs in the default build check, so test group docmanual covers it). Lists of pages 1, 2, 3 of 01-introduction.tex rewritten: phrases with semicolons and a final period; the requirements as four complete sentences. Rule applied: a list where half or more of the items hold an inner sentence break is a list of sentences and the check leaves it alone (4 lists in 04-body and 07 start with a code term and are sentences). Check fails on the old sources (3 findings in 01-introduction.tex, run before the edit) and passes after. R-PUNCT-7: commas moved inside the closing mark (01:8, 04:56, 05:4, 06:44, 06:71); literal UI strings in 07:99 and 07:125 wrapped in \verb|\apaxcheckignore|. Also fixed the R-PUNCT-8 finding (07:114) and the sentence at 07:10 now starts with ``The apa7x class''. Build with check=warn (copy in build/P6-07.7/man): 0 findings. Note: I edited 04-body.tex, 05-tables-figures.tex and 06-citations-references.tex (one comma each), outside owned_files, because the orchestrator put those findings in scope.
+2026-12-08 orchestrator (review): independent reviewer approved (\S6.52 list forms, quotes per R-PUNCT-7; the manual built with check=warn gives no findings). Done.
+\end{document}

@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-08.2
+% title: Default to one space after sentence-end marks in English (option to keep TeX spacing)
+% phase: P6
+% status: done
+% depends_on: [P6-08]
+% owned_files:
+%   - tex/apa7x-page.sty (taken over from P1-01)
+%   - tests/page/
+%   - tests/golden/ (only on purpose)
+% rules: [R-PUNCT-1]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-08.2 --- Default to one space after sentence-end marks in English (option to keep TeX spacing)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Default to one space after sentence-end marks in English (option to keep TeX spacing). Finding F-P608-2 of \verb|docs/review/P6-08.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/review/P6-08.tex| (the finding and the book passages); \verb|docs/spec/apa7-rules.tex| (R-PUNCT-1)
+  \item manual \S6.1--6.31 (EN and ES), local copies in \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Evidence}
+APA \S6.1 recommends one space after a period or other end mark, but its note says to follow the publisher or instructor if they differ: this is a free choice, not a violation. The recommended form is the better default. The English output keeps the TeX extra space: gap after ``bbb.'', ``hhh:'', ``jjj?'' is 4.0 pt against 3.0 pt for a normal gap (\verb|build/P6-08/sp/t.pdf|, measured with \verb|pdftotext -bbox|). Spanish is already French spaced by babel (3.0 pt, \verb|build/P6-08/sp2/t.pdf|).
+
+\section{Steps}
+\begin{enumerate}
+  \item Default to \verb|\frenchspacing| (all modes, both languages) and add a class option (for example \verb|sentencespace=tex|) that keeps the TeX extra space for publishers or instructors who want it. Document the option for P6-18; never change the author's text.
+  \item Check that initials (M. P. Clark), \verb|e.g.,| and the layout tests still pass; refresh golden snapshots only if line breaks moved, and say why in the Log.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A test measures equal gaps after a period and after a normal word (\verb|gap:| or \verb|apatest:|) in en; it fails without the change; a second test shows the option restores the wider gap.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-08.2; APAX_TEST_OUT=build/P6-08.2 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-08: created from the review of P6-08.
+2026-12-07 worker-p6-08-2: claimed.
+2026-12-07 worker-p6-08-2: tex/apa7x-page.sty now applies \verb|\frenchspacing| at \verb|\begin{document}| (all modes, both languages); \verb|\apaxsetup{sentencespace=tex}| restores \verb|\nonfrenchspacing|. The key is declared in apa7x-page.sty with \verb|\DeclareKeys[apax]|, because tex/apa7x.cls is owned by P0-03: it works with \verb|\apaxsetup| in the preamble but NOT as a class option. REQUEST for a task owning the class file: declare \verb|sentencespace| (one, tex) there so it is accepted as a class option; P6-18 should document it.
+2026-12-07 worker-p6-08-2: tests tests/page/sentencespace (default, gap after period, question mark, colon = 3.0 pt = normal gap) and tests/page/sentencespace-tex (option, 4.0 pt). Evidence: with the HEAD version of apa7x-page.sty the default test measures 4.0 pt and fails; with the change it passes. Gaps are measured as the width of a box with the space minus the box without it.
+2026-12-07 worker-p6-08-2: verification: chktex clean on the changed files; make test T for page, smoke, head, text, list, abs ok; also api, recipes, mode-stu, mode-man, mode-long, ref, rhead, table, title, abs, appx, fig, font ok.
+2026-12-07 worker-p6-08-2: golden snapshots updated on purpose (two files): tests/golden/mode-jou/full-en-end-p1.png and tests/golden/mode-jou/full-en-intext-p1.png. Reason: the two-column journal page 1 re-wrapped because sentence gaps are 1 pt narrower (diff 1.7 and 1.8 percent of pixels, over the 0.5 percent limit); the page content is unchanged. Every other snapshot test in the groups above stayed within tolerance. docs/api.json and docs/ai-guide.tex got a sentencespace entry. Note: the first mode-stu failure was a transient syntax error in another worker's apa7x-titlepage.sty; it passed on rerun.
+2026-12-07 orchestrator (review): independent reviewer approved (EN and ES \S6.1; tests fail on HEAD; Spanish output unchanged). Correction to the golden note: page 1 of the jou goldens did not re-wrap; gaps are 1 pt narrower and in full-en-intext one line moved relative to the author note; no content change. Follow-ups for P6-18: class-option form, and a warning when the key is set after \verb|\begin{document}| (now silently ignored). Done.
+\end{document}

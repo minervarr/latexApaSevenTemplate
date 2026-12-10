@@ -1,0 +1,5 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\ProvidesFile{apa7x-lang-check-sample-en.def}[2026/12/06 sample check strings (en)]
+\apax@defstr{chk-sample-1}{Sample plugin message (en)}
+\apax@defstr{chk-sample-2}{Sample advisory message (en)}
+\apax@defstr{chk-sample-3}{Sample finish message (en)}

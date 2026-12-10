@@ -1,0 +1,71 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07.6
+% title: User manual: numbers of 10 or more, the definition of APA, optional apa7x sentence starts
+% phase: P6
+% status: done
+% depends_on: [P6-07.5]
+% owned_files:
+%   - documentationApa/main.tex
+%   - documentationApa/chapters/01-introduction.tex
+%   - documentationApa/chapters/02-modes-options.tex
+%   - documentationApa/chapters/05-tables-figures.tex
+%   - documentationApa/chapters/06-citations-references.tex
+%   - scripts/check_manual.py
+%   - tests/docmanual/
+% rules: [R-NUM-1, R-CAP-1, R-ABBR-2, R-ABBR-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07.6 --- User manual: numbers of 10 or more, the definition of APA, optional apa7x sentence starts}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Two content defects of the text and one optional rewording. (a) ``the fifteen general options'' spells a number of 10 or more (F-P607-8; the ``Twelve Study Variables'' of a verbatim example is not a finding). (b) APA is used without definition (F-P607-10; PDF and DOI are dictionary-type terms and need none). (c) Optional: five sentences begin with the lower-case name apa7x (F-P607-9, a free choice, advisory: a software name is not an abbreviation in the sense of \S6.26). Findings of \verb|docs/review/P6-07.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-07.tex| (the findings and the evidence); \verb|docs/spec/apa7-rules.tex| (R-NUM-1, R-CAP-1, R-ABBR-2, R-ABBR-3)
+  \item the local EN and ES manuals (\verb|docs/spec/sources.tex|), sections EN \S6.32 (numbers), \S6.13 (capitalization after a sentence start), \S6.26 (abbreviations begin a sentence), \S6.24 to 6.25 (abbreviations)
+\end{itemize}
+
+\section{Evidence}
+(a) \verb|02-modes-options.tex| line 92. (b) ``APA 7th edition style'' on page 1 is the first use of APA in the text, with no expansion; \S6.25 exempts only dictionary terms (its examples: AIDS, IQ), measurement, time, Latin and many statistical abbreviations. (c) the abstract (\verb|main.tex|, \verb|build/P6-07/pg-02.png|), \verb|01-introduction.tex| line 4 and the paragraph ``apa7x runs only with LuaLaTeX'', \verb|05-tables-figures.tex| line 3, \verb|06-citations-references.tex| line 3, \verb|07-accessibility-spanish.tex| (``apa7x expects'').
+
+\section{Steps}
+\begin{enumerate}
+  \item Write ``15 general options'' (numeral for 10 and above, R-NUM-1). Leave the verbatim example alone.
+  \item Optional (free choice, F-P607-9): reword the five sentences so that they do not begin with the lower-case name (for example ``The apa7x class provides\dots''). If the author keeps the name at the start, record that in the Log; nothing fails either way.
+  \item Define APA at its first use in the body of the text (``the American Psychological Association (APA) 7th edition style''). Do not define PDF or DOI.
+  \item Extend \verb|scripts/check_manual.py| with a source check for R-NUM-1: the spelled-out numbers ``ten'' to ``ninety-nine'' in the chapter files, outside \verb|verbatim| blocks and \verb|\texttt|, not at the start of a sentence. Add it to \verb|tests/docmanual/|. There is no automatic check for steps 2 and 3 (they are advisory or author choices).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The numeral check fails on the current sources (line 92) and passes after the edit; it ignores the verbatim example of \verb|05-tables-figures.tex|.
+  \item[$\boxtimes$] APA is defined at its first use in the text.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+cd documentationApa; latexmk main.tex   # then the new check, see the acceptance criteria
+rm -rf build/P6-07.6; APAX_TEST_OUT=build/P6-07.6 make test
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-07: created from the review of P6-07 (user manual page by page).
+2026-12-07 worker-p6-07-6: ``fifteen'' now 15 (02); APA defined at first use in 01 (American Psychological Association (APA)); reworded the sentence starts in main.tex abstract, 01 (two), 05, 06 to ``The apa7x class''. check_manual.py gets number_problems (also --numbers), run inside the build check. Evidence: with ``fifteen'' restored the check fails (02-modes-options.tex:92), with 15 it passes; make lint ok; make test T=docmanual ok.
+2026-12-07 worker-p6-07-6: request: 07-accessibility-spanish.tex line 10 still starts a sentence with apa7x (file not owned; optional, free choice).
+2026-12-08 orchestrator (review): independent reviewer approved (EN and ES \S2.7 order and forms; jou and man output without the new keys identical to HEAD; manual number check without false alarms). Glue: corrected the artifact comment in apa7x-titlepage.sty. Done.
+\end{document}

@@ -2,7 +2,7 @@
 % apa7x-lang.sty -- language layer: string table, babel, csquotes, dates, numbers.
 % Task: P1-07. Rules: R-LANG-1 (one option switches everything), R-LANG-2 (string table),
 %   R-LANG-3 (decimal and thousands separators), R-LANG-4 (no case forcing: nothing here
-%   changes the case of author text), R-LANG-5 (dates, conjunctions), R-QUOTE-5 (quotation marks), R-NUM-4 (no space before %).
+%   changes the case of author text), R-LANG-5 (dates, conjunctions), R-QUOTE-5 (quotation marks; period and comma inside the closing mark, with R-PUNCT-7), R-NUM-4 (no space before %).
 %
 % Public (internal API, used by every other module):
 %   \apax@str{<key>}               expandable; the string of the current language.
@@ -10,7 +10,8 @@
 %   \apax@defstr{<key>}{<text>}    defines a string (used only in apa7x-lang-<lang>.def).
 %   \apax@formatdate{YYYY-MM-DD}   expandable; date in the language's usual format.
 %   \apax@decsep, \apax@thousep    the decimal mark and the thousands separator (options
-%                                  decimal=, thousands=); \apax@num{1234.5} formats a number.
+%                                  decimal=, thousands=); \apax@num{1234.5} formats a number;
+%   \apaxnum{1234.5} / \apaxnum*{1234} is its public form (P6-04.6).
 % The class loads apa7x-lang-<lang>.def right after this file; the .def defines the strings,
 % the month names (keys month-1 ... month-12) and the date pattern \apax@datepattern.
 \ProvidesPackage{apa7x-lang}[2026/12/05 v0.2.0 apa7x module lang]
@@ -31,10 +32,49 @@
 
 % --- Dates (R-TITLE-7, R-LANG-5) ------------------------------------------
 % \apax@datepattern{<day>}{<month name>}{<year>} comes from the .def file.
-\cs_new:Npn \__apax_date:w #1 - #2 - #3 \q_stop
-  { \apax@datepattern { \int_eval:n {#3} } { \apax@str { month- \int_eval:n {#2} } } {#1} }
+\cs_new:Npn \__apax_nondigit:N #1
+  {
+    \str_case:nnF {#1}
+      { { 0 } { } { 1 } { } { 2 } { } { 3 } { } { 4 } { } { 5 } { } { 6 } { } { 7 } { } { 8 } { } { 9 } { } }
+      { + 1 }
+  }
+\prg_new_conditional:Npnn \__apax_isint:n #1 { p , TF }
+  {
+    \tl_if_blank:nTF {#1}
+      { \prg_return_false: }
+      {
+        \int_compare:nTF { \int_eval:n { 0 \str_map_function:nN {#1} \__apax_nondigit:N } = 0 }
+          { \prg_return_true: } { \prg_return_false: }
+      }
+  }
+% Only an exact YYYY-MM-DD (month 1-12, day 1-31) is converted; any other
+% text is the author's own format and is printed unchanged (R-TITLE-7).
+\cs_new:Npn \__apax_date:nw #1 #2 - #3 - #4 - #5 \q_stop
+  {
+    \bool_if:nTF
+      {
+        \str_if_eq_p:nn {#5} { -- } && \__apax_isint_p:n {#2}
+        && \__apax_isint_p:n {#3} && \__apax_isint_p:n {#4}
+      }
+      {
+        \bool_if:nTF
+          {
+            \int_compare_p:n { \str_count:n {#2} = 4 }
+            && \int_compare_p:n { \str_count:n {#3} < 3 }
+            && \int_compare_p:n { \str_count:n {#4} < 3 }
+            && \int_compare_p:n { 1 <= #3 <= 12 }
+            && \int_compare_p:n { 1 <= #4 <= 31 }
+          }
+          {
+            \apax@datepattern { \int_eval:n {#4} }
+              { \apax@str { month- \int_eval:n {#3} } } {#2}
+          }
+          {#1}
+      }
+      {#1}
+  }
 \NewExpandableDocumentCommand \apax@formatdate { m }
-  { \__apax_date:w #1 \q_stop }
+  { \__apax_date:nw {#1} #1 --- \q_stop }
 
 % --- Numbers (R-LANG-3) ---------------------------------------------------
 \NewExpandableDocumentCommand \apax@decsep { }
@@ -46,6 +86,7 @@
       { , }
   }
 \tl_new:N \g__apax_num_tl
+\bool_new:N \l__apax_nogroup_bool
 \int_new:N \l__apax_len_int
 \int_new:N \l__apax_min_int
 % Digits of the integer part are grouped by three. Four-digit numbers are grouped
@@ -77,6 +118,7 @@
     \str_if_eq:eeTF { \apax@opt { thousands } } { thinspace }
       { \int_set:Nn \l__apax_min_int { 5 } }
       { \int_set:Nn \l__apax_min_int { 4 } }
+    \bool_if:NT \l__apax_nogroup_bool { \int_set:Nn \l__apax_min_int { 1000000 } }
     \int_step_inline:nn { \l__apax_len_int }
       {
         \tl_gput_right:Ne \g__apax_num_tl { \str_item:nn {#1} { ##1 } }
@@ -90,6 +132,25 @@
       }
   }
 \cs_generate_variant:Nn \__apax_num_digits:n { e }
+\msg_new:nnn { apax } { number-input } { \apax@str { numinput } ~ '#1' }
+% \apaxnum{value}: public number formatter (R-NUM-9, R-LANG-3, 6.38): language separators, leading zero kept,
+% real minus sign; the input is plain digits with "." as decimal point (anything else warns and
+% is printed as typed); the zero is printed as typed (the author types .35 for what cannot exceed 1). \apaxnum*{value}: the author says the number is one of the exceptions of 6.38 (page number,
+% serial number, degrees of freedom...): no thousands separator, same decimal mark. It never guesses.
+\NewDocumentCommand \apaxnum { s m }
+  {
+    \regex_match:nnTF { \A -? (\d+\.?\d*|\.\d+) \Z } {#2}
+      {
+        \group_begin:
+          \IfBooleanT {#1} { \bool_set_true:N \l__apax_nogroup_bool }
+          \apax@num {#2}
+        \group_end:
+      }
+      {
+        \msg_warning:nne { apax } { number-input } {#2}
+        #2
+      }
+  }
 
 % --- babel (R-LANG-1) -----------------------------------------------------
 % Spanish: shorthands, list and section layout changes are off (they break LaTeX code and
@@ -113,5 +174,90 @@
 \DeclareQuoteStyle { apax-guillemets }
   { « } { » } { “ } { ” }
 \ExecuteQuoteOptions { style = apax- \apax@opt { quotes } }
+
+% Period and comma go inside the closing mark (R-QUOTE-5, R-PUNCT-7; EN and ES 6.7). csquotes
+% prints \enquote{a}. with the period outside, and \textquote{a}. likewise (its autopunct moves
+% the mark after the citation). The wrappers below look at the next token: a period or comma
+% that follows at once is moved into the quote; a colon, semicolon, question or exclamation
+% mark stays outside, and so does a citation or an ellipsis (a period followed by a period).
+% Block quotes (\blockquote, quote environments) are not touched.
+\cs_set_eq:NN \apax@csq@enquote \enquote
+\cs_set_eq:NN \apax@csq@textquote \textquote
+% text that already ends with ? or ! keeps a following period outside (HEAD behaviour)
+\tl_new:N \l__apax_q_tl
+\prg_new_protected_conditional:Npnn \apax@q@endmark:n #1 { TF }
+  {
+    \tl_set:Nn \l__apax_q_tl {#1}
+    \tl_reverse:N \l__apax_q_tl
+    \tl_if_empty:NTF \l__apax_q_tl
+      { \prg_return_false: }
+      {
+        \tl_set:Ne \l__apax_q_tl { \tl_head:N \l__apax_q_tl }
+        \bool_if:nTF
+          {
+            \str_if_eq_p:Vn \l__apax_q_tl { ? } || \str_if_eq_p:Vn \l__apax_q_tl { ! }
+          }
+          { \prg_return_true: } { \prg_return_false: }
+      }
+  }
+\cs_new_protected:Npn \apax@q@look:Nn #1 #2
+  { \apax@q@endmark:nTF {#2} { \apax@q@fin:Nnn #1 {#2} { } } { \apax@q@look@i:Nn #1 {#2} } }
+\cs_new_protected:Npn \apax@q@look@i:Nn #1 #2
+  {
+    \peek_charcode_remove:NTF .
+      { \apax@q@dot:Nnn #1 {#2} { . } }
+      {
+        \peek_charcode_remove:NTF ,
+          { \apax@q@fin:Nnn #1 {#2} { , } }
+          { \apax@q@fin:Nnn #1 {#2} { } }
+      }
+  }
+% a period directly followed by another period is an ellipsis: leave both outside
+\cs_new_protected:Npn \apax@q@dot:Nnn #1 #2 #3
+  {
+    \peek_charcode:NTF .
+      { \apax@q@fin:Nnn #1 {#2} { } . }
+      { \apax@q@fin:Nnn #1 {#2} {#3} }
+  }
+\cs_new_protected:Npn \apax@q@fin:Nnn #1 #2 #3
+  {
+    \IfBooleanTF {#1}
+      { \apax@csq@enquote * { #2 \scan_stop: #3 } }
+      { \apax@csq@enquote { #2 \scan_stop: #3 } }
+  }
+\RenewDocumentCommand \enquote { s +m } { \apax@q@look:Nn #1 {#2} }
+% \textquote[<cite>][<punct>]{<text>}: the punctuation goes into csquotes' <punct> slot, which
+% it prints before the closing mark. A comma or period typed after the quote is moved there.
+\cs_new_protected:Npn \apax@tq@look:Nnnn #1 #2 #3 #4
+  {
+    % with a <cite> argument csquotes prints the punctuation after the citation (EN 6.7)
+    \tl_if_blank:nTF {#2}
+      { \apax@q@endmark:nTF {#4} { \apax@tq@fin:Nnnn #1 {#2} {#3} {#4} } { \apax@tq@look@i:Nnnn #1 {#2} {#3} {#4} } }
+      { \apax@tq@fin:Nnnn #1 {#2} {#3} {#4} }
+  }
+\cs_new_protected:Npn \apax@tq@look@i:Nnnn #1 #2 #3 #4
+  {
+    \peek_charcode_remove:NTF .
+      { \apax@tq@dot:Nnnn #1 {#2} {#3} {#4} }
+      {
+        \peek_charcode_remove:NTF ,
+          { \apax@tq@fin:Nnnn #1 {#2} {#3 ,} {#4} }
+          { \apax@tq@fin:Nnnn #1 {#2} {#3} {#4} }
+      }
+  }
+\cs_new_protected:Npn \apax@tq@dot:Nnnn #1 #2 #3 #4
+  {
+    \peek_charcode:NTF .
+      { \apax@tq@fin:Nnnn #1 {#2} {#3} {#4} . }
+      { \apax@tq@fin:Nnnn #1 {#2} {#3 .} {#4} }
+  }
+\cs_new_protected:Npn \apax@tq@fin:Nnnn #1 #2 #3 #4
+  {
+    \IfBooleanTF {#1}
+      { \apax@csq@textquote * [#2] [#3] { #4 \scan_stop: } }
+      { \apax@csq@textquote [#2] [#3] { #4 \scan_stop: } }
+  }
+\RenewDocumentCommand \textquote { s O{} O{} +m }
+  { \apax@tq@look:Nnnn #1 {#2} {#3} {#4} }
 \ExplSyntaxOff
 \endinput

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+tagged: yes
+script: python3 tests/jars/check_checklists.py

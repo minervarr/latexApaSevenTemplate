@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-08.1
+% title: Period and comma go inside the closing quotation mark
+% phase: P6
+% status: done
+% depends_on: [P6-08, P6-03.1]
+% owned_files:
+%   - tex/apa7x-lang.sty (taken over from P1-07)
+%   - tests/lang/
+% rules: [R-QUOTE-5, R-PUNCT-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-08.1 --- Period and comma go inside the closing quotation mark}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Period and comma go inside the closing quotation mark. Finding F-P608-1 of \verb|docs/review/P6-08.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/review/P6-08.tex| (the finding and the book passages); \verb|docs/spec/apa7-rules.tex| (R-QUOTE-5, R-PUNCT-7)
+  \item manual \S6.1--6.31 (EN and ES), local copies in \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Evidence}
+APA \S6.7 (ES \S6.7): commas and periods go inside the closing quotation mark, other marks outside. With the class, \verb|\enquote{word}.| prints the period outside (csquotes style \verb|apax-curly| has no punctuation rule; \verb|mlaquote| is not installed). Evidence: \verb|build/P6-08/q/t.pdf|; \verb|tests/lang/quotes-*.expect| never test it.
+
+\section{Steps}
+\begin{enumerate}
+  \item Make \verb|\enquote| and \verb|\textquote| (not \verb|\blockquote|) move an immediately following period or comma inside the closing mark, in English and Spanish, with \verb|quotes=curly| and \verb|quotes=guillemets|; colon, semicolon, question and exclamation marks stay outside. Do not touch the author's text otherwise. csquotes hooks or a small Lua or \verb|\futurelet| wrapper are both acceptable.
+  \item A citation after the quote (\verb|\textquote{x} (Smith, 2020, p. 5).|) must be unchanged; nested quotes work.
+  \item Log the new behaviour for P6-18 (guide, api.json).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A test shows \verb|\enquote{a}.| and \verb|\enquote{a},| print the mark after the punctuation in en and es, and that it fails without the change (\verb|text:| checks in \verb|tests/lang/|).
+  \item[$\boxtimes$] A test shows \verb|\enquote{a}:| keeps the colon outside and the citation case is unchanged.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-08.1; APAX_TEST_OUT=build/P6-08.1 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-08: created from the review of P6-08.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-08-1: claimed and done. tex/apa7x-lang.sty: \verb|\enquote| and \verb|\textquote| are wrapped (look at the next token); a period or comma that follows at once moves inside the closing mark (the \verb|\textquote| one goes into csquotes' punct slot); colon, semicolon, ?, ! stay outside; a citation after the quote and an ellipsis (period followed by period) are unchanged; nested quotes work (a barrier token keeps the inner quote from taking the outer period). Starred forms kept; \verb|\blockquote| untouched. Tests: tests/lang/punct-en, punct-es, punct-guil (curly en, curly es, guillemets). Fails without the change (15 failed checks with the previous lang.sty), passes after (18 tests, 0 failed). T=text, T=recipes, T=smoke green; make lint ok.
+2026-12-08 worker-p6-08-1: manual built with check=warn: still 9 R-PUNCT-7 findings, because the manual types ``Table'' with TeX ligatures (the sources use no \verb|\enquote|); they come from the text of documentationApa/chapters, not from the class. Fix there: write the comma inside the marks (or the manual owner must change them). Open: a \verb|\textquote| inside a heading gives a hyperref ``removing'' warning (as before; not changed).
+2026-12-08 worker-p6-08-1: review fix. \verb|\textquote| with a non-empty cite argument now leaves a following period or comma to csquotes (it prints after the citation, EN 6.7); \verb|\enquote| and \verb|\textquote| whose text ends with ? or ! keep a following period outside (HEAD behaviour). Tests added to punct-en, punct-es, punct-guil: cite form \verb|\textquote[p. 5]{n}, o.| prints (p. 5), o. after the mark; \verb|\enquote{o?}.| and \verb|\textquote{p!}.|. The \verb|\cite{smith}| form needs a bibliography and was not added; the cite path is the same code. Verified: T=lang 18, T=text 16, T=check-text 23, all 0 failed; make lint ok.
+2026-12-08 orchestrator (review): rejected once (\verb|\textquote| with a citation argument lost the final period); fixed; orchestrator verified ``A “x” (Kapoor et al., 2017). B “y.” C “z” (Kapoor et al., 2017, p. 5). D “w,” E.''. The 9 manual findings were fixed by P6-07.7. Done.
+\end{document}

@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.8
+% title: Public switch for the table body spacing (single, 1.5, double)
+% phase: P6
+% status: todo
+% depends_on: [P6-01, P6-01.5]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tests/table/spacing.tex and spacing.expect
+% rules: [R-TABLE-5, R-TABLE-15]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.8 --- Public switch for the table body spacing (single, 1.5, double)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P601-9. EN \S7.13 and ES \S7.13: the body of a table, headings included, may be single, one-and-a-half or double spaced, whichever conveys the data best. The class implements all three, but the only way to choose is to redefine the internal macro \verb|\apax@tablespacing| (the test does it with \verb|\renewcommand| under \verb|\makeatletter|); no public command or option exists and the API does not list it. An author who needs the 1.5 spacing of a house style cannot ask for it.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|tests/table/spacing.tex| line 15; \verb|tex/apa7x-floats.sty| lines 68 to 81; \verb|grep tablespacing docs/api.json docs/ai-guide.tex| finds nothing.
+
+\section{Steps}
+\begin{enumerate}
+  \item Add a public command \verb!\tablespacing{<1|1.5|2>}! (global, document-wide, may be given before or inside \verb|\begin{document}|; no class option, so \verb|tex/apa7x.cls| is not touched). Invalid values give a class error naming the three values.
+  \item Keep the default (single). Number, title and notes stay double spaced (R-TABLE-15).
+  \item Log for P6-18: the new command for \verb|docs/api.json| and \verb|docs/ai-guide.tex|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] The spacing test uses the public command (not \verb|\renewcommand|) for 1.5 and 2; it fails without the command.
+  \item[$\square$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.8; APAX_TEST_OUT=build/P6-01.8 make test T=table
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es,checktiers={style}]{apa7x}
+\addbibresource{tests/check-style/style.bib}
+\begin{document}
+
+\section{Método}
+Mismas palabras en sentidos correctos. Se usó un diseño entre sujetos con una muestra, las personas mayores y los adultos mayores participaron junto con personas que usan sillas de ruedas, madres que reciben beneficios de TANF y personas que viven sin hogar. El sexo asignado al nacer se registró, con pronombres elegidos. Los viejos amigos de la familia y los ancianos del cuento no cuentan. Se conservaron puntajes entre 2.5 y 4.0, y tanto la primera tarea como la segunda fueron breves. Los datos y los corpus eran claros; la persona dijo que el autor de la escala (Doe, 2020) estaba de acuerdo y que los autores lo dijeron.
+
+Una participante dijo \enquote{los ancianos y los gais, él/ella, sexo opuesto, una suma total, en el momento presente} (Doe, 2020, p. 4).
+
+El título \emph{Un estudio de los ancianos y la homosexualidad} es una obra.
+
+\begin{quote}
+Los ancianos, los gais, los homosexuales, sexo de nacimiento, caucásico, madres de asistencia social, el/los autor(es), entre 2.5-4.0, una suma total y los currícula se mantienen como los escribió la fuente (Doe, 2020, p. 5).
+\end{quote}
+
+Código \texttt{los ancianos, él/ella, currícula} y \verb|los gais, una suma total| son literales.
+\apaxcheckignore{Los ancianos, los gais, él/ella, sexo de nacimiento, una suma total y entre 2.5-4.0.}
+
+Véase \parencite{doe2020}.
+
+\printreferences
+\end{document}

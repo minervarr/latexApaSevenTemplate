@@ -1,0 +1,8 @@
+# lenguaje sin sesgo en espanol: solo los terminos que el manual imprime como terminos que se evitan
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py bias-es "^advisory\\tR-BIAS-11\\t.*\\tlos gais" "^advisory\\tR-BIAS-11\\t.*\\tesquizofrénicos"
+script: python3 tests/check-style/report_has.py bias-es "^advisory\\tR-BIAS-3\\t.*\\tsenil" "^advisory\\tR-BIAS-4\\t.*\\tatado a una silla de ruedas" "^advisory\\tR-BIAS-4\\t.*\\tlisiados"
+script: python3 tests/check-style/report_has.py bias-es "^advisory\\tR-BIAS-5\\t.*\\tsexo de nacimiento" "^advisory\\tR-BIAS-16\\t.*\\tsexo opuesto" "^advisory\\tR-BIAS-16\\t.*\\tpronombres preferidos"
+script: python3 tests/check-style/report_has.py bias-es "^advisory\\tR-BIAS-7\\t.*\\tcaucásicas" "^advisory\\tR-BIAS-8\\t.*\\thomosexuales" "^advisory\\tR-BIAS-8\\t.*\\tpreferencia sexual"
+script: python3 tests/check-style/report_has.py bias-es "^advisory\\tR-BIAS-9\\t.*\\tmadres de asistencia social" "^advisory\\tR-BIAS-12\\t.*\\tmanejo del paciente"

@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-03.1
+% title: \duedate accepts only ISO input; any other text is a fatal TeX error
+% phase: P6
+% status: done
+% depends_on: [P6-03]
+% owned_files:
+%   - tex/apa7x-lang.sty (\apax@formatdate)
+%   - tests/title/ (new test files)
+% rules: [R-TITLE-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03.1 --- \duedate accepts only ISO input; any other text is a fatal TeX error}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P603-1 of \verb|docs/review/P6-03.tex|. EN \S2.3 and ES \S2.3 say the due date is written in the month, day and year format used in the author's country (``usually November 4, 2020, or 4 November 2020''; ISO 2020-11-04 where that is the standard). The class converts an ISO date into the pattern of the language, which is good, but \verb|\duedate{March 3, 2026}| or \verb|\duedate{03/04/2026}| stops the compilation with ``Argument of \textbackslash\_\_apax\_date:w has an extra \}'' (seen in build/P6-03/t/b2.log and b3.log). The author is forced to know the ISO convention and cannot use the British order or a free text.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-03.tex|, \verb|docs/spec/apa7-rules.tex| (R-TITLE-7), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|\apax@formatdate| (expandable): if the argument matches exactly \verb|YYYY-MM-DD| with valid month 1--12 and day 1--31, keep today's behaviour. Otherwise print the argument unchanged (the author's own format; it is the author's text, never rewritten).
+  \item Keep the output of ISO input byte-identical (existing tests tests/title/student-en and student-es).
+  \item Do not add language strings. If you want a warning for an unrecognised text, that belongs to the P6-15 check, not here.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] \verb|\duedate{March 3, 2026}| compiles and the title page prints ``March 3, 2026'' (new test, fails with the current error).
+  \item[$\boxtimes$] \verb|\duedate{2026-03-03}| still prints ``March 3, 2026'' (EN) and ``3 de marzo de 2026'' (ES); \verb|\duedate{2026-13-45}| does not abort the run (prints as typed or warns).
+  \item[$\boxtimes$] Note for the orchestrator: \verb|docs/ai-guide.tex| (line 226, ``\verb|ISO date|'') and \verb|docs/usage.tex| (line 138) must say that free text is also accepted; they belong to other tasks (P4-03 files), list this as a request.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-03.1; APAX_TEST_OUT=build/P6-03.1 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-03: created from the review P6-03.
+2026-12-07 worker-p6-03-1: \verb|\apax@formatdate| converts only an exact YYYY-MM-DD (4-digit year, month 1--12, day 1--31); anything else prints as typed. New tests tests/title/duedate-{free-en,british,slash,iso-bad} (no snapshots) fail on the old .sty (fatal ``extra \}'', verified by restoring HEAD's file) and pass now; student-en/es unchanged. make test: 186 tests, 0 failed checks. make lint: failures only in tex/apa7x-check.sty (another worker's file).
+2026-12-07 worker-p6-03-1: request: docs/ai-guide.tex (line 226) and docs/usage.tex (line 138) should say that free text is also accepted and printed unchanged. No golden updated.
+2026-12-07 orchestrator (review): independent reviewer approved; the test fails with the old module and passes now. Minor limits noted in the review (not blocking). Done.
+\end{document}

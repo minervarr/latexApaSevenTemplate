@@ -271,6 +271,7 @@ ES \textcite{es2019}:  García y López (2019)
 ES reference: García, M., & López, J. (2019). Resiliencia en adolescentes. Revista de Psicología, 12(2), 100-115. https://doi.org/10.1000/rp.2019.12
 \end{verbatim}
 \subsection{Article in press}
+Use \verb|pubstate = {inpress}| for an article that is accepted and not yet out (APA 8.5, ES ``en prensa''). Do not use \verb|pubstate = {forthcoming}|: it prints ``forthcoming'' (ES ``prox.'') in the citation and the list, which is not APA wording.
 \begin{verbatim}
 @article{inpress,
   author = {Zeta, Zoe},
@@ -304,6 +305,25 @@ EN reference: Cuomo, M. (2019, April 11). Strategies for managing remote teams. 
 ES \parencite{cuomo2b}: (Cuomo, 2019)
 ES \textcite{cuomo2b}:  Cuomo (2019)
 ES reference: Cuomo, M. (2019, 11 de abril). Strategies for managing remote teams. The New York Times. https://www.nytimes.com/2019/04/11/remote.html
+\end{verbatim}
+\subsection{Magazine article with volume and issue (\texttt{nonacademic})}
+\verb|entrysubtype = {nonacademic}| makes an \verb|@article| print the full date and the volume with the issue (APA 10.1, Example 15):
+\begin{verbatim}
+@article{science2019,
+  author = {Bergstrom, Carl T. and West, Jevin D.},
+  title = {Magazine article with volume and issue},
+  journaltitle = {Science},
+  entrysubtype = {nonacademic},
+  date = {2019-01-04}, volume = {363}, number = {6422}, pages = {10--12},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{science2019}: (Bergstrom & West, 2019)
+EN \textcite{science2019}:  Bergstrom and West (2019)
+EN reference: Bergstrom, C. T., & West, J. D. (2019, January 4). Magazine article with volume and issue. Science, 363(6422), 10–12.
+ES \parencite{science2019}: (Bergstrom & West, 2019)
+ES \textcite{science2019}:  Bergstrom y West (2019)
+ES reference: Bergstrom, C. T., & West, J. D. (2019, 4 de enero). Magazine article with volume and issue. Science, 363(6422), 10-12.
 \end{verbatim}
 \subsection{Article with 21 or more authors (R-REF-5)}
 \begin{verbatim}
@@ -372,7 +392,7 @@ EN \textcite{american2020}:  American Psychological Association (2020)
 EN reference: American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.).
 ES \parencite{american2020}: (American Psychological Association, 2020)
 ES \textcite{american2020}:  American Psychological Association (2020)
-ES reference: American Psychological Association. (2020). Publication manual of the American Psychological Association (7.a ed.).
+ES reference: American Psychological Association. (2020). Publication manual of the American Psychological Association (7a ed.).
 \end{verbatim}
 \subsection{Group author, report}
 \begin{verbatim}
@@ -435,7 +455,7 @@ EN \textcite{jackson2019}:  Jackson (2019)
 EN reference: Jackson, L. M. (2019). The psychology of prejudice: From attitudes to social action (2nd ed.). American Psychological Association. https://doi.org/10.1037/0000168-000
 ES \parencite{jackson2019}: (Jackson, 2019)
 ES \textcite{jackson2019}:  Jackson (2019)
-ES reference: Jackson, L. M. (2019). The psychology of prejudice: From attitudes to social action (2.a ed.). American Psychological Association. https://doi.org/10.1037/0000168-000
+ES reference: Jackson, L. M. (2019). The psychology of prejudice: From attitudes to social action (2a ed.). American Psychological Association. https://doi.org/10.1037/0000168-000
 \end{verbatim}
 \subsection{Book without date}
 \begin{verbatim}
@@ -505,7 +525,7 @@ EN \textcite{aron2019}:  Aron and Miller (2019)
 EN reference: Aron, L., & Miller, J. (2019). Psychoanalytic perspectives on the self. In G. O. Gabbard & B. E. Litowitz (Eds.), Textbook of psychoanalysis (3rd ed., pp. 45–62). American Psychiatric Association Publishing.
 ES \parencite{aron2019}: (Aron & Miller, 2019)
 ES \textcite{aron2019}:  Aron y Miller (2019)
-ES reference: Aron, L., & Miller, J. (2019). Psychoanalytic perspectives on the self. En G. O. Gabbard & B. E. Litowitz (Eds.), Textbook of psychoanalysis (3.a ed., pp. 45-62). American Psychiatric Association Publishing.
+ES reference: Aron, L., & Miller, J. (2019). Psychoanalytic perspectives on the self. En G. O. Gabbard & B. E. Litowitz (Eds.), Textbook of psychoanalysis (3a ed., pp. 45-62). American Psychiatric Association Publishing.
 \end{verbatim}
 \subsection{Book in Spanish}
 \begin{verbatim}
@@ -522,7 +542,7 @@ EN \textcite{es2020}:  Rodríguez (2020)
 EN reference: Rodríguez, C. (2020). Psicología del desarrollo (3rd ed.). Editorial Universitaria.
 ES \parencite{es2020}: (Rodríguez, 2020)
 ES \textcite{es2020}:  Rodríguez (2020)
-ES reference: Rodríguez, C. (2020). Psicología del desarrollo (3.a ed.). Editorial Universitaria.
+ES reference: Rodríguez, C. (2020). Psicología del desarrollo (3a ed.). Editorial Universitaria.
 \end{verbatim}
 \subsection{Report by individual authors}
 \begin{verbatim}
@@ -684,27 +704,30 @@ ES \textcite{nodateweb}:  Centers for Disease Control and Prevention (s.f.)
 ES reference: Centers for Disease Control and Prevention. (s.f.). About mental health. Recuperado el 4 de marzo de 2021, de https://www.example.org/about-mh
 \end{verbatim}
 \subsection{Video (\texttt{@video})}
+The site or studio goes in \verb|publisher|: \verb|@video| and \verb|@audio| ignore \verb|organization| (APA 9.23, Examples 88 and 90).
 \begin{verbatim}
 @video{ted2018,
   author = {{TED}},
   title = {The power of vulnerability},
   date = {2018-06-04}, titleaddon = {Video},
-  organization = {YouTube},
+  publisher = {YouTube},
   url = {https://www.youtube.com/watch?v=abc123},
 }
 \end{verbatim}
 \begin{verbatim}
 EN \parencite{ted2018}: (TED, 2018)
 EN \textcite{ted2018}:  TED (2018)
-EN reference: TED. (2018, June 4). The power of vulnerability [Video]. https://www.youtube.com/watch?v=abc123
+EN reference: TED. (2018, June 4). The power of vulnerability [Video]. YouTube. https://www.youtube.com/watch?v=abc123
 ES \parencite{ted2018}: (TED, 2018)
 ES \textcite{ted2018}:  TED (2018)
-ES reference: TED. (2018, 4 de junio). The power of vulnerability [Video]. https://www.youtube.com/watch?v=abc123
+ES reference: TED. (2018, 4 de junio). The power of vulnerability [Video]. YouTube. https://www.youtube.com/watch?v=abc123
 \end{verbatim}
 \subsection{Podcast (\texttt{@audio})}
+The role in parentheses (Host, Director, \dots) comes from the name annotation \verb|author+an:role = {1=host}|, where 1 is the position of the name (APA 9.10, 10.13).
 \begin{verbatim}
 @audio{podcast2019,
   author = {Vedantam, Shankar},
+  author+an:role = {1=host},
   title = {Hidden brain},
   titleaddon = {Audio podcast},
   date = {2019-05-06},
@@ -714,15 +737,17 @@ ES reference: TED. (2018, 4 de junio). The power of vulnerability [Video]. https
 \begin{verbatim}
 EN \parencite{podcast2019}: (Vedantam, 2019)
 EN \textcite{podcast2019}:  Vedantam (2019)
-EN reference: Vedantam, S. (2019, May 6). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
+EN reference: Vedantam, S. (Host). (2019, May 6). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
 ES \parencite{podcast2019}: (Vedantam, 2019)
 ES \textcite{podcast2019}:  Vedantam (2019)
-ES reference: Vedantam, S. (2019, 6 de mayo). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
+ES reference: Vedantam, S. (Anfitrión). (2019, 6 de mayo). Hidden brain [Audio podcast]. https://www.example.org/hidden-brain
 \end{verbatim}
 \subsection{Social media post}
+The account name with the handle, ``Name [@handle].'' (APA 10.15), comes from the name annotation \verb|author+an:username = {1="@handle"}|; the value must be in quotes, otherwise the handle is not printed. The in-text citation stays ``(Smith, 2019)'' as in Example 103.
 \begin{verbatim}
 @online{tweet2019,
   author = {Smith, Jordan},
+  author+an:username = {1="@jsmith"},
   title = {Sleep is important for memory},
   titleaddon = {Tweet},
   organization = {Twitter},
@@ -733,10 +758,10 @@ ES reference: Vedantam, S. (2019, 6 de mayo). Hidden brain [Audio podcast]. http
 \begin{verbatim}
 EN \parencite{tweet2019}: (Smith, 2019)
 EN \textcite{tweet2019}:  Smith (2019)
-EN reference: Smith, J. (2019, May 2). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
+EN reference: Smith, J. [@jsmith]. (2019, May 2). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
 ES \parencite{tweet2019}: (Smith, 2019)
 ES \textcite{tweet2019}:  Smith (2019)
-ES reference: Smith, J. (2019, 2 de mayo). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
+ES reference: Smith, J. [@jsmith]. (2019, 2 de mayo). Sleep is important for memory [Tweet]. Twitter. https://twitter.com/x/status/1
 \end{verbatim}
 \subsection{Song (\texttt{@misc})}
 \begin{verbatim}
@@ -759,6 +784,7 @@ ES reference: Sheeran, E. (2017). Shape of you [Song].
 \begin{verbatim}
 @video{movie2016,
   author = {Chazelle, Damien},
+  author+an:role = {1=director},
   title = {{La La Land}},
   titleaddon = {Film},
   date = {2016}, publisher = {Summit Entertainment},
@@ -767,10 +793,10 @@ ES reference: Sheeran, E. (2017). Shape of you [Song].
 \begin{verbatim}
 EN \parencite{movie2016}: (Chazelle, 2016)
 EN \textcite{movie2016}:  Chazelle (2016)
-EN reference: Chazelle, D. (2016). La La Land [Film]. Summit Entertainment.
+EN reference: Chazelle, D. (Director). (2016). La La Land [Film]. Summit Entertainment.
 ES \parencite{movie2016}: (Chazelle, 2016)
 ES \textcite{movie2016}:  Chazelle (2016)
-ES reference: Chazelle, D. (2016). La La Land [Film]. Summit Entertainment.
+ES reference: Chazelle, D. (Director). (2016). La La Land [Film]. Summit Entertainment.
 \end{verbatim}
 \subsection{AI tool}
 \begin{verbatim}
@@ -823,6 +849,591 @@ ES \parencite{brown1954}: (Brown v. Board of Education, 1954)
 ES \textcite{brown1954}:  Brown v. Board of Education (1954)
 ES reference: Brown v. Board of Education, 347 U.S. 483 (1954).
 \end{verbatim}
+\section{Legal references (Chapter 11)}
+
+The 29 examples of APA 7 Chapter 11 are in \verb|docs/recipes/legal.bib| and the recipe \verb|docs/recipes/17-legal-references.tex|; the output below is checked by \verb|tests/citations/legal-en.tex| and \verb|legal-en.expect|. biblatex-apa prints a legal entry as in the book only when the entry has the right fields; the class does not change the style (R-REF-8). The Table 11.2 abbreviations (``F. Supp. 2d'', ``Cal. Rptr.'', ``Tex. Ct. App.'') are the author's text: write them in the field as the Bluebook gives them. The recipe leaves out the optional URLs that the book shows for examples 6, 9 to 13, 20 and 22 (APA 11.5 and 11.6 call them optional); add \verb|url| as in example 1 if you want them. Dates are given with \verb|date|. Where the output differs from the book, the example says so under ``Differs from the book'' and the difference is in \verb|docs/known-issues.tex|; the \verb|.expect| file carries a comment on each pinned line. Spanish: the strings of the legal entry types (``vs.'', ``Const.\ de E.U.'', ``Enm.'', ``párr.'') come from the class (keys \verb|bib-*|); the Spanish examples are in \verb|tests/citations/legal-es.tex|.
+
+\subsection{Court decisions (examples 1 to 7)}
+APA 11.4. Use \verb|@jurisdiction|. The reporter goes in \verb|citation|, the court in \verb|organization| and the year in \verb|date|; without \verb|organization| the court is not printed (``(2001)'' instead of ``(N.D. Ohio 2001)''). A decision of the Supreme Court has no court. The \verb|citation+an| annotations of biblatex-apa are read by biber but ignored by the style (version 9.20): do not use them.
+\begin{itemize}
+\item \textbf{No page number (example 2).} Three underscores stand for the page: \verb|citation = {576 U.S. \_\_\_}|. A bare \verb|___| stops LaTeX (``Missing \$ inserted''). In \verb|url| the underscore is written plain.
+\item \textbf{Title ending in a period (example 3).} In ``Merrell Dow Pharmaceuticals, Inc.'' the period closes the title, and biblatex-apa then drops the comma before the year in the citation. End the title with \verb|\isdot|: \verb|title = {Daubert v. Merrell Dow Pharmaceuticals, Inc.\isdot}|. Without it the citation reads ``(Daubert v. Merrell Dow Pharmaceuticals, Inc. 1991)''.
+\item \textbf{Appeal (example 5).} The history goes in \verb|citation| as a list of braced items, the abbreviation in italics; \verb|organization| is the court of the appeal, \verb|date| the year of the appeal and \verb|origdate| the year of the first decision. The citation then shows ``1981/1984''. Do not write \verb|date = {1981/1984}|: that is a date range and prints ``1981--1984''.
+\item \textbf{Parallel citations (example 6).} One braced item for each reporter.
+\end{itemize}
+\begin{verbatim}
+@jurisdiction{daubert1991,
+  title = {Daubert v. Merrell Dow Pharmaceuticals, Inc.\isdot},
+  citation = {951 F.2d 1128}, organization = {9th Cir.}, date = {1991},
+}
+@jurisdiction{durflinger1984,
+  title = {Durflinger v. Artiles},
+  citation = {{563 F. Supp. 322 (D. Kan. 1981)}, {\emph{aff'd}}, {727 F.2d 888}},
+  organization = {10th Cir.}, origdate = {1981}, date = {1984},
+}
+@jurisdiction{tarasoff1976,
+  title = {Tarasoff v. Regents of the University of California},
+  citation = {{17 Cal.3d 425}, {131 Cal. Rptr. 14}, {551 P.2d 334}}, date = {1976},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{daubert1991}: (Daubert v. Merrell Dow Pharmaceuticals, Inc., 1991)
+EN reference: Daubert v. Merrell Dow Pharmaceuticals, Inc., 951 F.2d 1128 (9th Cir. 1991).
+EN \parencite{durflinger1984}: (Durflinger v. Artiles, 1981/1984)
+EN \textcite{durflinger1984}:  Durflinger v. Artiles (1981/1984)
+EN reference: Durflinger v. Artiles, 563 F. Supp. 322 (D. Kan. 1981), aff’d, 727 F.2d 888 (10th Cir. 1984).
+EN reference: Tarasoff v. Regents of the University of California, 17 Cal.3d 425, 131 Cal. Rptr. 14, 551 P.2d 334 (1976).
+\end{verbatim}
+The entries for examples 1, 2, 4 and 7 follow the same pattern (\verb|burriola2001| has \verb|organization = {N.D. Ohio}|, \verb|morales1992| has \verb|organization = {Tex. Ct. App.}|). The in-text form is the case name and the year; the case name is in italics in the text and plain in the list, as the book says.
+
+\subsection{Statutes (examples 8 to 13)}
+APA 11.5. Use \verb|@legislation|. The code citation goes in \verb|location|, in double braces (\verb|{{42 U.S.C. § 12101 et seq.}}|), and the year of the compilation in \verb|date|. When the in-text name is shorter than the title, give it in \verb|shorttitle| (``Americans With Disabilities Act'' for ``Americans With Disabilities Act of 1990''). A public law number and a Statutes at Large citation are two braced items. The year of a revised statute: \verb|origdate = {1971}| and \verb|date = {2009}| print ``(1971 \& rev.\ 2009)'' in the list and ``1971/2009'' in the text.
+\begin{verbatim}
+@legislation{civilrights1964,
+  title = {Civil Rights Act of 1964}, shorttitle = {Civil Rights Act},
+  location = {{Pub. L. No. 88-352}, {78 Stat. 241}}, date = {1964},
+}
+@legislation{florida2009,
+  title = {Florida Mental Health Act},
+  location = {{Fla. Stat. § 394}}, origdate = {1971}, date = {2009},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{civilrights1964}: (Civil Rights Act, 1964)
+EN reference: Civil Rights Act of 1964, Pub. L. No. 88-352, 78 Stat. 241 (1964).
+EN \parencite{florida2009}: (Florida Mental Health Act, 1971/2009)
+EN reference: Florida Mental Health Act, Fla. Stat. § 394 (1971 & rev. 2009).
+\end{verbatim}
+
+\subsection{Legislative materials (examples 14 to 18)}
+APA 11.6. Use \verb|@legmaterial|. Testimony, hearing and bill: the title (with the committee or the bill number, as the book writes it) in \verb|title|, the Congress in \verb|location|, the year in \verb|date|, the testifier in \verb|note|, and \verb|shorttitle| for the in-text name. An enacted resolution and a report have no title: \verb|source = {senate}| or \verb|{houseofrepresentatives}|, \verb|type = {resolution}| or \verb|{report}| and \verb|number|. Such an entry has no title to sort by, so it goes first in the list; give a \verb|sortkey| with its name (\verb|sortkey = {S. Res. 438}|) to put it in the alphabetical place.
+\begin{verbatim}
+@legmaterial{sres438,
+  sortkey = {S. Res. 438}, source = {senate}, type = {resolution}, number = {438},
+  location = {{114th Cong.}, {162 Cong. Rec. 2394}}, date = {2016}, note = {enacted},
+}
+@legmaterial{hrrep114358,
+  sortkey = {H.R. Rep. No. 114-358}, source = {houseofrepresentatives}, type = {report},
+  number = {114-358}, date = {2015},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{sres438}: (S. Resolution 438, 2016)
+EN \textcite{sres438}:  Senate Resolution 438 (2016)
+EN reference: S. Res. 438, 114th Cong., 162 Cong. Rec. 2394 (2016) (enacted).
+EN \parencite{hrrep114358}: (H.R. Rep. No. 114-358, 2015)
+EN \textcite{hrrep114358}:  House of Representatives Report No. 114-358 (2015)
+EN reference: H.R. Rep. No. 114-358 (2015).
+\end{verbatim}
+
+\subsection{Administrative and executive materials (examples 19 to 21)}
+APA 11.7. Use \verb|@legadminmaterial| with the code citation in \verb|citation|. A rule not yet codified has \verb|keywords = {proposed}|, the full date and the future place in \verb|note|; the in-text name is \verb|shorttitle|. An executive order has the order as its title.
+\emph{Differs from the book (example 21): the narrative citation of an executive order prints ``Exec. Order No. 13,676 (2014)''; the book writes ``Executive Order No. 13,676 (2014)''. The text form of the style is the abbreviation of the list; write the narrative by hand if you want the book form (known issues, ``Narrative forms of legal materials'').}
+\begin{verbatim}
+@legadminmaterial{fr32391,
+  title = {Defining and Delimiting the Exemptions for Executive, Administrative, Professional, Outside Sales and Computer Employees},
+  shorttitle = {Defining and Delimiting},
+  citation = {81 F.R. 32391}, date = {2016-05-23}, keywords = {proposed},
+  note = {to be codified at 29 C.F.R. § 541},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{fr32391}: (Defining and Delimiting, 2016)
+EN reference: Defining and Delimiting the Exemptions for Executive, Administrative, Professional, Outside Sales and Computer Employees, 81 F.R. 32391 (proposed May 23, 2016) (to be codified at 29 C.F.R. § 541).
+EN \parencite{eo13676}: (Exec. Order No. 13,676, 2014)
+EN \textcite{eo13676}:  Exec. Order No. 13,676 (2014)
+EN reference: Exec. Order No. 13,676, 3 C.F.R. 294 (2014).
+\end{verbatim}
+
+\subsection{Patent (example 22)}
+APA 11.8. Use \verb|@patent|; the inventors are the authors. The patent is described by \verb|type = {U.S. Patent}| and \verb|number|, and the office in \verb|publisher| in double braces. Without the braces ``U.S. Patent and Trademark Office'' is split at ``and'' into two names, and the standard \verb|type| strings print ``pat.''.
+\begin{verbatim}
+@patent{hiremath2016,
+  author = {Hiremath, S. C. and Kumar, S. and Lu, F. and Salehi, A.},
+  title = {Using metaphors to present concepts across different intellectual domains},
+  type = {U.S. Patent}, number = {9,367,592},
+  publisher = {{U.S. Patent and Trademark Office}}, date = {2016},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{hiremath2016}: (Hiremath et al., 2016)
+EN reference: Hiremath, S. C., Kumar, S., Lu, F., & Salehi, A. (2016). Using metaphors to present concepts across different intellectual domains (U.S. Patent No. 9,367,592). U.S. Patent and Trademark Office.
+\end{verbatim}
+
+\subsection{Constitutions and charters (examples 23 to 28)}
+APA 11.9. Use \verb|@constitution| with \verb|source = {usconst}| or \verb|{unchart}| (the class defines the strings; a plain text in \verb|source| prints bold and without a space), and \verb|article|, \verb|section|, \verb|amendment| or \verb|part|. A repealed amendment has \verb|keywords = {repealed}| and the year in \verb|eventdate|. The entry has no title and sorts first in the list: give it a \verb|sortkey|. A whole constitution needs no citation (write it in the text). A state constitution (example 24) has no string in the class: declare one in the preamble, written like the strings of the class, \verb|\NewBibliographyString{scconst}| and \verb|\DefineBibliographyStrings{english}{scconst={{S.C. Const.}{}}}|, and use \verb|source = {scconst}|; the recipe does it. In a Spanish paper declare it with \verb|\DefineBibliographyStrings{spanish}{scconst={{S.C. Const.}{}}}|. The book is inconsistent in example 24: the entry reads ``art. XI, \S~3'' and the parenthetical citation ``art. IX, \S~3''; the style prints the article of the entry in both.
+\emph{Differs from the book (examples 23 to 28): the narrative citation prints the abbreviation (``Amendment XIX to the U.S. Const.'', ``Article XI, Section 3, of the S.C. Const.''); the book writes ``to the U.S. Constitution'', ``Amendments I--X'' and ``of the United Nations Charter''. The parenthetical citation and the list are as in the book. Write the narrative sentence by hand (known issues, ``Narrative forms of legal materials''). Also, biblatex warns that a bibliography string with an empty name is undefined, for every constitution entry; the output is not affected.}
+\begin{verbatim}
+@constitution{usconst-amend18,
+  sortkey = {U.S. Const. amend. XVIII}, source = {usconst}, amendment = {XVIII},
+  keywords = {repealed}, eventdate = {1933},
+}
+@constitution{unchart,
+  sortkey = {U.N. Charter}, source = {unchart}, article = {1}, part = {3},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{usconst-amend18}: (U.S. Const. amend. XVIII, repealed 1933)
+EN \textcite{usconst-amend18}:  Amendment XVIII to the U.S. Const. was repealed in 1933
+EN reference: U.S. Const. amend. XVIII (repealed 1933).
+EN \parencite{unchart}: (U.N. Charter art. 1, para. 3)
+EN reference: U.N. Charter art. 1, para. 3.
+\end{verbatim}
+
+\subsection{Treaty (example 29)}
+APA 11.10. Use \verb|@legal| with the title and the full date; the list shows the date as ``November 20, 1989'' and the citation the year.
+\begin{verbatim}
+@legal{crc1989,
+  title = {United Nations Convention on the Rights of the Child}, date = {1989-11-20},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{crc1989}: (United Nations Convention on the Rights of the Child, 1989)
+EN reference: United Nations Convention on the Rights of the Child, November 20, 1989,
+\end{verbatim}
+
+\section{Patterns of Chapter 10 that need the right data}
+
+These patterns print as in the APA manual (Chapter 10), but only when the \verb|.bib| entry uses the right device. The entries are in \verb|tests/citations/guide.bib| (keys \verb|pt*|) and the output below was copied from \verb|tests/citations/patterns-en.tex| and \verb|patterns-es.tex|. Dates are given with \verb|date|. Where the output differs from the book, the recipe says so under ``Differs from the book'' and the difference is listed in \verb|docs/known-issues.tex|; the \verb|.expect| files carry a comment on each pinned line. The text of a bracketed description is the author's and is not translated: the tests use the English text in both languages, and the last recipe shows entries with Spanish data.
+
+\subsection{Conference session (\texttt{@presentation})}
+APA 10.5, Example 60. The type of presentation goes in \verb|titleaddon|, the conference in \verb|eventtitle|, the place in \verb|venue| and the dates in \verb|date| as a range (\verb|YYYY-MM-DD/YYYY-MM-DD|).
+\emph{Differs from the book (ES Example~60): the Spanish list prints the range inside one month as ``12 de julio-15'' and the manual writes ``12-15 de julio''. The date format comes from biblatex-apa; there is no workaround that gives the book form (known issues, ``Date ranges in Spanish'').}
+\begin{verbatim}
+@presentation{ptsession,
+  author = {Fistek, Amy and Jester, Emily and Sonnenberg, Kate},
+  title = {Everybody's got a little music in them: Using music therapy to connect, engage, and motivate},
+  titleaddon = {Conference session},
+  eventtitle = {Autism Society National Conference},
+  venue = {Milwaukee, WI, United States},
+  date = {2017-07-12/2017-07-15},
+  url = {https://asa.confex.com/asa/2017/webprogramarchives/Session9517.html},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptsession}: (Fistek et al., 2017)
+EN \textcite{ptsession}:  Fistek et al. (2017)
+EN reference: Fistek, A., Jester, E., & Sonnenberg, K. (2017, July 12–15). Everybody’s got a little music in them: Using music therapy to connect, engage, and motivate [Conference session]. Autism Society National Conference, Milwaukee, WI, United States. https://asa.confex.com/asa/2017/webprogramarchives/Session9517.html
+ES \parencite{ptsession}: (Fistek et al., 2017)
+ES \textcite{ptsession}:  Fistek et al. (2017)
+ES reference: Fistek, A., Jester, E., & Sonnenberg, K. (2017, 12 de julio-15). Everybody’s got a little music in them: Using music therapy to connect, engage, and motivate [Conference session]. Autism
+\end{verbatim}
+\subsection{Conference paper presented, not published (\texttt{@presentation})}
+APA 10.5, Example 61. Same fields as the session; \verb|titleaddon = {Paper presentation}|. The two months of the range print as in the book in ES (``30 de marzo-2 de abril'').
+\begin{verbatim}
+@presentation{ptpaper,
+  author = {Maddox, Samantha and Hurling, Jessica and Stewart, Ellie and Edwards, Amber},
+  title = {If mama ain't happy, nobody's happy: The effect of parental depression on mood dysregulation in children},
+  titleaddon = {Paper presentation},
+  eventtitle = {Southeastern Psychological Association 62nd Annual Meeting},
+  venue = {New Orleans, LA, United States},
+  date = {2016-03-30/2016-04-02},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptpaper}: (Maddox et al., 2016)
+EN \textcite{ptpaper}:  Maddox et al. (2016)
+EN reference: Maddox, S., Hurling, J., Stewart, E., & Edwards, A. (2016, March 30–April 2). If mama ain’t happy, nobody’s happy: The effect of parental depression on mood dysregulation in children [Paper presentation]. Southeastern Psychological Association 62nd Annual Meeting, New Orleans, LA, United States.
+ES \parencite{ptpaper}: (Maddox et al., 2016)
+ES \textcite{ptpaper}:  Maddox et al. (2016)
+ES reference: Maddox, S., Hurling, J., Stewart, E., & Edwards, A. (2016, 30 de marzo-2 de abril). If mama ain’t happy, nobody’s happy: The effect of parental depression on mood dysregulation in children [Paper presentation]. Southeastern Psychological Association 62nd Annual Meeting, New Orleans, LA, United States.
+\end{verbatim}
+\subsection{Conference poster (\texttt{@presentation})}
+APA 10.5, Example 62. \verb|titleaddon = {Poster presentation}|.
+\emph{Differs from the book (ES Example~62): the Spanish list prints the range inside one month as ``27 de septiembre-30'' and the manual writes ``27-30 de septiembre''. The date format comes from biblatex-apa; there is no workaround that gives the book form (known issues, ``Date ranges in Spanish'').}
+\begin{verbatim}
+@presentation{ptposter,
+  author = {Pearson, Jennifer},
+  title = {Fat talk and its effects on state-based body image in women},
+  titleaddon = {Poster presentation},
+  eventtitle = {Australian Psychological Society Congress},
+  venue = {Sydney, NSW, Australia},
+  date = {2018-09-27/2018-09-30},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptposter}: (Pearson, 2018)
+EN \textcite{ptposter}:  Pearson (2018)
+EN reference: Pearson, J. (2018, September 27–30). Fat talk and its effects on state-based body image in women [Poster presentation]. Australian Psychological Society Congress, Sydney, NSW, Australia.
+ES \parencite{ptposter}: (Pearson, 2018)
+ES \textcite{ptposter}:  Pearson (2018)
+ES reference: Pearson, J. (2018, 27 de septiembre-30). Fat talk and its effects on state-based body image in women [Poster presentation]. Australian Psychological Society Congress, Sydney, NSW, Australia.
+\end{verbatim}
+\subsection{Special section of a journal (\texttt{@article} with \texttt{editor})}
+APA 10.1, Example 12. The editor takes the author position; the kind of section is the bracket description in \verb|titleaddon|.
+\begin{verbatim}
+@article{ptspecialsec,
+  editor = {Lilienfeld, Scott O.},
+  title = {Heterodox issues in psychology},
+  titleaddon = {Special section},
+  journaltitle = {Archives of Scientific Psychology},
+  date = {2018}, volume = {6}, number = {1}, pages = {51--104},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptspecialsec}: (Lilienfeld, 2018)
+EN \textcite{ptspecialsec}:  Lilienfeld (2018)
+EN reference: Lilienfeld, S. O. (Ed.). (2018). Heterodox issues in psychology [Special section]. Archives of Scientific Psychology, 6(1), 51–104.
+ES \parencite{ptspecialsec}: (Lilienfeld, 2018)
+ES \textcite{ptspecialsec}:  Lilienfeld (2018)
+ES reference: Lilienfeld, S. O. (Ed.). (2018). Heterodox issues in psychology [Special section]. Archives of Scientific Psychology, 6(1), 51-104.
+\end{verbatim}
+\subsection{Special issue of a journal (\texttt{@article} with \texttt{editor})}
+APA 10.1, Example 12. Same pattern with \verb|titleaddon = {Special issue}|. The bracket text is the author's: in a Spanish paper write \verb|titleaddon = {Edici\'on especial}| (the book prints ``[Edici\'on especial]''); the tests use the English text for both languages. A \verb|@periodical| entry (key \verb|ptspecialper|, last line below) prints no bracket at all.
+\begin{verbatim}
+@article{ptspecialiss,
+  editor = {McDaniel, Susan H. and Salas, Eduardo and Kazak, Anne E.},
+  title = {The science of teamwork},
+  titleaddon = {Special issue},
+  journaltitle = {American Psychologist},
+  date = {2018}, volume = {73}, number = {4},
+}
+@periodical{ptspecialper,
+  editor = {McDaniel, Susan H. and Salas, Eduardo and Kazak, Anne E.},
+  title = {Teamwork in practice},
+  journaltitle = {American Psychologist},
+  date = {2017}, volume = {72}, number = {4},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptspecialiss}: (McDaniel et al., 2018)
+EN \textcite{ptspecialiss}:  McDaniel et al. (2018)
+EN reference: McDaniel, S. H., Salas, E., & Kazak, A. E. (Eds.). (2018). The science of teamwork [Special issue]. American Psychologist, 73(4).
+EN reference (ptspecialper): McDaniel, S. H., Salas, E., & Kazak, A. E. (Eds.). (2017). Teamwork in practice. American Psychologist, 72(4).
+ES \parencite{ptspecialiss}: (McDaniel et al., 2018)
+ES \textcite{ptspecialiss}:  McDaniel et al. (2018)
+ES reference: McDaniel, S. H., Salas, E., & Kazak, A. E. (Eds.). (2018). The science of teamwork [Special issue]. American Psychologist, 73(4).
+ES reference (ptspecialper): McDaniel, S. H., Salas, E., & Kazak, A. E. (Eds.). (2017). Teamwork in practice. American Psychologist, 72(4).
+\end{verbatim}
+\subsection{Advance online publication}
+APA 10.1, Example 8. Give the year in \verb|date| and the words in \verb|howpublished|; in a Spanish paper write the words in Spanish (see the data pitfalls). Protect the first word after a question mark with braces (\verb|{E}ffects|), because the sentence-case conversion lowers it (see the known issues). Do not use \verb|pubstate = {forthcoming}| for this: it prints ``(forthcoming)'' (ES ``prox.'') in the citation and the list, and the book says ``in press'' (``en prensa''); for an accepted article use \verb|pubstate = {inpress}| as in the section ``Article in press''.
+\begin{verbatim}
+@article{ptadvance,
+  author = {Huestegge, Sujata M. and Raettig, Tim and Huestegge, Lynn},
+  title = {Are face-incongruent voices harder to process? {E}ffects of face--voice gender incongruency on basic cognitive information processing},
+  journaltitle = {Experimental Psychology},
+  date = {2019}, howpublished = {Advance online publication},
+  doi = {10.1027/1618-3169/a000440},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptadvance}: (Huestegge et al., 2019)
+EN \textcite{ptadvance}:  Huestegge et al. (2019)
+EN reference: Huestegge, S. M., Raettig, T., & Huestegge, L. (2019). Are face-incongruent voices harder to process? Effects of face–voice gender incongruency on basic cognitive information processing. Experimental Psychology. Advance online publication. https://doi.org/10.1027/1618-3169/a000440
+ES \parencite{ptadvance}: (Huestegge et al., 2019)
+ES \textcite{ptadvance}:  Huestegge et al. (2019)
+ES reference: Huestegge, S. M., Raettig, T., & Huestegge, L. (2019). Are face-incongruent voices harder to process? Effects of face–voice gender incongruency on basic cognitive information processing. Experimental Psychology. Advance online publication. https://doi.org/10.1027/1618-3169/a000440
+\end{verbatim}
+\subsection{Audiobook with a narrator (\texttt{narrator})}
+APA 10.2, Example 22. The narrator is a name list in \verb|narrator|; the role ``Narr.'' is added by the class strings.
+\begin{verbatim}
+@book{ptnarr,
+  author = {Cain, Susan},
+  narrator = {Mazur, Kathleen},
+  title = {Quiet: The power of introverts in a world that can't stop talking},
+  titleaddon = {Audiobook},
+  publisher = {Random House Audio},
+  date = {2012},
+  url = {http://bit.ly/2G0BpbI},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptnarr}: (Cain, 2012)
+EN \textcite{ptnarr}:  Cain (2012)
+EN reference: Cain, S. (2012). Quiet: The power of introverts in a world that can’t stop talking (K. Mazur, Narr.) [Audiobook]. Random House Audio. http://bit.ly/2G0BpbI
+ES \parencite{ptnarr}: (Cain, 2012)
+ES \textcite{ptnarr}:  Cain (2012)
+ES reference: Cain, S. (2012). Quiet: The power of introverts in a world that can’t stop talking (K. Mazur, Narr.) [Audiobook]. Random House Audio. http://bit.ly/2G0BpbI
+\end{verbatim}
+\subsection{Episode of a television series (\texttt{entrysubtype = \{tvepisode\}})}
+APA 10.12, Example 87. The series goes in \verb|maintitle|; \verb|entrysubtype| makes the bracket ``[TV series episode]'' itself, so do not repeat it in \verb|titleaddon|. The role of the author is a name annotation (\verb|author+an:role|), and \verb|execproducer| lists the executive producers. Protect the capitals of ``Season'' and ``Episode'' with braces (sentence case lowers them).
+\emph{Shortened against Example 87: the book lists more roles (writers, directors) and more executive producers; this entry gives one role and two producers.}
+
+\emph{Differs from the book (ES Example~87): the Spanish list prints ``(Productores ejecutivos)'' (as the book does in the series example) where the episode example writes ``(Directores ejecutivos)''; the string is the style's and the manual uses both (known issues, ``Spanish strings of the style'').}
+\begin{verbatim}
+@video{pttv,
+  author = {Barris, Kenya},
+  author+an:role = {1=writer},
+  execproducer = {Barris, Kenya and Groff, Jonathan},
+  title = {Lemons ({S}eason 3, {E}pisode 12)},
+  maintitle = {Black-ish},
+  entrysubtype = {tvepisode},
+  publisher = {Wilmore Films and Artists First},
+  date = {2017-01-11},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{pttv}: (Barris, 2017)
+EN \textcite{pttv}:  Barris (2017)
+EN reference: Barris, K. (Writer). (2017, January 11). Lemons (Season 3, Episode 12) [TV series episode]. In K. Barris & J. Groff (Executive Producers), Black-ish. Wilmore Films; Artists First.
+ES \parencite{pttv}: (Barris, 2017)
+ES \textcite{pttv}:  Barris (2017)
+ES reference: Barris, K. (Guionista). (2017, 11 de enero). Lemons (Season 3, Episode 12) [Episodio de serie de TV]. En K. Barris & J. Groff (Productores ejecutivos), Black-ish. Wilmore Films; Artists First.
+\end{verbatim}
+\subsection{Episode of a podcast (\texttt{entrysubtype = \{podcastepisode\}})}
+APA 10.13, Example 94. Same pattern: \verb|maintitle| is the podcast, the host is a role annotation, \verb|entrysubtype| makes the bracket ``[Audio podcast episode]''. Write ``{N}o.'' with braces inside the title.
+\begin{verbatim}
+@audio{ptpodcast,
+  author = {Glass, Ira},
+  author+an:role = {1=host},
+  title = {Amusement park ({N}o. 443)},
+  maintitle = {This American life},
+  entrysubtype = {podcastepisode},
+  publisher = {WBEZ Chicago},
+  date = {2011-08-12},
+  url = {https://www.thisamericanlife.org/radio-archives/episode/443/amusement-park},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptpodcast}: (Glass, 2011)
+EN \textcite{ptpodcast}:  Glass (2011)
+EN reference: Glass, I. (Host). (2011, August 12). Amusement park (No. 443) [Audio podcast episode]. In This American life. WBEZ Chicago. https://www.thisamericanlife.org/radio-archives/episode/443/amusement-park
+ES \parencite{ptpodcast}: (Glass, 2011)
+ES \textcite{ptpodcast}:  Glass (2011)
+ES reference: Glass, I. (Anfitrión). (2011, 12 de agosto). Amusement park (No. 443) [Episodio de podcast de audio]. En This American life. WBEZ Chicago. https://www.thisamericanlife.org/radio-archives/episode/443/amusement-park
+\end{verbatim}
+\subsection{Reprinted article (\texttt{related}, \texttt{relatedtype = \{reprintfrom\}})}
+APA 9.40, 10.3, Example 11. The entry that you read is the main entry; the original is a second entry with its own key, listed in \verb|related|. Cite only the main entry (the original is not listed on its own). The citation shows both years.
+\emph{Differs from the book: in EN and ES the comma after the title of the original is printed outside the closing quotation mark (the book puts it inside) (known issues).}
+\begin{verbatim}
+@article{ptreprint,
+  author = {Shore, Milton F.},
+  title = {Marking time in the land of plenty: Reflections on mental health in the {United States}},
+  journaltitle = {American Journal of Orthopsychiatry},
+  date = {2014}, volume = {84}, number = {6}, pages = {611--618},
+  doi = {10.1037/h0100165},
+  related = {ptreprintorig}, relatedtype = {reprintfrom},
+}
+@article{ptreprintorig,
+  author = {Shore, Milton F.},
+  title = {Marking time in the land of plenty: Reflections on mental health in the {United States}},
+  journaltitle = {American Journal of Orthopsychiatry},
+  date = {1981}, volume = {51}, number = {3}, pages = {391--402},
+  doi = {10.1111/j.1939-0025.1981.tb01388.x},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptreprint}: (Shore, 1981/2014)
+EN \textcite{ptreprint}:  Shore (1981/2014)
+EN reference: Shore, M. F. (2014). Marking time in the land of plenty: Reflections on mental health in the United States. American Journal of Orthopsychiatry, 84(6), 611–618. https://doi.org/10.1037/h0100165 (Reprinted from “Marking time in the land of plenty:
+ES \parencite{ptreprint}: (Shore, 1981/2014)
+ES \textcite{ptreprint}:  Shore (1981/2014)
+ES reference: Shore, M. F. (2014). Marking time in the land of plenty: Reflections on mental health in the United States. American Journal of Orthopsychiatry, 84(6), 611-618. https://doi.org/10.1037/h0100165 (Reimpreso de “Marking time in the land of plenty: Reflections on mental health in the United States”, 1981, American Journal of Orthopsychiatry, 51[3], 391-402, https://doi.org/10.1111/j.1939-0025.1981.tb01388.x)
+\end{verbatim}
+\subsection{Review of a film (\texttt{relatedtype = \{reviewof\}})}
+APA 10.7, Example 67. The reviewed work is a second entry. The bracket reads ``[Review of Title, by E. Brodsky]'' (ES ``[Rese\~na de \dots, de \dots]'').
+\emph{Differs from the book: Example 67 reads ``[Review of the film Title, by E. Brodsky]'' with the director; biblatex-apa prints neither ``the film'' nor ``Dir.'' (known issues).}
+\begin{verbatim}
+@article{ptreview,
+  author = {Mirabito, Lisa A. and Heck, Nicholas C.},
+  title = {Bringing {LGBTQ} youth theater into the spotlight},
+  journaltitle = {Psychology of Sexual Orientation and Gender Diversity},
+  date = {2016}, volume = {3}, number = {4}, pages = {499--500},
+  doi = {10.1037/sgd0000205},
+  related = {ptreviewfilm}, relatedtype = {reviewof},
+}
+@video{ptreviewfilm,
+  author = {Brodsky, Ezra},
+  title = {The year we thought about love},
+  titleaddon = {Film},
+  date = {2014},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptreview}: (Mirabito & Heck, 2016)
+EN \textcite{ptreview}:  Mirabito and Heck (2016)
+EN reference: Mirabito, L. A., & Heck, N. C. (2016). Bringing LGBTQ youth theater into the spotlight [Review of The year we thought about love, by E. Brodsky]. Psychology of Sexual Orientation and Gender Diversity, 3(4), 499–500. https://doi.org/10.1037/sgd0000205
+ES \parencite{ptreview}: (Mirabito & Heck, 2016)
+ES \textcite{ptreview}:  Mirabito y Heck (2016)
+ES reference: Mirabito, L. A., & Heck, N. C. (2016). Bringing LGBTQ youth theater into the spotlight [Reseña de The year we thought about love, de E. Brodsky]. Psychology of Sexual Orientation and Gender Diversity, 3(4), 499-500. https://doi.org/10.1037/sgd0000205
+\end{verbatim}
+\subsection{Comment on an article}
+APA 10.1, Example 18. Write the commenter as a group author in double braces, use \verb|entrysubtype = {nonacademic}| for the full date and the description in \verb|titleaddon|, with the article title between quotation marks and its first word protected, \verb|{H}ow|. The words ``Comment on the article'' are the author's: in a Spanish paper write ``Comentario en el art\'{\i}culo''. The \verb|relatedtype = {commenton}| device prints only the year and ``[Comment on ``Title'']'' without ``the article'', so it is not recommended.
+\begin{verbatim}
+@article{ptcomment,
+  author = {{KS in NJ}},
+  title = {From this article, it sounds like men are figuring something out that women have known forever. {I} know of many},
+  titleaddon = {Comment on the article ``{H}ow workout buddies can help stave off loneliness''},
+  journaltitle = {The Washington Post},
+  entrysubtype = {nonacademic},
+  date = {2019-01-15},
+  url = {https://wapo.st/2HDToGJ},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptcomment}: (KS in NJ, 2019)
+EN \textcite{ptcomment}:  KS in NJ (2019)
+EN reference: KS in NJ. (2019, January 15). From this article, it sounds like men are figuring something out that women have known forever. I know of many [Comment on the article “How workout buddies can help stave off loneliness”]. The Washington Post. https://wapo.st/2HDToGJ
+ES \parencite{ptcomment}: (KS in NJ, 2019)
+ES \textcite{ptcomment}:  KS in NJ (2019)
+ES reference: KS in NJ. (2019, 15 de enero). From this article, it sounds like men are figuring something out that women have known forever. I know of many [Comment on the article “How workout buddies can help stave off loneliness”]. The Washington Post. https://wapo.st/2HDToGJ
+\end{verbatim}
+\subsection{Data set (\texttt{version = \{V1\}})}
+APA 10.9, Example 75. Write only the version, \verb|V1|: the class prints the word ``Version'' itself. The identifier goes in \verb|number|.
+\emph{Spanish: the style prints ``Versi\'on V1''; the book keeps ``Version V1'' (known issues, ``Spanish strings of the style'').}
+\begin{verbatim}
+@dataset{ptdata,
+  author = {D'Souza, Annalise and Wiseheart, Melody},
+  title = {Cognitive effects of music and dance training in children},
+  titleaddon = {Data set},
+  version = {V1},
+  number = {ICPSR 37080},
+  publisher = {ICPSR},
+  date = {2018},
+  doi = {10.3886/ICPSR37080.v1},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptdata}: (D’Souza & Wiseheart, 2018)
+EN \textcite{ptdata}:  D’Souza and Wiseheart (2018)
+EN reference: D’Souza, A., & Wiseheart, M. (2018). Cognitive effects of music and dance training in children (ICPSR 37080; Version V1) [Data set]. ICPSR. https://doi.org/10.3886/ICPSR37080.v1
+ES \parencite{ptdata}: (D’Souza & Wiseheart, 2018)
+ES \textcite{ptdata}:  D’Souza y Wiseheart (2018)
+ES reference: D’Souza, A., & Wiseheart, M. (2018). Cognitive effects of music and dance training in children (ICPSR 37080; Versión V1) [Data set]. ICPSR. https://doi.org/10.3886/ICPSR37080.v1
+\end{verbatim}
+\subsection{Software (\texttt{version})}
+APA 10.10, Example 77. Same rule: \verb|version = {3.3.070}|, not ``Version 3.3.070''.
+\begin{verbatim}
+@software{ptsoft,
+  author = {Borenstein, Michael and Hedges, Larry and Higgins, Julian and Rothstein, Hannah},
+  title = {Comprehensive meta-analysis},
+  version = {3.3.070},
+  titleaddon = {Computer software},
+  publisher = {Biostat},
+  date = {2014},
+  url = {https://www.meta-analysis.com/},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptsoft}: (Borenstein et al., 2014)
+EN \textcite{ptsoft}:  Borenstein et al. (2014)
+EN reference: Borenstein, M., Hedges, L., Higgins, J., & Rothstein, H. (2014). Comprehensive meta-analysis (Version 3.3.070) [Computer software]. Biostat. https://www.meta-analysis.com/
+ES \parencite{ptsoft}: (Borenstein et al., 2014)
+ES \textcite{ptsoft}:  Borenstein et al. (2014)
+ES reference: Borenstein, M., Hedges, L., Higgins, J., & Rothstein, H. (2014). Comprehensive meta-analysis (Versión 3.3.070) [Computer software]. Biostat. https://www.meta-analysis.com/
+\end{verbatim}
+\subsection{Report with a number (\texttt{type} and \texttt{number})}
+APA 10.4, Example 57. The kind of report is \verb|type|, the number is \verb|number|; the style adds ``No.'' by itself, so do not write it in \verb|type|.
+\begin{verbatim}
+@report{ptreport,
+  author = {Lichtenstein, Jules},
+  title = {Profile of veteran business owners: More young veterans appear to be starting businesses},
+  type = {Issue Brief},
+  number = {1},
+  institution = {U.S. Small Business Administration, Office of Advocacy},
+  date = {2013},
+  url = {https://www.sba.gov/advocacy/issue-brief-1-veteran-business-owners},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptreport}: (Lichtenstein, 2013)
+EN \textcite{ptreport}:  Lichtenstein (2013)
+EN reference: Lichtenstein, J. (2013). Profile of veteran business owners: More young veterans appear to be starting businesses (Issue Brief No. 1). U.S. Small Business Administration, Office of Advocacy. https://www.sba.gov/advocacy/issue-brief-1-veteran-business-owners
+ES \parencite{ptreport}: (Lichtenstein, 2013)
+ES \textcite{ptreport}:  Lichtenstein (2013)
+ES reference: Lichtenstein, J. (2013). Profile of veteran business owners: More young veterans appear to be starting businesses (Issue Brief No. 1). U.S. Small Business Administration, Office of Advocacy. https://www.sba.gov/advocacy/issue-brief-1-veteran-business-owners
+\end{verbatim}
+\subsection{Chapter in a multivolume work}
+APA 9.20, 10.3, Example 45. Write the volume and its title inside the title text, as the book prints it: \verb|booktitle = {Handbook of ...: Vol.~2. {C}ognitive processes}|. The field \verb|volumetitle| is ignored, and \verb|volume = {2}| prints ``Vol.~2'' at the end of the parenthesis, after the pages.
+\begin{verbatim}
+@incollection{ptmulti,
+  author = {Goldin-Meadow, Susan},
+  editor = {Liben, Lynn S. and Mueller, Ulrich},
+  title = {Gesture and cognitive development},
+  booktitle = {Handbook of child psychology and developmental science: Vol.~2. {C}ognitive processes},
+  edition = {7},
+  publisher = {John Wiley \& Sons},
+  date = {2015}, pages = {339--380},
+  doi = {10.1002/9781118963418.childpsy209},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptmulti}: (Goldin-Meadow, 2015)
+EN \textcite{ptmulti}:  Goldin-Meadow (2015)
+EN reference: Goldin-Meadow, S. (2015). Gesture and cognitive development. In L. S. Liben & U. Mueller (Eds.), Handbook of child psychology and developmental science: Vol. 2. Cognitive processes (7th ed., pp. 339–380). John Wiley & Sons. https://doi.org/10.1002/9781118963418.childpsy209
+ES \parencite{ptmulti}: (Goldin-Meadow, 2015)
+ES \textcite{ptmulti}:  Goldin-Meadow (2015)
+ES reference: Goldin-Meadow, S. (2015). Gesture and cognitive development. En L. S. Liben & U. Mueller (Eds.), Handbook of child psychology and developmental science: Vol. 2. Cognitive processes (7a ed., pp. 339-380). John Wiley & Sons. https://doi.org/10.1002/9781118963418.childpsy209
+\end{verbatim}
+\subsection{Ancient work (\texttt{origdate} with a negative year)}
+APA 8.15, 9.42, Example 36. A year before the common era is written with a minus sign and four digits; the style prints ``350 B.C.E.'' (ES ``A.E.C.'').
+\emph{Differs from the book: the book prints ``ca.\ 350 B.C.E.'' for an approximate date; ``ca.'' cannot be produced (known issues, ``Ancient works'').}
+\begin{verbatim}
+@book{ptancient,
+  author = {Aristotle},
+  translator = {Butcher, S. H.},
+  title = {Poetics},
+  publisher = {The Internet Classics Archive},
+  date = {1994}, origdate = {-0349},
+  url = {http://classics.mit.edu/Aristotle/poetics.html},
+}
+\end{verbatim}
+\begin{verbatim}
+EN \parencite{ptancient}: (Aristotle, 350 B.C.E./1994)
+EN \textcite{ptancient}:  Aristotle (350 B.C.E./1994)
+EN reference: Aristotle. (1994). Poetics (S. H. Butcher, Trans.). The Internet Classics Archive. http://classics.mit.edu/Aristotle/poetics.html (Original work published 350 B.C.E.)
+ES \parencite{ptancient}: (Aristotle, 350 A.E.C./1994)
+ES \textcite{ptancient}:  Aristotle (350 A.E.C./1994)
+ES reference: Aristotle. (1994). Poetics (S. H. Butcher, Trad.). The Internet Classics Archive. http://classics.mit.edu/Aristotle/poetics.html (Obra original publicada en 350 A.E.C.)
+\end{verbatim}
+\subsection{Spanish data: descriptions in Spanish}
+In a Spanish paper the bracketed descriptions and the type of report are written in Spanish in the \verb|.bib| entry (APA 10.1 to 10.10 in the Spanish manual): \verb|titleaddon = {Sesi\'on de congreso}|, \verb|{Audiolibro}|, \verb|{Conjunto de datos}|, \verb|{Software}| and \verb|type = {Informe tem\'atico}|. The strings that the style adds (``Narr.'', ``Versi\'on'', ``En'', the months) follow \verb|lang=es|. These entries are tested in \verb|patterns-es| only.
+\begin{verbatim}
+@presentation{ptsessiones,
+  author = {Rojas, Marta and Vidal, Julio},
+  title = {Música y autismo: Una intervención en grupo},
+  titleaddon = {Sesión de congreso},
+  eventtitle = {Congreso Nacional de Psicología},
+  venue = {Madrid, España},
+  date = {2019-07-12/2019-07-15},
+}
+@book{ptaudiolibro,
+  author = {García, Luis},
+  narrator = {Pérez, Ana},
+  title = {El poder de la mente},
+  titleaddon = {Audiolibro},
+  publisher = {Editorial Sol},
+  date = {2020},
+}
+@dataset{ptdatoses,
+  author = {López, Carmen},
+  title = {Hábitos de sueño en adolescentes},
+  titleaddon = {Conjunto de datos},
+  version = {V2},
+  publisher = {Repositorio Abierto},
+  date = {2021},
+  doi = {10.1000/sueno},
+}
+@software{ptsortes,
+  author = {Díaz, Pablo},
+  title = {Análisis de encuestas},
+  version = {2.1},
+  titleaddon = {Software},
+  publisher = {Editorial Sol},
+  date = {2022},
+}
+@report{ptinformees,
+  author = {Soto, Elena},
+  title = {Salud mental en jóvenes},
+  type = {Informe temático},
+  number = {1},
+  institution = {Ministerio de Salud},
+  date = {2020},
+}
+\end{verbatim}
+\begin{verbatim}
+ES \parencite{ptsessiones}: (Rojas & Vidal, 2019)
+ES reference: Rojas, M., & Vidal, J. (2019, 12 de julio-15). Música y autismo: Una intervención en grupo [Sesión de congreso]. Congreso Nacional de Psicología, Madrid, España.
+ES \parencite{ptaudiolibro}: (García, 2020)
+ES reference: García, L. (2020). El poder de la mente (A. Pérez, Narr.) [Audiolibro]. Editorial Sol.
+ES \parencite{ptdatoses}: (López, 2021)
+ES reference: López, C. (2021). Hábitos de sueño en adolescentes (Versión V2) [Conjunto de datos]. Repositorio Abierto. https://doi.org/10.1000/sueno
+ES \parencite{ptsortes}: (Díaz, 2022)
+ES reference: Díaz, P. (2022). Análisis de encuestas (Versión 2.1) [Software]. Editorial Sol.
+ES \parencite{ptinformees}: (Soto, 2020)
+ES reference: Soto, E. (2020). Salud mental en jóvenes (Informe temático No. 1). Ministerio de Salud.
+\end{verbatim}
+The session shows the date-range difference of the first recipe (``12 de julio-15''), and the data set prints ``Versi\'on V2'' as the style spells it.
 \section{Fields that people get wrong}
 The entries below are in \verb|tests/citations/pitfalls-en.tex| and \verb|pitfalls-es.tex|. They show the
 output of mistakes, so that you can recognize them.
@@ -879,8 +1490,9 @@ over time (the output then says ``Retrieved \dots\ from'', in Spanish ``Recupera
 entries ``Webpage with retrieval date'' and ``Webpage by a group author, month only'' above.
 
 \subsection{\texttt{entrysubtype} is not a medium description}
-The description in square brackets (\texttt{[Video]}, \texttt{[Doctoral dissertation]}, \texttt{[Large language model]})
-comes from \verb|titleaddon| or \verb|type|. A value in \verb|entrysubtype| is printed literally as a description:
+Only four values are meaningful: \verb|nonacademic| (magazine or newspaper article, see above), \verb|tvepisode|, \verb|podcastepisode| and \verb|videopodcastepisode|.
+For any other value the description in square brackets (\texttt{[Video]}, \texttt{[Doctoral dissertation]}, \texttt{[Large language model]})
+comes from \verb|titleaddon| or \verb|type|, and any other value in \verb|entrysubtype| is printed literally as a description:
 \begin{verbatim}
 @article{subtypebad,
   author = {Evans, Eve},
@@ -895,8 +1507,8 @@ comes from \verb|titleaddon| or \verb|type|. A value in \verb|entrysubtype| is p
 EN \parencite: (Evans, 2016)
 EN reference: Evans, E. (2016). A newspaper article with a subtype [newspaper]. The Daily News. https://www.example.org/news
 \end{verbatim}
-For a newspaper or magazine article use \verb|@suppperiodical| (full date in the list), not \verb|@article|:
-with \verb|@article| the list shows only the year (compare ``Newspaper article'' above with):
+For a newspaper article use \verb|@suppperiodical| or \verb|entrysubtype = {nonacademic}|;
+with a plain \verb|@article| the list shows only the year (compare ``Newspaper article'' above with):
 \begin{verbatim}
 @article{cuomo2019,
   author = {Cuomo, Maria},
@@ -936,14 +1548,35 @@ EN reference: Davis, D. (2017). The psychology of prejudice in Latin America: Fr
 \end{verbatim}
 Write the title in sentence case yourself, with braces around proper nouns (``\verb|{United States}|'').
 
+\subsection{Data pitfalls of the patterns above}
+Each line below is a mistake that biblatex-apa does not catch. The entries are the \verb|pt*bad| and similar keys of \verb|tests/citations/guide.bib|, tested in \verb|patterns-en| and \verb|patterns-es|.
+\begin{itemize}
+\item \textbf{The number sign.} A title with \verb|\#| (``Section 5 \#1'') prints a bare \verb|#| in the list and stops LaTeX (``Illegal parameter number''). Write \verb|{\#}| (entry \verb|pthash|):
+\begin{verbatim}
+title = {Section 5 {\#}1: Why the number sign needs braces},
+EN reference: Cole, A. (2019). Section 5 #1: Why the number sign needs braces. Sage.
+\end{verbatim}
+\item \textbf{The percent sign in a url.} Never write \verb|\%| in \verb|url|; write the characters of the address, for example \verb|%20| for a space (entry \verb|ptpercent|); the url prints as typed. A long address with \verb|%20| may break after the percent sign at the end of a line (known issue ``Line breaks inside URLs''); prefer an address without spaces.
+\item \textbf{``and'' inside a publisher.} biblatex reads ``and'' in a name list as the separator between two publishers and prints ``;'' (APA 9.29). A single name that contains ``and'' needs double braces (entries \verb|ptpubl|, \verb|ptpublok|):
+\begin{verbatim}
+publisher = {Henry Holt and Co.},      EN reference: ... Henry Holt; Co.
+publisher = {{Henry Holt and Co.}},    EN reference: ... Henry Holt and Co.
+\end{verbatim}
+\item \textbf{A suffix such as Jr.} Write \verb|author = {King, Jr., Martin Luther}| (family, suffix, given). The list prints ``King, M. L., Jr. (1963, August 28).'' and the citation ``(King, 1963)'' (entry \verb|ptjr|).
+\item \textbf{Editions.} A number, \verb|edition = {2}|, prints ``2nd ed.'' (ES ``2.a ed.''). Text, as in ``Summer 2019'', is printed as typed: write \verb|edition = {Summer 2019 ed.}| to get ``(Summer 2019 ed.)'' (entries \verb|ptedition|, \verb|ptedition2|, the first one prints ``(Summer 2019)'').
+\item \textbf{Words that the style adds.} ``Version'' in \verb|version| prints twice (``Version Version V1'', entry \verb|ptdatabad|); ``No.'' in \verb|type| prints twice (``Issue Brief No. No. 1'', entry \verb|ptreportbad|). Write \verb|version = {V1}| and \verb|type = {Issue Brief}|.
+\item \textbf{\texttt{volumetitle} is ignored.} In the entry \verb|ptmultibad| the volume title does not appear and the list ends with ``(7th ed., pp.~339--380, Vol.~2)''. Put the volume and its title in the title text (entry \verb|ptmulti|).
+\item \textbf{The language of a bracketed description.} The text in \verb|titleaddon|, \verb|howpublished| and \verb|type| is the author's and is not translated: in a Spanish paper every one of them is written in Spanish, for example \verb|titleaddon = {Sesi\'on de congreso}|, \verb|{Audiolibro}|, \verb|{Conjunto de datos}|, \verb|{Software}|, \verb|{Edici\'on especial}|, \verb|type = {Informe tem\'atico}| and \verb|howpublished = {Publicaci\'on anticipada en l\'{\i}nea}| (entry \verb|ptes|). The recipe ``Spanish data'' above shows five such entries. The English text left in a Spanish paper is printed as typed (``[Conference session]''). Only the strings that the style adds (``Narr.'', ``Versi\'on'', ``Rese\~na de'', ``En'') change with \verb|lang|.
+\end{itemize}
+
 \section{Known problems}
 The list of limits of biblatex-apa and their workarounds is in \verb|docs/known-issues.tex| (sentence-case conversion,
 legal cases, medium descriptions, Spanish strings, line breaks inside URLs, same surname, database path). Found while
 writing this guide, and checked by the tests of \verb|tests/citations/pitfalls-*|:
 \begin{itemize}
-\item A magazine article written as \verb|@suppperiodical| with \verb|volume| prints ``Vol.~51, 50'' instead of ``51(3), 50''
-  (the field \verb|number| is merged with the volume, \verb|issue| is not printed). Entry \verb|weir2b|, tested in \verb|pitfalls-en|.
-  For a magazine article with a volume use \verb|@article| (the list then shows the year only), or accept the output.
+\item A magazine article written as \verb|@suppperiodical| with \verb|volume| prints ``Vol.~51, 50'' (the issue is lost; with \verb|number| the
+  volume and issue are merged, for example ``Vol.~3636422''). Entry \verb|weir2b|, tested in \verb|pitfalls-en|. Use \verb|@article| with
+  \verb|entrysubtype = {nonacademic}| (entry \verb|science2019| above).
 \item Spanish output follows the Spanish manual (verified in P0-02.1): ``\&'' in parenthetical citations and in the
   reference list, ``y'' in narrative citations (ES §8.17, §9.8), ``s.f.'' (ES §9.4) and a hyphen in page ranges. The
   Spanish tables above show the current output; the tests would fail if it changes.
@@ -956,6 +1589,7 @@ writing this guide, and checked by the tests of \verb|tests/citations/pitfalls-*
 \item \verb|tests/citations/<group>-en.tex| and \verb|<group>-es.tex| (groups \verb|journal|, \verb|authors|, \verb|books|,
   \verb|reports|, \verb|web|, \verb|pitfalls|) cite each entry with \verb|\parencite| and \verb|\textcite| and print the list.
   The \verb|.expect| files check each citation and each reference entry as text of the PDF.
+\item \verb|tests/citations/patterns-en.tex| and \verb|patterns-es.tex| cite the entries \verb|pt*| of the section ``Patterns of Chapter 10 that need the right data'' and the data pitfalls; their \verb|.expect| files check each citation and reference entry.
 \item \verb|tests/citations/intext-en.tex| and \verb|intext-es.tex| check the citation forms of the section ``Citing in the text''.
 \item Run them with \verb|make test T=citations|.
 \end{itemize}

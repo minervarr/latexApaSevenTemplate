@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-03.5
+% title: Author note: no iD symbol, no helper for several ORCID lines or the email line
+% phase: P6
+% status: done
+% depends_on: [P6-03, P6-03.4]
+% owned_files:
+%   - tex/apa7x-titlepage.sty
+%   - tex/apa7x-mode-jou.sty (the jou mode repeats the author-note code)
+%   - tex/apa7x-lang-en.def
+%   - tex/apa7x-lang-es.def
+%   - tests/title/ (new test files)
+% rules: [R-TITLE-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03.5 --- Author note: no iD symbol, no helper for several ORCID lines or the email line}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P603-5 of \verb|docs/review/P6-03.tex|. EN \S2.7 and Figure 2.3 (book image 000075.jpg, EN; ES image 000015.jpg and the ES example 000094.jpg): the ORCID paragraph lists one author per line, each line indented, with the iD symbol in the link; the contact paragraph ends with ``Email: author@institution.edu'' (ES: ``Correo electrónico:'') with no period after the address. The class has only free text keys. (a) No iD symbol: the book says ``The iD symbol should be included in the link''. (b) Several ORCID lines need a hand-written \verb|\par| inside the key (undocumented; seen to work in build/P6-03/t/a4.pdf). (c) The ``Email:''/``Correo electrónico:'' words are typed by the author: the ES starters wrote ``Correo:'' (templates/man-es, jou-es), which is not what the Spanish manual prints (ES image 000013.jpg and \S2.7).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-03.tex|, \verb|docs/spec/apa7-rules.tex| (R-TITLE-9), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add a helper, for example \verb|\orcidid{Name}{0000-0002-1825-0097}|, usable inside the \verb|orcid| key: prints name, the iD symbol drawn with kernel/LuaLaTeX means only (a small green disc with ``iD'' in white, marked as an artifact or given alt text ``ORCID iD'' using the existing string key \verb|orcid|) and the full https://orcid.org/ URL as one link; one paragraph per call. Several calls give one line each.
+  \item Add the key \verb|email={ana@example.org}| (and keep \verb|correspondence|): the class prints ``Email:'' / ``Correo electrónico:'' (new language keys) and no final period. The old style with the words typed by hand keeps working.
+  \item Apply the same code in the jou mode (apa7x-mode-jou.sty has a copy).
+  \item Do not label the paragraphs (EN \S2.7: ``do not label the paragraphs of the author note'').
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Tests: one and two \verb|\orcidid| calls give one indented line each and contain the URL; \verb|email=| gives ``Email: a@b.org'' (EN) and ``Correo electrónico: a@b.org'' (ES) without a final period (they fail now: the macro and the key do not exist).
+  \item[$\boxtimes$] Request for the owners of the API and guides (P4-03, P4-04 files): \verb|docs/api.json| and \verb|docs/ai-guide.tex| list the new macro and key; a separate task.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-03.5; APAX_TEST_OUT=build/P6-03.5 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-03: created from the review P6-03.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+
+2026-12-07 worker-p6-03-5: claimed; developing in a copy under build/P6-03.5/repo.
+2026-12-07 worker-p6-03-5: done. Added \verb|\orcidid{Name}{id}| (one indented paragraph: name, iD disc drawn with PDF operators plus white ``iD'', one link with the full https://orcid.org/ URL) and the author note key \verb|email=| (``Email:'' / ``Correo electrónico:'' via new string key \verb|email|, no final period; a period typed after the correspondence text is not doubled; alone it prints just the Email line). The jou mode now calls the shared \verb|\__apax_an_parse:| instead of its copy. Icon is not wrapped as an artifact: an artifact marked-content inside the paragraph shifted every later line left by the icon width (found with pdftotext -bbox), so the white ``iD'' is read as part of the link text. Tests tests/title/note-orcid-one, -two, -jou, note-email-en, -es, -only: 6 of 6 fail on HEAD files, pass now. title 26/26, mode-man, mode-stu, mode-jou, mode-long green; make lint ok. No golden changed. Request (separate task, P4-03/P4-04 owners): list \verb|\orcidid| and the \verb|email| key in docs/api.json and docs/ai-guide.tex; starters man-es/jou-es could use email= (starters are not mine).
+2026-12-08 orchestrator (review): independent reviewer approved (EN and ES \S2.7 order and forms; jou and man output without the new keys identical to HEAD; manual number check without false alarms). Glue: corrected the artifact comment in apa7x-titlepage.sty. Done.
+\end{document}

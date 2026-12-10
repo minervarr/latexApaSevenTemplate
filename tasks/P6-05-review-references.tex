@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-05
+% title: Review: citations and reference list
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-05.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-05 --- Review: citations and reference list}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Conformance of R-REF and the citation guide with EN/ES \S8.1--8.24 and Chapters 9--10 (every reference example).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Render \verb|docs/citations.tex| and compare every pattern with the manual's example. Only configure biblatex-apa; never patch its formatting (R-REF-8). Style limits go to \verb|docs/known-issues.tex|.
+  \item Content: every in-text citation has a reference entry and the reverse (\S8.4); author-date form, number of authors, same author and date, same surname, group authors, secondary sources, personal communications (not in the list); elements that must exist for each reference type (\S9). Hand A3 checks to P6-16.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every pattern of Chapters 9--10 has a row (reference type, template, rendered result, verdict).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-07 worker-p6-05: Claimed. Built about 110 of the 114 Chapter 10 examples as .bib entries (build/P6-05/ch10.bib), compared the EN list and all citations with the book text by script, and the ES list for strings. Report docs/review/P6-05.tex: 93 sections (41 conform, 37 finding, 15 recorded reason), 22 findings: violation 4, limit 13 (3 configuration, 10 guide/data/upstream), content-rule or check 5. Fix tasks P6-05.1 (ES strings), P6-05.2 (guide drops roles, site name, magazine date), P6-05.3 (missing recipes, data pitfalls, upstream limits), P6-05.4 (et al. disambiguation). Check requests C1 to C9 for P6-16. Proposed rules R-REF-13 to R-REF-16. make lint: my files pass; the only failure is docs/review/P6-07.tex (another worker). Not run: make test (orchestrator). Open: Ex. 63, 87, 94 not matched line by line; ES list built from the EN examples as data.
+2026-12-07 worker-p6-05: Rework after independent review: added F-P605-23 (violation: ES ``N.o'' for ``No.''; reports-es.expect line 7 pins it, P6-05.1 updates it on purpose) and F-P605-24 (era suffix A.E.C., P6-05.1); F-P605-17 is now only the upstream ``ca.'' limit (no fix); P6-05.1 names tests/citations/es-strings.tex/.expect and the fails-without-fix criterion. Totals: 24 findings (violation 5, limit 14, check 5). chktex clean for my files.
+2026-12-07 orchestrator (review): independent reviewer found a missed violation (Spanish N.o) and two task gaps; all fixed and verified. Done.
+\end{document}

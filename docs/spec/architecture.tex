@@ -51,13 +51,17 @@ tex/                         # everything that is "installed" (put on TEXINPUTS)
   apa7x-mode-jou.sty         # (P3-03)
   apa7x-mode-long.sty        # long-form documents (P3-04)
   apa7x-a11y.sty             # metadata, bookmarks, tagging            (P5-01)
+  apa7x-check.sty            # conformance checker loader              (P6-12)
+  apa7x-check.lua            # checker core: registry, report, demo    (P6-12)
+  apa7x-check-<area>.lua     # check plugins, optional                 (P6-13..17)
+  apa7x-lang-check-<area>-<lang>.def   # messages of a check area      (P6-12..17)
 templates/<mode>-<lang>/     # starters that users copy (P4-01)
 tests/<group>/               # test documents + expectations (P0-04)
 docs/                        # spec, guides, api.json
 \end{verbatim}
 Each module is created \textbf{empty (a stub)} by P0-03 and loaded by \verb|apa7x.cls| from the start,
 in this fixed order: lang (then \verb|apa7x-lang-<lang>.def|), page, fonts, headings, titlepage, header,
-abstract, lists, text, floats, figures, bib, appendix, the mode file, a11y.
+abstract, lists, text, floats, figures, bib, appendix, the mode file, a11y, check.
 That way parallel tasks only edit their own module and never \verb|apa7x.cls|.
 
 Starters find the class through \verb|latexmkrc| (\verb|ensure_path('TEXINPUTS', '<repo>/tex//')|), so
@@ -93,6 +97,9 @@ nothing needs to be installed into the user's TEXMF tree. An optional \verb|make
 \texttt{tagged} & \texttt{true}, \texttt{false} & \texttt{true} & R-A11Y-3 \\
 \texttt{chapternumbers} & \texttt{true}, \texttt{false} & \texttt{false} & R-LONG-3 \\
 \texttt{draft} & \texttt{true}, \texttt{false} & \texttt{false} & shows overfull boxes and a ``DRAFT'' mark \\
+\texttt{check} & \texttt{off}, \texttt{warn}, \texttt{strict} & \texttt{warn} & conformance checker, section 7 (P6-12) \\
+\texttt{nocheck} & list of rule IDs, e.g. \texttt{\{R-NUM-4,R-ABBR-2\}} & empty & switches those checks off (accumulates), section 7 \\
+\texttt{checktiers} & list of tier names, e.g. \texttt{\{style\}} & empty & switches on optional (advisory) tiers of checks, section 7 \\
 \bottomrule
 \end{longtable}
 Boolean keys (\texttt{runninghead}, \texttt{twoside}, \texttt{tagged}, \texttt{chapternumbers}, \texttt{draft}) may be
@@ -177,5 +184,132 @@ Adding a package not on this list needs a short reason in the task log.
   \item Outputs go to \verb|build/| (\verb|$out_dir|), never next to the sources.
   \item Parallel agents use their own output directory: \verb|build/<task-id>/|.
 \end{itemize}
+
+\section{7. Conformance checker (P6-12)}
+The checker reads the \emph{content} of the paper while it is compiled and reports where it departs from the
+book (the A3 rows of \verb|docs/review/coverage.tex|). It never edits the author's text and never changes
+the typeset result. Messages are bilingual; rule IDs come from \verb|docs/spec/apa7-rules.tex|.
+
+\subsection{7.1 For authors}
+\begin{itemize}
+  \item \verb|check=off|, \verb|warn| (default) or \verb|strict|, as class option or in \verb|\apaxsetup{}| (preamble or
+        body; the last value wins for the paragraphs that follow). \verb|strict| turns the findings into one
+        \verb|Package apa7x Error| at the end of the document (build fails; use it for submission and CI);
+        findings of severity \texttt{advisory} never count (style and bias checks are advisory).
+  \item \verb|nocheck={R-NUM-4,R-ABBR-2}| (class option or \verb|\apaxsetup|) switches single checks off by rule ID;
+        repeated use accumulates.
+  \item \verb|checktiers={style}| (class option or \verb|\apaxsetup|) switches on optional tiers of checks. The
+        \texttt{core} tier is always on; every other tier is opt-in, \emph{advisory} and never an error in \verb|strict|.
+  \item \verb|\apaxchecksuspend| \ldots\ \verb|\apaxcheckresume|, each on its own line \emph{between paragraphs}:
+        paragraphs set in between are not checked (nestable). For text that must be wrong on purpose, such as a quotation.
+  \item \verb|\apaxcheckignore{<text>}| typesets the text as usual and no check reads it (flag \texttt{ignore}): a mention of a
+        term, an example of a mistake.
+  \item \verb|\apaxcheckload{<area>}| loads an extra plugin (section 7.2); \verb|<area>| may start with a path
+        (\verb|tests/check/sample| loads \verb|tests/check/apa7x-check-sample.lua|).
+  \item Output: at the end of the log, one line per finding \verb|Package apa7x Warning: [R-ID] message (on page N; EN
+        manual §a; ES manual §b): "quote"| (advisory: \verb|Package apa7x Info|), then % chktex 18
+        \verb|Package apa7x Info: Conformance check: N finding(s); report file: <jobname>.apax-report|. At most 20 lines per
+        rule in the log. Each occurrence is a finding (identical quotes are not merged). csquotes measures \verb|\blockquote| in a
+        box first; that copy is flagged \texttt{measure} and never read, so a quotation gives one finding.
+  \item Report file \verb|<jobname>.apax-report| (in the output directory; UTF-8; written whenever the checker is on,
+        also with 0 findings): comment lines start with \verb|#|; each finding is one line of seven tab-separated
+        fields: \verb|severity| (\verb|warn| or \verb|advisory|), rule ID, page, EN manual section(s), ES manual section(s),
+        message (document language), quote, context (the context flags of the text, comma separated, empty for plain text).
+        The header comment names the strictest mode that was active when a finding was recorded. The last line is a comment
+        with the totals. Page numbers of findings in paragraphs are exact: after line breaking a zero-size late whatsit is put on the
+        line that holds the end of the quote and reports the page at shipout (a paragraph may span pages); in a table cell it is
+        the cell's page; findings from events are on the page being built (approximate).
+  \item Mode changes: a finding recorded under \verb|check=strict| fails the build even if \verb|check=off| follows; a
+        finding recorded under \verb|warn| never does.
+\end{itemize}
+
+\subsection{7.2 For check authors (P6-13 to P6-17): plugin API, version 2}
+\begin{itemize}
+  \item \textbf{Files.} One area = \verb|tex/apa7x-check-<area>.lua| + \verb|tex/apa7x-lang-check-<area>-en.def| and \verb|-es.def|.
+        The areas \verb|text|, \verb|floats|, \verb|structure|, \verb|bib| and \verb|style| are loaded automatically when
+        the Lua file exists (kpse); the class and the modules are never edited by a check. Nothing is loaded for \verb|check=off|.
+  \item \textbf{Plugin file.} Starts with \verb|local C = ...| (the core, no globals) and calls \verb|C.rule|, \verb|C.on|.
+        \verb|C.api| is the API version (2).
+  \item \textbf{\texttt{C.rule\{id=,msg=,sec\_en=,sec\_es=,area=,severity=,tier=\}}.} \verb|id| is an \verb|R-*| rule ID (one
+        finding type per ID), \verb|msg| a string key, \verb|sec_en|/\verb|sec_es| the manual sections without ``§'' (``6.36, 6.43''),
+        \verb|severity| \verb|"warn"| (default) or \verb|"advisory"|, \verb|tier| \verb|"core"| (default) or a name (for
+        example \verb|"style"|) that the author switches on with \verb|checktiers|; a rule of any other tier is forced to
+        \verb|"advisory"|. Register every rule at load time; reporting an unregistered ID is an error.
+  \item \textbf{\texttt{C.on(''paragraph'', fn(head, ctx))}.} Runs for each paragraph before line breaking and for each table cell
+        (\verb|l|, \verb|c|, \verb|r| columns; \verb|p| columns are paragraphs). Do not modify nodes. A long table may typeset
+        its head cells more than once. \verb|ctx| has:
+        \verb|ctx.page| (approximate), \verb|ctx.group| (paragraph group code), \verb|ctx.cell| (boolean),
+        \verb|ctx.runs(opts)|, \verb|ctx.text(opts)|, \verb|ctx.flags()|.
+        A \emph{run} is a stretch of text with one language and one set of flags: \verb|{text=, lang="en"|\textbar\verb|"es", flags={name=true}}|.
+        Interword glue is a space; a thin space (\verb|\,|) and font kerns are nothing. \verb|opts|: \verb|lang="en"| (only
+        runs in that language; the language comes from the language of the glyphs, so \verb|\foreignlanguage| is respected),
+        \verb|skip={"heading","float"}| (leave out runs with those flags), \verb|all=true| (also code and math).
+        By default runs flagged \verb|mono| (verbatim, \verb|\texttt|, \verb|\verb|, any monospace font) and \verb|math| are left
+        out, so prose checks never read code or formulas.
+  \item \textbf{Context flags} (\verb|run.flags|, \verb|ctx.flags()|, and the \verb|context| column of the report):
+        \verb|float| (inside a table or figure: caption, body and notes), \verb|cell| (table cell),
+        \verb|heading|, \verb|quote| (block quotation), \verb|front| (title page), \verb|abstract| (abstract page and keywords),
+        \verb|footnote|, \verb|bib| (the reference list), \verb|mono|, \verb|math|, \verb|ignore| (\verb|\apaxcheckignore|), \verb|measure| (the measuring copy of a \verb|\blockquote|), \verb|epigraph| (inside \verb|\epigraph|). Runs flagged \verb|mono|, \verb|math|, \verb|ignore| and \verb|measure| are left out by default. They are a bit mask in the node attribute
+        \verb|apax_ctx| that the class sets for a group with \verb|\apax@ctx@flag{<flag>}| (a no-op unless the checker is on;
+        inline quotations, also a short \verb|\blockquote| set inline, are not flagged).
+  \item \textbf{Events} (\verb|C.on(name, fn(payload))|; \verb|payload.page| is the page being built):
+        \begin{description}
+          \item[\texttt{heading}] \verb|{level=1..5, title=<raw TeX>}|; from \verb|apa7x-headings.sty|. An appendix title is the
+            raw label macro plus the title.
+          \item[\texttt{caption}] \verb|{kind="table"|\textbar\verb|"figure", number="1", title=<raw>}|; from the kernel hook \verb|apax/floatcaption/after|.
+          \item[\texttt{appendix}] \verb|{label="A"}|; at the start of each appendix (its title follows as a \verb|heading| event).
+          \item[\texttt{abstract}] \verb|{words=n, paragraphs=n, text=<raw>}|; \verb|paragraphs| counts \verb|\par| in the stored text
+            (the class may have collapsed them).
+          \item[\texttt{keywords}] \verb|{text=<raw>, count=n}|; only when keywords were given before the abstract is typeset.
+          \item[\texttt{titlepage}] \verb|{title, runninghead, authors=n, affiliations=n, authornote=bool, course, instructor, duedate,|
+            \verb|documenttype}|; fields not given are \verb|nil|; from \verb|\maketitle|.
+          \item[\texttt{citation}] \verb|{key, kind="parenthetical"|\textbar\verb|"narrative"|\textbar\verb|"author"|\textbar\verb|"year", command}|;
+            once for each key of each biblatex citation command. biblatex-apa may call an inner command for a narrative
+            citation, so the same key can appear twice for one \verb|\textcite|: count keys, not events. \verb|C.cited| =
+            \verb|{list={keys in order of first citation}, count={key=n}}|.
+          \item[\texttt{references}] \verb|{cited=<list>, count=<table>}|; at \verb|\printreferences| (the entries themselves are in
+            \verb|C.jobfile("bbl")| and in the \verb|.bib| file).
+          \item[\texttt{finish}] no payload; once after the last page. Use it for whole-document checks.
+          \item[any other name] fired from TeX with \verb|\apax@check@emit{name}{a}{b}{c}| (arguments are expanded with
+            \verb|\tl_to_str:e|; use \verb|\exp_not:n| to keep a macro), delivered as \verb|{a=,b=,c=,page=}|.
+        \end{description}
+  \item \textbf{Helpers.} \verb|C.report(id, {quote=, page=, context=, once=})| records a finding (ignored when the rule is
+        disabled, its tier is off, checking is suspended or off; \verb|once=true| merges identical rule and quote);
+        \verb|C.enabled(id)| lets a handler skip its work; \verb|C.str(key)| returns the string of the document language;
+        \verb|C.jobfile(ext)| the path of \verb|<jobname>.<ext>| in the output directory (\verb|bbl|, \verb|bcf|, \verb|aux|);
+        \verb|C.label(key)| returns \verb|{number=, page=}| of a label of the \emph{previous} run, or \verb|nil|;
+        \verb|C.lang| the document language. Handlers run inside \verb|pcall|: an error is logged once and never stops the compile.
+  \item \textbf{Strings.} Messages are \verb|\apax@defstr{<key>}{<plain text>}| in the \verb|.def| files (keys start with
+        \verb|chk-<area>-|; no TeX macros inside; \verb|@1@|, \verb|@2@| are placeholders only in the core strings). No literal
+        English or Spanish text in the Lua file (\verb|scripts/check_ui_strings.py| scans \verb|tex/apa7x-*.lua| too;
+        mark a line that is not UI text with \verb|-- lint-ok: not-ui|).
+  \item \textbf{Strictness and false alarms.} A \verb|"warn"| rule of the core tier fails \verb|check=strict|; use
+        \verb|"advisory"| or another tier for any rule that is a judgement (style, bias, wording). Word lists come from the
+        book only (method.tex). A check reports only what the book states without exception, and only in the language of
+        its rule (\verb|ctx.runs{lang=...}|). The author silences by \verb|nocheck| (rule ID) or \verb|\apaxchecksuspend|.
+  \item \textbf{Tests.} Group \verb|tests/check-<area>/| in the format of \verb|tests/guide.tex|: a document that must warn
+        (\verb|log-has: Package apa7x Warning: \[R-ID\]|, plus \verb|script: python3 tests/check/report_has.py <name> <regex>...|
+        for the report file), and one that must not (\verb+log-no: Package apa7x (Warning|Info: \[R-)+, \verb|report_has.py <name> --none|).
+        \verb|tests/check/| shows each pattern; its plugin \verb|apa7x-check-events.lua| (loaded with \verb|\apaxcheckload|) uses every
+        event, flag and tier, in English and Spanish.
+\end{itemize}
+
+\subsection{7.3 Internals}
+\verb|apa7x-check.sty| is always loaded (it only defines commands and the no-op hooks \verb|\apax@ctx@flag| and
+\verb|\apax@check@emit|). At \verb|\begin{document}| (or when \verb|check=| first becomes \verb|warn|/\verb|strict|) it reads
+\verb|apa7x-check.lua| (global table \verb|apax_check|), installs the kernel and biblatex hooks (float captions, table
+environments, quotations, footnotes, appendix, \verb|\printreferences|, \verb|\AtEveryCitekey|, a wrapper of
+\verb|\blxcitecmd| that remembers the command name), then reads \verb|apa7x-lang-check-core-<lang>.def|, each plugin and its
+lang file, and pushes mode, language, \verb|nocheck| and \verb|checktiers| to Lua (\verb|apax_check.configure|). With
+\verb|check=off| none of this happens: no Lua file, no callback, no hook, no report file. The core registers a
+\verb|pre_linebreak_filter| and an \verb|hpack_filter| callback (cells: group \verb|align_set|) as soon as a plugin registers a
+\verb|"paragraph"| handler; the demo check of the core is such a plugin, so the callbacks exist whenever the checker is on,
+and they only read the nodes. A paragraph with findings gets, after line breaking (\verb|post_linebreak_filter|), a zero-size \verb|late_lua| whatsit on the
+line of each match that stores the exact page at shipout. Edits in the modules are limited to \verb|\apax@ctx@flag| and \verb|\apax@check@emit| calls (headings, floats, title
+page, abstract) and change no output. \verb|\AddToHook{enddocument/afterlastpage}| calls \verb|apax_check.finish()|: it runs the
+\verb|"finish"| handlers, prints the findings and the summary in the log file, writes the report and, if a \verb|"warn"| finding was
+recorded under \verb|strict|, raises \verb|\apax@check@strict|. The demo check of the core is R-NUM-4 (``50~\%'' with a space;
+EN 6.32/6.44, ES 6.33/6.44; a thin space and code are silent). \verb|make install| and \verb|make dist| copy \verb|tex/*.lua|
+together with the class files.
 
 \end{document}

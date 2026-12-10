@@ -1,0 +1,73 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-13
+% title: Checks: text content (numbers, statistics, abbreviations, quotations, punctuation)
+% phase: P6
+% status: done
+% depends_on: [P6-12, P6-04, P6-08]
+% owned_files:
+%   - tex/apa7x-check-text.lua
+%   - tex/apa7x-lang-check-text-en.def
+%   - tex/apa7x-lang-check-text-es.def
+%   - tests/check-text/
+% rules: []
+% ---
+% chktex-file 15
+% chktex-file 17
+% chktex-file 18
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-13 --- Checks: text content (numbers, statistics, abbreviations, quotations, punctuation)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Implement the A2/A3 items of P6-04 and P6-08 as checks and helpers.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Candidates (confirm against the coverage map): abbreviation tracking with a helper macro (defined at first use, used at least twice, not redefined; A2+A3); quotations of 40 or more words typeset inline, or under 40 as a block, and direct quotations without a locator (A3); leading zero in values that cannot exceed 1, and decimal consistency (A3); ``p'' and statistics not italic (A3); numerals versus words at the thresholds of \S6.32--6.33 (A3, limited to cases with no ambiguity); space before the percent sign and similar punctuation spacing, per language (A3); helpers for ellipsis and bracketed insertions in quotations (A2).
+  \item Each check cites its rule ID and manual section (EN and ES). False positives matter more than misses: when a pattern is ambiguous, stay silent.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Each check has a test that warns and a test that stays silent.
+  \item[$\boxtimes$] No check changes the text.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-07 worker-p6-13: claimed.
+2026-12-07 worker-p6-13: implemented tex/apa7x-check-text.lua (plugin API 2), tex/apa7x-lang-check-text-{en,es}.def, tests/check-text/ (20 fixtures + report_has.py for the group). The plugin builds its own text runs from the paragraph nodes (same rules as the core) because the core runs leave out the replacement text of discretionaries: explicit hyphens and the ligature ff vanish from ctx.runs() ("eect", "pp. 47", "-.43" read as ".43", 2020-12-07 as 20201207). REQUEST for the core owner: build_runs should append the glyphs of disc.replace (and map U+FB00..FB04 to letters); until then this plugin carries a copy.
+2026-12-07 worker-p6-13: checks implemented (rule, manual EN/ES section, detects; silent): R-NUM-1 (6.32-6.33; advisory): sentence starting with a numeral (after a word of 4+ letters or a closing parenthesis, not after p./No./Fig. etc.), number word ten..ninety-nine (EN) / diez..noventa (ES) before a lowercase noun, digit 1-9 before a closed list of count nouns; silent at run start, after "the/los", before hundred/thousand/mil, with a label word (Table, Group...), when the sentence has another number of 2+ digits or a decimal, inside quotation marks. R-NUM-2 (6.36): p or r = [-]0.dd in text (not math, tables, code). R-STAT-5 (6.45): hyphen right after = < > or [ before a digit or point. R-NUM-10 (6.39): 1960's, the 90's. R-NUM-9 (6.38, advisory): 5+ digits with no separator; silent next to - / : . , letters, after p. pp. ISBN DOI ID no., before Hz, and when thousands=thinspace (merged digits). R-STAT-P604-a (advisory, EN): CI [ without a level before it and no earlier "% CI". R-STAT-P604-b (advisory): mean/median/standard deviation (ES media/mediana/desviacion estandar) followed by = and a number. R-EQ-4: Eq. / Ec. followed by a number. R-ABBR-1/-2 (6.24-6.25): definition pattern "term (ABBR)" / "[ABBR]" in body paragraphs; ABBR used before its definition (warn), defined in a heading (warn), used fewer than three times in all (advisory; uses in tables, figures and notes count); silent for the allowlist (M, SD, DE, IQ, APA, PDF, DOI, units...), Roman numerals, abstract, floats, quotations. R-ABBR-3 (advisory): "3 cms" plural unit; R-ABBR-4 (advisory): "5cm" without space, ES "3 hr"; R-ABBR-5: EN yr/yrs/wk/wks/mo/mos after a number. R-ABBR-6 (6.29): e.g. i.e. etc. cf. viz. vs. (ES p. ej., etc.) at parenthesis depth 0, ibid. anywhere; silent inside parentheses/brackets and quotations. R-QUOTE-1 (8.26): inline quotation of 40+ words. R-QUOTE-2 (8.27): block quotation under 35 words (35 not 40: the citation in the block adds words). R-QUOTE-9 (8.25, 8.28, advisory): quotation of 8+ words (inline, or block) with no locator (p., pp., para., chapter, table, figure, timestamp...) in the paragraph, or in the next 120 characters after a block. R-QUOTE-11 (8.34, advisory): block of 800+ words (spec R-QUOTE-11 says 800; the review text said 400) with no footnote containing copyright, permission or public domain (ES derechos de autor, permiso, dominio publico). R-QUOTE-5 (6.7, advisory): a closing mark where an opening one belongs (typed "). R-PUNCT-7 (6.7, advisory): comma or period after the closing mark (silent when a year or n.d. follows: biblatex-apa prints a title in quotes in a citation). R-PUNCT-6 (6.6): EN only, spaced em or en dash, and pp. 4-7 with a hyphen. R-PUNCT-8 (6.8): nested parentheses (inner group of 4+ characters) and back-to-back groups ") (" (both groups 4+ characters). R-PUNCT-1 (6.1, advisory): letter-letter-comma-letter-letter with no space, not in tokens with / @ _ : . or www. R-TITLE-9 (2.7): "Grant|Award|Beca|Subvencion|Proyecto No./Num./#" in the author note (only the modes that print it; student mode ignores \authornote). R-CAP-1 (6.13; tier style, opt-in): sentence starting with a lowercase word that has a digit or capital (apa7x, iPad).
+2026-12-07 worker-p6-13: R-QUOTE-5 and R-PUNCT-7 are advisory, not warn, on purpose: tests/lang/shorthands-es.expect documents a typed straight quote with log-no: Warning, and \enquote{x}. prints the period outside until P6-08.1 is done (a class limit, not an author mistake). The recipes then stay free of "Package apa7x Warning". The first version flagged ("Self-esteem", 2020) printed by biblatex-apa in recipe 12: now silent when a year follows.
+2026-12-07 worker-p6-13: requests skipped and why: R-NUM-P604-a (repeat the percent sign in a range): not in the spec, the book check is not clear (ES example prints 50%-60%): [VERIFY] by the owner. Italic of statistical symbols (R-STAT-5 italic part, R-NUM-2 for italic p): runs carry no font style. R-FOOT-1 callout placement: the callout is an ordinary superscript digit in the text; no safe pattern. R-NUM-1 spelled compounds (twenty-one) before a noun are caught only where the hyphen is a glyph (they are, with the own runs), sentence-initial words are never flagged. Undefined abbreviation (used 3+ times, never defined): the review itself says not safe. Abbreviation defined twice: allowed per chapter in mode=long; no way to read the mode safely. C-P607-7 (list item style) and R-LIST-5: list items are plain paragraphs, the class marks no list context; belongs to P6-15 with a list hook. Apostrophe plural of an abbreviation (IQ's): indistinguishable from the possessive (APA's), so silent. Serial comma, double spaces, sentence starting lowercase generally: recorded as not safe by P6-08. Eq. check for R-EQ-4 only fires with a number right after.
+2026-12-07 worker-p6-13: findings on the starters and the manual (checker on, default warn), first round: the Spanish starters said cincuenta estudiantes (R-NUM-1); they now say 50 and are silent. documentationApa/main.tex: 9 advisory R-PUNCT-7 at that time (\enquote prints the comma or period outside the mark); R-PUNCT-7 is now English only, so see the re-run below. docs/recipes: no finding (12/12 compile clean).
+2026-12-07 worker-p6-13: API requests: (1) core: include disc.replace glyphs in runs (above). (2) P6-18: nocheck IDs added: R-NUM-1, R-NUM-2, R-NUM-9, R-NUM-10, R-STAT-5, R-STAT-P604-a, R-STAT-P604-b, R-EQ-4, R-ABBR-1 to R-ABBR-6, R-QUOTE-1, R-QUOTE-2, R-QUOTE-5, R-QUOTE-9, R-QUOTE-11, R-PUNCT-1, R-PUNCT-6, R-PUNCT-7, R-PUNCT-8, R-TITLE-9, R-CAP-1 (tier style); R-STAT-P604-a/b are provisional IDs for P6-18 to renumber (spec rules to add: CI form, symbol versus word).
+
+2026-12-07 worker-p6-13: reclaimed after the independent review (rejected). Rework: (1) epigraph: an epigraph is a quote environment, indistinguishable in the text; the plugin now returns early when a paragraph carries a context flag named epigraph (the flag set is built from C.FLAG, so it works as soon as the class adds the flag; REQUEST for the coordinator: \apax@ctx@flag{epigraph} in \epigraph of tex/apa7x-text.sty and an epigraph bit in C.FLAG of apa7x-check.lua; then add the fixture tests/check-text/epigraph-silent-en.tex: \epigraph[Smith, 2020]{Short one.}{Anon} must give no R-QUOTE-1; I left it out so that the suite stays green). (2) R-ABBR-6 skips matches inside italics: the plugin records the italic stretches of each run from the font name, so \emph titles (Nature vs. Nurture, Cats, Dogs, etc.) are silent; quoted text is masked at the same offsets. (3) ES p. ej. is no longer a Latin abbreviation: the ES list is the English list (e.g., i.e., etc., cf., viz., vs.) and the ES message names it. (4) R-QUOTE-1 and R-QUOTE-2 swapped to the spec: R-QUOTE-1 = a block shorter than 40 words (35 in practice), R-QUOTE-2 = an inline quotation of 40 words or more. (5) R-NUM-1: series labels (Year, Cohort, Session, Trial, Study/Studies, Experiment, Wave, Grade, Phase, Block, Group, Condition; ES Año, Cohorte, Sesión, Ensayo, Estudio, Experimento, Fase, Grupo, Condición) and a series (1 and 2 participants) are silent; letter classes accept UTF-8 bytes. (6) R-QUOTE-9 reduced to the certain case: the paragraph (or block plus the start of the next paragraph) holds a citation with a year or n.d. and no locator; locators also accept section (lowercase), sección and (P7)-style IDs; participant quotes and quoted instructions without a year citation are silent. (7) R-PUNCT-7 is English only (spec lines 289 and 298); quotes-es.expect checks its absence. (8) URLs (http, www, doi:) are replaced by a placeholder before the parenthesis, number and comma checks (the parentheses around them stay balanced); NOT_END has Suppl., Vol., No., Ed., Eds., pp., Fig., ch. and more; R-NUM-9 warns only when the number is followed by a counted noun or unit (participants, grams, kg...) or starts with a currency sign. (9) R-ABBR-1 counts uses in the abstract, headings (also the raw heading title) and floats. New tests: silent2-en, silent2-es, plus changes to the existing ones (22 fixtures, all with .expect).
+2026-12-07 worker-p6-13: verification after the rework: T=check-text and T=check 52 tests, 0 failed; T=lang and T=recipes 17 tests, 0 failed; make lint ok; reviewer inputs fa/{en,en2,en3,en4,es} recompiled: the reported false alarms are gone (only the epigraph stays until the flag exists). Manual re-run: see the report of the worker.
+
+2026-12-08 worker-p6-13: epigraph: the class flag was never set because tex/apa7x-text.sty writes \apax@ctx@flag { epigraph } with spaces outside expl3 syntax, so Lua received " epigraph " and found no bit. The plugin now trims spaces in apax_check.flag (wrapper at the top of apa7x-check-text.lua); REQUEST for the owner of apa7x-text.sty: write \apax@ctx@flag{epigraph} without spaces, then the wrapper can go. tests/check-text/epigraph-silent-en passes. quotes-en now builds the R-PUNCT-7 input with typed curly quotes. T=check-text 23 tests, T=check and T=text 46 tests, all pass; make lint was ok before these edits (no lint-relevant file changed besides the .tex fixture lines).
+2026-12-08 orchestrator (review): second review approved: all false alarms of the first review fixed, no new ones in EN and ES test paragraphs; the 8 starters and the user manual build with check=warn and 0 findings. Obsolete Log claims: the ES starters now say 50 (P6-09.1) and the 9 manual R-PUNCT-7 findings were fixed by P6-07.7. Orchestrator glue: epigraph context flag (C.FLAG.epigraph, \verb|\apax@ctx@flag{epigraph}| in \verb|\epigraph|). Done.
+\end{document}

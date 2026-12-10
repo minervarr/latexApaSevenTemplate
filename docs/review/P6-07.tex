@@ -1,0 +1,145 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07 --- Review: the user manual (documentationApa) page by page}
+\date{2026-12-07}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-07-review-user-manual.tex|. The user manual \verb|documentationApa/| is a paper written with apa7x (\verb|mode=long|), so it must obey every rule it teaches. It owns no numbered section of the book in \verb|docs/review/coverage.tex|; the map says that P6-07 reads the compiled manual against \emph{all} sections (and shares the sample papers with P6-03). The review therefore goes by area: headings, lists, tables, figures, quotations, numbers, abbreviations, citations and references, code, page layout, accessibility.
+
+Method. The manual was rebuilt with \verb|cd documentationApa; latexmk main.tex| (LuaLaTeX and biber, 46 pages, output in \verb|documentationApa/build/main.pdf|, as the \verb|latexmkrc| says). Every page was rendered with \verb|pdftoppm -r 80| into \verb|build/P6-07/pg-NN.png| (NN is the PDF page; printed page n is PDF page n+7, the front matter takes seven pages) and looked at in pairs (\verb|build/P6-07/m-NN.png|). The text was read with \verb|pdftotext -layout| (\verb|build/P6-07/main.txt|) and checked against the sources in \verb|documentationApa/chapters/|. Word positions came from \verb|pdftotext -bbox|. The English APA manual was consulted for the sections cited; no sample image of the book was needed, because the findings concern the content and layout of the manual itself, not a book picture.
+
+Not duplicated here: P6-08.6 (commas and periods outside closing quotation marks, Spanish title case in the manual, finding F-P608-22 and F-P608-23); the advice ``abstract without citations'' in \verb|03-front-matter.tex| (noted by P6-03, see its report); the stub column of wide tables (known issue, P6-01.1). Not checked: the manual with the checker of P6-12 switched on (``dogfood'', ROADMAP 3b), because the checker is being written at the same time; veraPDF is not installed.
+
+\section{Sections reviewed}
+\begin{longtable}{@{}p{0.9in}p{0.9in}p{0.4in}p{3.7in}@{}}
+\toprule
+\textbf{Area} & \textbf{Result} & \textbf{A} & \textbf{Note (rules checked, pages)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Title page, abstract & finding F-P607-1 & A3 & Pages i (title) and i (abstract): duplicate number. Abstract has 87 words, one paragraph, keywords label italic (R-ABS-*, conforms). The first sentence begins with ``apa7x'' (F-P607-9, advisory). \\
+Contents, list of tables & conforms (F-P607-3 for the case) & A4 & Pages ii to vi: dotted leaders, levels indented, list of tables lists Tables 1 to 4. No list of figures because there is no figure (R-LONG-1). \\
+Headings (R-HEAD-1 to 10) & finding F-P607-3 & A3 & Levels 1 to 3 look right (bold centered; bold flush left; bold italic flush left); no level is skipped. Case is mixed. \\
+Page layout (R-PAGE-1 to 9) & conforms & A4 & 1 in margins, number at the top right, flush left, double spaced, 0.5 in indent. The code font is 10 pt (measured: 6 pt per character, R-FONT-7). \\
+Lists (R-LIST-1 to 5) & finding F-P607-11 & A3 & Bulleted lists of complete sentences (pages 18, 34) and the numbered list (page 19) conform; three lists of phrases do not. \\
+Tables 1 to 4 (R-TABLE-*) & findings F-P607-4, -5, -6 & A3 & Rules: three horizontal rules each, none vertical, so the 2026-12-06 defect is fixed (pages 8, 9, 17, 21). Number bold, title italic in title case, flush left. Table 1 spans two pages with the heading row and rules repeated. Empty cells of Table 4 are allowed (R-TABLE-12). \\
+Figures (R-FIG-*) & recorded reason & A1 & The manual has no figure; its examples are verbatim code. \\
+Block quotations, quotations (R-QUOTE-*) & conforms, F-P608-23 & A3 & No real quotation in the text; examples are code. Quotation marks are curly. Punctuation outside the marks is P6-08.6. \\
+Numbers and statistics (R-NUM-*) & finding F-P607-8 & A3 & \emph{p}, \emph{t}, \emph{F}, \emph{M} are italic (pages 22, 23); no leading zero for \emph{p} and correlations in the prose; one spelled-out number of 10 or more in the running text (page 9). \\
+Abbreviations (R-ABBR-*) & finding F-P607-10 & A3 & APA undefined (PDF, DOI treated as dictionary terms, ISO left to the author); no Latin abbreviation outside parentheses (checked with grep). \\
+Capitalization (R-CAP-*) & F-P607-9 (advisory) & A3 & Sentences begin with the lower-case name apa7x (free choice). \\
+Citations and references (R-CITE-*, R-REF-*) & finding F-P607-7 & A3 & Reference page is empty (page 39). \\
+Code blocks (R-FONT-7, R-PAGE-2) & finding F-P607-2, F-P607-12 & A3 & Four lines run into or off the margin. Blocks may split across pages (free choice). \\
+Verbatim on page 17 (reported in the task) & conforms & --- & The three verbatim lines of the heading example print correctly: \verb|\subsubsection{Recruitment Procedure}| appears in full on printed page 17 (\verb|build/P6-07/pg-24.png|; \verb|pdftotext| shows the same). Not reproducible with the current sources and class; nothing to fix. \\
+Appendices, footnotes, equations & recorded reason & A1 & The manual has none. \\
+Language (R-LANG-*) & conforms & A4 & English manual; its Spanish chapter prints Spanish words in italic as linguistic examples; \verb|\DocumentMetadata| says \verb|lang=en| like the class option. \\
+Accessibility (R-FIG-7, tagging) & recorded reason & --- & No figure, so no alt text to check; the build warns of nothing except the duplicate destination (F-P607-1). PDF/UA not verified with veraPDF. \\
+\end{longtable}
+
+\section{Page index}
+Every PDF page was looked at (\verb|build/P6-07/pg-NN.png|, NN = PDF page; printed page = NN $-$ 7 from printed 1). ``No finding'' means the page was read and nothing broke a rule.
+\begin{longtable}{@{}p{1.1in}p{0.9in}p{3.8in}@{}}
+\toprule
+\textbf{Printed page} & \textbf{PDF page} & \textbf{Findings} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+i (title) & 1 & F-P607-1 \\
+i (abstract) & 2 & F-P607-1, F-P607-9 \\
+ii to v (contents) & 3 to 6 & F-P607-3 (heading case) \\
+vi (list of tables) & 7 & no finding \\
+1 & 8 & F-P607-9, F-P607-10, F-P607-11 \\
+2 & 9 & F-P607-9, F-P607-11 \\
+3 & 10 & F-P607-11 \\
+4, 5, 6 & 11 to 13 & no finding \\
+7 & 14 & F-P607-3 \\
+8, 9 & 15, 16 & F-P607-4, F-P607-5, F-P607-6 (Table 1); F-P607-8 (page 9) \\
+10 & 17 & no finding \\
+11 to 14 & 18 to 21 & F-P607-3; F-P607-12 (code block splits at 12 to 13 and 14 to 15) \\
+15, 16 & 22, 23 & F-P607-3 \\
+17 & 24 & F-P607-3, F-P607-4, F-P607-6 (Table 2); verbatim reported in the task prints correctly \\
+18 & 25 & no finding \\
+19, 20 & 26, 27 & F-P607-12 (block splits at 19 to 20) \\
+21 & 28 & F-P607-4, F-P607-6 (Tables 3 and 4) \\
+22, 23 & 29, 30 & F-P607-9; F-P607-12 (22 to 23) \\
+24 & 31 & F-P607-3, F-P607-9 \\
+25 to 27 & 32 to 34 & F-P607-2 (page 26 wide line, page 27 clipped); F-P607-12 (25 to 26) \\
+28, 29 & 35, 36 & F-P607-2 (two clipped figure lines) \\
+30 to 32 & 37 to 39 & F-P607-3, F-P607-9 (page 30) \\
+33 to 38 & 40 to 45 & F-P607-9 (page 33); F-P607-3 \\
+39 & 46 & F-P607-7 (empty reference list) \\
+\end{longtable}
+
+\section{Findings}
+\begin{longtable}{@{}p{0.55in}p{0.75in}p{0.6in}p{1.65in}p{0.65in}p{0.25in}p{0.85in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence (page of the manual; source line)} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P607-1 & R-PAGE-3, R-LONG-2 & \S2.18 / \S2.18 & Title page and abstract page both print i (\verb|pg-01.png|, \verb|pg-02.png|); log warning ``duplicate destination page.i''. \verb|main.tex| calls \verb|\maketitle| before \verb|\frontmatter|. & violation & A3 & P6-07.1; check C-P607-1 (P6-15) \\
+F-P607-2 & R-FONT-7, R-PAGE-2 & \S2.19, \S2.22 / same & Four verbatim blocks wider than the text block; two are cut at the page edge (pages 27 and 28, \verb|pg-34.png|, \verb|pg-35.png|), losing a closing brace and the alt text. & violation & A3 & P6-07.2; check C-P607-2 (P6-15) \\
+F-P607-3 & R-HEAD-1 to 3, R-CAP-5 & \S2.27, \S6.17 / same & Chapters 1 and 7 in title case, chapters 2 to 6 in sentence case (pages ii to v). & violation & A3 & P6-07.3; check C-P607-3 (P6-15) \\
+F-P607-4 & R-TABLE-16 (see also P6-01's provisional location-word rule) & \S7.5 / \S7.5 & No table is called out by number; page 8 says ``the list below'' for Table 1; no \verb|\ref{tab:...}| in the chapters. & violation & A3 & P6-07.4; check C2 of P6-14 (already requested by P6-01) \\
+F-P607-5 & R-TABLE-13 & \S7.14 / \S7.14 & Table 1 (pages 8 to 9): the meaning of the asterisk is in the paragraph before the table, not in a note under it. & violation & A1 & P6-07.4 \\
+F-P607-6 & R-TABLE-4 & \S7.12 / \S7.12 & Tables 1, 2 and 4: column headings flush left (\verb|pg-15.png|, \verb|pg-24.png|, \verb|pg-28.png|); the stub headings of Tables 2 to 4 are centred. Conditional on the decision of P6-01 (F-P601-5). & violation & A1 & P6-07.4 \\
+F-P607-7 & R-CITE-1, R-REF-1 & \S8.1, \S2.12 / same & Page 39 prints the label only; \verb|refs.bib| has \verb|apa2020|, never cited; log ``Empty bibliography''. The text states rules of the APA manual (page 29, ``APA 7 (section 7.6)'') without citing it. & violation & A3 & P6-07.5; check C-P607-4 (P6-16) \\
+F-P607-8 & R-NUM-1 & \S6.32 / \S6.32 & Page 9: ``the fifteen general options'' (\verb|02-modes-options.tex| line 92). The ``Twelve Study Variables'' of page 26 is inside a verbatim example and is not a finding. & violation & A3 & P6-07.6; check C-P607-5 (P6-13) \\
+F-P607-9 & R-CAP-1, R-ABBR-3 & \S6.13, \S6.26 / same & Sentences begin with ``apa7x'' (abstract; pages 1, 2, 24, 30, 33). \S6.26 forbids a lower-case abbreviation or stand-alone symbol at the start of a sentence; a software name is neither, and \S6.13 only advises rewording for lower-case terms. Not a clear violation. & free choice (advisory) & A3 & P6-07.6 step 2 (optional); advisory check C-P607-6 (P6-13, opt-in) \\
+F-P607-10 & R-ABBR-2 & \S6.25 / \S6.25 & Page 1: ``APA 7th edition style'' is the first use of APA in the text and is not defined. \S6.25 exempts only abbreviations listed as dictionary terms (its examples are AIDS and IQ), measurement, time, Latin and many statistical ones, and says to define even familiar ones; APA is an organization name, not such a term, so it needs its definition (the abstract names the manual by title, which does not count as a use). PDF and DOI are dictionary-type terms and need none; ISO is used once (``ISO date'') and is left to the author. & violation (APA only) & A3 & P6-07.6 step 3; R-ABBR-2 check of P6-13 (existing) \\
+F-P607-11 & R-LIST-5 & \S6.51 / \S6.51 & Lists on pages 1, 2 and 3: phrases with a capital and a period each, mixed lower and upper case starts. & violation & A3 & P6-07.7; check C-P607-7 (P6-13) \\
+F-P607-12 & R-PAGE-10 & \S2.19 / same & Verbatim blocks split across pages (12 to 13, 14 to 15, 19 to 20, 22 to 23, 25 to 26), once leaving the single line \verb|\authornote{| at the bottom of page 12. & free choice & A0 & none: a code block may break; the choice is the author's. \\
+F-P607-13 & R-DOC-1 (proposed) & \S2.19 / same & Inline code and code blocks print in a 10 pt monospace font: conforms; recorded so nobody reduces it to make lines fit. & free choice & A0 & none \\
+\end{longtable}
+
+\section{Proposed rules}
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-DOC-1 & Code examples (verbatim) keep their 10 pt monospace font and break long lines in the source; no line runs into the margin or off the page \texttt{[CONVENTION]}, because clipped text is lost to the reader and to reflow. & \S2.19 / \S2.19 & A3 & proposed \\
+\end{longtable}
+No other rule is proposed: all other findings break rules that exist (R-CAP-1, R-ABBR-2, R-ABBR-3, R-NUM-1, R-LIST-5, R-TABLE-4, R-TABLE-13, R-TABLE-16, R-HEAD-1 to 3, R-CITE-1). P6-01 has a provisional rule on location words (no ``above'' or ``below'' for a table); the ``list below'' of page 8 falls under it once merged.
+
+\section{Requests to check tasks (A2 and A3)}
+\begin{itemize}
+  \item C-P607-1 (P6-15), R-PAGE-3 and R-LONG-2: in \verb|mode=long|, \verb|\frontmatter| called after \verb|\maketitle| has printed a page: warn that the page numbering restarts and the title page and the next page share a number. Silent when nothing has been printed before (starters), and when \verb|\frontmatter| comes first. EN ``\verb|\frontmatter| after \verb|\maketitle| restarts the page numbers: the title page and the next page get the same number.'' ES ``\verb|\frontmatter| después de \verb|\maketitle| reinicia la numeración: la portada y la página siguiente tendrán el mismo n\'umero.''
+  \item C-P607-2 (P6-15), R-DOC-1 (proposed): a verbatim line wider than \verb|\linewidth| (the length is known when the line is typeset). Silent for a line within 1 pt of the limit and for \verb|verbatim*| used on purpose with a \verb|\apaxsetup| switch. EN ``A code line is wider than the text block (R-DOC-1); break it.'' ES ``Una línea de código es más ancha que el bloque de texto (R-DOC-1); pártala.''
+  \item C-P607-3 (P6-15), R-HEAD-1 to 3, R-CAP-5: in an English document, a heading (\verb|\section|, \verb|\subsection|, \verb|\chapter|) with a word of four letters or more beginning in lower case, outside \verb|\texttt|, math and a word with an inner capital or a digit. Opt-in advisory (P6-01 uses the same logic for table titles, C8). Silent in Spanish (R-LANG-4) and for the first word of a subtitle already handled. Never \verb|strict|. EN ``Heading ``\dots'': title case expected in English (R-CAP-5).''
+  \item C-P607-4 (P6-16), R-CITE-1: a document whose \verb|\printreferences| prints no entry because nothing was cited although a \verb|.bib| file with entries is loaded. LaTeX already warns ``Empty bibliography''; the request is to make that warning name the rule and the \verb|\nocite| remedy. Silent when the list is empty on purpose (\verb|\printreferences| absent).
+  \item C-P607-5 (P6-13), R-NUM-1: a spelled-out number from ten to ninety-nine (``ten'', ``fifteen'', ``twenty-one'', ``thirty'') followed by a noun, not at the start of a sentence, not inside a quotation, and never inside a verbatim block or \verb|\texttt| (code examples such as the ``Twelve Study Variables'' title of the manual are silent), not part of a numeral exception (``ten percent'' is flagged, ``one of the twelve'' is not). Very narrow and advisory; silent when unsure. EN ``Write 15, not ``fifteen'' (R-NUM-1).''
+  \item C-P607-6 (P6-13), R-CAP-1, R-ABBR-3, \emph{advisory and opt-in only}, never \verb|strict| (a software name is not an abbreviation, F-P607-9): a sentence that begins with a word that mixes letters and digits and starts in lower case (apa7x, iPad), or with a lower-case macro name. Silent after an abbreviation such as ``e.g.'' and in a list item that is a phrase. EN ``A sentence begins with the lower-case name ``\dots'': reword it (R-CAP-1).''
+  \item C-P607-7 (P6-13), R-LIST-5: an \verb|itemize| or \verb|enumerate| whose items mix capital and lower-case starts, or whose items start in lower case but each end with a period. Silent for a one-item list and when every item is a complete sentence. EN ``List items mix styles (R-LIST-5): complete sentences take a capital and a period; phrases start in lower case.''
+\end{itemize}
+
+\section{Follow-up tasks}
+Tasks are serialized with \verb|depends_on| because they share the chapter files (and with P6-08.6, which edits the same chapters).
+\begin{itemize}
+  \item \verb|tasks/P6-07.1-manual-page-numbers-and-overflow.tex|: F-P607-1; the checker script \verb|scripts/check_manual.py| and the group \verb|tests/docmanual/|.
+  \item \verb|tasks/P6-07.2-manual-code-overflow.tex|: F-P607-2.
+  \item \verb|tasks/P6-07.3-manual-heading-case.tex|: F-P607-3.
+  \item \verb|tasks/P6-07.4-manual-table-callouts-notes.tex|: F-P607-4, F-P607-5, F-P607-6.
+  \item \verb|tasks/P6-07.5-manual-cite-the-manual.tex|: F-P607-7.
+  \item \verb|tasks/P6-07.6-manual-numbers-abbreviations-sentence-start.tex|: F-P607-8, F-P607-10, and F-P607-9 as an optional rewording.
+  \item \verb|tasks/P6-07.7-manual-list-punctuation.tex|: F-P607-11, with a source check in \verb|scripts/check_manual.py|.
+\end{itemize}
+
+\section{Summary}
+Areas reviewed: 17; conforms: 5; findings: 13 (violation 10, free choice 3, publisher typesetting 0, limit 0, content rule not in spec 0); proposed rules: 1 (convention); fix tasks: 7; check requests: 7. The class itself produced nothing wrong in this manual: the defects are in the hand-written text and in the order of two commands, and each has a source check in the new script or a check request, so they cannot return unseen.
+\end{document}

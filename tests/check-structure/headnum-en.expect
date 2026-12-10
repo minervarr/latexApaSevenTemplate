@@ -1,0 +1,4 @@
+# R-HEAD-6: a number typed in the heading
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py headnum-en "^warn\\tR-HEAD-6\\t"

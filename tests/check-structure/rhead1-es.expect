@@ -1,0 +1,5 @@
+# R-RHEAD-1 in Spanish, mode man
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py rhead1-es "^warn\\tR-RHEAD-1\\t"
+script: python3 tests/check-structure/report_has.py rhead1-es "Un manuscrito necesita título abreviado"

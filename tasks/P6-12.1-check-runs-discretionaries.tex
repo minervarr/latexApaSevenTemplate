@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-12.1
+% title: Checker text runs drop explicit hyphens and ligatures
+% phase: P6
+% status: done
+% depends_on: [P6-12, P6-13]
+% owned_files:
+%   - tex/apa7x-check.lua
+%   - tex/apa7x-check-text.lua (only to drop its private run builder once the core is fixed)
+%   - tests/check/ (new test files)
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-12.1 --- Checker text runs drop explicit hyphens and ligatures}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+P6-13 found that \verb|ctx.runs()| and \verb|ctx.text()| in \verb|tex/apa7x-check.lua| (\verb|build_runs|) skip the replacement text of discretionary nodes and keep ligature glyphs as one character. Explicit hyphens and the \emph{ff} ligatures vanish or change: ``pp.\ 4-7'' reads as ``pp.\ 47'', ``2020-12-07'' as ``20201207'', ``effect'' may read with U+FB00. Rules that look at hyphens, dashes or words with ligatures then miss findings or raise false alarms. P6-13 works around it with a private run builder; the core must be right for P6-14 to P6-17.
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|build_runs|, for a discretionary node append the text of its \verb|replace| list (the unbroken form); when the paragraph is broken at that discretionary (pre/post in the line), append \verb|pre| then \verb|post| instead, so the text reads as typed.
+  \item Map the ligature characters U+FB00 to U+FB06 to their letters (or read the components of ligature glyph nodes), so words read as typed.
+  \item Keep page numbers and the context flags of each run unchanged.
+  \item Once the core is right, make \verb|tex/apa7x-check-text.lua| use \verb|ctx.runs()| again and delete its private run builder, if its tests stay green.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New test in \verb|tests/check/|: a test plugin (or the report of an existing rule) proves that \verb|ctx.text()| contains ``pp.\ 4-7'', ``2020-12-07'', ``effect'', ``office'' as typed, also when a line breaks at the hyphen. Fails now.
+  \item[$\boxtimes$] \verb|make test T=check| and \verb|T=check-text| pass; the starters and \verb|documentationApa/| give the same findings as before or fewer false alarms (list any difference in the Log).
+  \item[$\boxtimes$] \verb|make lint| passes.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+APAX_TEST_OUT=build/P6-12.1 make test T=check
+APAX_TEST_OUT=build/P6-12.1 make test T=check-text
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 orchestrator: created from the P6-13 report (request for the core owner). Must be done before P6-14 to P6-17.
+2026-12-08 worker-p6-12-1: claimed. Test tests/check/runs.tex with plugin tests/check/apa7x-check-runs.lua (rule R-TEST-4) fails before the fix (4 failed checks: no ``pp.\ 4-7'', ``2020-12-07'', ``effect'', ``office'' in ctx.text()) and passes after.
+2026-12-08 worker-p6-12-1: build_runs in tex/apa7x-check.lua now appends the replace list of a discretionary (the unbroken form), maps U+FB00 to U+FB06 to their letters, and records run.ital (byte ranges of italic text) so the text plugin needs no private builder. The paragraph is read in pre_linebreak_filter, so the discretionary is whole; a broken one has plain glyphs and empty lists. Page numbers and flags unchanged.
+2026-12-08 worker-p6-12-1: tex/apa7x-check-text.lua: private run builder deleted, it uses ctx.runs{ all = true }. All 23 check-text reports equal the ones from before (abbr-en has the same finding in another order: pairs() order of abbr.def). The 8 starters and documentationApa built with check=warn give the same reports before and after (0 findings each).
+2026-12-08 worker-p6-12-1: T=check 31 tests ok, T=check-text 23 ok, T=lang 18 ok, make lint ok. T=recipes: build ok, guide fails with ``option masked not in docs/ai-guide.tex'' from another worker's in-progress api.json entry, not from this task.
+2026-12-08 orchestrator (review): independent reviewer approved (runs read before line breaking, so hyphenated words read whole; ligatures expanded in HarfBuzz and node mode; italic offsets correct after expansion; EN and ES probes without false alarms). Minor note for later: private-use ligature glyphs are not expanded (no shipped font has them). Done.
+\end{document}

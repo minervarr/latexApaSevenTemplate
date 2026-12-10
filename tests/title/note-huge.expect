@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-8, F-P603-4: a note longer than a page: the title goes to the top margin, the note
+# continues on the next page and the class warns.
+log-no: ^! 
+log-has: does not fit on the title page
+tagged: yes
+text: Author Note

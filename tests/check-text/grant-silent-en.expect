@@ -1,0 +1,4 @@
+# no No. in the author note: silent (the body text is not read by this rule)
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py grant-silent-en --absent "R-TITLE-9"

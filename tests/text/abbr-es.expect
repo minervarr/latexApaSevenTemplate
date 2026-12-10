@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+log-no: Package apax Warning
+tagged: yes
+text: Estudiar trastorno por déficit de atención con hiperactividad en la escuela
+text: Headingcheck: trastorno por déficit de atención con hiperactividad (TDAH) appears first.
+text: Laterone: TDAH again.
+text: Parencheck (véase memoria de trabajo [MT]) and Parenlater MT here.
+text: Plurfirst: cocientes intelectuales (CIs) and Plurlater: CIs.
+text: Tabfirst: trastorno por déficit de atención con hiperactividad (TDAH) and Tablater: TDAH.
+text: Afterfloat: TDAH en el texto.
+apatest: abbr-TDAH = 7
+apatest: abbr-MT = 3
+apatest: abbr-CI = 2
+text: Absfirst: trastorno por déficit de atención con hiperactividad (TDAH) and Abslater: TDAH.
+text: Puntajes de índice de masa corporal (IMC)
+text: Titlenote: IMC.
+text: Bodybmi: índice de masa corporal (IMC) in the body.
+apatest: abbr-IMC = 3
+script: python3 tests/text/abbr_check.py abbr-es

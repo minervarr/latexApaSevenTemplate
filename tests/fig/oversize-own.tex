@@ -1,0 +1,16 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-6: a size given by the author is never changed; a small image keeps its natural size.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+See Figures~\ref{fig:a} and~\ref{fig:b}.
+
+\begin{apafigure}{Small Image}{fig:a}[A small green rectangle.]
+  \figureimage{tests/fig/assets/small.png}
+\end{apafigure}
+
+\begin{apafigure}{Sized Image}{fig:b}[A tall blue rectangle at three inches.]
+  \figureimage[width=3in]{tests/fig/assets/big-tall.png}
+\end{apafigure}
+\end{document}

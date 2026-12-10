@@ -1,0 +1,29 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: the 29 legal examples of APA 7 Chapter 11 (court decisions, statutes, legislative and administrative
+% materials, a patent, constitutions, a treaty), cited and listed from legal.bib (R-LEGAL-1 to R-LEGAL-3, R-REF-8).
+% Narrative forms the style does not write (a constitution, a resolution, an executive order) are typed by hand.
+% Build: cd docs/recipes && latexmk 17-legal-references.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{legal.bib}
+% A state constitution (example 24) needs its own bibliography string, written like the class writes usconst.
+\NewBibliographyString{scconst}
+\DefineBibliographyStrings{english}{scconst={{S.C. Const.}{}}}
+\title{Legal Sources in a Student Paper}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Court decisions come first \parencite{brown1954,obergefell2015,daubert1991,burriola2001,tarasoff1976,morales1992}.
+\textcite{durflinger1984} was decided on appeal. Statutes follow
+\parencite{ada1990,civilrights1964,essa2015,ledbetter2009,mink1972,florida2009}, then legislative materials
+\parencite{dong2016,hearing2014,hr1100,sres438,hrrep114358} and administrative materials
+\parencite{cfr46,fr32391,eo13676}. A patent \parencite{hiremath2016} and a treaty \parencite{crc1989} close the list.
+The constitution is cited as \parencite{usconst-art1}, \parencite{scconst-art11}, \parencite{usconst-amend19}, \parencite{usconst-amend18},
+\parencite{usconst-amend1-10} and \parencite{unchart}.
+
+\printreferences
+\end{document}

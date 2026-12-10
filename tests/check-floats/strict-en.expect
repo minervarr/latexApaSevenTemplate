@@ -1,0 +1,3 @@
+# a warn finding of this plugin fails check=strict (R-TABLE-19); the log names the rule
+build: fail
+log-has: \[R-TABLE-19\]

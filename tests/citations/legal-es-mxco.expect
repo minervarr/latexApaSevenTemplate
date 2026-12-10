@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-LEGAL-3 (F-P611-12, P6-11.3): the nine strings of ES 11.11 and 11.12 as @legal with the whole string in title.
+# The reference ends in ``, en <year>.'' (driver, R-REF-8); the final period of the manual's string is dropped,
+# else the comma stays after it (``(Colombia)., en 1887'').
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@mx-cpf1931 (Código Penal Federal, 1931) || Código Penal Federal (1931)
+text: @@co-ley1060 (Ley 1060 de 2006, 2006) || Ley 1060 de 2006 (2006)
+text: @@co-ccc1887 (Código Civil Colombiano, 1887) || Código Civil Colombiano (1887)
+text: @@co-cc2000 (Sentencia C-1141 de 2000, 2000)
+text: Código Penal Federal [C.P.F.] Reformado, Diario Oficial de la Federación [D.O.F.], 14 de Agosto de 1931 (México), en 1931.
+text: Ley Federal de Competencia Económica [L.F.C.E.] , reformada, Diario Oficial de la Federación [D.O.F], 24 de Diciembre de 1992 (México), en 1992.
+text: Constitución Política de Colombia [Const]. Art. 6. Julio 7 de 1991 (Colombia), en 1991.
+text: Julio 26 de 2006. DO. N°46341, en 2006.
+text: Código Civil Colombiano [CCC]. Ley 57 de 1887. Arts.2341 y ss. Abril 15 de 1887 (Colombia), en 1887.
+text: Corte Suprema de Justicia. Sala de Casación Civil. Proceso 23471 (M.P. José María Esguerra; Marzo 21 de 1977), en 1977.
+text: Agosto 30 de 2000), en 2000.
+text: Julio 2 de 2007), en 2007.
+text: Tesis P./J. 4/2001, Página 11 (México.), en 2001.

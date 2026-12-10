@@ -1,0 +1,3 @@
+# R-CITE-P616-a in Spanish
+build: ok
+script: python3 tests/check-bib/report_has.py missing-es "^warn\\tR-CITE-P616-a\\t.*Esta clave citada no está en ningún archivo.*\\tfantasma\\t"

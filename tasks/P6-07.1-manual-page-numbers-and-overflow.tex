@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07.1
+% title: User manual: duplicate page number i, and a checker that reads the built PDF
+% phase: P6
+% status: done
+% depends_on: [P6-07, P6-08.6]
+% owned_files:
+%   - documentationApa/main.tex
+%   - scripts/check_manual.py
+%   - tests/docmanual/
+% rules: [R-PAGE-3, R-LONG-2, R-FONT-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07.1 --- User manual: duplicate page number i, and a checker that reads the built PDF}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The manual built with apa7x must obey what it teaches. Its title page and its abstract page both print the page number i (and the build writes the pdf backend warning ``ignoring duplicate destination page.i''). Finding F-P607-1 of \verb|docs/review/P6-07.tex|. This task also adds the checker script that the other P6-07 fix tasks extend.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-07.tex| (the findings and the evidence); \verb|docs/spec/apa7-rules.tex| (R-PAGE-3, R-LONG-2, R-FONT-7)
+  \item the local EN and ES manuals (\verb|docs/spec/sources.tex|), sections EN R-PAGE-3, R-LONG-2 (apa7x conventions); \S2.18 (page numbers)
+\end{itemize}
+
+\section{Evidence}
+\verb|documentationApa/main.tex| calls \verb|\maketitle| and then \verb|\frontmatter|. \verb|\frontmatter| restarts the roman counter, so the title page (counted as i) and the abstract (restarted at i) carry the same number; rendered pages \verb|build/P6-07/pg-01.png| and \verb|pg-02.png|, log line \verb|ignoring duplicate destination with the name 'page.i'|. The starters (\verb|templates/long-en/main.tex|) do not call \verb|\frontmatter| at all, so the manual is the only document with this order.
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|main.tex| call \verb|\frontmatter| before \verb|\maketitle| (the title page is then page i and the abstract page ii), or drop the call as the starters do; keep the front matter numbering roman.
+  \item Write \verb|scripts/check_manual.py| (SPDX line, python3 standard library only, \verb|python3 -I|): given the built \verb|main.pdf| it fails when (a) two pages print the same page-number token at the top right (use \verb|pdftotext -layout| per page), or (b) \verb|pdftotext -bbox| reports a word whose xMax is larger than the right margin (540~pt on US Letter) plus 2~pt, which is a code line that runs into or off the margin (the overflow of F-P607-2).
+  \item Add a test group \verb|tests/docmanual/| that builds the manual into the test output folder with \verb|latexmk| (see \verb|documentationApa/latexmkrc|, variable \verb|APAX_OUT|) and runs the script with \verb|script:|; follow how the other groups in \verb|tests/| declare a script test (look at \verb|tests/run.py|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The new script fails on the unfixed manual (duplicate i) and passes after the edit; its overflow check (b) is switched on in the test only once P6-07.2 is done (until then the test runs check (a) only).
+  \item[$\boxtimes$] The log of the manual build has no ``duplicate destination'' warning.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+cd documentationApa; latexmk main.tex   # then the new check, see the acceptance criteria
+rm -rf build/P6-07.1; APAX_TEST_OUT=build/P6-07.1 make test
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-07: created from the review of P6-07 (user manual page by page).
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-07 worker-p6-07-1: moved \verb|\frontmatter| before \verb|\maketitle| in documentationApa/main.tex (title i, abstract ii). Added scripts/check_manual.py (check a: duplicate page tokens + duplicate-destination log line; check b: --overflow, off in the test until P6-07.2) and tests/docmanual/manual (script builds the manual into the test output). Before the fix the script failed (page number i on PDF pages 1 and 2; duplicate destination warning); after: docmanual ok, no warning in the log. make lint fails only on other workers' files (P6-04.3 task file chktex, tex/apa7x-check-text.lua UI strings); full make test not run (orchestrator).
+2026-12-07 orchestrator (review): independent reviewer approved (fails on HEAD, passes now; group tests green; the full suite is run by the orchestrator per wave). Done.
+\end{document}

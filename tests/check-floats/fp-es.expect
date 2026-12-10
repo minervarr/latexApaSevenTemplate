@@ -1,0 +1,4 @@
+# false alarms found in review: all must stay silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py fp-es --none

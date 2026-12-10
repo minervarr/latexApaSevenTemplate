@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+% R-NUM-4 reads prose only: code (\texttt, \verb, verbatim) and math are skipped
+Typewriter \texttt{100 \%} and \verb|50 %| and math $5 \% 3$ are silent. See Table~\ref{tab:codesilent}.
+
+\begin{verbatim}
+a literal 50 % in a verbatim block
+\end{verbatim}
+
+\begin{apatable}{Table of 12 percent}{tab:codesilent}
+\begin{tabular}{ll}
+\toprule
+\texttt{12 \%} & 12\% \\
+\bottomrule
+\end{tabular}
+\end{apatable}
+\end{document}

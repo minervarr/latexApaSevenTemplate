@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-17
+% title: Advisory checks: writing style and bias-free language (opt-in)
+% phase: P6
+% status: done
+% depends_on: [P6-12, P6-09, P6-12.1]
+% owned_files:
+%   - tex/apa7x-check-style.lua
+%   - tex/apa7x-lang-check-style-en.def
+%   - tex/apa7x-lang-check-style-es.def
+%   - tests/check-style/
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-17 --- Advisory checks: writing style and bias-free language (opt-in)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Implement the A3 candidates of P6-09 as an \textbf{opt-in} advisory check (\verb|check=warn,style=on|), never on by default and never strict.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Lists come only from the manual, with the section for every entry; EN and ES have their own lists. Each message says what the book recommends instead and where to read it. A word in a quotation, a reference or a code block is never flagged. The author can suppress one finding in place.
+  \item Be conservative: a false accusation of bias is worse than a miss.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Each check has a test that warns and a test that stays silent, including inside quotations and references.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-08 worker-p6-17: claimed. Read the P6-09, P6-08 and P6-03 requests and the book sections (EN 4.5, 4.8, 4.14, 4.16--4.18, 4.24, 5.2--5.9, 6.11, 6.12, 6.14, 2.4; ES 4.4, 4.7, 4.15, 4.17, 4.22, 5.x, 6.11; the ES redundancy list is an image, read from 000095.jpg).
+2026-12-09 worker-p6-17: implemented tex/apa7x-check-style.lua, apa7x-lang-check-style-en.def and -es.def; all rules are in the tier ``style'' (checktiers=\{style\}), advisory, never escalated by check=strict. Silent in: text between quotation marks, italics, block quotations, code, math, \verb|\apaxcheckignore|, references, title page and author note; for the style rules also tables and captions. The text is read only in the language of its run.
+2026-12-09 worker-p6-17: checks implemented (rule, EN/ES section, detects). R-STYLE-3 4.5/4.4: the book's wordy and redundant phrases (EN 15, ES 15). R-STYLE-6 4.8/4.7: EN contractions (n't, closed pronoun stems for 're 've 'll 'm 'd, and it's let's that's there's here's what's who's where's he's she's) and gonna. R-STYLE-14 4.16/4.15: the author(s), the researcher(s); ES el/los autor(es) forms. R-STYLE-25 4.14/4.13 (prov.): it would appear that, EN. R-STYLE-26 4.18,5.5/4.17,5.5 (prov.): (s)he, s/he, he/she, she/he; ES el/ella. R-STYLE-27 4.24/4.22 (prov.): between N-N (ES entre), both with as well as and no and between (ES tanto with asi como). R-TITLE-11 2.4 (prov.): title starting, or after a colon, with a study of or an experimental investigation of (ES un estudio de, una investigacion experimental sobre). R-SPELL-3 6.11 (prov.): e-mail, e-book, e-reader, data base, web site, web page, smart phone; data, criteria, phenomena, curricula followed by is, was, has, does; ES the four neuter Latin plurals. R-SPELL-4 6.12 (prov.): hyphen after a closed list of -ly adverbs; self plus space plus esteem, efficacy, regulation, report, reported, harm. R-CAP-2 6.14: trademark and registered symbols. Bias: R-BIAS-11 5.2 (prov.) adjectives as nouns (the gays, schizophrenics, drug users ...); R-BIAS-3 5.3 (the elderly, the aged, senile ...); R-BIAS-4 5.4 (hearing impaired, wheelchair bound, AIDS victim, brain damaged ...); R-BIAS-5 5.5 (birth sex, natal sex); R-BIAS-16 5.5 (prov.) (opposite sex, preferred pronouns); R-BIAS-7 5.7 (Caucasian, hyphenated group names, Eskimo, Afro-American, Oriental before a people noun; ES caucasico); R-BIAS-8 5.8 (sexual preference, homosexual); R-BIAS-9 5.9 (the homeless, welfare mothers ...); R-BIAS-12 5.6 (prov.) (patient management and placement, participants were run).
+2026-12-09 worker-p6-17: requests skipped and why. C-05 sole author we (needs the author list from the class; the manual author is a group); C-08 paragraph length (needs typeset lines); C-06 feel that and Importantly (judgement, tier 2); C-11, C-12, C-13 who/that, whom, which (grammar, false alarms); C-14 anthropomorphism phrases (rat couples; too rare to justify); C-15 approximations (very few is ordinary); ES colloquialisms and ES R-SPELL-3 beyond the Latin plurals (F-P609-24); special needs, high functioning, seniors, Negro, travesti, males and females as nouns, open-ended ages, the poor (same string is ordinary or an identity, VERIFY with the owner); lowercase black and white (ambiguous); R-SPELL-5 and the book's Table 6.2 prefixes (need a dictionary); ES race hyphen and capitalization (conflicts with Spanish orthography); R-CAP-5 and R-CAP-7 (requests to P6-14 and P6-15, not P6-17). Negative request C-24: subjects, sample, muestra, sujetos are never flagged and silent-en has between-subjects design.
+2026-12-09 worker-p6-17: tests in tests/check-style/: style-en, bias-en, title-en, style-es, bias-es, title-es (must warn), silent-en and silent-es (same words in correct senses, quotations with a curly apostrophe, italics, block quotation, code, verbatim, \verb|\apaxcheckignore|, table cell, reference title in the bibliography), title-silent-en, off-en (tier off by default), strict-en (check=strict builds ok, all advisory). Bug found and fixed on the way: a bracket class of UTF-8 quotation marks splits bytes, so masking quotations is done with plain finds.
+2026-12-09 worker-p6-17: starters and manual. The 8 starters and documentationApa were built with checktiers=\{style\} added to a copy of main.tex (build/P6-17/tpl): 0 style or bias findings in all 9. Note for the owner of P6-09.1: the sole-author we sentence of the man starters is not detected (C-05 skipped).
+2026-12-09 worker-p6-17: verification: APAX_TEST_OUT=build/P6-17/tests make test T=check-style (11 tests, 0 failed), T=check (31, 0 failed), T=check-text ok; make lint fails only on pre-existing UI-string hits for course and instructor in other files, none in the style files. Provisional IDs (R-STYLE-25 to 27, R-BIAS-11, R-BIAS-12, R-BIAS-16, R-TITLE-11, R-SPELL-3, R-SPELL-4) are for P6-18 to finalize. API requests: none.
+2026-12-09 worker-p6-17: review fixes (false alarms). (1) A space in a term now matches whitespace only; ``_'' marks the few entries that match space or hyphen (hearing_impaired, wheelchair_bound, brain_damaged, handi_capable, poverty_stricken, welfare_reliant). self-esteem, self-regulation, self-report, self-reported and self-harm, and opposite-sex twins, are now silent (silent-en). (2) Dropped web site, web page, smart phone, e-book and e-reader (only e-mail and data base are printed as forms to avoid). (3) data base is silent before rate or rates (silent-en has data base rate and rates). (4) Dropped ES los ancianos and los viejos (silent-es has los viejos amigos de la familia and los ancianos del cuento); R-BIAS-3 ES keeps senil, senilidad, abuelos desvalidos. (5) opposite sex no longer matches the hyphenated adjective opposite-sex. Rerun: T=check-style 11 ok, T=check 31 ok, T=check-text 23 ok, T=smoke 2 ok; 8 starters and documentationApa built with checktiers=\{style\}: 0 style or bias findings.
+2026-12-09 reviewer-p6-17: REJECT. R-SPELL-4 false alarm: the pattern for ``self esteem/report/regulation/harm'' compiles a space to a whitespace-or-hyphen class (tex/apa7x-check-style.lua compile()), so the correct hyphenated self-esteem, self-report, self-reported, self-regulation, self-harm are flagged (probe; book 6.11 prints self-esteem as a permanent hyphenated compound). Also: ES ``los viejos'' flags ``los viejos amigos'' (adjective use) and ``los ancianos del cuento''; EN ``data base rate'' flagged; web site, web page, smart phone are not printed in the EN book as terms to avoid (only e-mail and data base, 6.11). Fix: match self plus a plain space only (no hyphen) for R-SPELL-4, add the hyphenated forms to silent-en, drop or narrow the inferred terms. Verified OK: opt-in silence (0 findings without checktiers), quotations/italics/code silent, 11 check-style tests pass, 15+ terms match the book (senile, wheelchair bound, tranny, birth sex, preferred pronouns, Eskimo, homosexual, sexual preference, poverty stricken, patient management, participants were run, gonna, he/she, Asian-American hyphen, ES lisiado, sexo opuesto).
+2026-12-09 reviewer-p6-17: APPROVE after the fixes. Re-run probes (EN and ES, plus new phrasings) are silent on self-esteem, self-report, self-efficacy, self-regulation, self-harm, data base rate(s), web site, e-book, smart phone, old friends, opposite-sex twins, between 10 and 20, and ES ``los viejos amigos'' and ``tanto ... como''; true hits still fire. The space-or-hyphen terms (hearing impaired, wheelchair bound, brain damaged, handi capable, poverty stricken, welfare reliant) are variants of terms the book lists (5.4, 5.9). make test T=check-style (11) and T=check (31) pass. Remaining: criteria is, it's and homosexual are listed in the book.
+2026-12-09 orchestrator: re-review approved (false alarms fixed, new EN/ES probes silent; T=check-style 11, check 31 pass). Done.
+\end{document}

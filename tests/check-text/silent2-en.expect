@@ -1,0 +1,4 @@
+# series labels, participant quotes without a year citation, URL parentheses, Suppl., bare long numbers and abbreviation uses in headings stay silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py silent2-en --none

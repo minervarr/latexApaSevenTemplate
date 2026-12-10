@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-09.1
+% title: Starters and examples use "We" for a single author
+% phase: P6
+% status: done
+% depends_on: [P6-09, P6-10.1]
+% owned_files:
+%   - templates/man-en/main.tex
+%   - templates/man-es/main.tex
+%   - docs/usage.tex
+%   - scripts/check_starter_voice.py
+%   - tests/voice/
+% rules: [R-STYLE-14]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-09.1 --- Starters and examples use We'' for a single author}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P609-1 (\verb|docs/review/P6-09.tex|). Book \S4.16 (ES \S4.15): a sole author writes I'', never we''. The sole-author starters man-en and man-es (author Ana Lopez) have the disclosure We have no known conflict of interest to disclose.'' (ES No tenemos conflictos de interés que declarar.''). The same sentence is the example in \verb|docs/usage.tex| (line about \verb|\authornote|).
+
+\section{Steps}
+\begin{enumerate}
+  \item In man-en and man-es change (the jou starters have two authors, so ``We'' stays there) the disclosure to I have no known conflict of interest to disclose.'' and No tengo conflictos de interés que declarar.''.
+  \item Same change in the \verb|docs/usage.tex| example. \verb|docs/ai-guide.tex| (examples near the \verb|authornote| and \verb|acknowledgments| entries) belongs to P6-18: list the request in the Log (say with several authors'' or use I'').
+  \item Write \verb|scripts/check_starter_voice.py| (standard library): for each \verb|templates/*/main.tex| with exactly one \verb|\author| (so not the jou starters), fail if the text of \verb|disclosures|, \verb|acknowledgments| or the body has a first person plural (we, our, us, nosotros, nuestro, tenemos). Add \verb|tests/voice/starters.tex| and \verb|.expect| with a \verb|script:| line that runs it.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The two man starters and the usage example use the first person singular.
+  \item[$\boxtimes$] The new test fails on the old starters and passes now; \verb|make examples|, \verb|make test| and \verb|make lint| pass (goldens unchanged unless the text width moves a snapshot; then update on purpose and say why).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+APAX_TEST_OUT=build/P6-09.1 make test T=voice
+make examples && make lint
+\end{verbatim}
+
+\section{Log}
+2026-12-07 worker-p6-09: created. Corrected after review: jou starters have two authors. Overlaps P6-03.6, P6-06.3, P6-10.1 on the starters; the orchestrator chains them.
+2026-12-07 worker-p6-09-1: man-en, man-es and docs/usage.tex now use I have no known conflict (ES No tengo conflictos). Added scripts/check_starter_voice.py and tests/voice/starters. Check failed on old starters (man-en We, man-es tenemos), passes now. Request for P6-18: docs/ai-guide.tex authornote/acknowledgments examples should say ``with several authors'' or use I.
+2026-12-07 worker-p6-09-1: per the orchestrator, the five Spanish starters (stu, man, jou, long chapter 02) now read Participaron 50 estudiantes (R-NUM-1, numerals from 10). The English starters keep Fifty students took part: it opens the sentence, where words are required (book 6.33), so it is correct.
+2026-12-07 orchestrator: glue edit docs/recipes/10-spanish-paper.tex line 19, ``cincuenta'' to ``50'' (same R-NUM-1 finding).
+2026-12-07 orchestrator (review): independent reviewer approved (EN \S4.16, ES \S4.15; fails on HEAD). Glue: scripts/check_starter_voice.py no longer flags the country abbreviation US. Done.
+\end{document}

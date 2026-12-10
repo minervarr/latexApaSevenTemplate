@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-10.3
+% title: Ethics and reporting-standards checklists (Section 1.25 and JARS Tables 3.1 to 3.3)
+% phase: P6
+% status: done
+% depends_on: [P6-10]
+% owned_files:
+%   - docs/checklists/
+%   - tests/jars/
+% rules: [R-ETH-2, R-ETH-3, R-ETH-5, R-ETH-7, R-ETH-8, R-JARS-1]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-10.3 --- Ethics and reporting-standards checklists}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The book gives an ethical compliance checklist (\S1.25) and the JARS tables (3.1 to 3.3, and more on the JARS website, \S3.9--3.12, \S3.17). They are the author's own tool: the class cannot know whether a study was approved or the data are complete (levels A0/A1), but it can give the author and an agent a ready, printable list that cites the section of each item (finding F-P610-7).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-10.tex|; \verb|docs/audit/checklist.tex| (format of an existing checklist: \verb|\item[$\boxtimes$]| items).
+  \item Manual \S1.11--1.25 and \S3.1--3.18 with Tables 3.1 to 3.3 (EN and ES). The tables are copyrighted: write each item in your own words, short, with the section; never copy a table or a long passage.
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Create plain \verb|article| \verb|.tex| files in \verb|docs/checklists/| (never compiled, must pass chktex; AGENTS: documentation is plain \verb|.tex|, with the SPDX line): \verb|ethics.tex| (the items of \S1.25 plus the planning, reporting and authorship points of \S1.11--1.22 that a paper must show: institutional review in Method, consent, confidentiality, data sharing, conflict of interest and funding in the author note, previous publication disclosed, authorship and order); \verb|jars-quant.tex| (Table 3.1 by section: title page, author note, abstract, introduction, method, results, discussion; plus a pointer list to the additional tables of \S3.9--3.12 and Figure~3.1); \verb|jars-qual.tex| (Table 3.2 and \S3.14--3.16); \verb|jars-mixed.tex| (Table 3.3 and \S3.18); \verb|jars-special.tex| (replication, meta-analysis, longitudinal, N-of-1, clinical trial, structural equation modeling, Bayesian; \S3.10--3.12, \S3.17). Add \verb|jars-abstract.tex| with the abstract content for each article type of \S3.3 (empirical, replication, meta-analysis, review, theoretical, methodological).
+  \item Each file is bilingual: a two-column list (English, Spanish), the Spanish worded from the Spanish manual (do not translate the English by machine: use the terms of the Spanish manual, for example ``Nota del autor'', ``Resumen'', ``Método'').
+  \item Each item: a box, a short sentence, the section in both numberings (they are equal in Chapters 1 and 3), and where in the paper it goes (title page, author note, abstract, Method, Results, Discussion, supplemental). Say clearly at the top that where the information goes is flexible (\S3.1) except the title page, the abstract and the author note.
+  \item The files must say that the checklist does not replace the journal's instructions and that the author, not the class, certifies compliance (\S12.13).
+  \item Test in \verb|tests/jars/|: a script test (see how \verb|tests/table/check_stub.py| is wired) that fails if a checklist file is missing, if an item has no section sign, or if the English and Spanish lists of a file differ in the number of items.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Six checklist files exist in \verb|docs/checklists/|, EN and ES, with sections cited; no long passage of the book is copied.
+  \item[$\boxtimes$] The test fails without the files; \verb|make lint| passes (chktex) and \verb|make test| passes.
+  \item[$\boxtimes$] The Log lists the guide lines for P6-18 (point \verb|docs/ai-guide.tex| and the user manual to these files).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-10.3; APAX_TEST_OUT=build/P6-10.3 make test T=jars
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-10: created by the review P6-10.
+2026-12-07 worker-p6-10-3: claimed.
+2026-12-07 worker-p6-10-3: created six bilingual checklists in docs/checklists/ (ethics, jars-quant, jars-qual, jars-mixed, jars-special, jars-abstract): longtable rows \verb|\ck{EN}{ES}{section}{place EN}{place ES}|, 132 items, every item with its section and where it goes; the header of each file says that the list does not replace the journal's instructions, that the author (not the class) certifies compliance (\S12.13) and that placement is flexible (\S3.1) except title page, abstract and author note. ethics.tex has the nine questions of \S1.25 (each cites \S1.25) plus items from \S1.11--1.22. The wording is my own short paraphrase of the English manual; the Spanish uses the terms of the Spanish manual (``Nota del autor'', ``Resumen'', ``Método'', ``Hallazgos'').
+2026-12-07 worker-p6-10-3: test tests/jars/checklists.tex and .expect with script tests/jars/check_checklists.py (same wiring as check_stub.py: a \verb|script:| line). Evidence: with docs/checklists/ moved away it reports six ``file is missing'' errors (exit 1); on a copy with one item lacking a section sign and one Spanish item emptied it reports both (exit 1); on the real files it passes. Lint: chktex clean on the six files.
+2026-12-07 worker-p6-10-3: verification: APAX_TEST_OUT=build/P6-10.3/tests make test T=jars gives 2 tests, 0 failed (checklists, starters); T=smoke 2 tests, 0 failed; make lint ok.
+2026-12-07 worker-p6-10-3: guide lines for P6-18 (docs/ai-guide.tex and the user manual): (1) before submission, point the author to docs/checklists/ethics.tex (the nine questions of \S1.25 and the points of \S1.11--1.22); (2) point to jars-quant.tex, jars-qual.tex or jars-mixed.tex according to the study type, plus jars-special.tex for designs, analytic approaches and meta-analysis, and jars-abstract.tex for the abstract by article type; (3) state that the class does not check these items, the author certifies compliance (\S12.13) and the journal's instructions win; (4) state that the place of the information is flexible (\S3.1) except title page, abstract and author note; (5) an agent must not tick items for the author. Open issue: the lists summarize Tables 3.1--3.3 (not all rows of the tables on the JARS website, Tables 2 to 9 of JARS-Quant); jars-special.tex only points to those tables.
+2026-12-07 worker-p6-10-3: review fixes: claimed again; reworded further from the book the quant items on ethics approval, importance of the problem, inclusion and exclusion, measures and covariates, and the \S1.25 permission item in ethics.tex (EN and ES, shorter); Spanish now uses ``meta-análisis'' and ``desgaste'' as in the Spanish manual; checked the section signs against the English manual: jars-abstract \S1.1--1.3 empirical, \S1.4 replication, \S1.5 meta-analysis, \S1.6 review, \S1.7 theoretical, \S1.8 methodological, and ethics \S1.14 data, \S1.15 qualitative data, \S1.16 earlier publication, \S1.18 participants and animals, \S1.19 confidentiality, \S1.20 conflicts, \S1.21 credit, \S1.22 order: all correct, no change. T=jars: 2 tests, 0 failed; chktex clean.
+2026-12-07 orchestrator (review): independent reviewer approved (paraphrase, not copy); rewording and ES terms verified by the orchestrator. Done.
+\end{document}

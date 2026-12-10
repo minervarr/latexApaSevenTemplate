@@ -1,0 +1,4 @@
+# R-TABLE-13: letters in order, every mark with its note, no mark in the title
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py notes-en "^warn\\tR-TABLE-13\\t.*\\tTable 1: b,a" "^warn\\tR-TABLE-13\\t.*\\tTable 2: b \(no note\)" "^warn\\tR-TABLE-13\\t.*\\tTable 2: c \(no mark\)" "^warn\\tR-TABLE-13\\t.*\\tTable 3: title"

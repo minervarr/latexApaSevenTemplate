@@ -1,0 +1,3 @@
+# R-CITE-1: the list is empty because nothing is cited, though a .bib file with entries is loaded
+build: ok
+script: python3 tests/check-bib/report_has.py empty-en "^advisory\\tR-CITE-1\\t"

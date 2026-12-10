@@ -1,0 +1,4 @@
+# R-ABS-4 in Spanish, mode stu
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py abs-stu-es "^warn\\tR-ABS-4\\t"

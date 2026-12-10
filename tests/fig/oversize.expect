@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: Overfull
+log-no: ^! 
+log-has: Package apax Warning: The image 'tests/fig/assets/big-wide.png'
+log-has: Package apax Warning: The image 'tests/fig/assets/big-tall.png'
+tagged: yes
+script: python3 tests/fig/imgsize.py max:468,468,468
+script: python3 tests/fig/samepage.py "Figure 2" "Tall Image With a Title" "Note text."

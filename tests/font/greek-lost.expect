@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-has: Character missing from the font \(R-FONT-P604-a\)
+log-has: U\+16A0
+text: α

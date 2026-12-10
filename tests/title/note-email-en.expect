@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9 (EN 2.7): email= prints Email: a@b.org'' after the correspondence text, no final period.
+log-no: ^! 
+tagged: yes
+text-order: Correspondence concerning this article should be addressed to Ana Lopez, University of X. Email: a@b.org

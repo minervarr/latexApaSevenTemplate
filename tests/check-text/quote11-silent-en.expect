@@ -1,0 +1,4 @@
+# a footnote with copyright or permission: R-QUOTE-11 silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py quote11-silent-en --absent "R-QUOTE-11"

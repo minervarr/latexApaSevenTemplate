@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\begin{document}
+
+\section{Resultados}
+La Tabla~\ref{tab:a} muestra las medias; vea la tabla de arriba para los grupos. Los datos de la figura de abajo se redondearon, y la Tabla 1 en la página 3 es larga. Por favor poner la Tabla 1 aquí.
+
+\begin{apatable}{Medias de los grupos}{tab:a}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Puntajes.}
+\end{apatable}
+\end{document}

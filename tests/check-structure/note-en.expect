@@ -1,0 +1,5 @@
+# R-ETH-8 no disclosures; R-TITLE-14 email with final period, ORCID with a wrong check digit
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py note-en "^advisory\\tR-ETH-8\\t" "^advisory\\tR-TITLE-14\\t"
+script: python3 tests/check-structure/report_has.py note-en "R-TITLE-14.*ana@example.org\." "R-TITLE-14.*0000-0002-1825-0098"

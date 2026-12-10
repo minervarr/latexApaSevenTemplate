@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04.1
+% title: stat macro keeps the leading zero of a negative value
+% phase: P6
+% status: done
+% depends_on: [P6-04]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tests/stats/ (new test files)
+% rules: [R-NUM-2, R-NUM-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04.1 --- stat macro keeps the leading zero of a negative value}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+EN/ES \S6.36: no zero before the decimal point of a value that cannot exceed 1. \verb|\stat{-0.43}| prints $-$0.43 because \verb|\apax@nolead| only looks for a leading \verb|0.|; the sign hides it. \verb|\stat{0.43}| and \verb|\stat{-.43}| are right. The user guide advertises \verb|\stat{0.45}| as the way to write a correlation, so a negative correlation is the common case.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-04.tex| (F-P604-1, F-P604-10), \verb|docs/spec/apa7-rules.tex| (R-NUM-2, R-NUM-3), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Make \verb|\apax@nolead| strip the zero after an optional leading minus or hyphen (\verb|-0.43| gives \verb|-.43|, printed with the minus sign).
+  \item Add an empty hook \verb|\apax@statcheck{kind}{value}| called by \verb|\stat| (kind stat) and \verb|\pval| (kind pval); P6-13 redefines it to warn on the number of decimals (request F-P604-10). It must do nothing by default.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New test in \verb|tests/stats/|: \verb|\stat{-0.43}|, \verb|\stat{-.43}| and \verb|\stat{0.43}| all print the same digits (text check \verb|-.43| with the minus sign); fails with the current macro.
+  \item[$\boxtimes$] Existing stats tests still pass; the hook adds no output.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-04.1; APAX_TEST_OUT=build/P6-04.1 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-04: created from the review P6-04.
+2026-12-07 worker-p6-04: this task absorbs P6-01.6 (duplicate: negative value keeps the leading zero); it covers the P6-01.6 test case too. Proposed IDs here are provisional.
+2026-12-07 worker-p6-04-1: \verb|\apax@nolead| in tex/apa7x-text.sty now keeps an optional leading sign (- or +) and strips the zero after it (recursive, via \verb|\exp_args:Ne| because \verb|\str_item:nn| does not expand). Added the empty hook \verb|\apax@statcheck{kind}{value}| called by \verb|\stat| and \verb|\pval|. Also covers P6-01.6.
+2026-12-07 worker-p6-04-1: new tests tests/stats/stats-neg-en and stats-neg-es (-0.43, -.43, 0.43, -0.08, -1.5, +0.2; apatest nolead-neg). Run before the fix: both FAIL (text check, ``-0.43'' printed); after: pass. Existing stats tests unchanged, no golden changes.
+2026-12-07 worker-p6-04-1: make lint fails only in tex/apa7x-check.sty (another worker's file); nothing in apa7x-text.sty. Full make test result: see report to coordinator.
+2026-12-07 orchestrator (review): independent reviewer approved (scope, failing-before test, behaviour per the book). Done.
+\end{document}

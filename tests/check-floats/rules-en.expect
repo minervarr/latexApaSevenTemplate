@@ -1,0 +1,4 @@
+# R-TABLE-3: \hline, vertical rules, missing top or bottom rule, shading not explained
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py rules-en "^warn\\tR-TABLE-3\\t.*\\tTable 1: .vline" "^warn\\tR-TABLE-3\\t.*\\tTable 2: \|" "^warn\\tR-TABLE-3\\t.*\\tTable 3: .toprule" "^warn\\tR-TABLE-3\\t.*\\tTable 4: .toprule" "^warn\\tR-TABLE-3\\t.*\\tTable 5: color"

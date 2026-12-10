@@ -1,0 +1,4 @@
+# Spanish series labels (Año, Condición, Sesión, Ensayo) stay silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py silent2-es --none

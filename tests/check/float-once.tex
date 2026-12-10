@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-21 (P6-06.1): the body of a float is typeset once. A counter stepped in a cell is 1 afterwards,
+% and the checker reports the finding in the cell once (no trial copy).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,check=warn]{apa7x}
+\newcounter{probe}
+\begin{document}
+Table~\ref{tab:once} has one row.
+
+\begin{apatable}{Once table}{tab:once}
+  \begin{tabular}{ll}
+  \toprule Group & Share \\ \midrule
+  A \stepcounter{probe} & 40 \% \\ \bottomrule
+  \end{tabular}
+  \tablenote{A note.}
+\end{apatable}
+Probe count: \theprobe.\par
+\end{document}

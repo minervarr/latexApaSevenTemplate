@@ -1,0 +1,57 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Esqueleto: estudio cuantitativo (manual \S1.1, \S3.5--3.9). Sustituye el cuerpo de una plantilla; véase scripts/new-paper.sh.
+% Los nombres de los encabezados son sugerencias: el \S3.5 dice que dónde va la información de las normas JARS es flexible. Cámbielos o únalos si su disciplina o su revista lo piden.
+% Resumen (\S2.9, \S3.3): edítelo en el preámbulo. En un estudio cuantitativo expone el problema, los participantes, el método, los hallazgos con tamaños del efecto e intervalos de confianza, y las conclusiones.
+% Desde aquí empieza el texto del trabajo.
+% Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
+% El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1, \S2.27).
+% Citas: \parencite{clave} da (Autor, año); \textcite{clave} da Autor (año). Las claves vienen de refs.bib.
+Escriba aquí el párrafo inicial. Indique el tema, por qué importa y qué hace este trabajo.
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, las diferencias entre grupos importan para interpretar los resultados.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
+% Una nota al pie: \footnote{...}. Úsela con moderación.
+Otros trabajos relacionados aparecen en \parencite{garcia2020,fernandez2018}.
+% Introducción (manual \S3.4, \S1.12): termínela con los objetivos y las hipótesis, en tres grupos: primarias planificadas, secundarias planificadas y exploratorias (post hoc).
+% Varios estudios relacionados en un mismo trabajo: dé a cada estudio un encabezado de nivel 1 (por ejemplo Estudio 1) con su Método y sus Resultados en los niveles 2 y 3 (\S1.1).
+\section{Método}
+% Método (manual \S1.11, \S3.6): informe la aprobación del comité de ética institucional y el consentimiento informado de los participantes.
+% El diseño del estudio y la tabla adicional de las normas JARS que le corresponde (experimental, no experimental, longitudinal, etc.) están en los \S3.9--3.10 y la Figura 3.1.
+\subsection{Participantes}
+% Participantes (\S3.6): criterios de inclusión y exclusión, cómo se muestrearon y reclutaron, el tamaño de la muestra con el razonamiento de potencia o precisión, y las características demográficas relevantes para el tema.
+Participaron 50 estudiantes (\textcite{ortega2019} describe una muestra similar).
+\subsection{Medidas}
+% Medidas (\S3.6): cada instrumento o medición, su fuente y la evidencia de fiabilidad y validez en su muestra.
+Describa cada medida y cómo se puntuó.
+\subsection{Procedimiento}
+% Procedimiento (\S3.6): lo que ocurrió, en orden; en los experimentos, el flujo de participantes por cada etapa (\S3.7).
+Describa lo que hicieron los participantes, en el orden en que ocurrió.
+\subsection{Análisis de datos}
+% Análisis de datos (\S3.6): los análisis previstos, el tratamiento de datos perdidos y atípicos, y el programa usado.
+Nombre los análisis y explique por qué los eligió.
+\section{Resultados}
+% Resultados (manual \S3.7, R-STAT-3): dé un tamaño del efecto y su intervalo de confianza junto a cada prueba inferencial.
+La Tabla~\ref{tab:res} muestra las medias y la Figura~\ref{fig:res} muestra los mismos datos.
+% Una tabla: necesita título, etiqueta y nota. Se cita con Tabla~\ref{etiqueta}. No use líneas verticales.
+\begin{apatable}{Puntuaciones medias de recuerdo según la condición de sueño}{tab:res}
+  % Encabezado de la columna de la izquierda (l): \stubhead lo centra sobre las entradas alineadas a la izquierda.
+  \begin{tabular}{@{}lCC@{}}\toprule \stubhead{Grupo} & Media & $DE$ \\ \midrule
+    Con sueño & 14.2 & 3.1 \\
+    Sin sueño & 10.8 & 3.6 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Las puntuaciones van de 0 a 20. $DE$ = desviación estándar.}
+\end{apatable}
+% Una figura: título, etiqueta y texto alternativo (el argumento opcional entre corchetes) son obligatorios para la accesibilidad.
+% Describa lo que muestra la figura, no el nombre del archivo.
+\begin{apafigure}{Puntuación media de recuerdo por grupo}{fig:res}[Un degradado de azul a blanco con un cuadrado negro en el centro; sustitúyalo por la descripción de su figura.]
+  \figureimage[width=3in]{figures/sample.png}
+\end{apafigure}
+\section{Discusión}
+% Discusión (manual \S3.8): empiece con un resumen de los hallazgos; siga con la interpretación, las limitaciones del estudio y sus implicaciones.
+Interprete los resultados, indique las limitaciones y sugiera qué hacer después.
+Véase el~\ref{app:a} para el cuestionario.
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra (Apéndice); la letra aparece solo con dos o más apéndices (Apéndice A). No escriba usted la palabra.
+\appendix
+\section{Cuestionario de ejemplo}\label{app:a}
+Ponga aquí el material demasiado largo para el texto (cuestionarios, instrucciones, tablas adicionales).

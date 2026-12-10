@@ -1,0 +1,4 @@
+# R-TEXT-1: a body heading after the reference list; the list printed twice
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py order-en "^warn\\tR-TEXT-1\\t"

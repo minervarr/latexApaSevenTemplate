@@ -1,0 +1,12 @@
+# the style tier (checktiers={style}) reports the book's wording, contractions, pronoun forms, spelling
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-STYLE-3\\t.*\\tat the present time" "^advisory\\tR-STYLE-3\\t.*\\ta sum total" "^advisory\\tR-STYLE-3\\t.*\\tsmall in size"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-STYLE-6\\t.*\\tcan't" "^advisory\\tR-STYLE-6\\t.*\\tit's" "^advisory\\tR-STYLE-6\\t.*\\tthey're" "^advisory\\tR-STYLE-6\\t.*\\tgonna"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-STYLE-14\\t.*\\tthe author\\(s\\)" "^advisory\\tR-STYLE-14\\t.*\\tthe researcher\\(s\\)"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-STYLE-25\\t.*\\tit would appear that"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-STYLE-26\\t.*\\t\\(s\\)he" "^advisory\\tR-STYLE-26\\t.*\\ts/he" "^advisory\\tR-STYLE-26\\t.*\\the/she"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-STYLE-27\\t.*\\tbetween 2.5-4.0" "^advisory\\tR-STYLE-27\\t.*\\tboth the first as well as"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-SPELL-3\\t.*\\tdata is"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-SPELL-4\\t.*\\trandomly-" "^advisory\\tR-SPELL-4\\t.*\\tself esteem"
+script: python3 tests/check-style/report_has.py style-en "^advisory\\tR-CAP-2\\t"

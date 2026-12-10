@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07
+% title: Review: the user manual (documentationApa) page by page
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-07.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07 --- Review: the user manual (documentationApa) page by page}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Read every page of the compiled \verb|documentationApa/build/main.pdf| as a reviewer, with the manual's rules at hand.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Each table, figure, heading, list, citation, number, abbreviation and code block obeys the rules it teaches. Known: Tables 2--4 had no rules (fixed 2026-12-06).
+  \item Rebuild first; check the verbatim rendering seen on page 17 (\verb|\subsubsection{Recruitment Procedure}| printed as \verb|\subsubsection|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every page was looked at; findings recorded.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-07: claimed.
+2026-12-07 worker-p6-07: rebuilt the manual (46 pages), looked at all pages (pg-01..46 and pairs m-NN in build/P6-07/), wrote docs/review/P6-07.tex: 13 findings (11 violation, 2 free choice), 1 proposed convention rule R-DOC-1, 7 check requests (P6-13, 15, 16; P6-14 C2 reused), fix tasks P6-07.1 to P6-07.7 (serialized, they share chapter files and P6-08.6). Page 17 verbatim: not reproducible, prints correctly. Tables 2 to 4 rules confirmed fixed. Not checked: manual with the P6-12 checker on (being written), veraPDF. make lint ok; make test not run (orchestrator).
+2026-12-07 worker-p6-07: rework after independent review: F-P607-9 now free choice (advisory, P6-07.6 step 2 optional, C-P607-6 opt-in); F-P607-10 resolved with the dictionary rule of 6.25 (APA only; PDF and DOI exempt); F-P607-8 only the fifteen of 02-modes-options line 92 (verbatim excluded, C-P607-5 too); R-TABLE-21 wording replaced by P6-01 provisional location-word rule; P6-07.7 now has a source check and test; page index added. Totals: 10 violations, 3 free choices. chktex clean for my files; make lint fails only in tex/apa7x-check.sty (P6-12, not mine).
+2026-12-07 orchestrator (review): independent reviewer fixes applied and verified (F-P607-9 free choice, APA definition resolved via \S6.25, verbatim excluded, page index added, P6-07.7 test). Done.
+\end{document}

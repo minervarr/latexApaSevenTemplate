@@ -1,0 +1,4 @@
+# R-TABLE-P601-c: location words instead of the number
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py place-en "^warn\\tR-TABLE-P601-c\\t.*\\tthe table above\\t" "^warn\\tR-TABLE-P601-c\\t.*\\tthe figure below\\t" "^warn\\tR-TABLE-P601-c\\t.*on page 3" "^warn\\tR-TABLE-P601-c\\t.*\\t[Pp]lace [Tt]able 1 here\\t"

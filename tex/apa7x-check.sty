@@ -1,0 +1,170 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-check.sty -- loader of the conformance checker (task P6-12). Lua core: apa7x-check.lua.
+% Rules: R-NUM-4 (the demo check lives in the Lua core; the framework implements no other rule).
+%
+% The checker reports findings (log, <jobname>.apax-report, an error at the end in strict mode);
+% it never changes the author's text. Loaded last by the class. Public keys and commands:
+%   check=off|warn|strict      class option and \apaxsetup key, default warn.
+%   nocheck={R-NUM-4,...}      class option and \apaxsetup key; rule IDs to switch off (accumulates).
+%   checktiers={style,...}     class option and \apaxsetup key; switches on optional tiers of checks
+%                              (rules with tier other than core; advisory, never an error in strict).
+%   \apaxchecksuspend, \apaxcheckresume   paragraphs set in between are not checked (nestable;
+%                                         for text that must be wrong on purpose, e.g. a quotation).
+%   \apaxcheckignore{<text>}   typeset normally; no check reads it (a mention, an example of a mistake).
+%   \apaxcheckload{<area>}     loads an extra check plugin: apa7x-check-<area>.lua and its
+%                              apa7x-lang-check-<area>-<lang>.def (<area> may start with a path).
+% (Lua is called without spaces in \directlua: expl3 syntax drops them.)
+% Internal: \apax@check@sync is called by the class keys; \apax@check@strict{N} raises the strict error.
+% Nothing is loaded for check=off: the Lua core is read only when the checker is on at
+% \begin{document} (or the first time check= is set to warn or strict later).
+\ProvidesPackage{apa7x-check}[2026/12/06 v0.1.0 apa7x module check]
+
+\ExplSyntaxOn
+% Hooks the class and the modules call. No-ops until the checker is active (then \directlua versions).
+%   \apax@ctx@flag{<flag>}                 adds a context flag to the current group (float, heading, quote,
+%                                          front, abstract, cell, bib, epigraph; see apa7x-check.lua).
+%   \apax@check@emit{<event>}{a}{b}{c}    sends an event to the plugins (payloads: architecture.tex 7.2).
+\cs_new_protected:Npn \apax@ctx@flag #1 { }
+\cs_new_protected:Npn \apax@check@emit #1#2#3#4 { }
+\cs_new_protected:Npn \__apax_check_flag:n #1 { \directlua { apax_check.flag("#1") } }
+\cs_new_protected:Npn \__apax_check_emit:nnnn #1#2#3#4
+  {
+    \directlua
+      { apax_check.tex_event("#1",[==[\tl_to_str:e{#2}]==],[==[\tl_to_str:e{#3}]==],[==[\tl_to_str:e{#4}]==]) } % chktex 18
+  }
+\cs_generate_variant:Nn \__apax_check_emit:nnnn { nVVV }
+\tl_new:N \g__apax_check_cmd_tl
+\cs_new_protected:Npn \__apax_check_blxcitecmd:n #1 { }
+
+% Events and flags that need no change in the modules: kernel hooks and biblatex hooks.
+\cs_new_protected:Npn \__apax_check_hooks:
+  {
+    \cs_gset_eq:NN \apax@ctx@flag \__apax_check_flag:n
+    \cs_gset_eq:NN \apax@check@emit \__apax_check_emit:nnnn
+    \AddToHook { apax/floatcaption/after }
+      {
+        \apax@check@emit { caption } { \apax@floattype }
+          { \csname the \apax@floattype \endcsname } { \apax@floattitle }
+      }
+    \clist_map_inline:nn { tabular, tabular*, tabularx, longtable }
+      { \AddToHook { env/##1/begin } { \apax@ctx@flag { cell } } }
+    \AddToHook { cmd/@makefntext/before } { \apax@ctx@flag { footnote } }
+    \clist_map_inline:nn { apax@blockquote, quote, quotation }
+      { \AddToHook { env/##1/begin } { \apax@ctx@flag { quote } } }
+    \AddToHook { cmd/apax@appx@heading/after }
+      { \apax@check@emit { appendix } { \apax@appx@letter } { } { } }
+    \AddToHook { cmd/printreferences/before } { \apax@check@emit { references } { } { } { } }
+    % csquotes measures a block quotation in a box first: flag both copies of the text
+    \cs_if_exist:NT \blockquote@prehook
+      { \tl_gput_right:Nn \blockquote@prehook { \apax@ctx@flag { quote } } }
+    \cs_if_exist:NT \blockquote@parsehook
+      { \tl_gput_right:Nn \blockquote@parsehook { \apax@ctx@flag { measure } } }
+    % biblatex: remember the name of the citation command (\textcite, \parencite, ...) for the citation event
+    \cs_if_exist:NT \blxcitecmd
+      {
+        \cs_set_eq:NN \__apax_check_blxcitecmd:n \blxcitecmd
+        \protected \def \blxcitecmd ##1 { \tl_gset:Nn \g__apax_check_cmd_tl {##1} \__apax_check_blxcitecmd:n {##1} }
+      }
+  }
+% biblatex: each cited key, and the reference list is marked as bibliography text.
+\@ifpackageloaded { biblatex }
+  {
+    \AtEveryCitekey
+      { \apax@check@emit { citation } { \thefield { entrykey } } { \g__apax_check_cmd_tl } { } }
+    \AtBeginBibliography { \apax@ctx@flag { bib } }
+  }
+  { }
+
+\bool_new:N \g__apax_check_begun_bool
+\bool_new:N \g__apax_check_loaded_bool
+% Areas of the checks of P6-13..P6-17; each is loaded only if its Lua file exists.
+\clist_new:N \g_apax_check_areas_clist
+\clist_gset:Nn \g_apax_check_areas_clist { text, floats, structure, bib, style }
+
+% \apax@check@loadarea {area}: Lua plugin first; its messages only if the plugin exists.
+\cs_new_protected:Npn \apax@check@loadarea #1
+  {
+    \tl_gclear:N \g__apax_check_found_tl
+    \directlua { apax_check.tex_load("#1") }
+    \tl_if_eq:NnT \g__apax_check_found_tl { 1 } { \__apax_check_def:n { #1 } }
+  }
+\tl_new:N \g__apax_check_found_tl
+% "dir/x" -> dir/apa7x-lang-check-x-<lang>.def
+\cs_new_protected:Npn \__apax_check_def:n #1
+  {
+    \str_set:Nn \l__apax_check_a_str { #1 }
+    \regex_replace_once:nnN { ^(.*/)?([^/]*)\Z } { \1 apa7x-lang-check-\2 } \l__apax_check_a_str
+    \__apax_check_input:e { \l__apax_check_a_str -\apax@opt{lang}.def }
+  }
+% The lang files use \apax@defstr; at \begin{document} the at sign is no longer a letter.
+\cs_new_protected:Npn \__apax_check_input:n #1
+  {
+    \group_begin:
+      \char_set_catcode_letter:N \@
+      \InputIfFileExists {#1} { } { }
+    \group_end:
+  }
+\cs_generate_variant:Nn \__apax_check_input:n { e }
+\str_new:N \l__apax_check_a_str
+\NewDocumentCommand \apaxcheckload { m }
+  {
+    \bool_if:NTF \g__apax_check_loaded_bool
+      { \apax@check@loadarea {#1} }
+      { \clist_gput_right:Nn \g_apax_check_areas_clist {#1} }
+  }
+
+\cs_new_protected:Npn \apax@check@activate
+  {
+    \bool_if:NF \g__apax_check_loaded_bool
+      {
+        \bool_gset_true:N \g__apax_check_loaded_bool
+        \directlua { dofile(kpse.find_file("apa7x-check.lua","tex")) }
+        \__apax_check_hooks:
+        \__apax_check_input:e { apa7x-lang-check-core-\apax@opt{lang}.def }
+        \clist_map_inline:Nn \g_apax_check_areas_clist { \apax@check@loadarea {##1} }
+      }
+  }
+
+% Called by the class keys and at \begin{document}: pushes mode and disabled rules to Lua.
+\cs_set_protected:Npn \apax@check@sync
+  {
+    \bool_if:NT \g__apax_check_begun_bool
+      {
+        \str_if_eq:eeF { \apax@opt{check} } { off } { \apax@check@activate }
+        \bool_if:NT \g__apax_check_loaded_bool
+          {
+            \directlua
+              {
+                apax_check.configure("\apax@opt{check}","\apax@opt{lang}", % chktex 18
+                  "\tl_use:N \g_apax_opt_nocheck_tl","\tl_use:N \g_apax_opt_checktiers_tl") % chktex 18
+              }
+          }
+      }
+  }
+
+% \apaxcheckignore{<text>}: the text is typeset as usual; no check reads it (a mention of a term, an
+% example of a mistake). Flag "ignore" of the context flags (apa7x-check.lua).
+\NewDocumentCommand \apaxcheckignore { m }
+  { \group_begin: \apax@ctx@flag { ignore } #1 \group_end: }
+
+\NewDocumentCommand \apaxchecksuspend { }
+  { \bool_if:NT \g__apax_check_loaded_bool { \directlua { apax_check.suspend() } } }
+\NewDocumentCommand \apaxcheckresume { }
+  { \bool_if:NT \g__apax_check_loaded_bool { \directlua { apax_check.resume() } } }
+
+\cs_new_protected:Npn \apax@check@strict #1
+  {
+    \PackageError { apa7x } { \apax@str { chk-strict } ~ #1 } { \apax@str { chk-strict-help } }
+  }
+
+\AddToHook { begindocument/end }
+  {
+    \bool_gset_true:N \g__apax_check_begun_bool
+    \apax@check@sync
+    \apax@testlog { check-mode } { \apax@opt{check} }
+    \apax@testlog { check-loaded } { \bool_if:NTF \g__apax_check_loaded_bool { 1 } { 0 } }
+  }
+\AddToHook { enddocument/afterlastpage }
+  { \bool_if:NT \g__apax_check_loaded_bool { \directlua { apax_check.finish() } } }
+\ExplSyntaxOff
+\endinput

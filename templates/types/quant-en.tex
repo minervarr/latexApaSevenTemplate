@@ -1,0 +1,57 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Skeleton: quantitative study (manual \S1.1, \S3.5--3.9). Replaces the body of a starter; see scripts/new-paper.sh.
+% The heading names below are suggestions: \S3.5 says where JARS information goes is flexible. Rename or merge them if your field or journal asks for it.
+% Abstract (\S2.9, \S3.3): edit it in the preamble. For a quantitative study it gives the problem, participants, method, findings with effect sizes and confidence intervals, and conclusions.
+% Everything from here on is the text of the paper.
+% Level 1 heading: \section. Level 2: \subsection. Level 3: \subsubsection. Levels 4 and 5: \paragraph and \subparagraph.
+% The paper starts with the text itself: no "Introduction" heading (the title acts as the Level 1 heading, \S2.27).
+% Citations: \parencite{key} gives (Author, year); \textcite{key} gives Author (year). Keys come from refs.bib.
+Write the opening paragraph here. State the topic, why it matters, and what this paper does.
+Sleep supports learning \parencite{grady2019}. According to \textcite{jackson2019}, group differences matter for how results are interpreted.\footnote{Footnotes are optional; write a brief aside here.}
+% A footnote: \footnote{...}. Use it sparingly.
+Related work appears in \parencite{aron2019,kessler2018}.
+% Introduction (manual \S3.4, \S1.12): end it with the objectives and hypotheses, in three groups: planned primary, planned secondary and exploratory (post hoc).
+% Several linked studies in one paper: give each study a Level 1 heading (for example Study 1) with its own Method and Results at Levels 2 and 3 (\S1.1).
+\section{Method}
+% Method (manual \S1.11, \S3.6): report the institutional review board approval and the informed consent obtained from participants.
+% The study design and the additional JARS table that fits it (experimental, nonexperimental, longitudinal, and so on) are in \S3.9--3.10 and Figure 3.1.
+\subsection{Participants}
+% Participants (\S3.6): inclusion and exclusion criteria, how they were sampled and recruited, the sample size with the power or precision reasoning, and the demographic characteristics that matter for the topic.
+Fifty students took part (\textcite{fagan2019} describes a similar sample).
+\subsection{Measures}
+% Measures (\S3.6): each instrument or measurement, its source, and the reliability and validity evidence for your sample.
+Describe each measure and say how it was scored.
+\subsection{Procedure}
+% Procedure (\S3.6): what happened, in order; for experiments, the flow of participants through each stage (\S3.7).
+Describe what the participants did, in the order in which it happened.
+\subsection{Data Analysis}
+% Data analysis (\S3.6): the planned analyses, how missing data and outliers were handled, and the software used.
+Name the analyses and the reason for choosing them.
+\section{Results}
+% Results (manual \S3.7, R-STAT-3): give an effect size and its confidence interval next to each inferential test.
+Table~\ref{tab:res} shows the means and Figure~\ref{fig:res} shows the same data.
+% A table: it needs a title, a label and a note. Cross-refer with Table~\ref{label}. Write no vertical rules.
+\begin{apatable}{Mean Recall Scores by Sleep Condition}{tab:res}
+  % \stubhead centers the heading of the flush-left (l) column over its entries; without it the heading would sit flush left.
+  \begin{tabular}{@{}lCC@{}}\toprule \stubhead{Group} & Mean & $SD$ \\ \midrule
+    Sleep & 14.2 & 3.1 \\
+    No sleep & 10.8 & 3.6 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Scores range from 0 to 20. $SD$ = standard deviation.}
+\end{apatable}
+% A figure: title, label and alt text (the optional argument in brackets) are required for accessibility.
+% Describe what the figure shows, not its file name.
+\begin{apafigure}{Mean Recall Score by Group}{fig:res}[A gradient from blue to white with a black square in its centre; replace it with a description of your figure.]
+  \figureimage[width=3in]{figures/sample.png}
+\end{apafigure}
+\section{Discussion}
+% Discussion (manual \S3.8): start with a summary of the findings, then the interpretation, the limitations of the study and its implications.
+Interpret the results, state the limitations and suggest what to do next.
+See the~\ref{app:a} for the questionnaire.
+% The reference list, built by biber from refs.bib. Keep it before the appendices.
+\printreferences
+
+% Appendices: \appendix, then one \section per appendix. \ref{label} prints the word (Appendix); the letter appears only with two or more appendices (Appendix A). Do not type the word yourself.
+\appendix
+\section{Sample Questionnaire}\label{app:a}
+Put material that is too long for the text here (questionnaires, instructions, extra tables).

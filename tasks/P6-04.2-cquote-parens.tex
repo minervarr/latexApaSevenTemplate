@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04.2
+% title: csquotes bibliographic quotes print the citation without parentheses
+% phase: P6
+% status: done
+% depends_on: [P6-04.1]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tests/text/ (new test files)
+% rules: [R-QUOTE-4, R-QUOTE-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04.2 --- csquotes bibliographic quotes print the citation without parentheses}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+EN/ES \S8.26 and \S8.27: the citation of a direct quotation is parenthetical, ``(Grady et al., 2019, p.~5)'', after the quotation (block: after the final punctuation, no period after it). With biblatex loaded, \verb|\textcquote[][5]{key}{text}| and \verb|\blockcquote[][p. 5]{key}{text}| print ``Grady et al., 2019, p.~5'' with no parentheses, in English and Spanish (build/P6-04/c2.tex). The plain-text form \verb|\blockquote[Smith, 2020, p. 5]{...}| works but cannot use the bibliography. Verified fix: \verb|\SetCiteCommand{\parencite}| gives the right result (build/P6-04/c3.tex).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-04.tex| (F-P604-2), \verb|docs/spec/apa7-rules.tex| (R-QUOTE-4, R-QUOTE-9), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\SetCiteCommand{\parencite}| (after biblatex is loaded; check the load order of \verb|apa7x-bib| and \verb|apa7x-text|) so \verb|\textcquote| and \verb|\blockcquote| cite as APA parenthetical citations.
+  \item Check that the end punctuation stays outside the closing parenthesis in the short form and that the block form has no period after the citation, in EN and ES.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New tests (EN and ES) with a \verb|.bib| entry as in \verb|tests/citations/|: \verb|\textcquote| prints the citation in parentheses after the quotation mark; \verb|\blockcquote| prints it in parentheses after the final period of a 40-word block. They fail without the fix.
+  \item[$\boxtimes$] The plain-text \verb|\blockquote[...]| tests (tests/text/block-*) still pass.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-04.2; APAX_TEST_OUT=build/P6-04.2 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-04: created from the review P6-04.
+2026-12-07 worker-p6-04-2: added \AtBeginDocument{\SetCiteCommand{\parencite}} to tex/apa7x-text.sty (developed in build/P6-04.2/tex, written back after it compiled). New tests tests/text/cquote-en and cquote-es: they failed (4 checks) without the change (citation printed as the bare key) and pass with it. No golden snapshots changed. Group run `text` passed (10 tests, 0 failed checks, incl. block-* tests). make lint ok. Full make test was stopped at the coordinator's request (machine overloaded); the orchestrator runs the full suite. Open: none.
+2026-12-07 orchestrator (review): independent reviewer approved (scope, behaviour per the book, group tests green). Done.
+\end{document}

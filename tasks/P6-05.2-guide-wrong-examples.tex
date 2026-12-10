@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-05.2
+% title: docs/citations.tex shows entries that miss required reference elements
+% phase: P6
+% status: done
+% depends_on: [P6-05]
+% owned_files:
+%   - docs/citations.tex
+%   - docs/known-issues.tex
+%   - tests/citations/guide.bib
+%   - tests/citations/web-en.tex
+%   - tests/citations/web-es.tex
+%   - tests/citations/web-en.expect
+%   - tests/citations/web-es.expect
+% rules: [R-REF-8]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-05.2 --- docs/citations.tex shows entries that miss required reference elements}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The citation guide teaches field choices whose output drops a required element of the reference (APA \S9.10, \S9.23, \S10.12, \S10.13, \S10.1). (1) \verb|@video| and \verb|@audio| ignore \verb|organization|; the guide's video example prints no ``YouTube.'' (book Examples 88 and 90 require the site name); the field to use is \verb|publisher|. (2) The film and podcast examples have no role: the book prints ``Forman, M. (Director).'' and ``Vedantam, S. (Host).''; biblatex-apa produces the role from the name annotation \verb|author+an:role = {1=director}| (checked: ``Forman, M. (Director). (1975).'', ``Fosha, D. (Guest Expert), \& Levenson, H. (Host).''). (3) known-issues says a magazine article cannot be shown with the full date and volume(issue): \verb|@article| with \verb|entrysubtype = {nonacademic}| prints ``(2019, January 4)'' and ``363(6422)'' correctly, and \verb|@suppperiodical| with volume and number prints the wrong ``Vol.~3636422''. The guide section on \verb|entrysubtype| ``do not set it'' is wrong for the values \verb|nonacademic|, \verb|tvepisode|, \verb|podcastepisode|, \verb|videopodcastepisode|. (4) The social-media example has no account name: the book prints ``Name [@handle].''.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-05.tex| (finding Ids F-P605-5 to F-P605-8); \verb|docs/known-issues.tex|
+  \item R-REF-8: never change how biblatex-apa formats entries; only configure it.
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Fix the video, podcast and film examples (publisher, role annotation) and add the magazine example with \verb|nonacademic|; correct the \verb|entrysubtype| paragraph and the known-issues items on magazines, \verb|@suppperiodical| and \verb|entrysubtype|.
+  \item Social media: show the group-author literal that gives ``White, B. [@BettyMWhite]'' (\verb|author = {{White, B. [@BettyMWhite]}}|; with a person name the bracket is lost, checked) and the citation it gives.
+  \item Update the expectations in \verb|tests/citations/web-*.expect| and the ES reference lines in the guide (the guide and its tests must agree, see ``How this guide is tested'').
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every example of the guide that corresponds to a book example (Ex.\,15, 16, 84, 88, 90, 93, 103) prints the elements of the book example; the tests fail on the old output.
+  \item[$\boxtimes$] known-issues no longer claims what is wrong; \verb|make test T=citations| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-05.2; APAX_TEST_OUT=build/P6-05.2 make test T=citations
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-05: created by the review P6-05.
+2026-12-07 worker-p6-05-2: guide.bib: ted2018 publisher (was organization), role annotations (host, director) on podcast2019 and movie2016, tweet2019 author as group literal {Smith, J. [@jsmith]}, new entry science2019 (@article, nonacademic). web-*.tex cite science2019; web-*.expect updated. docs/citations.tex: examples, magazine section, entrysubtype section and known-problems bullet corrected; docs/known-issues.tex: magazine/newspaper/entrysubtype items corrected, new item on publisher/roles/account name.
+2026-12-07 worker-p6-05-2: evidence: with the new guide.bib and the old .expect files, make test T=citations gave 10 failed checks (YouTube missing, no (Host)/(Director), no [@jsmith]); with the new expectations 14 tests, 0 failed.
+2026-12-07 worker-p6-05-2: note: the in-text citation of the social post is (Smith, J. [@jsmith], 2019), what biblatex-apa gives for a group author; not compared with a manual example. @suppperiodical examples left as they are (pitfalls tests unchanged, not owned). ES role is ``Presentador'' (biblatex-apa string). Lint: owned files clean; failures only in tex/apa7x-fonts.sty and another task file.
+2026-12-07 worker-p6-05-2: full make test not completed on this worker (stopped at the coordinator's request, machine overloaded); make test T=citations passed (14 tests, 0 failed checks); the orchestrator runs the full suite. Status left at review.
+2026-12-07 worker-p6-05-2: rejection fix: social media now author = {Smith, Jordan} + author+an:username = {1=\verb+"@jsmith"+} (quoted value, apa.bbx name:apa macro): reference ``Smith, J. [@jsmith]. (2019, May 2).'', in-text ``(Smith, 2019)'' / ``Smith (2019)'' as Example 103. Guide, known-issues and expect files updated (the group-author literal is no longer taught). make test T=citations: 14 tests, 0 failed.
+2026-12-07 orchestrator (review): first review rejected the tweet example (wrong in-text citation); fixed with the quoted username annotation; orchestrator verified the expect lines (reference with handle, in-text surname only). Done.
+\end{document}

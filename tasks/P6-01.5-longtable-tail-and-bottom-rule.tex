@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.5
+% title: apalongtable: no empty last row from the note, bottom rule only on the last page
+% phase: P6
+% status: todo
+% depends_on: [P6-01, P6-01.3]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tests/table/ (new test)
+%   - docs/recipes/02-long-table.tex
+%   - docs/usage.tex (the apalongtable example)
+%   - documentationApa/chapters/05-tables-figures.tex (the long-table example; coordinate with P6-07)
+% rules: [R-TABLE-9, R-TABLE-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.5 --- apalongtable: no empty last row from the note, bottom rule only on the last page}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P601-6. EN \S7.18: repeat the heading row on each following page; \S7.17: a border at the top and bottom of the table; the multipage sample (EN Table 7.4, ES Table 7.4) shows the head with its rules on the second page and the note after the table's end. Two defects in how the class teaches and builds it: (a) \verb|\tablenote{...}| written after the last row, as the guides say, starts a new empty row inside the longtable, so the last page has an empty line (about one body line) between the last entry and the bottom rule; (b) the recipe and the guides close the table with \verb|\bottomrule \endfoot|, which draws a bottom rule at the foot of every page, so a continued table looks closed at each page break; \verb|\endlastfoot| gives the rule on the last page only [VERIFY: the book image hides the foot of the first page, but the class's own known-issues text says the bottom line appears only on the last page].
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|build/P6-01/t2.tex| (two builds needed for longtable widths): page 3 \verb|p2d-3.png| shows the empty row; the same table without the note, \verb|t2c.tex|, does not. \verb|build/P6-01/t2e.tex| (with \verb|\endlastfoot|, \verb|m2e.png|) shows the bottom rule only on the last page. In \verb|tests/table/long.tex| the same \verb|\endfoot| pattern is used.
+
+\section{Steps}
+\begin{enumerate}
+  \item Make \verb|\tablenote| and \verb|\tablenotemark| (note part only) safe at the start of a longtable row: inside \verb|apalongtable| let \verb|\tablenote| expand to \verb|\noalign{...}| so it adds no row. Test that a note written between rows and after the last row both work.
+  \item Change the recipe, the usage example and the manual example to \verb|\endlastfoot| (or a plain \verb|\bottomrule| before \verb|\end|), and say in the Log for P6-18 what the guide must say.
+  \item Keep the head repetition and the number-once behaviour of P5-03 (\verb|tests/table/longtable-*|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] A multipage test has no empty row before the last bottom rule (compare the y of the last entry and of the rule) and no rule at the foot of the first page.
+  \item[$\square$] The new tests fail without the fix: one with the note after the last row (empty row present before the fix) and one with \verb|\endlastfoot| (rule at each page foot before the recipe change), measured with \verb|pdftotext -bbox| in the style of \verb|tests/table/check_stub.py|.
+  \item[$\square$] Existing long-table tests pass; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.5; APAX_TEST_OUT=build/P6-01.5 make test T=table
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

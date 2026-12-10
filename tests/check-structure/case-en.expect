@@ -1,0 +1,6 @@
+# R-CAP-5: capitalized minor word and lowercase long word in English headings
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py case-en "^advisory\\tR-CAP-5\\t"
+script: python3 tests/check-structure/report_has.py case-en "R-CAP-5.*Effects Of Sleep \[Of\]" "R-CAP-5.*\[sleep\]"
+script: python3 tests/check-structure/report_has.py case-en --absent "R-CAP-5.*Role of Sleep"

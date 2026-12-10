@@ -1,0 +1,4 @@
+# R-NUM-1, R-NUM-2, R-NUM-9, R-STAT-5, R-STAT-P604-b, R-ABBR-4 (hr), R-ABBR-6 in Spanish
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py numbers-es "^advisory\\tR-NUM-1\\t.*12 estudiante" "^advisory\\tR-NUM-1\\t.*veinte participantes" "^warn\\tR-NUM-2\\t" "^warn\\tR-STAT-5\\t" "^advisory\\tR-NUM-9\\t" "^advisory\\tR-STAT-P604-b\\t.*media" "^advisory\\tR-ABBR-4\\t.*3 hr" "^warn\\tR-ABBR-6\\t.*etc\." "^warn\\tR-ABBR-6\\t.*ibid"

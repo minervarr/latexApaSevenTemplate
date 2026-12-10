@@ -1,0 +1,25 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-style-en.def -- English messages of the advisory style and bias checks (P6-17, tier style).
+% Rules: R-STYLE-3, R-STYLE-6, R-STYLE-14, R-STYLE-25, R-STYLE-26, R-STYLE-27, R-TITLE-11, R-SPELL-3, R-SPELL-4,
+% R-CAP-2, R-BIAS-3, R-BIAS-4, R-BIAS-5, R-BIAS-7, R-BIAS-8, R-BIAS-9, R-BIAS-11, R-BIAS-12, R-BIAS-16.
+% Plain text only (the Lua core prints it as it is). The book's own alternatives are named in short.
+\ProvidesFile{apa7x-lang-check-style-en.def}[2026/12/08 v0.1.0 apa7x check strings, style and bias (en)]
+\apax@defstr{chk-style-wordy}{Wordy or redundant wording: the book lists this phrase as one to shorten or cut (for example now for at the present time, to for for the purpose of); say it once and use sentence structure for emphasis.}
+\apax@defstr{chk-style-contraction}{Avoid contractions in scholarly writing (write cannot, it is); they are right only in a direct quotation, as a linguistic example or in an idiom. Possessive its has no apostrophe. Avoid colloquialisms such as gonna (write going to).}
+\apax@defstr{chk-style-authors}{Do not call yourself or your coauthors the author(s) or the researcher(s): use the first person (I for one author, we for coauthors).}
+\apax@defstr{chk-style-appear}{Do not use would to hedge: write it appears that, not it would appear that.}
+\apax@defstr{chk-style-heshe}{Avoid the combination forms (s)he, s/he, he/she and she/he as a generic pronoun: use the singular they or rewrite the sentence.}
+\apax@defstr{chk-style-parallel}{Parallel pairs: write between X and Y, not between X-Y (a hyphen or dash), and never both together with as well as (both X and Y).}
+\apax@defstr{chk-style-title}{A title does not start with a phrase such as A Study of or An Experimental Investigation of: it adds words and no information (Table 2.1 gives an example).}
+\apax@defstr{chk-style-tech}{Spelling of technology words: the book prints email, ebook, ereader, database, data set, website, webpage and smartphone; and plural nouns take plural verbs (the data indicate, not indicates).}
+\apax@defstr{chk-style-hyphen}{Hyphenation: no hyphen after an adverb that ends in -ly (randomly assigned participants), and compounds with self- always take the hyphen (self-esteem, self-report).}
+\apax@defstr{chk-style-trademark}{Do not put the trademark or registered symbol after a trade or brand name in an academic paper.}
+\apax@defstr{chk-style-labels}{Do not use an adjective or a condition as a noun for people: use an adjective with a noun (gay men) or a noun with a descriptive phrase (people with schizophrenia, people who use drugs).}
+\apax@defstr{chk-style-age}{Age: avoid the elderly, the aged and senile; the book prefers older adults and older persons, and dementia instead of senility.}
+\apax@defstr{chk-style-disability}{Disability: avoid pictorial or negative labels; the book gives hard of hearing, wheelchair user, person with AIDS, person with a traumatic brain injury, people with intellectual disabilities or with substance use disorders. Follow the preference of the group.}
+\apax@defstr{chk-style-sex}{Sex assignment: birth sex and natal sex are considered disparaging; write sex assigned at birth or assigned sex. Do not use tranny.}
+\apax@defstr{chk-style-binary}{Do not write opposite sex or opposite gender (write another sex, another gender, mixed sex or same sex), and do not call pronouns preferred pronouns (write pronouns, identified pronouns or self-identified pronouns).}
+\apax@defstr{chk-style-race}{Racial and ethnic names: Caucasian is discouraged (write White or a specific origin); do not hyphenate names of groups (Asian American, not Asian-American); avoid Eskimo and Afro-American, and essentialist phrases such as the Black race.}
+\apax@defstr{chk-style-orientation}{Sexual orientation: write sexual orientation, not sexual preference; avoid homosexual and homosexuality (use specific terms such as gay men, lesbian women, bisexual people).}
+\apax@defstr{chk-style-ses}{Socioeconomic status: avoid pejorative or generalizing labels; the book gives people experiencing homelessness and mothers who receive TANF benefits.}
+\apax@defstr{chk-style-research}{Participation in research: patients are not managed or placed (write coordination of care or supportive services), and an active verb is preferred to the participants were run (we collected data from the participants).}

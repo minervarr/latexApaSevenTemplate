@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+
+\section{Results}
+Table~\ref{tab:a} shows the means; see the table above for the groups. The data in the figure below were rounded, and Table~\ref{tab:a} on page 3 is long. Please place Table 1 here.
+
+\begin{apatable}{First Table}{tab:a}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\end{document}

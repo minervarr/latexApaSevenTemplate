@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-21: a table taller than the page gets no keep (it cannot fit): same 4 pages as before the keep,
+% and the note is still printed (review of P6-06.1).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\title{T}\author{A}\affiliation{U}\course{C}\instructor{I}\duedate{2026-03-03}
+\begin{document}
+\maketitle
+Intro text before.\par
+\begin{apatable}{Tall table}{tab:k}
+  \begin{tabular}{@{}lC@{}}\toprule \stubhead{G} & M\\ \midrule
+  \multicolumn{2}{l}{\rule{0pt}{0pt}}\\
+  A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\
+  A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\
+  A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\A&1\\
+  \bottomrule\end{tabular}
+\tablenote{Talltablenote.}
+\end{apatable}
+End.
+\end{document}

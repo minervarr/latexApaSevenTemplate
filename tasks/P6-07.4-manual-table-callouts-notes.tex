@@ -1,0 +1,69 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07.4
+% title: User manual: call out every table by number, give Table 1 its note, centre the column headings
+% phase: P6
+% status: done
+% depends_on: [P6-07.3]
+% owned_files:
+%   - documentationApa/chapters/02-modes-options.tex
+%   - documentationApa/chapters/04-body.tex
+%   - scripts/check_manual.py
+%   - tests/docmanual/
+% rules: [R-TABLE-4, R-TABLE-13, R-TABLE-16]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07.4 --- User manual: call out every table by number, give Table 1 its note, centre the column headings}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Tables 1 to 4 are never mentioned by number in the text; Table 1 explains its asterisk in the text before the table and not in a note; the column headings of Tables 1, 2 and 4 are flush left. Findings F-P607-4, F-P607-5 and F-P607-6 of \verb|docs/review/P6-07.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-07.tex| (the findings and the evidence); \verb|docs/spec/apa7-rules.tex| (R-TABLE-4, R-TABLE-13, R-TABLE-16)
+  \item the local EN and ES manuals (\verb|docs/spec/sources.tex|), sections EN \S7.5 (called out in text), \S7.12 (headings), \S7.14 (notes)
+\end{itemize}
+
+\section{Evidence}
+No \verb|\ref{tab:...}| exists in \verb|documentationApa/chapters/| (\verb|grep -n 'ref{tab' documentationApa/chapters/*.tex| finds only verbatim examples); \verb|02-modes-options.tex| line 45 says ``the list below''. Table 1 (\verb|build/P6-07/pg-15.png|, \verb|pg-16.png|): ``chapterstart*'' and the three other asterisks are explained by the sentence ``The last four options, marked with an asterisk'' at line 50, not by a note under the table; the headings ``Option'', ``Allowed values'', ``Default'', ``What it does'' start at the left edge of their columns. Table 2 and Table 4 (\verb|pg-24.png|, \verb|pg-28.png|): ``Command'', ``Look'', ``Prints'', ``Note'' are flush left (the stub headings are centred by \verb|\stubhead|, as R-TABLE-4 wants). Note: P6-01 (F-P601-5) discusses headings over text columns; if P6-01 decides that flush-left headings over flush-left text columns are allowed, drop step 3.
+
+\section{Steps}
+\begin{enumerate}
+  \item Introduce each table in the text before it appears and say what to look for, with \verb|Table~\ref{tab:options}|, \verb|Table~\ref{tab:headings}|, \verb|Table~\ref{tab:separators}| and \verb|Table~\ref{tab:macros}| (the labels exist). Replace ``the list below'' (line 45).
+  \item Give Table 1 a general note, \verb|\tablenote{...}|, that says the asterisk marks the options that apply to \verb|mode=long| only; delete that sentence from the paragraph (line 50), or keep one short sentence that points to the note.
+  \item Centre the column headings of Tables 1, 2 and 4 (for example \verb|\multicolumn{1}{c}{Command}|, or the \verb|C| column type for short columns) while the entries stay flush left; keep \verb|\stubhead| for the stub.
+  \item Extend \verb|scripts/check_manual.py|: every \verb|\label{tab:...}| and \verb|\label{fig:...}| of an \verb|apatable|, \verb|apalongtable| or \verb|apafigure| in the chapters (not inside a verbatim block) must have a \verb|\ref| to it in the text; add it to \verb|tests/docmanual/|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The check fails on the current chapters and passes after the edit.
+  \item[$\boxtimes$] The rendered Tables 1 to 4 show centred column headings and Table 1 shows its note on the last page of the table (compare \verb|pg-16.png| before and after).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+cd documentationApa; latexmk main.tex   # then the new check, see the acceptance criteria
+rm -rf build/P6-07.4; APAX_TEST_OUT=build/P6-07.4 make test
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-07: created from the review of P6-07 (user manual page by page).
+2026-12-07 worker-p6-07-4: Chapters 2 and 4 now call out Tables 1 to 4 with Table~\verb|~\ref|; Table 1 has a general note for the asterisk; column headings of Tables 1 to 4 centred with multicolumn (stub stays \verb|\stubhead|). scripts/check_manual.py: new callout check (also runs by default and as --callouts); tests/docmanual/manual.expect comment updated.
+2026-12-07 worker-p6-07-4: Evidence: the check run on HEAD chapters (copied to build/P6-07.4/old) reports four uncalled tables; on the new chapters it passes. make lint ok; make test T=docmanual ok.
+2026-12-07 worker-p6-07-4: SURPRISE (class bug, request for a tex/apa7x-floats.sty owner): an apalongtable that starts lower on the page than before lost its last rows in the PDF (chapterstart through innermargin vanished, no error) when the paragraph above was two lines longer. I shortened the paragraph so the table lays out as before; the class should not drop rows.
+2026-12-07 orchestrator (review): independent reviewer approved (third round for P6-06.1: body typeset once, tall and long tables as at HEAD, tagging counts equal to HEAD). Done.
+\end{document}

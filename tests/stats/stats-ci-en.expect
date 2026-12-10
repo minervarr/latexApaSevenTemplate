@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-STAT-4: \CI is roman like \ci; \LL is italic
+log-no: ^! 
+tagged: yes
+text: CI = 95% CI [1.2, 3.4]
+apatest: ci-roman = yes
+apatest: ll-italic = yes

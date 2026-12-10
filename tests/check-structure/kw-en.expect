@@ -1,0 +1,5 @@
+# R-ABS-5: final period and semicolons
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py kw-en "^advisory\\tR-ABS-5\\t"
+script: python3 tests/check-structure/report_has.py kw-en "R-ABS-5.*sleep; memory; learning\."

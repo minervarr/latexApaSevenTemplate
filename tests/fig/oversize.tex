@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-6, R-FONT-4: an image larger than the text block is scaled down when the author gave no size.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+See Figures~\ref{fig:w},~\ref{fig:t}, and~\ref{fig:s}.
+
+\begin{apafigure}{Wide Image}{fig:w}[A wide orange rectangle.]
+  \figureimage{tests/fig/assets/big-wide.png}
+\end{apafigure}
+
+\begin{apafigure}{Tall Image With a Title Long Enough to Run on Two Lines in the Caption of This Figure}{fig:t}[A tall blue rectangle.]
+  \figureimage{tests/fig/assets/big-tall.png}
+  \figurenote{Note text.}
+\end{apafigure}
+
+\begin{apafigure}{Small Image}{fig:s}[A small green rectangle.]
+  \figureimage{tests/fig/assets/small.png}
+\end{apafigure}
+\end{document}

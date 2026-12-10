@@ -1,0 +1,4 @@
+# an epigraph (\epigraph) is not a block quotation: R-QUOTE-1 stays silent (P6-04 request; flag set by the class)
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py epigraph-silent-en --absent "R-QUOTE-1\\t"

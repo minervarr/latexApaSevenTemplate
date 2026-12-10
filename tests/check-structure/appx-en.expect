@@ -1,0 +1,5 @@
+# R-APPX-7: Appendix B is never mentioned
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py appx-en "^warn\\tR-APPX-7\\t"
+script: python3 tests/check-structure/report_has.py appx-en "R-APPX-7.*\tB\t"

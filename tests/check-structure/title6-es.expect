@@ -1,0 +1,5 @@
+# R-TITLE-6 in Spanish: no instructor
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py title6-es "^advisory\\tR-TITLE-6\\t"
+script: python3 tests/check-structure/report_has.py title6-es "nombre del docente"

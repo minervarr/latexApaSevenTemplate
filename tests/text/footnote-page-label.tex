@@ -1,0 +1,11 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,footnotes=page]{apa7x}
+\begin{document}
+% R-FOOT-2: the same label with footnotes=page
+Body text with a note.\footnote{First note.} More text\footnote{Second note.\label{fn:a}} here.
+See Footnote~\ref{fn:a} for details.
+
+\makeatletter\apax@printfootnotes
+\end{document}

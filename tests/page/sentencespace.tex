@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-PUNCT-1: gap after a sentence-end mark versus a normal word gap (sentencespace).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+
+\makeatletter
+\newcommand\apaxgap[3]{%
+  \setbox0\hbox{#2}\setbox2\hbox{#3}%
+  \apax@testlog{#1}{\the\dimexpr\wd0-\wd2\relax}}
+\makeatother
+\begin{document}
+\apaxgap{gap-plain}{bbb ccc}{bbbccc}
+\apaxgap{gap-period}{bbb. ccc}{bbb.ccc}
+\apaxgap{gap-question}{bbb? ccc}{bbb?ccc}
+\apaxgap{gap-colon}{bbb: ccc}{bbb:ccc}
+Text bbb. ccc?
+\end{document}

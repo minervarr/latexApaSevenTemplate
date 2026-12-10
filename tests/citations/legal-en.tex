@@ -1,0 +1,73 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/citations/legal.bib}
+\addbibresource{docs/recipes/legal.bib}
+\NewBibliographyString{scconst}
+\DefineBibliographyStrings{english}{scconst={{S.C. Const.}{}}}
+\begin{document}
+@@brown1954 \parencite{brown1954} || \textcite{brown1954}
+
+@@obergefell2015 \parencite{obergefell2015} || \textcite{obergefell2015}
+
+@@daubert1991 \parencite{daubert1991} || \textcite{daubert1991}
+
+@@burriola2001 \parencite{burriola2001} || \textcite{burriola2001}
+
+@@durflinger1984 \parencite{durflinger1984} || \textcite{durflinger1984}
+
+@@tarasoff1976 \parencite{tarasoff1976} || \textcite{tarasoff1976}
+
+@@morales1992 \parencite{morales1992} || \textcite{morales1992}
+
+@@ada1990 \parencite{ada1990} || \textcite{ada1990}
+
+@@civilrights1964 \parencite{civilrights1964} || \textcite{civilrights1964}
+
+@@essa2015 \parencite{essa2015} || \textcite{essa2015}
+
+@@ledbetter2009 \parencite{ledbetter2009} || \textcite{ledbetter2009}
+
+@@mink1972 \parencite{mink1972} || \textcite{mink1972}
+
+@@florida2009 \parencite{florida2009} || \textcite{florida2009}
+
+@@dong2016 \parencite{dong2016} || \textcite{dong2016}
+
+@@hearing2014 \parencite{hearing2014} || \textcite{hearing2014}
+
+@@hr1100 \parencite{hr1100} || \textcite{hr1100}
+
+@@sres438 \parencite{sres438} || \textcite{sres438}
+
+@@hrrep114358 \parencite{hrrep114358} || \textcite{hrrep114358}
+
+@@cfr46 \parencite{cfr46} || \textcite{cfr46}
+
+@@fr32391 \parencite{fr32391} || \textcite{fr32391}
+
+@@eo13676 \parencite{eo13676} || \textcite{eo13676}
+
+@@hiremath2016 \parencite{hiremath2016} || \textcite{hiremath2016}
+
+@@scconst-art11 \parencite{scconst-art11} || \textcite{scconst-art11}
+
+@@usconst-art1 \parencite{usconst-art1} || \textcite{usconst-art1}
+
+@@usconst-amend19 \parencite{usconst-amend19} || \textcite{usconst-amend19}
+
+@@usconst-amend18 \parencite{usconst-amend18} || \textcite{usconst-amend18}
+
+@@usconst-amend1-10 \parencite{usconst-amend1-10} || \textcite{usconst-amend1-10}
+
+@@unchart \parencite{unchart} || \textcite{unchart}
+
+@@crc1989 \parencite{crc1989} || \textcite{crc1989}
+
+\nocite{scconst-art11,brown1954,obergefell2015,daubert1991,burriola2001,durflinger1984,tarasoff1976,morales1992,ada1990,civilrights1964,essa2015,ledbetter2009,mink1972,florida2009,dong2016,hearing2014,hr1100,sres438,hrrep114358,cfr46,fr32391,eo13676,hiremath2016,usconst-art1,usconst-amend19,usconst-amend18,usconst-amend1-10,unchart,crc1989,lhrrep,lsrep,lsres,lfr,lusart,lamend18,lun}
+\printreferences
+\end{document}

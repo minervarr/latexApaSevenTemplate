@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Esqueleto: artículo metodológico (manual \S1.8). Sustituye el cuerpo de una plantilla; véase scripts/new-paper.sh.
+% El manual dice qué presenta un artículo metodológico, no cómo titularlo (\S1.8); los encabezados son sugerencia propia del esqueleto.
+% Resumen (\S2.9, \S3.3): edítelo en el preámbulo. Da la clase general, las características esenciales y el rango de aplicaciones del método, y sus propiedades principales (por ejemplo robustez, potencia o, en métodos cualitativos, integridad y credibilidad).
+% Desde aquí empieza el texto del trabajo.
+% Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
+% Citas: \parencite{clave} da (Autor, año); \textcite{clave} da Autor (año). Las claves vienen de refs.bib.
+% El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1, \S2.27).
+Escriba aquí el párrafo inicial. Plantee el problema de investigación y por qué los métodos actuales no bastan.
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, la manera de analizar los resultados condiciona lo que significan.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
+\section{El método propuesto}
+% \S1.8: dé el detalle suficiente para que otros investigadores juzguen si el método es aplicable y viable para el problema para el que se creó. Los detalles que los lectores necesitan para seguir los puntos principales se quedan en el texto.
+Describa el enfoque y sus características esenciales.
+\section{Comparación con los métodos actuales}
+% \S1.8: permita que los lectores comparen el método propuesto con los que se usan hoy.
+Compare el método con otros \parencite{garcia2020,fernandez2018}.
+\section{Ilustración}
+% \S1.8: los datos empíricos (cuantitativos, cualitativos o ambos), o simulados, sirven solo para ilustrar cómo funciona el método.
+Ilustre el método con datos (\textcite{ortega2019} describe una muestra similar).
+\section{Discusión}
+% Discusión (sugerencia propia del esqueleto): límites del método y sugerencias para su uso. Si participaron personas, informe la aprobación ética y el consentimiento (\S1.11).
+Indique los límites del método y cuándo usarlo.
+Véase el~\ref{app:a} para el material técnico.
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra (Apéndice); la letra aparece solo con dos o más apéndices (Apéndice A). No escriba usted la palabra.
+\appendix
+\section{Detalles técnicos}\label{app:a}
+% \S1.8: el material muy técnico (derivaciones, demostraciones, generación de datos, código, detalles extensos de simulaciones) va en apéndices o en materiales complementarios.
+Ponga aquí el material técnico (derivaciones, demostraciones, código, detalles de simulación).

@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02.2
+% title: A figure is never split from its note across pages
+% phase: P6
+% status: blocked:merged-into-P6-06.1
+% depends_on: [P6-02, P6-06.1]
+% owned_files:
+%   - tex/apa7x-figures.sty (taken over from P2-02)
+%   - tests/fig/
+% rules: [R-FIG-3, R-FIG-6, R-TABLE-15]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02.2 --- A figure is never split from its note across pages}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Manual \S7.6 (EN and ES): place the figure so that it fits on one page if possible. Today the number, title and image can end one page and the note start the next: nothing keeps the note with the image. The fix keeps number, title, image and notes together (the whole block moves to the next page when it does not fit).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-02.tex| (finding F-P602-2); \verb|docs/review/method.tex|
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-FIG-3, R-FIG-6, R-TABLE-15
+\end{itemize}
+
+\section{Evidence (from the review P6-02)}
+\verb|build/P6-02/en.tex|, page 2 and 3 (\verb|build/P6-02/m.png|): Figure 2 (number, title, drawing) is at the foot of page 2 and its note is the first line of page 3. A figure taller than a page is the author's problem (the class cannot split an image); say so in the Log.
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|apafigure| add a no-break link between the image part and the notes (the caption already has \verb|\nobreak| between number and title): end the body with \verb|\par\nobreak| so TeX moves the whole block to the next page when the note does not fit. Check that it also holds with \verb|floats=end|, in \verb|mode=jou| (columns) and with no note (nothing changes).
+  \item Do not use a box that hides the content from the tagging (\verb|\vbox|, \verb|\parbox|, \verb|minipage|) unless you verify the structure tree of the PDF is the same (\verb|qpdf --qdf|, \verb|/S /Figure| with \verb|/Alt|).
+  \item Test: a paragraph that fills the page up to the point where the image fits but the note does not; the number and the note must be on the same page.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] With the filler paragraph the number, title, image and note are on one page (test with \verb|pdftotext| page text; a golden snapshot is optional).
+  \item[$\square$] The tagged PDF still has one Figure structure with the alt text.
+  \item[$\square$] The new test fails without the change; \verb|make test| and \verb|make lint| pass (golden snapshots changed only on purpose, said in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-02.2; APAX_TEST_OUT=build/P6-02.2 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-02: created by the review P6-02.
+2026-12-07 worker-p6-02: merged into P6-06.1, which keeps caption, body and notes as one block in the same files. Do not implement here; P6-06.1 needs a test where the note is stranded (F-P602-2: image at the page foot, note on the next page).
+\end{document}

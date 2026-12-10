@@ -1,11 +1,11 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
-\chapter{Title page and front matter}\label{ch:front-matter}
+\chapter{Title Page and Front Matter}\label{ch:front-matter}
 
 This chapter lists the macros that describe the title page and the front matter. Set the title page data in the preamble; the class reads it at the end of the preamble and prints it when you call \verb|\maketitle|. Each entry gives the purpose of the macro and a minimal example. The modes are \texttt{stu} (student), \texttt{man} (professional manuscript), \texttt{jou} (journal) and \texttt{long} (long document).
 
-\section{Title page data}
+\section{Title Page Data}
 
-\subsection{Title and running head}
+\subsection{Title and Running Head}
 
 \verb|\title{text}| sets the title (Title Case in English, sentence case in Spanish). It is available in all modes.
 
@@ -19,7 +19,7 @@ This chapter lists the macros that describe the title page and the front matter.
 \shorttitle{Sleep and memory}
 \end{verbatim}
 
-\subsection{Authors and affiliations}
+\subsection{Authors and Affiliations}
 
 \verb|\author[ids]{name}| adds one author. The optional argument lists the ids of the affiliations of that person. Call it once per person.
 
@@ -39,7 +39,7 @@ With a single author and a single affiliation, the optional arguments can be lef
 \affiliation{Department of Psychology, University of Somewhere}
 \end{verbatim}
 
-\subsection{Course, instructor and date}
+\subsection{Course, Instructor, and Date}
 
 \verb|\course{text}| sets the course number and name. It is used in the \texttt{stu} and \texttt{long} modes.
 
@@ -53,7 +53,7 @@ With a single author and a single affiliation, the optional arguments can be lef
 \duedate{2026-03-03}
 \end{verbatim}
 
-\subsection{Author note}
+\subsection{Author Note}
 
 \verb|\authornote{key={value},...}| sets the author note. It is used in the \texttt{man}, \texttt{jou} and \texttt{long} modes; in the \texttt{stu} mode it is ignored with a warning. The keys are:
 
@@ -81,7 +81,7 @@ Put each value in braces. Use only the keys you need.
 \keywords{sleep, memory, students}
 \end{verbatim}
 
-\subsection{Document type and submission note}
+\subsection{Document Type and Submission Note}
 
 \verb|\documenttype{text}| sets the kind of document as free text, for example Doctoral Dissertation, Master's Thesis or Technical Report. It exists in the \texttt{long} mode only.
 
@@ -92,7 +92,7 @@ Put each value in braces. Use only the keys you need.
 \submissionnote{Prepared for the Review Board}
 \end{verbatim}
 
-\section{Printing the title page}
+\section{Printing the Title Page}
 
 \verb|\maketitle| prints the title page. Its form depends on the mode: a title page for \texttt{stu} and \texttt{man}, a title block for \texttt{jou}, and a long-document title page for \texttt{long}. In the \texttt{long} mode it also prints, in this order, the pending approval page, dedication, acknowledgments and abstract that were written in the preamble.
 
@@ -101,9 +101,9 @@ Put each value in braces. Use only the keys you need.
 \maketitle
 \end{verbatim}
 
-\section{The abstract}
+\section{The Abstract}
 
-The \texttt{abstract} environment holds the abstract; it is printed on its own page. Write one paragraph, usually of 150 to 250 words, without citations. The class warns when the abstract is longer than 250 words. In the \texttt{long} mode it is printed where it is written, and when it is written in the preamble it waits for \verb|\maketitle|.
+The \texttt{abstract} environment holds the abstract; it is printed on its own page. Write one paragraph of no more than 250 words. If the study extends or replicates earlier work, cite that work. The class warns when the abstract is longer than 250 words. In the \texttt{long} mode it is printed where it is written, and when it is written in the preamble it waits for \verb|\maketitle|.
 
 \begin{verbatim}
 \begin{abstract}
@@ -112,11 +112,11 @@ the main results and the conclusion.
 \end{abstract}
 \end{verbatim}
 
-\section{Front matter of a long document}
+\section{Front Matter of a Long Document}
 
 The commands in this section apply to the \texttt{long} mode (\verb|mode=long|). The commands \verb|\frontmatter|, \verb|\mainmatter|, \verb|\backmatter|, \verb|\chapter|, \verb|\approvalpage|, \verb|\dedication| and \verb|\acknowledgments| exist only there.
 
-\subsection{Matter commands}
+\subsection{Matter Commands}
 
 \verb|\frontmatter| starts the front matter. Its pages are numbered with the style set by the class option \texttt{frontnumbers} (roman by default; \verb|frontnumbers=arabic| changes it).
 
@@ -141,7 +141,7 @@ The commands in this section apply to the \texttt{long} mode (\verb|mode=long|).
 \chapter{Method}
 \end{verbatim}
 
-\subsection{Approval page, dedication and acknowledgments}
+\subsection{Approval Page, Dedication, and Acknowledgments}
 
 \verb|\approvalpage{text}| prints an approval page.
 
@@ -157,7 +157,7 @@ Each one starts a new page with its own label. Written after \verb|\begin{docume
 \acknowledgments{We thank the participants.}
 \end{verbatim}
 
-\subsection{Contents and lists}
+\subsection{Contents and Lists}
 
 \verb|\tableofcontents|, \verb|\listoftables| and \verb|\listoffigures| print the table of contents, the list of tables and the list of figures. Each starts a new page.
 
@@ -167,7 +167,7 @@ Each one starts a new page with its own label. Written after \verb|\begin{docume
 \listoffigures
 \end{verbatim}
 
-\subsection{A complete front matter}
+\subsection{A Complete Front Matter}
 
 The following example shows the usual order, taken from the long-document starters.
 

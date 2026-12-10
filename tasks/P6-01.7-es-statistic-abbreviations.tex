@@ -1,0 +1,72 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.7
+% title: Spanish documents: \SD and the statistical abbreviations print the Spanish forms (DE, EE, ...)
+% phase: P6
+% status: done
+% depends_on: [P6-01, P6-08.5]
+% owned_files:
+%   - tex/apa7x-text.sty (taken over from P1-10)
+%   - tex/apa7x-lang-es.def
+%   - tex/apa7x-lang-en.def
+%   - tests/stats/ (new test)
+% rules: [R-EQ-2, R-STAT-4, R-LANG-1, R-STAT-P601-a (proposed)]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.7 --- Spanish documents: \SD and the statistical abbreviations print the Spanish forms (DE, EE, ...)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P601-8. ES \S6.44, Table 6.5 and ES \S7.15 list the statistical abbreviations of the Spanish edition: \emph{DE} (not \emph{SD}), \emph{EE} (\emph{SE}), \emph{EEM} (\emph{SEM}), \emph{LI}/\emph{LS} (\emph{LL}/\emph{UL}), \emph{IC} (\emph{CI}); \emph{M}, \emph{F}, \emph{t}, \emph{gl} (\emph{df}), \emph{p}, \emph{N}, \emph{n}, \emph{r} stay. Every Spanish sample table prints \emph{DE} (ES images \verb|000039.jpg|, \verb|000050.jpg|, \verb|000064.jpg|, \verb|000023.jpg|, \verb|000028.jpg|). The macro \verb|\SD| prints \emph{SD} in Spanish documents, and the Spanish starters hide it by writing \verb|$DE$| by hand. All of ES \S6.44 belongs to P6-04; the macro fix is here because every table uses it. If P6-04 writes the same task, do it once.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|tex/apa7x-text.sty| line 170 (\verb|\statsym { SD }|); \verb|tests/stats/stats-es.expect| expects \verb|SD = 1,2| under \verb|lang=es|. Book: ES line 4831 of the local Markdown (``\emph{SD} | DE | Desviacion estandar'').
+
+\section{Steps}
+\begin{enumerate}
+  \item Make \verb|\SD| language dependent through \verb|\apax@str| (keys in both \verb|apa7x-lang-*.def|; no literal strings elsewhere). Add \verb|\SE|, \verb|\df| if they do not exist (names to be confirmed in the Log); \verb|\df| prints \emph{gl} in Spanish.
+  \item Update \verb|tests/stats/stats-es.expect| on purpose and say why in the Log.
+  \item Log for P6-18: the new macros for \verb|docs/api.json| and the guide.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A Spanish test prints \emph{DE}, \emph{EE}, \emph{gl}; the English test is unchanged; the Spanish test fails without the change.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.7; APAX_TEST_OUT=build/P6-01.7 make test T=stats
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+2026-12-07 worker-p6-01: Now depends on P6-04.5 so that it runs after the P6-04 chain that edits \verb|tex/apa7x-text.sty| and the language definitions.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-09 worker-p6-01-7: claimed.
+2026-12-09 worker-p6-01-7: done. In \verb|tex/apa7x-text.sty| \verb|\SD| now prints the string stat-sd; new macros \verb|\SE \SEM \LL \UL \CI \df| (italic, language layer keys stat-sd, -se, -sem, -ll, -ul, -ci, -df in both lang defs: EN SD SE SEM LL UL CI df; ES DE EE EEM LI LS IC gl, ES 6.44 Table 6.5). M, F, t, p, N, n, r unchanged.
+2026-12-09 worker-p6-01-7: tests: \verb|tests/stats/stats-es.expect| changed on purpose (SD becomes DE, new Abbreviations line); \verb|stats-en| gained the same line with English forms. Fails before: the new stats-es.tex compiled against HEAD files prints ``SD = 1,2'' and \verb|\SE| etc. are undefined (6 Undefined in the log). After: \verb|make test T=stats| 8 tests, 0 failed checks.
+2026-12-09 worker-p6-01-7: for P6-18 (api.json, guide): new macros \verb|\SE \SEM \LL \UL \CI \df|; \verb|\SD| is now language dependent. Request: the Spanish starters and sample tables (templates/*-es, tests that write \verb|$DE$| by hand) can switch to \verb|\SD|; I did not touch them (not owned). Not added to docs/api.json or the guide: owner is P6-18.
+2026-12-09 reviewer-p6-01-7: REJECT. Spanish and English forms are correct (ES Table 6.5: DE, EE, EEM, LI, LS; ES 6.44 text: gl, IC; EN 6.44: SD SE SEM LL UL CI df) and stats, api, smoke pass, with no clash with amsmath, siunitx or pgfplots (tagged ES probe compiled). Defect: \verb|\CI| is italic through \verb|\statsym|, but CI/IC is an abbreviation that stays roman (EN 6.43 ``95\% CI [LL, UL]; ES ``IC 95\% [LI, LS]; the class own \verb|\ci| prints it roman and R-STAT-4 lists CI with the abbreviations to define); make \verb|\CI| roman (not \verb|\statsym|), update stats tests, api.json note and guide. Also check_api.py reports drift for \verb|\figref| and \verb|\tabref| (other task, P6-08.3, not this one).
+2026-12-09 worker-p6-01-7: review fix: \verb|\CI| is now roman (an abbreviation, like the label of \verb|\ci|; EN 6.43, ES 6.43), \verb|\LL| and \verb|\UL| stay italic. New test \verb|tests/stats/stats-ci-en| compares box widths of \verb|\CI| and roman text (and \verb|\LL| against roman). Fails with the italic \verb|\CI| (ci-roman=no), passes now. api.json note and ai-guide wording updated.
+2026-12-09 reviewer-p6-01-7: APPROVE (re-check). \verb|\CI| is roman in text and in math (\verb|\mathrm|) in EN (CI) and ES (IC); \verb|\LL \UL \SD \df| stay italic (checked on rendered probes). api.json note and guide wording on \verb|\CI| are correct. T=stats (9, incl. stats-ci-en), T=text (20) and T=api (4) pass, with 0 failed checks; check_ai_guide passes.
+2026-12-09 orchestrator: re-review approved (\verb|\CI| roman, \verb|\LL|/\verb|\UL| italic; T=stats, text, api pass). Done.
+\end{document}

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+build: ok
+text: Probe count: 1.
+log-has: Conformance check: 1 finding\(s\)
+script: python3 tests/check/report_has.py float-once "40 %"

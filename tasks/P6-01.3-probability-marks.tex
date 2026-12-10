@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.3
+% title: Asterisks and daggers in tables must be superscript: add a helper and fix the teaching material
+% phase: P6
+% status: todo
+% depends_on: [P6-01, P6-01.2, P6-07.7]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01; new macro)
+%   - tests/table/ (new test)
+%   - docs/recipes/01-table-notes.tex
+%   - docs/usage.tex
+%   - documentationApa/chapters/05-tables-figures.tex (lines about \verb|**| and \verb|\tablenote*|; user manual, coordinate with P6-07)
+% rules: [R-TABLE-13, R-TABLE-P601-b (proposed)]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.3 --- Asterisks and daggers in tables must be superscript: add a helper and fix the teaching material}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P601-4. EN \S7.14 (Probability Note) and ES \S7.14: use superscript formatting for asterisks and daggers; in the table body put them right after the entry, with no space (.02*); in the probability note put them right before the \emph{p}, with no space. Every sample table of the book (Tables 7.10, 7.11, 7.12, 7.15, 7.18, 7.20) shows them raised. The class gives no helper, and the recipe, the usage guide and the user manual teach plain characters.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|build/P6-01/p1-3.png| (Table 4): ``$-$.08**'' and ``*p < .05. **p < .01.'' with full-size asterisks. Source of the teaching: \verb|docs/recipes/01-table-notes.tex| lines 27 and 33, \verb|docs/usage.tex| line 212, \verb|documentationApa/chapters/05-tables-figures.tex| lines 62 and 68. Book images: EN \verb|000031.jpg|, \verb|000032.jpg|, \verb|000034.jpg|, ES \verb|000021.jpg|, \verb|000022.jpg|, \verb|000028.jpg|.
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\sigmark{<marks>}| (name to be confirmed in the Log; no clash with \verb|\sig|): prints its argument (any of \verb|*|, \verb|\dag|, \verb|\ddag| and runs of them) as superscript with no surrounding space; usable in cells and in \verb|\tablenote*|. It must also work inside \verb|\tablenote*{\sigmark{*}\statsym{p} < .05.}|.
+  \item Use it in the three teaching sources above.
+  \item Test: in the PDF the asterisk glyph of the cell and of the note is smaller than a text asterisk (check the font size with \verb|pdftotext -bbox| height, or the tagged text), and no space between the entry and the mark.
+  \item Log for P6-18: the new macro for \verb|docs/api.json| and \verb|docs/ai-guide.tex|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] Cell and probability note use the helper; the test fails without it.
+  \item[$\square$] The recipe, usage guide and manual source use the helper and build.
+  \item[$\square$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.3; APAX_TEST_OUT=build/P6-01.3 make test T=table
+APAX_TEST_OUT=build/P6-01.3 make test T=recipes
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

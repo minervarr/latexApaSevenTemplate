@@ -1,0 +1,5 @@
+# ``through'' is a range: Appendices A through D mentions all four, silent
+# both mentioned in order (also as Appendices A and B); a sole appendix; silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py appx-through-en --absent "\\tR-(RHEAD-[14]|TITLE-(6|1[234])|ETH-8|ABS-[345]|TEXT-[13]|HEAD-6|HEAD-P604-a|CAP-5|APPX-[27]|A11Y-6|LONG-2)\\t"

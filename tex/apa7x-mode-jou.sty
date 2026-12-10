@@ -86,25 +86,8 @@
 \ExplSyntaxOn
 \NewDocumentCommand \apax@jou@authornote { }
   {
-    \tl_clear:N \l__apax_an_orcid_tl
-    \tl_clear:N \l__apax_an_changes_tl
-    \tl_clear:N \l__apax_an_disclosures_tl
-    \tl_clear:N \l__apax_an_correspondence_tl
-    \tl_if_in:NnTF \apax@authornote { = }
-      { \keys_set:nV { apax / authornote } \apax@authornote }
-      { \tl_set_eq:NN \l__apax_an_disclosures_tl \apax@authornote }
-    \tl_if_empty:NF \l__apax_an_correspondence_tl
-      {
-        \tl_set:Nx \l__apax_an_correspondence_tl
-          { \apax@str{correspondence} ~ \exp_not:V \l__apax_an_correspondence_tl }
-      }
-    \bool_lazy_any:nT
-      {
-        { ! \tl_if_empty_p:N \l__apax_an_orcid_tl }
-        { ! \tl_if_empty_p:N \l__apax_an_changes_tl }
-        { ! \tl_if_empty_p:N \l__apax_an_disclosures_tl }
-        { ! \tl_if_empty_p:N \l__apax_an_correspondence_tl }
-      }
+    \__apax_an_parse:
+    \bool_if:NT \l__apax_an_any_bool
       {
         \apax@testlog { jou-authornote } { footnote }
         \group_begin:

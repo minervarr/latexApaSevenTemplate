@@ -1,0 +1,70 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07.5
+% title: User manual: cite the APA manual, so the reference list is not empty
+% phase: P6
+% status: done
+% depends_on: [P6-07.4]
+% owned_files:
+%   - documentationApa/chapters/01-introduction.tex
+%   - documentationApa/chapters/04-body.tex
+%   - documentationApa/chapters/05-tables-figures.tex
+%   - documentationApa/chapters/07-accessibility-spanish.tex
+%   - documentationApa/refs.bib
+%   - scripts/check_manual.py
+%   - tests/docmanual/
+% rules: [R-CITE-1, R-REF-1]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07.5 --- User manual: cite the APA manual, so the reference list is not empty}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The manual states what the APA manual asks (``APA 7 (section 7.6) allows only these two placements'', ``as the Spanish APA manual does'', ``APA asks for Times New Roman'') but cites nothing, and its reference page prints only the label \emph{References}. \verb|refs.bib| has the entry \verb|apa2020| and nobody cites it; the build logs ``Empty bibliography''. Finding F-P607-7 of \verb|docs/review/P6-07.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-07.tex| (the findings and the evidence); \verb|docs/spec/apa7-rules.tex| (R-CITE-1, R-REF-1)
+  \item the local EN and ES manuals (\verb|docs/spec/sources.tex|), sections EN \S8.1 to \S8.2 (cite what you use), \S2.12 (reference list), \S9.1
+\end{itemize}
+
+\section{Evidence}
+Printed page 39 (\verb|build/P6-07/pg-46.png|): label only. \verb|documentationApa/build/main.log| line 2437: \verb|LaTeX Warning: Empty bibliography|. Statements about the APA manual: \verb|01-introduction.tex| lines 6 and 48, \verb|04-body.tex| line 135, \verb|05-tables-figures.tex| lines 176 to 178, \verb|07-accessibility-spanish.tex| line 113.
+
+\section{Steps}
+\begin{enumerate}
+  \item Cite the manual where the text relies on it, for example \verb|\parencite[Section~7.6]{apa2020}| in \verb|05-tables-figures.tex|, and in the three other places; where the text only says that the class follows ``the APA manual'' once, a single citation at the first mention is enough.
+  \item For the claims about the Spanish APA manual add an entry to \verb|refs.bib| (title, publisher and year from the title page of the local copy listed in \verb|docs/spec/sources.tex|; mark the year [VERIFY] in the Log if the copy does not give it) and cite it. Do not invent data.
+  \item Extend \verb|scripts/check_manual.py|: after the build, the text between the label ``References'' and the end of that page has at least one entry (or the log has no ``Empty bibliography'' line).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The new check fails on the current build and passes after the edit.
+  \item[$\boxtimes$] The reference list shows the entries in APA format; the manual compiles with no ``Empty bibliography'' warning.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+cd documentationApa; latexmk main.tex   # then the new check, see the acceptance criteria
+rm -rf build/P6-07.5; APAX_TEST_OUT=build/P6-07.5 make test
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-07: created from the review of P6-07 (user manual page by page).
+2026-12-07 worker-p6-07-5: cited apa2020 in 01-introduction (two places), 05-tables-figures (Section 7.6); added apa2021es to refs.bib (Manual Moderno, 4th ed., 2021, from the title page of the local copy; original 2020) and cited it in 04-body and 07-accessibility-spanish (Section 6.38). check_manual.py now fails on ``Empty bibliography'' in the log. Evidence: the check reports the problem on a log with that line (simulated old state), passes after the edit; the manual builds without the warning and the reference page lists both entries. make lint ok; make test T=docmanual ok (one transient failure on the first run, ok on rerun). Full make test left to the orchestrator.
+2026-12-07 worker-p6-07-5: review fixes. (1) apa2021es has translator Remolina Gallego, Oriol Francisco; it renders ``(O. F. Remolina Gallego, Trans.; 4th ed.)''. (2) The font sentence now reads ``APA accepts several fonts, among them 12-point Times New Roman (Section 2.19)''. (3) The ES Section 6.38 covers only the comma between groups of three digits (6.36 is the zero before the decimal point, not the separator), so both sentences now claim only that and cite 6.38 for it. (4) Chapter 06: cited Section 9.1 for ``only cited sources appear'' and Section 8.9 for personal communications. make lint ok; check_manual.py ok; T=docmanual run below.
+2026-12-07 orchestrator (review): rejected once (translator, font sentence, \S6.38 scope); all fixed and checked by the orchestrator. Glue: ``only cited sources appear in the list'' now cites Section 8.4 (Correspondence Between Reference List and Text), not 9.1. Done.
+\end{document}

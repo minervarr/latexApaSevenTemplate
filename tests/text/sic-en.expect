@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+text: late [sic] and never [emphasis added].
+text: They said it was late [sic] and never [emphasis added] again.
+apatest: sic-gap = 0pt +- 0.01pt
+apatest: emphadded-gap = 0pt +- 0.01pt
+text: See Equation 1 and (1).

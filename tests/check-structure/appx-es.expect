@@ -1,0 +1,5 @@
+# R-APPX-7 in Spanish
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py appx-es "^warn\\tR-APPX-7\\t"
+script: python3 tests/check-structure/report_has.py appx-es "El apéndice no se menciona|Este apéndice no se menciona"

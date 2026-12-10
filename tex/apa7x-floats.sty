@@ -1,10 +1,11 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 % apa7x-floats.sty -- shared float caption/note engine + tables.  Owner task: P2-01.
-% Rules implemented: R-TABLE-1 (number line, bold), R-TABLE-2 (italic title below),
+% Rules implemented: R-CAP-7 (\tabref, \figref), R-TABLE-1 (number line, bold), R-TABLE-2 (italic title below),
 %   R-TABLE-3 (booktabs rules only), R-TABLE-4 (column types C and L{w}, flush-left stub),
 %   R-TABLE-5 (\apax@tablespacing), R-TABLE-6 (notes below, double spaced, flush left, ordered),
 %   R-TABLE-7 (numbering in order of appearance), R-TABLE-8 (floats=intext|end),
 %   R-TABLE-9 (apalongtable repeats the head), R-TABLE-10 (apatable* landscape),
+%   R-A11Y-5 (heading row tagged as TH, \apaxheaderrows),
 %   R-TABLE-13 (general -> specific -> probability), R-APPX-6 (empty title, see above), R-TABLE-15 (blank double-spaced line
 %   around tables, left aligned).  R-TABLE-11, -12 and -14 are content rules (the author writes
 %   sentence-case headings, decimals and the "From"/"Adapted from" attribution in \tablenote).
@@ -17,6 +18,7 @@
 %   an EMPTY title ({}) in apatable, apatable*, apalongtable and apafigure: the float is the only
 %        content of an appendix; no number/title lines are printed, \ref{label} gives "Appendix B"
 %        (R-APPX-6, see apa7x-appendix.sty)
+%   \apaxheaderrows{n}                          heading rows tagged TH (R-A11Y-5), default 1
 %   \stubhead{text}                             centered stub heading over an l (stub) column, R-TABLE-4
 %   \begin{apalongtable}{cols}{title}{label}     longtable; end the head rows with \endhead (R-TABLE-9)
 %   \tablenotemark{a}                            superscript mark for the table body
@@ -85,9 +87,16 @@
 % \__apax_floatcaption_lines:nn prints the two caption lines; \__apax_floatcaption_step:nn steps the
 % counter and runs the hook and the test log.  A long table prints the lines inside its first head but
 % steps the counter once, outside, because longtable may typeset a cell more than once.
+% R-A11Y-3 (P6-02.7): the two lines of a figure caption are a Caption structure element, a child of the
+% Figure element; a figure without alt text has no Figure element and its caption stays plain text
+% (a Caption is not allowed directly under Document).
+\bool_new:N \l__apax_float_figure_bool
+\bool_new:N \l__apax_float_figtag_bool
 \cs_new:Npn \__apax_floatcaption_lines:nn #1#2 {
+  \bool_if:NT \l__apax_float_figtag_bool { \tagstructbegin{tag=Caption} }%
   \noindent\textbf{\apax@str{#1}\nobreakspace\csname the#1\endcsname}\par\nobreak
-  \noindent\textit{#2}\par\nobreak}
+  \noindent\textit{#2}\par\nobreak
+  \bool_if:NT \l__apax_float_figtag_bool { \tagstructend }}
 \NewDocumentCommand\apax@floatcaption{m m}{%
   \par
   \refstepcounter{#1}%
@@ -95,6 +104,13 @@
   \__apax_floatcaption_lines:nn {#1} {#2}%
   \UseHook{apax/floatcaption/after}%
   \apax@testlog{caption-#1}{\apax@str{#1}~\csname the#1\endcsname}}
+% R-CAP-7 (P6-08.3): \tabref{label} and \figref{label} print the label word of the document language
+% (Table/Tabla, Figure/Figura), a non-breaking space and the number, capitalized; the whole phrase is
+% one hyperlink (hyperref is always loaded by apa7x-a11y).  \ref is not changed.
+\NewDocumentCommand\apax@calloutref{m m}{%
+  \hyperref[#2]{\apax@str{#1}\nobreakspace\ref*{#2}}}
+\NewDocumentCommand\tabref{m}{\apax@calloutref{table}{#1}}
+\NewDocumentCommand\figref{m}{\apax@calloutref{figure}{#1}}
 \NewDocumentCommand\apax@float@dolabel{m}{%
   \tl_if_blank:nF{#1}{\label{#1}}}
 
@@ -157,12 +173,72 @@
       }%
 }
 
+\bool_new:N \l__apax_float_fits_bool
+\bool_new:N \l__apax_float_long_bool
+\box_new:N \l__apax_float_body_box
+\box_new:N \l__apax_float_notes_box
+\dim_new:N \l__apax_float_last_dim
+% The body and the notes are typeset ONCE into boxes (no second execution: counters, labels, footnotes and
+% the checker see them once), measured, and then \unvbox'ed, so they stay breakable lines.
+\cs_new_protected:Npn \__apax_float_boxes:n #1 {
+  % a box starts with \prevdepth unset: carry the depth of what precedes, so the interline glue is the same
+  \dim_set:Nn \l_tmpa_dim { \prevdepth }
+  \vbox_set:Nn \l__apax_float_body_box { \prevdepth = \l_tmpa_dim \begingroup\apax@float@spacing #1\par\endgroup }
+  \bool_if:NT \l__apax_float_figtag_bool { \tagstructend \bool_set_false:N \l__apax_float_figtag_bool }
+  \vbox_set:Nn \l__apax_float_notes_box { \prevdepth = \box_dp:N \l__apax_float_body_box \apax@notes@print }
+  \dim_compare:nNnTF { \box_ht:N \l__apax_float_notes_box + \box_dp:N \l__apax_float_notes_box } = { 0pt }
+    { \dim_set:Nn \l__apax_float_last_dim { \box_dp:N \l__apax_float_body_box } }
+    { \dim_set:Nn \l__apax_float_last_dim { \box_dp:N \l__apax_float_notes_box } }
+  % caption (two lines) and gap: allow four lines of the page
+  \bool_set:Nn \l__apax_float_fits_bool
+    { \dim_compare_p:nNn
+        { \box_ht:N \l__apax_float_body_box + \box_dp:N \l__apax_float_body_box
+          + \box_ht:N \l__apax_float_notes_box + \box_dp:N \l__apax_float_notes_box + 4\baselineskip }
+        < { \textheight } }}
+
+% R-A11Y-5: number of heading rows tagged as TH (default 1: the row above the first \midrule).
+\int_new:N \l__apax_table_header_rows_int
+\int_set:Nn \l__apax_table_header_rows_int { 1 }
+\msg_new:nnn { apax } { bad-header-rows }
+  { \string\apaxheaderrows{#1}~is~not~a~positive~number~of~rows;~using~1. }
+\NewDocumentCommand\apaxheaderrows{m}{%
+  \int_compare:nNnTF { #1 } > { 0 }
+    { \int_set:Nn \l__apax_table_header_rows_int {#1} }
+    { \msg_warning:nnn { apax } { bad-header-rows } {#1} \int_set:Nn \l__apax_table_header_rows_int { 1 } }}
+% The value is read when the float is stored, not when it is typeset (floats=end typeset it after the
+% group of \apaxheaderrows has closed).
+\cs_new_protected:Npn \__apax_table_place:nn #1 #2 {
+  \exp_args:NnnV \__apax_table_place_aux:nnn {#1} {#2} \l__apax_table_header_rows_int }
+\cs_new_protected:Npn \__apax_table_place_aux:nnn #1 #2 #3 {
+  \apax@float@place {table} {#1} { \int_set:Nn \l__apax_table_header_rows_int {#3} #2 } }
+\clist_new:N \l__apax_table_header_clist
+\cs_new_protected:Npn \__apax_table_header_tag: {
+  % tagpdf wants the list of row numbers: 1,2,...,n
+  \clist_clear:N \l__apax_table_header_clist
+  \int_step_inline:nn { \l__apax_table_header_rows_int } { \clist_put_right:Nn \l__apax_table_header_clist {##1} }
+  \cs_if_exist:NT \tagpdfsetup
+    { \exp_args:Nx \tagpdfsetup { table/header-rows = { \clist_use:Nn \l__apax_table_header_clist {,} } } }
+}
+
 % --- Typeset one float (caption, body, notes) -------------------------------------------------------
 \NewDocumentCommand\apax@float@typeset{m m m +m}{%
   \begingroup
+    \apax@ctx@flag{float}% conformance checker context (P6-12), no output
     % R-PAGE-4: \@parboxrestore (float environments) zeroes \rightskip; restore the class's ragged right
     \dim_set:Nn \l_tmpa_dim {\parindent}\RaggedRight\dim_set:Nn \parindent {\l_tmpa_dim}%
     \apax@notes@reset
+    % R-A11Y-5: the heading row(s) of a table are header cells (TH) in the tagged PDF (local to this float)
+    \str_if_eq:nnT {#1} {table} { \__apax_table_header_tag: }
+    % R-A11Y-3 (P6-02.7): a figure with alt text is one Figure element holding Caption and image
+    \bool_set:Nn \l__apax_float_figure_bool { \str_if_eq_p:nn {#1} {figure} }
+    \bool_set_false:N \l__apax_float_figtag_bool
+    \bool_if:NT \l__apax_float_figure_bool
+      {
+        \cs_if_exist:NT \g__apax_figure_alt_tl
+          { \tl_if_empty:NF \g__apax_figure_alt_tl
+              { \bool_set_true:N \l__apax_float_figtag_bool
+                \tagstructbegin{tag=\__apax_figtag:,alt={\g__apax_figure_alt_tl}} } }
+      }
     \bool_if:NT \l__apax_float_inline_bool { \tl_if_blank:nT {#2} { \bool_set_false:N \l__apax_float_inline_bool } }
     \bool_if:NTF \l__apax_float_inline_bool
       {
@@ -173,8 +249,24 @@
         \apax@float@dolabel{#3}%
       }
       { \__apax_float_caption:nnn {#1} {#2} {#3} }%
-    \begingroup\apax@float@spacing #4\par\endgroup
-    \apax@notes@print
+    % R-TABLE-21: the label, hook and tagging whatsits above are non-discardable, so glue after them
+    % is a legal break; \nobreak keeps the caption with the body, and the body with its notes (7.6).
+    \bool_if:NTF \l__apax_float_long_bool
+      { % a longtable breaks across pages by itself and cannot be boxed (R-TABLE-9)
+        \begingroup\apax@float@spacing #4\par\endgroup
+        \apax@notes@print
+      }
+      {
+        % A float that cannot fit on one page keeps no link (nothing can be gained, and a link there only
+        % overfills the page more): its height is measured on the boxes first.
+        \__apax_float_boxes:n {#4}%
+        \bool_if:NT \l__apax_float_fits_bool { \nobreak }
+        \vbox_unpack_drop:N \l__apax_float_body_box
+        \bool_if:NT \l__apax_float_fits_bool { \dim_compare:nNnF { \box_ht:N \l__apax_float_notes_box } = { 0pt } { \nobreak } }
+        \vbox_unpack_drop:N \l__apax_float_notes_box
+        % \unvbox leaves \prevdepth as it was: restore the depth of the last line, as for typeset lines
+        \prevdepth = \l__apax_float_last_dim\relax
+      }
   \endgroup}
 
 % --- Placement: in place or deferred ------------------------------------------------------------------
@@ -221,9 +313,9 @@
 
 % --- Environments --------------------------------------------------------------------------------------
 \NewDocumentEnvironment{apatable}{m m +b}
-  { \apax@float@place{table}{float}{\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
+  { \__apax_table_place:nn {float} {\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
 \NewDocumentEnvironment{apatable*}{m m +b}
-  { \apax@float@place{table}{landscape}{\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
+  { \__apax_table_place:nn {landscape} {\apax@float@typeset{table}{#1}{#2}{\noindent #3}} }{}
 % apalongtable: the caption is the first row of the table's first head, so longtable's own page-break
 % decision (head plus one row must fit) includes it and the caption is never left alone at a page foot
 % (R-TABLE-9).  The user's head (everything before \endhead) is repeated after the caption in the first
@@ -260,8 +352,8 @@
     { \begin{longtable}{#1}#3\end{longtable} }
 }
 \NewDocumentEnvironment{apalongtable}{m m m +b}
-  { \apax@float@place{table}{long}
-      {\group_begin: \bool_set_true:N \l__apax_float_inline_bool
+  { \__apax_table_place:nn {long}
+      {\group_begin: \bool_set_true:N \l__apax_float_inline_bool \bool_set_true:N \l__apax_float_long_bool
        \apax@float@typeset{table}{#2}{#3}{\__apax_lt_table:nnn {#1} {#2} {#4}}%
        \group_end:} }{}
 

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9 (EN 2.7 Figure 2.3): \orcidid prints the name and the full ORCID URL on one line, after the label.
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+text-order: Author Note < Carla Mora < https://orcid.org/0000-0002-1825-0097

@@ -1,0 +1,123 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03 --- Review: title page, running head, abstract, start of text}
+\date{2026-12-06}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-03-review-front-matter.tex|. Sections owned (\verb|docs/review/coverage.tex|): EN \S1.20--1.22, \S2.1--2.11, \S2.28, \S3.3; ES the same numbers. Compiled documents reviewed: the starters \verb|stu-en|, \verb|stu-es|, \verb|man-en|, \verb|man-es|, \verb|jou-en|, \verb|jou-es| (copied and built in \verb|build/P6-03/<starter>/|, pages \verb|p-1.png|, \verb|q-1.png|), side-by-side montages \verb|build/P6-03/en-pages.png| and \verb|es-pages.png|, and 12 edge-case documents in \verb|build/P6-03/t/| (a1 to g1). Book images seen: EN \verb|PublicationManual...APA_images/| \verb|000071.jpg| (Fig.~2.1), \verb|000072.jpg| (Fig.~2.2), \verb|000075.jpg| (Fig.~2.3), \verb|000000|--\verb|000002.jpg| (professional sample paper), \verb|000011|--\verb|000012.jpg| (student sample paper); ES \verb|ManualdepublicacionesdelaAPA...Moderno_images/| \verb|000013.jpg|, \verb|000014.jpg|, \verb|000015.jpg|, \verb|000094.jpg|, \verb|000076.jpg|, \verb|000086|--\verb|000088.jpg|, \verb|000077|--\verb|000080.jpg|. Manuals used: EN and ES local copies (not copied here).
+
+Mode \verb|jou| (publisher layout) and \verb|long| are out of scope (P6-06); jou was built only to confirm the author note is the same text.
+
+\section{Sections reviewed}
+\begin{longtable}{@{}p{0.5in}p{0.5in}p{1.1in}p{0.4in}p{3.3in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (images seen, rule IDs checked)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.20 & 1.20 & finding F-P603-10 & A3 & Conflict of interest: the book asks to disclose in the author note, or say that none exists (EN \S1.20, \S2.7). The class has the \verb|disclosures| key but never notices that it is missing. R-ETH-8, R-TITLE-9. Check request for P6-15. \\
+1.21 & 1.21 & recorded reason & A0 & Publication credit (who is an author; lesser contributions go to the author note): a judgement of the authors. R-TITLE-3 only fixes the byline form. \\
+1.22 & 1.22 & recorded reason & A0 & Order of authors (decreasing contribution; equal roles may be noted in the author note): author only; the class prints authors in the order of \verb|\author|. \\
+2.1 & 2.1 & finding F-P603-7 & A3 & Required elements of a professional paper (title page, running head, page numbers, abstract, text, references; EN image 000071.jpg). Man starter has them all. A missing running head, author note or abstract in \verb|man| is silent. R-TEXT-4, R-MODE-2. \\
+2.2 & 2.2 & conforms / F-P603-8 & A3 & Student: title page, page number, text, references; no running head, no author note (warns, \verb|a1|), no abstract by default. Missing course, instructor or date is silent (F-P603-8). R-TEXT-4, R-MODE-1, R-ABS-6, R-RHEAD-3. \\
+2.3 & 2.3 & findings F-P603-1, 7, 8 & A3/A4 & Professional page (EN 000071.jpg; ES 000013.jpg): running head left in capitals, number right, title bold centred, byline, affiliations one per line, author note in the lower half, all conform in \verb|build/P6-03/en-pages.png| and \verb|es-pages.png|. Student page (EN 000072.jpg; ES 000014.jpg and sample 000077.jpg): title, author, affiliation, course, instructor, date, only the page number in the header: conforms. Date input: F-P603-1. \\
+2.4 & 2.4 & findings F-P603-4, 9 & A3/A1 & Layout conforms (title bold, centred, three lines down, one blank line before the byline). Content: no length limit in the book (nothing to check); phrases such as ``A Study of'' (EN Table 2.1; ES Tabla 2.1), abbreviations and the scientific name of an animal are content rules: F-P603-9. Move the title up for a long note: F-P603-4. ES titles in sentence case as the ES sample (000013.jpg) shows: free choice already recorded in R-LANG-4. \\
+2.5 & 2.5 & findings F-P603-11 & A3 & Byline: one author alone, two with ``and''/``y'', three or more with commas, no serial comma in Spanish (ES sample 000013.jpg prints ``, y'' before the last name, translation carry-over already decided in R-TITLE-3). Content rules not checked by the class: titles and degrees, the suffix written with a space (``Jr.'' not ``, Jr.''): F-P603-11. \\
+2.6 & 2.6 & finding F-P603-11 & A3 & Superscript numerals only when affiliations differ; ``1, 2, 3'' for several (EN 000071.jpg shows ``3, 4''): conforms. The numbers are shown as superscript in ES Table 2.2 while the ES figure 000013.jpg prints plain digits (figure artefact; the text and Table 2.2 rule). Not checked: more than two affiliations for one author (a4 accepts three): F-P603-11. \\
+2.7 & 2.7 & findings F-P603-5, 6, 10, 12 & A2/A3 & Figure 2.3 (EN 000075.jpg; ES 000015.jpg, 000094.jpg): label bold centred, four paragraphs indented, left-aligned wrap: conforms. Missing: iD symbol, helper for one ORCID line per author, email wording (F-P603-5); starter wording (F-P603-6); disclosures missing, ``Grant No.'', period after the email, ORCID form (F-P603-10, F-P603-12). \\
+2.8 & 2.8 & findings F-P603-2, 7, 13 & A4/A3 & Capitals, flush left, every page, no label: conforms (\verb|e1| shows a ``Running head:'' typed by the author is printed as is: F-P603-13). Length warning counts markup: F-P603-2. Absent \verb|\shorttitle| in man silent: F-P603-7. \\
+2.9 & 2.9 & findings F-P603-14, 15 & A3 & Label ``Abstract''/``Resumen'' bold centred on page 2, one paragraph without indent (EN 000001.jpg line ``abstract, 2.9''; ES 000086.jpg): conforms. 250 words is checked only with \verb|draft=true| and a two-paragraph abstract is typeset without notice (\verb|c1|): F-P603-14. Structured labels bold italic are the author's markup (\verb|\textbf{\textit{..}}| works). \S3.3 content: F-P603-15. \\
+2.10 & 2.10 & findings F-P603-3, 16 & A4/A3 & Keywords line italic label, indent 0.5 in, second line not indented (\verb|b1|): conforms; ES label ``Palabras clave:'' as printed in ES sample 000086.jpg (the running text of ES \S2.10 writes ``Palabras Clave'': free choice, F-P603-17). Dropped without abstract: F-P603-3. Form not checked: F-P603-16. \\
+2.11 & 2.11 & finding F-P603-18 & A3 & Text starts on a new page after title page and abstract, title repeated bold centred, double spaced, indented paragraphs, a heading never starts a new page (\verb|g1|, 2 pages): conforms. No ``Introduction'' heading is already warned (\verb|a4|, R-TEXT-3); recorded in F-P603-18 so that the check is not duplicated. \\
+2.28 & 2.28 & conforms & A4 & Section labels bold and centred at the top of the page: Author Note, Abstract, title, in all rendered pages (and ES labels ``Nota del autor'', ``Resumen''). The labels References, Footnotes, Appendix belong to P6-04/P6-05. R-HEAD-8. \\
+3.3 & 3.3 & finding F-P603-15 & A1 & Abstract standards (accurate, nonevaluative, coherent, concise; list of elements by paper type; may cite the work that is replicated). Content: author only, but the starters say the opposite on citations: F-P603-15. \\
+\end{longtable}
+
+\section{Findings}
+Observed before the findings: the class output of both languages follows the sample pages in layout (running head, title block, author note, abstract, text start). The findings are mostly about content rules and silent failures.
+\begin{longtable}{@{}p{0.55in}p{0.75in}p{0.65in}p{1.5in}p{0.65in}p{0.25in}p{0.9in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P603-1 & R-TITLE-7 & \S2.3 / \S2.3 & Book: date in the author's national format, or ISO. \verb|\duedate{March 3, 2026}| is a TeX error (\verb|build/P6-03/t/b2.log|). & limit & A4 & P6-03.1 \\
+F-P603-2 & R-RHEAD-2 & \S2.8 / \S2.8 & A 50-character head written with \verb|\&| gives ``51 characters'' (\verb|t/f1.log|); with \verb|\textit| 69. False alarm. & violation & A4 & P6-03.2 \\
+F-P603-3 & R-ABS-5 & \S2.10 / \S2.10 & Keywords without abstract are not printed and no message (\verb|t/e1.pdf|). & limit & A3 & P6-03.3 \\
+F-P603-4 & R-TITLE-1, R-TITLE-8 & \S2.4, \S2.7 / same & Book: move the title up for a longer note. A long note makes an extra page (\verb|t/d1.pdf|, 3 pages). & limit & A4 & P6-03.4 \\
+F-P603-5 & R-TITLE-9 & \S2.7 / \S2.7 & EN 000075.jpg, ES 000015.jpg, 000094.jpg: iD symbol, one line per author, ``Email:'' without period. Class: free text only. & limit & A2 & P6-03.5 \\
+F-P603-6 & R-ABS-3, R-TITLE-9 & \S3.3, \S2.7 / same & Eight starters, recipe 09 and manual ch.~3 say ``without citations''; ES starters ``Correo:'' (ES 000013.jpg prints ``Correo electrónico:''). & violation & A1 & P6-03.6 \\
+F-P603-7 & R-TEXT-4, R-MODE-2, R-RHEAD-1 & \S2.1 / \S2.1 & \verb|t/a2.tex|, man mode with only title, author, affiliation: no running head, no abstract, no author note, no message. & limit & A3 & P6-15 (request 1) \\
+F-P603-8 & R-TITLE-6, R-MODE-1 & \S2.2, \S2.3 / same & \verb|t/a3.tex|: student page without course, instructor, date: silent. The book says ``if not instructed otherwise, include''. & limit & A3 & P6-15 (request 2) \\
+F-P603-9 & R-TITLE-11 (proposed) & \S2.4 / \S2.4 & Title with ``A Study of'', abbreviations (\verb|t/a1.tex|): silent. & content rule not in spec & A3/A1 & P6-17 (request) and proposed rule \\
+F-P603-10 & R-TITLE-14 (proposed), R-ETH-8 & \S1.20, \S2.7 / same & Author note without a conflict statement: silent; the book says to state that none exists. & content rule not in spec & A3 & P6-15 (request 3) \\
+F-P603-11 & R-TITLE-12, R-TITLE-13 (proposed), R-TITLE-3, R-TITLE-5 & \S2.5, \S2.6 / same & \verb|t/a1.tex|: ``Dr. Ana Lopez, PhD'' printed; \verb|t/a4.tex|: ``Bo Chen, Jr.'', three affiliations for one author: all silent. & content rule not in spec & A3 & P6-15 (request 4) \\
+F-P603-12 & R-TITLE-14 (proposed) & \S2.7 / \S2.7 & \verb|t/a4.tex|: ``Grant No.\ A-123'' and an email followed by a period are printed without notice. & content rule not in spec & A3 & P6-15 (request 5) \\
+F-P603-13 & R-RHEAD-4 & \S2.8 / \S2.8 & \verb|\shorttitle{Running head: SHORT}| is printed with the label (\verb|t/e1.pdf|). & limit & A3 & P6-15 (request 6) \\
+F-P603-14 & R-ABS-3, R-ABS-4 & \S2.9 / \S2.9 & The 250-word check only runs with \verb|draft=true|; a two-paragraph abstract is printed with an indent on the second paragraph without notice (\verb|t/c1.pdf|). & limit & A3 & P6-15 (request 7) \\
+F-P603-15 & R-ABS-8 (proposed) & \S3.3 / \S3.3 & Content of an abstract (accurate, nonevaluative, no repetition of the title, four or five concepts). Starters tell the opposite about citations (F-P603-6). & content rule not in spec & A1 & P6-03.6 and proposed rule; checks none \\
+F-P603-16 & R-ABS-5 & \S2.10 / \S2.10 & Keyword form checked only in draft (capital start). Not checked: final period, semicolon separators, count of 3 to 5 (APA journals). \verb|t/c1.tex| warns ``Sleep'' only. & limit & A3 & P6-15 (request 8) \\
+F-P603-17 & R-ABS-5, R-LANG-4 & \S2.10 / \S2.10 & ES running text writes ``Palabras Clave'' (title-case carry-over); ES sample 000086.jpg prints ``Palabras clave:''. The class follows the sample and the sentence-case decision of R-LANG-4. & free choice & A4 & none: recorded in the review; propose \verb|[DECISION]| text on R-ABS-5 \\
+F-P603-18 & R-TEXT-3 & \S2.11 / \S2.11 & The ``Introduction'' heading warning exists (\verb|t/a4.log|, package warning). Not tested in student mode and not in Spanish (``Introducción''): untested only. & conforms & A3 & P6-15 (request 9: only add tests when the check moves into the framework) \\
+\end{longtable}
+
+\section{Proposed rules}
+Marked \verb|[VERIFY]| where I could not read the book text in full (the quoted part is under 25 words).
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording (own words)} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-TITLE-11 & Title content: it states the main idea and, for research, the variables or issue and their relation; no length limit but concise; no words without purpose (``a study of'', ``an experimental investigation of'', ``method'', ``results'' alone); no abbreviations (a few terms such as ``meta-analysis'' are allowed); an animal name in the title carries its scientific name in italics and parentheses. & \S2.4 / \S2.4 & A1; phrases A3 & proposed \\
+R-TITLE-12 & Byline name form: first name, middle initial(s), last name, the same form throughout a career; no professional titles or degrees; a suffix follows the name after a space, not a comma (``Roland J. Thorpe Jr.''). & \S2.5 / \S2.5 & A3 & proposed \\
+R-TITLE-13 & Affiliation content: at most two affiliations per author; a second one only for substantial support; academic = department and institution separated by a comma, no location; non-academic = department, institution, location (city, state or province spelled out, country); an author without institution gives the location; group authors have no superscripts; a changed affiliation goes in the author note. & \S2.6 / \S2.6 & A3 (count) & proposed \\
+R-TITLE-14 & Author note content: do not label the paragraphs; omit empty ones; ORCID only for authors who have one, with the full URL and the iD symbol in the link; changes written ``X is now at Y''; study registration, open data, related reports and the conflict of interest (or its explicit absence) in the third paragraph; funding without ``No.'' or ``\#'' before grant numbers; correspondence with the fixed wording, address, ``Email:'' and no period after the address. & \S2.7, \S1.20 / same & A2 (helpers), A3 & proposed \\
+R-TITLE-15 & On a long author note move the title up; keep at least one blank line between affiliation and the label ``Author Note''. (Extension of R-TITLE-8.) & \S2.4, \S2.7 / same & A4 & proposed \\
+R-ABS-8 & Abstract content: accurate (nothing that is not in the body), nonevaluative, readable (active voice, verbs not nouns), concise (do not repeat the title; four or five concepts); the elements depend on the paper type; may cite the work it extends or replicates with an author--date citation. & \S3.3 / \S3.3 & A1 & proposed \\
+R-RHEAD-5 & The running head need not use the same words as the title in the same order: it gives the idea of the title in at most 50 characters; if the title already has 50 or fewer characters the full title may be used; the author supplies it. & \S2.8 / \S2.8 & A0 & proposed \\
+R-ABS-9 & Keywords for APA-journal manuscripts: three to five; each a word, phrase or acronym describing the paper; not required in student papers unless requested. (The 3--5 count is a journal rule, advisory only.) & \S2.10 / \S2.10 & A3 advisory & proposed \\
+\end{longtable}
+
+\section{Requests to check tasks (A2 and A3)}
+All go to P6-15 unless said otherwise. The checker is the one of P6-12 (\verb|check=warn|, rule ID in each message, one manual section). Each check reads metadata stored by the class (title, authors, affiliations, shorttitle, course, instructor, duedate, authornote, keywords, abstract text). They never change the text.
+\begin{enumerate}
+  \item \textbf{R-TEXT-4 / R-RHEAD-1} (\S2.1): mode \verb|man| or \verb|jou|; warn if \verb|\shorttitle| is empty or missing (the header then has only the page number), and, as advisory, if there is no abstract or no author note. Silent in \verb|stu|, \verb|long|, and when \verb|runninghead=false|. EN ``A manuscript needs a running head: add \textbackslash shorttitle\{...\} (R-RHEAD-1, \S2.8)''; ES ``Un manuscrito necesita título abreviado: añada \textbackslash shorttitle\{...\} (R-RHEAD-1, \S2.8)''.
+  \item \textbf{R-TITLE-6} (\S2.2, \S2.3): mode \verb|stu|; warn for each of course, instructor and due date that is empty. Silent if all three are present, and when the author silences it with \verb|nocheck=R-TITLE-6| (the book says ``if not instructed otherwise''). EN ``The student title page has no course number and name'' (similar for instructor, due date); ES ``La hoja de título estudiantil no tiene número y nombre del curso''.
+  \item \textbf{R-TITLE-14 / R-ETH-8} (\S1.20, \S2.7): mode \verb|man| or \verb|jou| with an author note: if \verb|disclosures| is empty, advise that a conflict-of-interest statement (or the statement that there is none) is expected; if \verb|correspondence| is empty, advise the contact paragraph. Silent when the key has any text (the class cannot judge the content); silent with no author note at all in \verb|stu|.
+  \item \textbf{R-TITLE-12 / R-TITLE-13} (\S2.5, \S2.6): (a) a byline name containing a title or degree as a whole token: EN \verb|Dr.|, \verb|Mr.|, \verb|Mrs.|, \verb|Ms.|, \verb|Prof.|, \verb|PhD|, \verb|Ph.D.|, \verb|EdD|, \verb|MD|, \verb|MA|, \verb|MSc|, \verb|RN|; ES \verb|Dra.|, \verb|Lic.|, \verb|Mtro.|, \verb|Ing.|; silent for the \emph{instructor} line of student papers (the book prints ``Dr.\ Hulya F. Akis'' there) and for names that merely contain the letters (``Ma'' as a name alone is not a token with a period: require the token to be exactly the list item, case-sensitive for \verb|MA|, \verb|MD|). (b) suffix after a comma (\verb|, Jr.|, \verb|, Sr.|, \verb|, II|, \verb|, III|). (c) an author with more than two affiliation ids; also an affiliation id used by no author and an author id with no affiliation (to test in the implementation, not exercised in this review). EN ``Author name contains a title or degree (R-TITLE-12, \S2.5)''.
+  \item \textbf{R-TITLE-14} (\S2.7), keys of \verb|\authornote|: (a) the pattern \verb+(Grant|Award|Fellowship)\s+(No\.?|\#)\s*[A-Z0-9]+ in \verb|disclosures| (ES: \verb+(subvención|beca|premio)\s+(No\.?|N\.º|\#)+); silent for ``grant number'' written out and for \verb|Grant A-123|. (b) \verb|correspondence| or text ending with an email address followed by a period (an address never ends with a dot, so this is safe). (c) an ORCID-looking string \verb|dddd-dddd-dddd-dddX| not preceded by \verb|https://orcid.org/|, or whose check digit fails (ISO 7064 mod 11-2); silent if no such string. EN ``Write grant numbers without `No.' or `\#' (R-TITLE-14, \S2.7)''.
+  \item \textbf{R-RHEAD-4} (\S2.8): \verb|\shorttitle| beginning (case-insensitive) with ``Running head'' or, in ES, ``Título abreviado'' followed by a colon. Silent otherwise.
+  \item \textbf{R-ABS-3 / R-ABS-4} (\S2.9): move the existing draft-only check into the framework (level \verb|warn|, not only draft): word count over 250 after stripping control sequences (exists; keep its counter) in modes \verb|man|, \verb|jou|, \verb|stu|; silent in \verb|long| (theses have their own limits, R-LONG). New: the abstract text contains a paragraph break (\verb|\par| or blank line) in \verb|man|, \verb|jou|, \verb|stu|; silent in \verb|long|. Message EN ``The abstract has 306 words; APA suggests at most 250 (R-ABS-4, \S2.9)'' (already worded so in the current warning).
+  \item \textbf{R-ABS-5 / R-ABS-9} (\S2.10): keywords ending with a period; a semicolon in the list (the book uses commas); in \verb|man|/\verb|jou| fewer than three or more than five keywords as advisory; the existing capital-start warning moves into the framework and stays silent for tokens of two or more capitals (acronyms such as DNA) and for a keyword that is only the first of a proper noun list -- keep it advisory because the class cannot know proper nouns. Silent in \verb|stu| for the count.
+  \item \textbf{R-TEXT-3} (\S2.11): the existing warning stays; when P6-15 moves it into the framework add tests for \verb|mode=stu| and \verb|lang=es| (``Introducción''). Silent when the first heading is any other word.
+\end{enumerate}
+To P6-17 (style, opt-in advisory): \textbf{R-TITLE-11} title begins with ``A Study of'', ``An Investigation of'', ``An Experimental Investigation of'' (ES ``Un estudio de'', ``Una investigación experimental sobre''): advise to cut the phrase (EN Table 2.1). Silent otherwise; no abbreviation or title-case check (author text, R-LANG-4; the title case check, if any, belongs to the capitalization checks of P6-08 and P6-13).
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-03.1-due-date-free-text.tex|: free text in \verb|\duedate| (F-P603-1); owns \verb|tex/apa7x-lang.sty|.
+  \item \verb|tasks/P6-03.2-running-head-count.tex|: count the printed characters of the running head (F-P603-2); owns \verb|tex/apa7x-header.sty|.
+  \item \verb|tasks/P6-03.3-keywords-without-abstract.tex|: warn when keywords have no abstract (F-P603-3); owns \verb|tex/apa7x-abstract.sty|.
+  \item \verb|tasks/P6-03.4-title-page-overflow.tex|: move the title up for a long author note (F-P603-4); owns \verb|tex/apa7x-titlepage.sty|.
+  \item \verb|tasks/P6-03.5-author-note-helpers.tex|: iD symbol, ORCID line helper, \verb|email| key (F-P603-5); owns titlepage, mode-jou, language files.
+  \item \verb|tasks/P6-03.6-starter-text-abstract-and-email.tex|: starters, recipe 09 and the manual: abstract may cite, Spanish email wording (F-P603-6, F-P603-15).
+\end{itemize}
+Not built, for the record: title length (no limit), title abbreviations and title case (author text), animal scientific name, byline order and publication credit (author only).
+
+\section{Summary}
+Sections owned: 16 (EN \S1.20, 1.21, 1.22, 2.1--2.11, 2.28, 3.3); conforms outright: 1 (\S2.28), conforms in layout with a content finding: 12; recorded reason: 2 (\S1.21, \S1.22); findings: 18 (violation 2, free choice 1, publisher typesetting 0, limit 9, content rule not in spec 5, conforms-with-note 1); proposed rules: 8; fix tasks: 6; check requests: 9 to P6-15 and 1 to P6-17. Not checked: the iD symbol appearance (no sample at print resolution), mode \verb|long| title page (P6-06), tagging of the title page (P6-06).
+\end{document}

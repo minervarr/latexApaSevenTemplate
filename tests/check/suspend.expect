@@ -1,0 +1,4 @@
+build: ok
+log-has: Conformance check: 2 finding\(s\)
+script: python3 tests/check/report_has.py suspend "Before 1 %" "After, 5 %"
+script: python3 tests/check/report_has.py suspend --absent "[234] %"

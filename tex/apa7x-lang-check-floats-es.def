@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-floats-es.def -- Spanish messages of the table, figure and cross-reference checks (P6-14).
+% Rules: R-TABLE-7, R-FIG-21, R-TABLE-16, R-TABLE-P601-c, R-CAP-7, R-LANG-2, R-TABLE-19, R-TABLE-3, R-TABLE-13,
+% R-TABLE-18, R-TABLE-14, R-FIG-8, R-FIG-12.
+% Plain text only (the Lua core prints it as it is). The quote of a finding names the table or figure.
+\ProvidesFile{apa7x-lang-check-floats-es.def}[2026/12/08 v0.1.0 apa7x check strings, floats (es)]
+\apax@defstr{chk-floats-w-table}{Tabla}
+\apax@defstr{chk-floats-w-figure}{Figura}
+\apax@defstr{chk-floats-order-table}{Una tabla con número mayor se menciona en el texto antes que una con número menor: numere las tablas en el orden de su primera mención.}
+\apax@defstr{chk-floats-order-figure}{Una figura con número mayor se menciona en el texto antes que una con número menor: numere las figuras en el orden de su primera mención.}
+\apax@defstr{chk-floats-nocallout}{Esta tabla o figura no se menciona nunca en el texto: hágale un llamado por su número e indique qué debe buscar el lector.}
+\apax@defstr{chk-floats-place}{Remita a tablas y figuras por su número, no por su ubicación (la tabla de arriba, en la página 5, poner la Tabla 1 aquí).}
+\apax@defstr{chk-floats-lower}{Escriba con mayúscula inicial el sustantivo seguido de un número o letra que indica su lugar en una serie (Tabla 2, Figura 3, Apéndice B, Capítulo 4).}
+\apax@defstr{chk-floats-foreign}{En un trabajo en español escriba Tabla, Figura y Apéndice antes del número, no las palabras en inglés.}
+\apax@defstr{chk-floats-subtable}{No numere subtablas con letras (Tabla 1A): numere por separado las tablas relacionadas (Tabla 1, Tabla 2).}
+\apax@defstr{chk-floats-rules}{Líneas de la tabla: una línea horizontal arriba, bajo los encabezados de columna y abajo; sin líneas verticales ni bordes de celda; sombreado solo si la nota lo explica.}
+\apax@defstr{chk-floats-notes}{Las marcas de las notas específicas siguen a, b, c en el orden de lectura; cada marca tiene su nota específica y cada nota específica tiene su marca; sin marcas ni notas al pie en el título de la tabla.}
+\apax@defstr{chk-floats-cilevel}{Esta tabla muestra intervalos de confianza pero no indica el nivel de confianza (por ejemplo 95 por ciento) en la tabla ni en sus notas.}
+\apax@defstr{chk-floats-attrib}{La atribución de derechos de autor de la nota está incompleta o mezcla las fórmulas de reimpresión y adaptación: use De con Reimpreso con permiso, y Adaptado de con Adaptado con permiso.}
+\apax@defstr{chk-floats-errorbars}{Indique qué representan las barras de error o los intervalos (desviación estándar, error estándar, límites de confianza o rango) y el tamaño del intervalo.}

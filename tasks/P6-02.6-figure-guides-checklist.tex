@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02.6
+% title: Figure checklist, panels and chart recipes for authors (EN and ES)
+% phase: P6
+% status: todo
+% depends_on: [P6-02, P6-02.1]
+% owned_files:
+%   - docs/figure-checklist.tex (new: the figure checklist of \S7.35 as steps for authors, EN and ES wording in own words, with the content rules of R-FIG-11 to R-FIG-18)
+%   - docs/recipes/14-figure-panels.tex (new)
+%   - docs/recipes/15-figure-pgfplots.tex (new; needs P6-02.1)
+%   - docs/ai-guide.tex (list of recipes, one paragraph with the figure content rules)
+%   - tests/recipes/build_recipes.py (EXPECT entries)
+% rules: [R-FIG-5, R-FIG-9, R-FIG-10, R-FIG-11 to R-FIG-18 (proposed)]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02.6 --- Figure checklist, panels and chart recipes for authors (EN and ES)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Raise the content rules of \S7.22--7.35 from nothing to A1 (documented): authors and agents get the figure checklist and two recipes that show the right thing. Today \verb|docs/ai-guide.tex| says nothing about legends, panels, color, grayscale, error bars, photographs or biological data.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-02.tex| (finding F-P602-11, F-P602-12, F-P602-13, F-P602-14, F-P602-17, F-P602-18); \verb|docs/review/method.tex|
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-FIG-5, R-FIG-9, R-FIG-10, R-FIG-11 to R-FIG-18 (proposed)
+\end{itemize}
+
+\section{Evidence (from the review P6-02)}
+\verb|grep -n -i 'legend\|panel\|grayscale\|checklist' docs/ai-guide.tex docs/usage.tex| finds no figure content rule. The manual \S7.26 (panels, shading, color, gridlines, 3-D), \S7.27 (legend), \S7.28 (note content), \S7.29, \S7.30--7.34 and the checklist \S7.35 have no counterpart in the repository.
+
+\section{Steps}
+\begin{enumerate}
+  \item Write \verb|docs/figure-checklist.tex| (plain article, never compiled): the checklist of \S7.35 as author questions in English with the Spanish equivalents (ES \S7.35, sentence case in Spanish), each tagged with its rule ID and with who does it (class A4, check A3, author A0). Own words, no long copy.
+  \item Recipe 13: a multipanel figure from one image with panel letters A, B at the top left of the image, panel description in the general note, callouts as \verb|Figure~\ref{fig:x}A| and \verb|Panel A of Figure~\ref{fig:x}| (ES: \verb|Figura~\ref{fig:x}A|, \verb|panel A de la Figura|). Recipe 14: pgfplots line graph with open and solid markers, legend inside or below the image, axis labels with units, error bars explained in the note, one title-case (EN) and one sentence-case (ES) variant in comments.
+  \item Add both recipes to the table of recipes in \verb|docs/ai-guide.tex| and to \verb|EXPECT| in \verb|tests/recipes/build_recipes.py|; add a short paragraph with the content rules (R-FIG-11 to R-FIG-18) in \verb|docs/ai-guide.tex|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] \verb|docs/figure-checklist.tex| covers every question of the \S7.35 checklist; each has a rule ID and a level.
+  \item[$\square$] Recipes 13 and 14 build clean (\verb|python3 tests/recipes/build_recipes.py 14-figure-panels 15-figure-pgfplots|) and \verb|scripts/check_ai_guide.py| passes.
+  \item[$\square$] The new test fails without the change; \verb|make test| and \verb|make lint| pass (golden snapshots changed only on purpose, said in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-02.6; APAX_TEST_OUT=build/P6-02.6 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-02: created by the review P6-02.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

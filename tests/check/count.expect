@@ -1,0 +1,6 @@
+# every occurrence is a finding (no merging of identical quotes)
+build: ok
+log-has: Conformance check: 4 finding\(s\)
+# the quote window never starts inside the previous match
+script: python3 tests/check/report_has.py count --absent "\\t% "
+script: python3 tests/check/report_has.py count --absent "\\t[^\\t]*% [^\\t]*12 %\\t"

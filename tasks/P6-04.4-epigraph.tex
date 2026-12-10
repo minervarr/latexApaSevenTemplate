@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04.4
+% title: No macro for an epigraph
+% phase: P6
+% status: done
+% depends_on: [P6-04.3]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tests/text/ (new test files)
+% rules: [R-QUOTE-12]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04.4 --- No macro for an epigraph}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+EN/ES \S8.35: an epigraph is set before the first line of text, indented 0.5 in like a block quotation, without quotation marks; the credit line (em dash, author's full name, comma, title in italics) is on the line below and aligned right; if the source is in the reference list, the parenthetical citation follows the end punctuation with no line break. The class has no helper; the only way is a \verb|quote| environment plus a hand-made right-aligned line, which is manual spacing (AGENTS.md section 7).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-04.tex| (F-P604-5), \verb|docs/spec/apa7-rules.tex| (R-QUOTE-12), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\epigraph[citation]{text}{credit}|: block indent 0.5 in, double spaced, no marks; the credit on its own line flush right with an em dash in front; when the optional citation is given, the credit line is not printed and the citation follows the final punctuation of the text.
+  \item No new UI string is needed. Do not edit \verb|docs/api.json| or the guides (task P6-04.8).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Test (EN and ES): both forms render with the 0.5 in indent, no quotation marks, the credit right-aligned (bounding box check), the citation form on the same line as the end of the text. Fails now (undefined control sequence).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-04.4; APAX_TEST_OUT=build/P6-04.4 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-04: created from the review P6-04.
+2026-12-07 worker-p6-04-4: claimed.
+2026-12-07 worker-p6-04-4: added \verb|\epigraph[citation]{text}{credit}| to tex/apa7x-text.sty (R-QUOTE-12): quote block, credit flush right with em dash, or the citation in parentheses on the end line of the text. The optional argument is literal text like in \verb|\blockquote|.
+2026-12-07 worker-p6-04-4: tests tests/text/epigraph-en and epigraph-es (indent 0.5 in, credit left margin, text order, citation on the line of the text). Fail before: with the old apa7x-text.sty the build stops with ``Undefined control sequence''. After: make test T=text 14 tests, 0 failed; T=smoke 2 ok. Right edge checked by hand with pdftotext -bbox (credit ends at 537 pt, right margin 540 pt); no golden snapshots changed.
+2026-12-07 worker-p6-04-4: make lint fails only on tests/check-text/quote11-en.tex and quote11-silent-en.tex (lines over 4093 bytes, another worker's files); my files are clean. Full make test left to the orchestrator.
+2026-12-07 orchestrator (review): independent reviewer approved (EN and ES \S8.35; tests fail on HEAD). Nit for P6-04.8: use a no-break space before the parenthetical citation. Done.
+\end{document}

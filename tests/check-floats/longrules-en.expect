@@ -1,0 +1,4 @@
+# apalongtable: rules in \endhead and \endfoot count (silent); no finding of R-TABLE-3
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py longrules-en --none

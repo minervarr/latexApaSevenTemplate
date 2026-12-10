@@ -1,0 +1,5 @@
+build: ok
+tagged: yes
+log-no: Package apa7x (Warning|Info: \[R-)
+log-has: Conformance check: 0 finding\(s\)
+script: python3 tests/check/report_has.py demo-silent --none

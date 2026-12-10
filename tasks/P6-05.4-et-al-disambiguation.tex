@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-05.4
+% title: Shortened citations with et al. are not disambiguated as APA 7 requires
+% phase: P6
+% status: done
+% depends_on: [P6-05, P6-11.1]
+% owned_files:
+%   - tex/apa7x-bib.sty
+%   - docs/known-issues.tex
+%   - tests/citations/etal-en.tex
+%   - tests/citations/etal-en.expect
+%   - tests/citations/etal-es.tex
+%   - tests/citations/etal-es.expect
+% rules: [R-CITE-11, R-REF-6]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-05.4 --- Shortened citations with et al. are not disambiguated as APA 7 requires}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+APA 7 \S8.18: when two works with three or more authors would shorten to the same ``First et al., year'', write as many names as needed to tell them apart followed by ``et al.'' (``Smith, Jones, Lee et al., 2019; Smith, Jones, Wang et al., 2019''). biblatex-apa (\verb|uniquelist=minyear|) writes all four names with ``\&'' (``Smith, Jones, Lee, \& Park, 2019''), and does it even for the single citation of the work that would not be ambiguous alone; with \verb|uniquelist=false| it prints ``Smith et al., 2019a, 2019b'', which is worse (letters for different works). This is upstream behavior, so it is a limit unless a configuration of \verb|maxcitenames|, \verb|mincitenames| and \verb|uniquelist| gives the APA 7 form.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-05.tex| (finding Ids F-P605-18); \verb|docs/known-issues.tex|
+  \item R-REF-8: never change how biblatex-apa formats entries; only configure it.
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Test the combinations of \verb|uniquelist| (false, minyear, true), \verb|mincitenames| and \verb|maxcitenames| on the data of \verb|build/P6-05/ch10d.bib| entries d509--d511 (copy them into a test .bib).
+  \item If a combination gives ``Smith, Jones, Lee et al.'', configure it in \verb|tex/apa7x-bib.sty| (configuration only, R-REF-8) and add the test; check that the EN \& and ES ``y'' rules (R-REF-7) and the two-author case are unchanged. If none does, record the limit with the workaround (a short \verb|shorthand| is not allowed for this: write the citation by hand with \verb|\cite[prenote]{}|) in known-issues and keep the test as documentation of the current output.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A test pins the output for the d509--d511 case; either it shows the APA 7 form, or known-issues documents the limit and the test documents the output.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-05.4; APAX_TEST_OUT=build/P6-05.4 make test T=citations
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-05: created by the review P6-05.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-07 worker-p6-05-4: claimed. Tried uniquelist false/minyear/true with mincitenames/maxcitenames 1--3: none gives the APA 7 form, because biblatex-apa sets pluralothers=true (the single hidden name is printed) and prints a comma before ``et al.'' after three names. Fix by configuration only: \verb|\ExecuteBibliographyOptions{pluralothers=false}| plus cite-context \verb|andothersdelim| and a \verb|\renewbibmacro*{name:andothers}| that drops the comma inside citations (tex/apa7x-bib.sty). Output now ``(Smith, Jones, Lee et al., 2019; Smith, Jones, Wang et al., 2019)'', ``Smith et al., 2020'' alone, two authors ``Ng \& Roe'', three ``Ng et al.''; reference list unchanged. Tests tests/citations/etal-en and etal-es (data tests/citations/etal.bib). Proof: with the block removed from a copy (build/P6-05.4/old) d509 prints ``Smith, Jones, Lee, \& Park, 2019'', so the expect fails. All 19 citations tests pass. No known-issues entry needed (limit resolved). Note: the macro redefinition touches a biblatex core bibmacro (name:andothers) but only inside citations (\verb|\ifcitation|).
+2026-12-07 worker-p6-05-4: claimed again after the orchestrator rejection: the book keeps the comma before ``et al.'' after several names (EN 8.18 and ES, ``Kapoor, Bloom, Montez, et al.''). Removed the \verb|name:andothers| redefinition and the citation-only delimiter; the earlier Log line about them is superseded. Now only \verb|pluralothers=false| in tex/apa7x-bib.sty (turns the hidden name into ``et al.''; biblatex-apa keeps its comma) plus, in the lang=es branch only, an \verb|andothersdelim| for citations with a comma after more than one name, because Spanish defines no \verb|\finalandcomma| and the comma was lost. Tests etal-en and etal-es now use the book Kapoor example (k1, k2, 2017) and the Smith cases: ``(Smith, Jones, Lee, et al., 2019; Smith, Jones, Wang, et al., 2019)'', ``Smith et al., 2020'', ``Ng et al.'' (one name, no comma), ``Ng \& Roe''. The expect fails without the option (old output ``Smith, Jones, Lee, \& Park''). T=citations: 19 tests, 0 failed; make lint ok.
+2026-12-07 worker-p6-05-4: claimed again for the review fix. ES delimiter before ``et al.'' now adds the comma whenever more than one name is printed (listcount greater than 1), so ES equals EN (``Rye, Wang, et al.''). Added cases a1, a2 (two names then et al., data Rye, from the reviewer repro with a surname that does not clash with d509) to etal.bib and to etal-en and etal-es; the new lines fail with the old ES delimiter (ES gave ``Rye, Wang et al.''). Reviewer's note: a1 printing in full next to a five-author work with the same first four names is a biber uniquelist limit (ul=4 in the bbl; same before the task); recorded in docs/known-issues.tex. T=citations: 19 tests, 0 failed; make lint run below.
+2026-12-07 orchestrator (review): rejected once by the orchestrator (comma before et al. per \S8.18), then approved by the independent reviewer with one ES fix (comma after two names), verified in the ES output. Done.
+\end{document}

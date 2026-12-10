@@ -1,0 +1,68 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Spanish legal sources of Mexico and Colombia (ES manual 11.11 and 11.12), nine examples.
+% biblatex-apa has no driver for them and the manual gives free-form strings (Bluebook based).
+% Device: @legal with the whole string of the manual in title; the final period of the string is
+% dropped (the driver writes ``, en <year>.'' after the title and the period would stay in front of the comma);
+% shorttitle is the name used in the in-text citation (the manual gives no in-text form); date is the year.
+% Known limits are in docs/known-issues.tex (P6-11.3).
+
+% ES 11.11, example 30: case (Mexico)
+@legal{mx-amparo2001,
+  title      = {PERSONALIDAD, EN CONTRA DE LA RESOLUCIÓN QUE DIRIME ESTA CUESTIÓN, PREVIAMENTE AL FONDO, PROCEDE EL AMPARO INDIRECTO, Pleno de la Suprema Corte de Justicia [S.C.J.N.], Semanario Judicial de la Federación y su Gaceta, Novena Época, tomo XIII, Enero de 2001, Tesis P./J. 4/2001, Página 11 (México.)},
+  shorttitle = {Personalidad, amparo indirecto},
+  date       = {2001},
+}
+
+% ES 11.11, example 32: federal code (Mexico)
+@legal{mx-cpf1931,
+  title      = {Código Penal Federal [C.P.F.] Reformado, Diario Oficial de la Federación [D.O.F.], 14 de Agosto de 1931 (México)},
+  shorttitle = {Código Penal Federal},
+  date       = {1931},
+}
+
+% ES 11.11, example 33: federal law (Mexico); the manual writes ``[D.O.F]'' without the final period here
+@legal{mx-lfce1992,
+  title      = {Ley Federal de Competencia Económica [L.F.C.E.] , reformada, Diario Oficial de la Federación [D.O.F], 24 de Diciembre de 1992 (México)},
+  shorttitle = {Ley Federal de Competencia Económica},
+  date       = {1992},
+}
+
+% ES 11.12, constitution (Colombia)
+@legal{co-const1991,
+  title      = {Constitución Política de Colombia [Const]. Art. 6. Julio 7 de 1991 (Colombia)},
+  shorttitle = {Constitución Política de Colombia},
+  date       = {1991},
+}
+
+% ES 11.12, example 34: law that is not a code (Colombia)
+@legal{co-ley1060,
+  title      = {Ley 1060 de 2006. Por la cual se modifican las normas que regulan la impugnación de la paternidad y la maternidad. Julio 26 de 2006. DO. N°46341},
+  shorttitle = {Ley 1060 de 2006},
+  date       = {2006},
+}
+
+% ES 11.12, example 35: code (Colombia)
+@legal{co-ccc1887,
+  title      = {Código Civil Colombiano [CCC]. Ley 57 de 1887. Arts.2341 y ss. Abril 15 de 1887 (Colombia)},
+  shorttitle = {Código Civil Colombiano},
+  date       = {1887},
+}
+
+% ES 11.12, example 36: case law (Colombia), three examples
+@legal{co-csj1977,
+  title      = {Corte Suprema de Justicia. Sala de Casación Civil. Proceso 23471 (M.P. José María Esguerra; Marzo 21 de 1977)},
+  shorttitle = {Proceso 23471},
+  date       = {1977},
+}
+
+@legal{co-cc2000,
+  title      = {Corte Constitucional de Colombia. Sentencia C-1141 de 2000 (M.P. Eduardo Cifuentes Muñoz: Agosto 30 de 2000)},
+  shorttitle = {Sentencia C-1141 de 2000},
+  date       = {2000},
+}
+
+@legal{co-ce2007,
+  title      = {Consejo de Estado. Sala de lo Contencioso Administrativo. Sección Tercera. Proceso 26103 (C.P. Ramiro Saavedra Becerra; Julio 2 de 2007)},
+  shorttitle = {Proceso 26103},
+  date       = {2007},
+}

@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-09.2
+% title: A1 guidance for writing style and bias-free language
+% phase: P6
+% status: done
+% depends_on: [P6-09, P6-17]
+% owned_files:
+%   - docs/recipes/20-style-and-bias.tex
+%   - docs/ai-guide.tex
+%   - docs/usage.tex
+%   - scripts/check_ai_guide.py
+% rules: [R-STYLE-14, R-STYLE-15, R-STYLE-16, R-BIAS-1, R-BIAS-2, R-BIAS-4, R-BIAS-5, R-BIAS-6, R-BIAS-7, R-BIAS-10]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-09.2 --- A1 guidance for writing style and bias-free language}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P609-23. The A1 rows of chapters 4--5 promise a checklist, but the guides say nothing. Give authors and agents one: first person (I for a sole author, we for coauthors, never the author(s)''), no editorial we'', singular they'', who/that, contractions, labels, age, disability, gender, participants (subjects'' is acceptable), race and ethnicity, orientation, SES, intersectionality, with the section numbers (EN and ES) and the opt-in check switch of P6-17. Use only what the book says (proposed rules in \verb|docs/review/P6-09.tex|).
+
+\section{Steps}
+\begin{enumerate}
+  \item Write \verb|docs/recipes/20-style-and-bias.tex| (the number prefix is assigned by the orchestrator when it is scheduled) (plain article, no invented rules; Spanish notes where the ES manual differs: no contractions, no who/that, ES \S5.5 elles'').
+  \item Add a section to \verb|docs/ai-guide.tex| naming the recipe and the check switch; add a short pointer in \verb|docs/usage.tex|.
+  \item Extend \verb|scripts/check_ai_guide.py| so it fails if the guide lacks the rule IDs R-STYLE-14 to R-STYLE-16 and R-BIAS-1 to R-BIAS-10 (or their topics).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Recipe and guide section exist and name the P6-17 option.
+  \item[$\boxtimes$] \verb|tests/recipes/guide.expect| (which runs the script) fails on the old guide and passes now; \verb|make lint| passes.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+APAX_TEST_OUT=build/P6-09.2 make test T=recipes
+make lint
+\end{verbatim}
+
+\section{Log}
+2026-12-07 worker-p6-09: created. Note: P6-18 also owns the guides; run this task before it or merge the edits.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-09 worker-p6-09-2: claimed.
+2026-12-09 worker-p6-09-2: done. New \verb|docs/recipes/20-style-and-bias.tex|: a compiling apa7x student paper (checktiers=\{style\} on, the style tier stays quiet) with the full checklist in its header comment (EN and ES sections of 4.8, 4.16--4.21, 5.1--5.10; what the P6-17 tier checks and does not check). Note: unlike the plain-article wording of the step, it is an apa7x recipe, like the others, because tests/recipes/build_recipes.py compiles every file of docs/recipes. \verb|docs/ai-guide.tex|: new subsection ``Writing style and bias-free language'' before the Recipes section, and a row for recipe 20. \verb|docs/usage.tex|: subsection with a pointer. \verb|scripts/check_ai_guide.py|: fails without R-STYLE-14 to 16, R-BIAS-1 to 10, the string checktiers=\{style\} and the recipe name (old guide checked from git HEAD: fails; new guide: those checks pass). Shared append: tests/recipes/build_recipes.py got an EXPECT entry for recipe 20.
+2026-12-09 worker-p6-09-2: verification: make lint ok; T=api 4 ok; T=smoke 2 ok; build_recipes.py 20-style-and-bias ok (tagged, no warning). T=recipes fails only because of another worker's recipe \verb|18-legal-es-mexico-colombia.tex| (no EXPECT entry in build_recipes.py, and recipe 18 and legal-es.bib not in the guide); not mine, to be fixed by the owner of recipe 18. Rerun T=recipes after that.
+2026-12-09 reviewer-p6-09-2: APPROVE. Section numbers EN and ES checked against both manuals (4.8/4.7, 4.16--4.18, 5.1--5.10, ES 4.15--4.17 and 5.5 ``elles''); recipe 20 compiles tagged with 0 findings; chktex clean; T=recipes, api and smoke pass. Minor, not blocking: ES 5.5 allows ``el o ella'' sparingly and the guide says to avoid it; ``he/she'' is not printed in EN 4.18; the Lua list has ``él/ella'' with accent.
+2026-12-09 orchestrator: review approved (claims match EN/ES chapters 4 and 5; recipe 20 has 0 findings with checktiers={style}; T=recipes, api, smoke pass). Done.
+\end{document}

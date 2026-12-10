@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-11.4
+% title: Copyright attribution helper for table and figure notes
+% phase: P6
+% status: todo
+% depends_on: [P6-11, P6-02.4]
+% owned_files:
+%   - tex/apa7x-floats.sty
+%   - tex/apa7x-figures.sty
+%   - tex/apa7x-lang-en.def
+%   - tex/apa7x-lang-es.def
+%   - docs/api.json
+%   - docs/usage.tex
+%   - docs/ai-guide.tex
+%   - tests/table/attribution-en.tex
+%   - tests/table/attribution-en.expect
+%   - tests/table/attribution-es.tex
+%   - tests/table/attribution-es.expect
+% rules: [R-TABLE-14, R-FIG-8, R-PUB-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11.4 --- Copyright attribution helper for table and figure notes}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Findings F-P611-13, F-P611-14 (and F-P601-20, check C11 of P6-01). The attribution of a reprinted or adapted table or figure (ES/EN \S12.18, Table 12.1) is typed by hand in the general note. By hand it works, but the labels are not localized, the attribution lands in the middle of the general note when another \verb|\tablenote| follows, and the pairing From'' with Reprinted with permission'' is not guarded. Add a helper that writes the attribution and never rewrites the author's text.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-11.tex| (findings and evidence); \verb|docs/spec/apa7-rules.tex|
+  \item test documents of the review: \verb|build/P6-11/| (\verb|fin-en.tex|, \verb|fin.bib|, \verb|attr-en.tex|)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\copyrightattribution[<options>]{<source information>}| for \verb|apatable|, \verb|apalongtable| and \verb|apafigure|. Options: \verb|reprinted| (default), \verb|adapted|, \verb|data|; \verb|copyright=<year>|, \verb|holder=<text>|, \verb|cc=<license>|, \verb|publicdomain|, \verb|permission|. Output (EN): From <source>. Copyright 2017 by the American Psychological Association. Reprinted with permission.'' / Adapted from \dots\ CC BY-NC.'' / Data are from \dots\ In the public domain.'' Output (ES, Table 12.2): De'', Adaptado de'', Los datos proceden de'', Derechos de autor 2017 <holder>.'', Reimpreso con permiso.'', Adaptado con permiso.'', En el dominio público.'' (strings only in the \verb|.def| files; mark the ES por'' of Table 12.1 versus its absence in Table 12.2 as \verb|[VERIFY]|).
+  \item The helper stores the text in its own token list and prints it last in the general note, whatever the call order. The source text is the author's, printed as typed (the helper adds the final period only if absent).
+  \item Document in \verb|docs/usage.tex|; request the \verb|docs/api.json| and \verb|docs/ai-guide.tex| entries in the Log (other owners).
+  \item Test EN and ES: the text order, the position at the end of the general note, and the \verb|permission| wording for adapted versus reprinted.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] EN and ES attributions match Table 12.2 of the manual word for word (except the author's source text).
+  \item[$\square$] The attribution is the last text of the general note even if another general note is added after it.
+  \item[$\square$] Tests fail without the helper; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-11: created by the review P6-11.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

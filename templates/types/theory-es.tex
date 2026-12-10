@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Esqueleto: artículo teórico (manual \S1.7). Sustituye el cuerpo de una plantilla; véase scripts/new-paper.sh.
+% El manual dice que el orden de las secciones de un artículo teórico puede variar y no nombra secciones obligatorias (\S1.7). Los encabezados son sugerencia propia del esqueleto.
+% Resumen (\S2.9, \S3.3): edítelo en el preámbulo. Dice cómo funciona la teoría o el modelo o los principios en que se apoya, y qué fenómenos explica, con vínculos a resultados empíricos.
+% Desde aquí empieza el texto del trabajo.
+% Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
+% Citas: \parencite{clave} da (Autor, año); \textcite{clave} da Autor (año). Las claves vienen de refs.bib.
+% El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1, \S2.27).
+Escriba aquí el párrafo inicial. Plantee el problema teórico y qué hace este trabajo con él.
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, las explicaciones existentes dejan abierto cómo encajan las piezas.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
+\section{Desarrollo de la teoría}
+% \S1.7: trace cómo se desarrolló la teoría, para ampliar y afinar sus constructos, presentar una teoría nueva o analizar una existente.
+Trace la teoría y sus constructos \parencite{garcia2020}.
+\section{Análisis de la teoría}
+% \S1.7: señale fallas o muestre las ventajas de una teoría sobre otra; examine la coherencia interna y la validez externa.
+Examine la teoría frente a sus alternativas \parencite{fernandez2018}.
+\section{Apoyo empírico}
+% \S1.7: presente información empírica solo cuando haga avanzar el asunto teórico.
+Use solo la evidencia que viene al caso para el argumento.
+\section{Implicaciones}
+% Implicaciones (sugerencia propia del esqueleto, no del manual): qué se sigue para la investigación y la práctica, y qué predicciones pueden ponerse a prueba.
+Diga qué se sigue de la teoría y cómo podría ponerse a prueba.
+Véase el~\ref{app:a} para la formulación formal.
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra (Apéndice); la letra aparece solo con dos o más apéndices (Apéndice A). No escriba usted la palabra.
+\appendix
+\section{Formulación formal de la teoría}\label{app:a}
+Ponga aquí el material demasiado largo para el texto (por ejemplo, la formulación formal del modelo).

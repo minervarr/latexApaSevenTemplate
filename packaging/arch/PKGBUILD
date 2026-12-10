@@ -55,7 +55,7 @@ package() {
     cd "${srcdir}/apa7x"
 
     local _tex="${pkgdir}/usr/share/texmf-dist/tex/lualatex/apa7x"
-    install -Dm644 -t "${_tex}" tex/*.cls tex/*.sty tex/*.def
+    install -Dm644 -t "${_tex}" tex/*.cls tex/*.sty tex/*.def tex/*.lua
 
     # Starters. Their latexmkrc looks for the class in ../../tex; that folder is simply
     # absent here, and the installed class is found through kpathsea instead.

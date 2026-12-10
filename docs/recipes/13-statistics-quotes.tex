@@ -1,0 +1,38 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: statistics, numbers, quotations, abbreviations and a footnote (R-QUOTE-1, R-QUOTE-7, R-QUOTE-9, R-QUOTE-10,
+% R-QUOTE-12, R-NUM-1, R-NUM-2, R-STAT-4, R-STAT-P604-a, R-ABBR-2, R-ABBR-3, R-FOOT-3, R-LIST-5).
+% Never type quotation marks, "Table 1" or a zero before a value that cannot exceed 1. A short quotation takes its citation
+% from refs.bib: \textcquote[prenote][page]{key}{text}. \sic and \emphadded print their own space.
+% Build: cd docs/recipes && latexmk 13-statistics-quotes.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{refs.bib}
+\title{Reporting Results and Quoting Sources}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+\epigraph{An epigraph is a block set apart from the text, printed without quotation marks and indented like a block quotation.}{Ana Lopez, \textit{Notes on Method}}
+
+Seventy students took part; 12 were excluded and nine dropped out.\footnote{Dropouts were not replaced.} Recall was higher after sleep
+(\M{} = \apaxnum{14.2}, \SD{} = 3.1) than after wakefulness, \tstat(48) = 2.31, \pval{.043}, \rstat{} = \stat{0.45},
+the interval is \ci{95}{.35}{.95}. A second interval at the same level is \ci*{-2.43}{4.31}. The sample was \apaxnum{1234567} words long, on page \apaxnum*{1234}.
+
+Participants rated their \abbr{WM}{working memory} and their \abbr*[longplural=intelligence quotients]{IQ}{intelligence quotient}.
+Later the same calls print only the abbreviations: \abbr{WM}{working memory} and \abbr*{IQ}{intelligence quotient}.
+A term first used inside parentheses (see \abbr[paren]{ADHD}{attention-deficit/hyperactivity disorder}) puts the abbreviation in square brackets.
+
+Grady et al. observed \textcquote[][208]{grady2019}{a narrow set of emotions}. A source error is marked: people care for there\sic{} pets.
+Emphasis: \textit{never}\emphadded{} omit the locator.
+
+The steps were as follows:
+\begin{enumerate}
+  \item The experimenter greeted the participant.
+  \item The participant gave informed consent.
+\end{enumerate}
+
+\printreferences
+\end{document}

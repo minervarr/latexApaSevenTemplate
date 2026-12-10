@@ -1,0 +1,182 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02 --- Review: figures (R-FIG-*), text and sample images}
+\date{2026-12-06}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-02-review-figures.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN and ES \S7.22--7.36 (figures), and the figure side of the shared \S7.1--7.7 (the table side is P6-01; \S7.7 is shared with P6-11). Compiled documents reviewed, all in \verb|build/P6-02/|: \verb|en.tex| and \verb|es.tex| (stu, number, title, image, notes, placement, callouts), \verb|app.tex| (mode man, \verb|floats=end|, appendix figure), \verb|jou.tex| (one-column and two-column figure), \verb|pgf.tex| (pgfplots chart), \verb|big.tex| (oversize images), \verb|cit-en.tex| and \verb|cit-es.tex| (citations in a note), and the starters and recipes by reading (\verb|templates/*/main.tex|, \verb|docs/recipes/04-*|, \verb|05-*|, \verb|docs/ai-guide.tex|). Manuals used: EN and ES local copies (not copied here; quotes are under 25 words).
+
+Image names: \textbf{EN images} means the folder \verb|PublicationManual...APA_images/|, \textbf{ES images} the folder \verb|ManualdepublicacionesdelaAPA...Moderno_images/|; the contact sheets I viewed are \verb|build/P6-02/en-a.jpg| to \verb|en-d.jpg| and \verb|es-a.jpg| to \verb|es-d.jpg|.
+
+\textbf{Method note on the sources.} The EN Markdown points Figure~7.1 at \verb|EN images/000038.jpg|, but that file shows Table~7.1 again (the EN extraction lost the Figure~7.1 picture). The same drawing of Figure~7.1 is in the Spanish edition (\verb|ES images/000037.jpg|), which I used for both languages. From \verb|000039.jpg| (Figure~7.2) to \verb|000058.jpg| (Figure~7.21) the EN files follow the figure order; in the ES folder \verb|000039.jpg| is a stray Table~7.2 sample and the figures continue at \verb|000040.jpg| (Figure~7.3) to \verb|000058.jpg| (Figure~7.21).
+
+\section{Sections reviewed}
+\begin{longtable}{@{}p{0.5in}p{0.5in}p{1.2in}p{0.35in}p{3.25in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (images seen, rule IDs checked)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+7.1 & 7.1 & recorded reason & A0 & Purpose of tables and figures: every figure serves a purpose, no decoration. Author only (R-TABLE-20). \\
+7.2 & 7.2 & F-P602-12, F-P602-17 & A0/A1 & Design principles for figure images (label all elements, sans serif large enough, stand-alone, no flourishes): author; the class gives \verb|\figurefont|. Proposed R-FIG-12, R-FIG-13. \\
+7.3 & 7.3 & recorded reason & A0 & Graphical versus textual presentation: author only (R-TABLE-20). \\
+7.4 & 7.4 & F-P602-18, F-P602-22 & A1 & File formats and resolution: TIFF and EPS for publication (publisher), JPG or PNG for other works. The class accepts what \verb|includegraphics| accepts. No number is given in the book, so no check. \\
+7.5 & 7.5 & F-P602-6, F-P602-7, F-P602-8 & A3 & Callouts: by number, no ``figure above/below'' or ``on page n'', no ``place Figure 2 here'' (ES the same, ``la figura de arriba'', ``poner la Figura 2 aqu\'{\i}''). Rendered: \verb|Figure~\ref| gives the number (\verb|build/P6-02/en.pdf| page 2); nothing is checked. \\
+7.6 & 7.6 & F-P602-2, F-P602-3, F-P602-19 & A4 & Placement: left aligned, one double-spaced line before and after (conforms, \verb|tests/fig/gap|, rendered \verb|build/P6-02/m.png|); \verb|floats=end| puts figures after the references, tables first (conforms, \verb|app.pdf| page 3); the figure should fit on one page (violation: note can leave the image); a short figure at a page foot or head is the author's choice (known limit, \verb|docs/ai-guide.tex|). \\
+7.7 & 7.7 & conforms (figure side) & A2 & Reprint or adapt: the attribution is typed by the author in \verb|\figurenote| (R-FIG-8); formats and permission belong to P6-11 (\S12.14--12.18). Rendered in \verb|en.pdf| page 3 (``From ... Copyright 2018 by the APA.''). Order inside the note: F-P602-13. \\
+7.22 & 7.22 & F-P602-9, F-P602-12 & A0/A3 & Principles of figure construction (simple, clear, consistent, units, axes labeled, error bars and intervals explained). Mostly author. Check request C5. \\
+7.23 & 7.23 & F-P602-10 & A4 & Components: number, title, image, legend, note. Compared with \verb|ES images/000037.jpg| (the only picture of the five components): the class order number, title, image, notes is the same. ES title in sentence case: F-P602-10. \\
+7.24 & 7.24 & F-P602-4, F-P602-6 & A4 & Number: bold, flush left, Arabic, separate from tables, appendix figures A1 (conforms, \verb|en.pdf|, \verb|app.pdf|); order of first mention is not checked (F-P602-6); anchors of appendix figures collide (F-P602-4). \\
+7.25 & 7.25 & F-P602-10 & A2 & Title: italic, one double-spaced line below the number, flush left (conforms, rendered \verb|build/P6-02/m.png|); brief but clear is author. EN title case, ES sentence case: the class never changes case (R-LANG-4). \\
+7.26 & 7.26 & F-P602-1, F-P602-3, F-P602-5, F-P602-10, F-P602-11, F-P602-12, F-P602-18 & A0--A4 & Figure images: font and size (class, violation for math numerals), capitalization in the image (EN title case axis labels, ES sentence case), numbers, shading, color, contrast, gridlines and 3-D, panels, citations in figures (ampersand). ES omits the sentence on the ampersand in figure citations. Pictures: EN \verb|000039.jpg|, \verb|000040.jpg|, \verb|000055.jpg|, \verb|000056.jpg|; ES \verb|000038.jpg|, \verb|000040.jpg|, \verb|000055.jpg|, \verb|000056.jpg|. \\
+7.27 & 7.27 & F-P602-23 & A1 & Legend: inside or below the image, same lettering, title case (EN) or sentence case (ES), only when needed. Author (the legend is part of the image). Pictures: EN \verb|000039.jpg| (legend inside), \verb|000052.jpg| (legend inside the plot). \\
+7.28 & 7.28 & F-P602-9, F-P602-13, F-P602-5 & A3 & Notes: general, specific, probability in this order, general note first, abbreviations and attribution last (order of kinds is conforming, rendered \verb|build/P6-02/m.png|; the order inside the general note is author). \\
+7.29 & 7.29 & F-P602-17 & A0 & Similar figures same size and scale, combine similar ones: author. \\
+7.30 & 7.30 & F-P602-14, F-P602-22 & A1 & Photographs: contrast for grayscale, disclose alterations beyond cropping, release for identifiable people, no attribution for your own photo. R-FIG-10 has part of it. Pictures: EN \verb|000053.jpg|; ES \verb|000054.jpg|. \\
+7.31 & 7.31 & F-P602-14 & A1 & Biological data: label images, say in the general note how they were processed, keep style consistent, color often required. Author. \\
+7.32 & 7.32 & F-P602-14 & A1 & Electrophysiological data: indicate direction of negativity and scale, electrode information with the figure. Picture: EN \verb|000056.jpg|. \\
+7.33 & 7.33 & F-P602-14 & A1 & Radiological data: label hemispheres, show slice location, coordinate space, color-scale mapping, scale bar and staining for photomicrographs. Picture: EN \verb|000057.jpg|. \\
+7.34 & 7.34 & F-P602-14 & A1 & Genetic data: labels, locations, distances, markers, methods. Picture: EN \verb|000058.jpg|. \\
+7.35 & 7.35 & F-P602-12, F-P602-14, F-P602-18 & A1/A3 & Figure checklist: 17 questions (the EN list and the ES list are the same). Class answers: number bold flush left, title italic, fonts 8--14 pt sans serif (default), notes order, double spacing and left alignment, copyright note present (author). The checklist itself is not in any guide: task P6-02.6. \\
+7.36 & 7.36 & see the sample table below & target & Sample figures 7.1--7.21. \\
+\end{longtable}
+
+\section{Sample figures 7.1--7.21}
+For every sample the \emph{frame} (number, title, image, note) is compared with the class output of \verb|build/P6-02/en.pdf| and \verb|es.pdf| in the order the method asks: (a) number, title and note text and style; (b) alignment; (c) spacing and order; (d) what the picture shows that the rules text does not say. The image part of each sample is made by the author (chart, drawing, photograph, scan), so the class cannot reproduce it; the placeholder image of the tests stands in. Result for all 21: the frame conforms. Differences are listed once, below the table.
+\begin{longtable}{@{}p{0.7in}p{1.55in}p{1.05in}p{1.0in}@{}}
+\toprule
+\textbf{Sample} & \textbf{Kind} & \textbf{EN image} & \textbf{ES image} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+7.1 & components of a figure & (see method note) & \verb|000037.jpg| \\
+7.2 & bar graph, legend inside, error bars & \verb|000039.jpg| & \verb|000038.jpg| \\
+7.3 & line graph, copyright attribution in the note & \verb|000040.jpg| & \verb|000040.jpg| \\
+7.4 & flow of participants & \verb|000041.jpg| & \verb|000041.jpg| \\
+7.5 & CONSORT flow diagram & \verb|000042.jpg| & \verb|000042.jpg| \\
+7.6 & conceptual model & \verb|000043.jpg| & \verb|000043.jpg| \\
+7.7 & structural equation model, probability note & \verb|000044.jpg| & \verb|000044.jpg| \\
+7.8 & confirmatory factor analysis & \verb|000045.jpg| & \verb|000045.jpg| \\
+7.9 & path model, probability note & \verb|000046.jpg| & \verb|000046.jpg| \\
+7.10 & qualitative framework & \verb|000047.jpg| & \verb|000047.jpg| \\
+7.11 & mixed methods framework & \verb|000048.jpg| & \verb|000048.jpg| \\
+7.12 & experimental setup (drawing) & \verb|000049.jpg| & \verb|000049.jpg| \\
+7.13 & experimental stimuli (drawing) & \verb|000050.jpg| & \verb|000050.jpg| \\
+7.14 & map, public-domain attribution & \verb|000051.jpg| & \verb|000051.jpg| \\
+7.15 & scatterplot, legend inside & \verb|000052.jpg| & \verb|000052.jpg| \\
+7.16 & multidimensional scaling & \verb|000053.jpg| & \verb|000053.jpg| \\
+7.17 & photograph, panel description in the note & \verb|000054.jpg| & \verb|000054.jpg| \\
+7.18 & multipanel figure, panels A to E & \verb|000055.jpg| & \verb|000055.jpg| \\
+7.19 & event-related potential, panels A and B & \verb|000056.jpg| & \verb|000056.jpg| \\
+7.20 & fMRI, abbreviations last in the note & \verb|000057.jpg| & \verb|000057.jpg| \\
+7.21 & genetic map & \verb|000058.jpg| & \verb|000058.jpg| \\
+\end{longtable}
+What the samples show that the rules text does not say, and what I checked against the class:
+\begin{itemize}
+  \item The number and the title are two lines, the title italic, both flush left, with the image directly beneath the title and the note beneath the image (all samples). The class prints exactly this order and style (R-FIG-1, R-FIG-2, R-FIG-3: conforms).
+  \item The note starts with italic ``Note.'' (ES ``Nota.''), is flush left and set like the text of the paper; specific notes are a separate paragraph, then the probability note (ES \verb|000037.jpg|, EN \verb|000044.jpg|, \verb|000046.jpg|). Class: conforms, in this order whatever the order written (\verb|\figurenote|, \verb|\tablenote[a]{}|, \verb|\tablenote*{}|).
+  \item The attribution is the last sentence group of the general note, and after a copyright line only ``In the public domain.'' may follow (EN \verb|000040.jpg|, \verb|000051.jpg|; \S7.28). The class prints what the author writes (R-FIG-8, check C7).
+  \item Panels are lettered A, B, \ldots{} at the top left of each panel inside the image; the general note describes each panel (EN \verb|000055.jpg|, \verb|000056.jpg|). The class has no panel construct: a panel figure is one image (recipe in P6-02.6).
+  \item All text inside the images is sans serif; legends sit inside the plot area (EN \verb|000039.jpg|, \verb|000052.jpg|). Capitalization of axis labels and legend words differs by language: EN title case (``Age Group'', ``Stereo Motion''), ES sentence case (``Grupo de edad'', ``Movimiento estereosc\'{o}pico'', ES \verb|000038.jpg|, \verb|000040.jpg|). F-P602-10.
+  \item The ES sample figures are translations of the EN ones. Some keep carry-overs (English ``Framing score'' on the ES bar graph axes, ES \verb|000038.jpg|; title case in the title of the map, ES \verb|000051.jpg|, ``Tasa de Pobreza en los Estados Unidos''): not a rule, recorded as F-P602-21.
+  \item Pixel-level typeface differences (Times New Roman and Arial in the book, TeX Gyre Termes and Heros here) and the reduced size of the book pictures are not findings.
+\end{itemize}
+
+\section{Findings}
+Fields are defined in \verb|docs/review/method.tex|. Class: violation, free choice, publisher typesetting, limit, content rule not yet in the spec. Level: A0--A4. Check requests C1 to C9 are in the section ``Requests to check tasks''.
+\begin{longtable}{@{}p{0.5in}p{0.7in}p{0.6in}p{1.65in}p{0.6in}p{0.3in}p{0.8in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P602-1 & R-FIG-5, R-FONT-4 & \S7.26, \S7.2 / same & Book: EN \verb|000039.jpg|, \verb|000040.jpg| all numerals sans serif. Class: \verb|build/P6-02/pgf.tex|, \verb|pgfz-2.png| and \verb|pdffonts|: pgfplots tick numbers are set in TeXGyreTermesMath (serif). & violation & A4 & P6-02.1 \\
+F-P602-2 & R-FIG-3, R-FIG-6 & \S7.6 / \S7.6 & Book: place the figure so that it fits on one page if possible. Class: \verb|build/P6-02/en.tex|, \verb|m.png|: image at the foot of page 2, its note at the head of page 3. & violation & A4 & merged into P6-06.1 (task P6-02.2 blocked) \\
+F-P602-3 & R-FIG-6 & \S7.6 / \S7.6 & \verb|build/P6-02/big.tex|: \verb|\figureimage{wide.png}| (3000 px) is 41 in wide; Overfull hbox 2541 pt, vbox 2963 pt, six pages. Fit on one page is not enforced. & limit & A4 & P6-02.3 \\
+F-P602-4 & R-APPX-4, R-A11Y-4 & \S7.24, \S2.14 / same & \verb|build/P6-02/app.tex|: ``duplicate destination figure.1'' in the log; \verb|qpdf| shows every link to Figure A1 pointing at \verb|figure.1| (Figure 1). Numbering text is right (``Figure A1''), the link is wrong. & violation & A4 & P6-02.4 \\
+F-P602-5 & R-REF-7, R-FIG-8 & \S7.26, \S8.17 / ES recorded [VERIFY] & EN \S7.26 and EN \S8.17: use \& for ``and'' in all citations in figures (and tables). \verb|build/P6-02/cit-en.pdf|: the note prints ``Smith and Jones (2020)''. Spanish: ES \S7.26 has no ampersand sentence, the table rule (ES \S7.13) is conditional (``Si redacta en ingl\'{e}s''), ES \S8.17 mentions the ampersand in tables and figures but ES \S9.8 says narrative citations use ``y''. The ES manual is ambiguous, so by the orchestrator's decision Spanish stays ``y'' (R-LANG-5 conforms) and is recorded as [VERIFY]; the class must not change Spanish output. English only. & violation & A4 & P6-02.5 (with P6-05, P6-01) \\
+F-P602-6 & R-TABLE-7 (figures: R-FIG-21 proposed) & \S7.24, \S7.35 / same & Book: number in the order of first mention. \verb|build/P6-02/en.tex| cites Figure 3 before Figure 2 in the text; the class numbers by position of the environment and says nothing. & limit & A3 & C1 (P6-14) \\
+F-P602-7 & R-TABLE-16 & \S7.5, \S7.35 / same & Checklist: are all figures called out? A figure with no \verb|\ref| to its label, or with an empty label, compiles clean: \verb|build/P6-02/unc.tex| has one figure with an empty label and one labeled figure never referenced, and the log has no apa7x warning. & limit & A3 & C2 (P6-14) \\
+F-P602-8 & R-FIG-P602-a (proposed) & \S7.5 / \S7.5 & Book: do not write ``the figure above'', ``on page 32'', ``place Figure 2 here''. ES the same. No check exists. & content rule not in the spec & A3 & C4 (P6-14) \\
+F-P602-9 & R-FIG-12 (proposed) & \S7.22, \S7.28 / same & Book: say whether error bars are standard deviations, standard errors, confidence limits or ranges; give the interval size (for example 95\%). Samples: EN \verb|000039.jpg| and \verb|000040.jpg| (``Error bars show standard errors''). No rule, no check. & content rule not in the spec & A3 & C5 (P6-14) \\
+F-P602-10 & R-FIG-2, R-FIG-11 (proposed), R-LANG-4 & \S7.23, \S7.25, \S7.26 / same & EN: title case for the figure title and the axis labels, legend in title case. ES \S7.23, \S7.26, \S7.27 and the ES checklist: sentence case for the title, axis labels and legend. R-FIG-2 says title case only. Starters follow the ES rule (\verb|templates/stu-es/main.tex| line 52: ``Puntuaci\'{o}n media de recuerdo por grupo''), \verb|docs/ai-guide.tex| says so for the title; the test \verb|tests/fig/spanish.tex| uses ``Imagen de Prueba'' (title case). Class never changes the case. & content rule not in the spec & A3 (advisory) & C6 (P6-14) and P6-02.6 \\
+F-P602-11 & R-FIG-14 (proposed) & \S7.26, \S7.28 / same & Panels: optional capital letters at the top left, ``Panel A'', ``Figure 5A'' or ``Panel A of Figure 5'', each panel described in the general note. \verb|Figure~\ref{fig:x}A| works (checked), but nothing documents it and there is no recipe. EN \verb|000055.jpg|, \verb|000056.jpg|. & limit & A1 & P6-02.6 \\
+F-P602-12 & R-FIG-13 (proposed) & \S7.26, \S7.2, \S7.35 / same & Shading (open and solid, patterns), color only where needed, contrast (WCAG 2.0 AA), pattern together with color, direct labels, no gridlines or 3-D without need. EN \verb|000039.jpg| (open and gray bars), \verb|000040.jpg| (marker shapes). Author only; nothing in the guides. & content rule not in the spec & A0/A1 & P6-02.6 \\
+F-P602-13 & R-FIG-15 (proposed), R-FIG-8 & \S7.28 / \S7.28 & General note: explains units, symbols, abbreviations not in the legend, shading and color; terms match the figure, the other figures and the text; abbreviations and the copyright attribution last in the general note (EN \verb|000040.jpg|, \verb|000057.jpg|). The class sorts the kinds of notes (conforms) but not the content of the general note. & content rule not in the spec & A3 & C7 (P6-14), P6-02.6 \\
+F-P602-14 & R-FIG-10, R-FIG-17, R-FIG-18 (proposed) & \S7.30--7.34 / same & Photographs: grayscale contrast, disclose alterations beyond cropping, release for identifiable people (R-FIG-10 has the release), no attribution for your own photograph. Biological data: label, say how processed, ERP negative direction and scale, hemisphere, coordinate space, scale bar. EN \verb|000053.jpg|, \verb|000056.jpg|, \verb|000057.jpg|, \verb|000058.jpg|. Author only. & content rule not in the spec & A1 & P6-02.6 \\
+F-P602-15 & R-FIG-7 & --- (convention) & The book does not mention alt text (\S7.2 only asks for stand-alone figures). R-FIG-7 is a project convention (tagged PDF); the class warns when it is missing and tags \verb|/S /Figure| with \verb|/Alt| (\verb|qpdf| on \verb|build/P6-02/en.pdf|, three figures). Keep as it is. & free choice & A3 & none; optional C8 (P6-14) \\
+F-P602-16 & R-FIG-7, R-A11Y-3 & --- (accessibility) & Number and title are not tagged as a Caption (\verb|qpdf|: no \verb|/S /Caption|). Not a book rule. Low priority. & limit & A4 & P6-02.7 \\
+F-P602-17 & R-FIG-16 (proposed) & \S7.29 / \S7.29 & Similar figures the same size and scale; combine alike figures into one (or panels). Author: the class does not know the images. A hint in the checklist only. & content rule not in the spec & A0 & P6-02.6 (checklist) \\
+F-P602-18 & R-FIG-19 (proposed) & \S7.4, \S7.26, \S7.30, \S7.35 / same & Resolution ``sufficient'' and a supplemental-material decision; the book gives no number. The class has no check and none should be invented (AGENTS.md \S7). Checklist question only. & content rule not in the spec & A1 & P6-02.6 \\
+F-P602-19 & R-TABLE-15 & \S7.6 / \S7.6 & ``Put a short table or small figure at the beginning or end of a page rather than in the middle.'' The class places the figure where it is written (in-text mode); documented in \verb|docs/ai-guide.tex| (``the class does not check''). Placement choice stays with the author. & limit & A0 & none: recorded reason (known limit, layout can only be judged on the final page break) \\
+F-P602-20 & R-FONT-4 & \S7.26 / \S7.26 & \verb|\figurefont| is Heros 10 pt (conforms), and may be redefined by the author outside 8--14 pt. Text drawn with another font command is invisible to the class. & limit & A3 & C9 (P6-14), only the redefinition \\
+F-P602-21 & --- & \S7.36 / \S7.36 & ES samples: English labels left on the bar graph, title case in some titles (ES \verb|000038.jpg|, \verb|000051.jpg|). Translation carry-over of the book, not a rule; the class follows the ES text (F-P602-10). & free choice & A0 & none: the text of the ES manual wins over its pictures \\
+F-P602-22 & --- & \S7.4, \S7.30 / same & TIFF and EPS files, publisher file types, separate high-resolution files at submission: what a journal asks of an accepted paper, not of a paper in this class. & publisher typesetting & A0 & none: reason recorded \\
+F-P602-23 & R-FIG-9 & \S7.27 / \S7.27 & Legend: part of the image, same lettering, within or below the image, only if there are symbols to define. R-FIG-9 states it (rule exists, nothing for the class to do). Capitalization: F-P602-10. & free choice (rule exists; guide wording only) & A1 & P6-02.6 (checklist) \\
+\end{longtable}
+\section{Proposed rules}
+Rules the book has and \verb|docs/spec/apa7-rules.tex| does not have. Not merged into the spec.
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording (own words)} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-FIG-11 & Capitalization in figures. EN: figure title in italic title case, axis labels and legend words in title case, other words inside the image in title case (headings) or sentence case (descriptive text). ES: figure title, axis labels and legend words in sentence case (ES \S7.23, \S7.26, \S7.27, checklist); in both languages ``number'' is abbreviated ``no.'' and ``percentage'' ``\%'' inside figure images. The class never changes the case. & \S7.23, \S7.25--7.27 / same & A3 & proposed \\
+R-FIG-12 & Every element of the image is labeled; axes carry labels and units; if a graph has error bars, the image or the general note says whether they are standard deviations, standard errors, confidence limits or ranges; a confidence interval states its level (for example 95\%); sample sizes are useful. & \S7.2, \S7.22, \S7.28 / same & A3 & proposed \\
+R-FIG-13 & Shading and color: few shadings, clearly distinct (open and solid for two sets, add stripes for three); color only when it is needed (print), with enough contrast (WCAG 2.0 AA or later) and never as the only difference (add line style or pattern, or label directly); the figure must stay understandable in grayscale; no gridlines unless they help, no 3-D unless it carries information. Students may use color if the format supports it. & \S7.26 / same & A0/A1 & proposed \\
+R-FIG-14 & Panels: dividing a figure is optional and depends on the data; labels are capital letters at the top left of the panel; refer to ``Panel A'', in the text ``Figure 5A'' or ``Panel A of Figure 5''; unlabeled panels are referred to by position; the general note describes each panel. & \S7.26, \S7.28 / same & A1 & proposed \\
+R-FIG-15 & Figure notes: the general note explains units, symbols, abbreviations not defined in the legend or the image, and the meaning of shading, color or any design element; terms and symbols in the note, legend, image, other figures and text agree; explanations of abbreviations and the copyright attribution come last in the general note; specific and probability notes follow (R-TABLE-13). & \S7.28 / same & A3 & proposed \\
+R-FIG-16 & Similar figures or figures of equal importance have the same size and scale; alike figures are combined (for example side by side or as panels). & \S7.29 / same & A0 & proposed \\
+R-FIG-17 & A photograph that was changed beyond cropping and light levels says how in the general note; intentional misrepresentation of an image is forbidden; a photograph you took yourself has no attribution; the signed release for identifiable people is R-FIG-10. & \S7.30 / same & A1 & proposed \\
+R-FIG-18 & Biological data figures: label the image, say in the general note how data were processed or enhanced, keep style consistent across panels and figures; electrophysiology: direction of negativity and scale, electrode information; imaging: hemisphere, slice location, coordinate space, color-scale mapping, scale bar and staining information for photomicrographs; genetic data: locations, distances, markers, methods. & \S7.31--7.34 / same & A1 & proposed \\
+R-FIG-19 & The figure file has a resolution sufficient for clear printing or viewing; decide whether a complex figure belongs in the text or in supplemental materials. No number is given: do not invent one. & \S7.4, \S7.26, \S7.31 / same & A1 & VERIFY (no number in the book) \\
+R-FIG-21 & Figures in the main text are numbered with Arabic numerals in the order of first mention in the text; figures of an appendix follow the appendix scheme (R-APPX-4). Same as R-TABLE-7 for tables. & \S7.24 / \S7.24 & A3 & proposed \\
+R-FIG-P602-a & In the text do not refer to tables or figures by place (``the table above'', ``the figure on page 32''), and in a manuscript do not write ``place Table 1 here''; refer by number. Both tables and figures (also proposed by P6-01 if it finds it; merge the two). & \S7.5 / \S7.5 & A3 & proposed \\
+\end{longtable}
+The ID R-FIG-P602-a is provisional: P6-01 and P6-06 use R-TABLE-21 and R-TABLE-22 for other rules, so the final ID is assigned by P6-18 when it merges (P6-01 proposes the same location-words rule for tables; merge the two). R-FIG-20 is not used.
+
+\section{Requests to check tasks (A2 and A3)}
+All are for P6-14 (floats) and use the checker of P6-12. Each message carries one rule ID and one manual section. Messages are English and Spanish; the Spanish strings live in \verb|tex/apa7x-lang-check-floats-es.def|.
+\begin{itemize}
+  \item \textbf{C1 R-FIG-21 and R-TABLE-7, first-mention order.} Pattern: for every label of a figure (and, separately, of a table) record the order of the first \verb|\ref|, \verb|\autoref| or \verb|\cref| in the main text (second pass, from the \verb|.aux| file); warn when this order differs from the number order of the floats of the same kind. Silent when the float is in an appendix (appendix numbers follow R-APPX-4), when a float is not called out at all (C2 says that), when the only mention is inside the float itself, and when the document has fewer than two floats of that kind. Message EN: ``Figure 3 is mentioned in the text before Figure 2: number figures in the order of first mention (R-FIG-21, APA 7 \S7.24).'' ES: ``La Figura 3 se menciona en el texto antes que la Figura 2: numere las figuras en el orden de su primera menci\'{o}n (R-FIG-21, APA 7 \S7.24).''
+  \item \textbf{C2 R-TABLE-16, callouts.} Pattern: a figure whose label is never referenced, or whose label is empty. Silent for an appendix stand-in with an empty title (R-APPX-6) and for a figure with a label referenced anywhere (including from a note or another float). Message EN: ``Figure 2 is never called out in the text (R-TABLE-16, APA 7 \S7.5): refer to it by number and say what to look for.'' ES: ``La Figura 2 no se menciona nunca en el texto (R-TABLE-16, APA 7 \S7.5): h\'{a}gale un llamado por su n\'{u}mero e indique qu\'{e} debe buscar el lector.''
+  \item \textbf{C3 R-FIG-6, callout before the figure (in-text mode).} Pattern: with \verb|floats=intext|, the first reference to a label comes after the float environment in the source. Silent with \verb|floats=end|, for floats in an appendix and when the first call is in a later chapter of \verb|mode=long| that has its own \verb|apafigure| ordering. Message EN: ``Figure 2 appears before its first mention; embed the figure after the paragraph that first mentions it (R-FIG-6, APA 7 \S7.6).'' ES: ``La Figura 2 aparece antes de su primer llamado; col\'{o}quela despu\'{e}s del p\'{a}rrafo que la menciona por primera vez (R-FIG-6, APA 7 \S7.6).''
+  \item \textbf{C4 R-FIG-P602-a, location words.} Pattern in running text (not in verbatim, math, comments, block quotations, titles or the bibliography). EN: the word table or figure right after ``the'', ``this'', ``following'' or ``preceding'' and right before ``above'' or ``below''; the word table or figure followed by ``on page'' and a number; ``place'', ``put'' or ``insert'' followed by ``Table'' or ``Figure'', a number or letter and ``here''. ES: the same with ``la'' or ``esta'', ``tabla'' or ``figura'', ``de arriba'' or ``abajo''; ``tabla'' or ``figura'' followed by ``de la p\'{a}gina'' and a number; ``poner'', ``colocar'' or ``insertar'' followed by ``la Tabla'' or ``la Figura'', a number and ``aqu\'{\i}''. Silent when the noun is not directly followed by the place word (``the table below the line'' is not matched) and inside quotations. Message EN: ``Refer to tables and figures by number, not by place (R-FIG-P602-a, APA 7 \S7.5).'' ES: ``Remita a tablas y figuras por su n\'{u}mero, no por su ubicaci\'{o}n (R-FIG-P602-a, APA 7 \S7.5).''
+  \item \textbf{C5 R-FIG-12, error bars and intervals.} Pattern: in the text of a figure note (and its alt text) the words ``error bar(s)'' (ES ``barras de error'') with none of: standard deviation, standard error, SD, SE, \emph{SEM}, confidence limits, confidence interval, CI, range (ES desviaci\'{o}n est\'{a}ndar, error est\'{a}ndar, DE, EE, l\'{\i}mites de confianza, intervalo de confianza, IC, rango); and the words ``confidence interval(s)'' (ES ``intervalo(s) de confianza'') in the note without a percentage (\verb|[0-9]+ ?\%|) in the same note. Silent when the note does not use these words (the image cannot be read), when ``CI'' or ``IC'' is defined with a level, and, since the image cannot be read, the author can switch this one rule off with the per-rule switch of the checker framework of P6-12. Message EN: ``Say what the error bars represent (standard deviation, standard error, confidence limits or range) (R-FIG-12, APA 7 \S7.28).'' ES: ``Indique qu\'{e} representan las barras de error (desviaci\'{o}n est\'{a}ndar, error est\'{a}ndar, l\'{\i}mites de confianza o rango) (R-FIG-12, APA 7 \S7.28).''
+  \item \textbf{C6 R-FIG-11, capitalization of titles (opt-in advisory, never strict).} Pattern for the title argument of \verb|apafigure| (the same code serves \verb|apatable|, request of P6-01): EN with at least four words and at least two words of four letters or more after the first one, none of them starting with a capital letter (looks like sentence case); ES with at least four words and at least three words of four letters or more after the first one, all starting with a capital letter (looks like title case). Silent when the title contains a macro, a formula, an acronym in capitals (SEM, CONSORT), a proper name that the author braced, or fewer words than above; silent when \verb|check| is off. Message EN: ``The figure title looks like sentence case; APA 7 uses italic title case in English (R-FIG-2, \S7.25).'' ES: ``El t\'{\i}tulo de la figura parece estar en may\'{u}sculas de t\'{\i}tulo; en espa\~{n}ol use may\'{u}sculas de oraci\'{o}n (R-FIG-11, ES \S7.23).''
+  \item \textbf{C7 R-FIG-15 and R-FIG-8, attribution last in the general note.} Pattern: in the general note of a figure, a sentence that starts with ``Copyright'' or ``Derechos de autor'' (the end of an APA attribution) followed by more than one sentence or by more than three words that are not ``In the public domain'', ``Reprinted with permission'' or ES ``De dominio p\'{u}blico'', ``Reimpreso con autorizaci\'{o}n''. Silent when there is no ``Copyright''/``Derechos de autor'' (public-domain attributions have none), when the text after it is a licence line, and when two \verb|\figurenote| calls are used (only the last one is checked as a whole, which is the concatenated general note). Message EN: ``Put abbreviation explanations first and the copyright attribution last in the general note (R-FIG-15, APA 7 \S7.28).'' ES: ``Coloque las explicaciones de abreviaturas primero y la atribuci\'{o}n de derechos de autor al final de la nota general (R-FIG-15, ES \S7.28).''
+  \item \textbf{C8 R-FIG-7, optional (convention).} Pattern: the alt text is equal to the figure title (ignoring case), or ends in \verb|.png|, \verb|.jpg|, \verb|.jpeg|, \verb|.pdf|, \verb|.svg|, or is a single word. Silent otherwise; not part of the book, so it is advisory. Message EN: ``Alt text should describe what the figure shows, not repeat its title or file name (R-FIG-7, convention).'' ES: ``El texto alternativo debe describir lo que muestra la figura, no repetir su t\'{\i}tulo ni el nombre del archivo (R-FIG-7, convenci\'{o}n).''
+  \item \textbf{C9 R-FONT-4, \texttt{\textbackslash figurefont} size.} Pattern: at the beginning of the document, the size of \verb|\figurefont| is smaller than 8 pt or larger than 14 pt, or the family is not sans serif. Silent with the default. Message EN: ``The figure font must be sans serif and 8--14 pt (R-FONT-4, APA 7 \S7.26).'' ES: ``La tipograf\'{\i}a de las figuras debe ser sans serif y de 8 a 14 puntos (R-FONT-4, ES \S7.26).''
+\end{itemize}
+Checks I did \emph{not} ask for, and why: literal ``Figure 3'' typed by hand (the book allows it; the guides already say use \verb|\ref|; quotations of other works make it a likely false alarm); legend, shading, color contrast, gridlines, 3-D, panel letters, similar sizes, photo alterations, resolution (all inside the image, which the class cannot read: A0 or A1); abbreviations defined in the note (needs the image).
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-02.1-figure-sans-math-numerals.tex|: sans serif numerals in pgfplots and TikZ figures (F-P602-1). Files: \verb|tex/apa7x-figures.sty|, \verb|tex/apa7x-fonts.sty|, \verb|tests/fig/|.
+  \item \verb|tasks/P6-02.2-figure-keep-together.tex|: merged into P6-06.1 (caption, body and notes kept as one block; same files); status blocked. P6-06.1 must include a test where the note, not only the caption, would be stranded (F-P602-2).
+  \item \verb|tasks/P6-02.3-figure-oversize-image.tex|: scale down an oversize image when the author gave no size (F-P602-3). Files: \verb|tex/apa7x-figures.sty|, \verb|tests/fig/|.
+  \item \verb|tasks/P6-02.4-appendix-float-anchors.tex|: hyperref anchors of appendix figures and tables (F-P602-4). Files: \verb|tex/apa7x-floats.sty|, \verb|tex/apa7x-appendix.sty|, \verb|tests/appx/|.
+  \item \verb|tasks/P6-02.5-float-note-ampersand.tex|: ampersand in English narrative citations inside figure and table notes (F-P602-5; Spanish unchanged). Files: \verb|tex/apa7x-bib.sty|, \verb|tex/apa7x-floats.sty|, \verb|tests/citations/|, \verb|tests/fig/|.
+  \item \verb|tasks/P6-02.6-figure-guides-checklist.tex|: figure checklist, panel and pgfplots recipes, guide paragraph (F-P602-11, 12, 13, 14, 17, 18, 23). Files: \verb|docs/figure-checklist.tex|, \verb|docs/recipes/13-figure-panels.tex|, \verb|docs/recipes/14-figure-pgfplots.tex|, \verb|docs/ai-guide.tex|, \verb|tests/recipes/build_recipes.py|. Depends on P6-02.1 for the pgfplots recipe.
+  \item \verb|tasks/P6-02.7-figure-caption-structure.tex|: Caption tag for number and title (F-P602-16), low priority; it also covers the figure half of F-P606-14 (P6-06). Files: \verb|tex/apa7x-floats.sty|, \verb|tex/apa7x-figures.sty|, \verb|tests/a11y/|.
+\end{itemize}
+Shared files: P6-02.4 and P6-02.5 touch \verb|tex/apa7x-floats.sty| together with P6-01 fixes; the orchestrator should serialize them. \verb|tex/apa7x.cls| is not touched by any of these.
+
+\section{Summary}
+Sections owned: 7.22--7.36 (15 rows) plus the figure side of 7.1--7.7 (7 rows), 22 rows in both languages; conforms: 1 (7.7 figure side) plus the frame of all 21 sample figures; recorded reason: 2 (7.1, 7.3); the rest carry finding Ids. Findings: 23 (violation 4, free choice 3, publisher typesetting 1, limit 7, content rule not in spec 8); proposed rules: 11 (R-FIG-11 to R-FIG-19, R-FIG-21, R-FIG-P602-a); fix tasks: 7 (P6-02.2 merged into P6-06.1); check requests: 9 (C1 to C9, all P6-14). Not checked: the image parts of the samples (made by the author), veraPDF (not installed), WCAG contrast of an author's figure.
+\end{document}

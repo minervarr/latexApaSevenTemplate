@@ -1,0 +1,63 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-07.2
+% title: User manual: code lines run into the margin or off the page
+% phase: P6
+% status: done
+% depends_on: [P6-07.1, P6-08.6]
+% owned_files:
+%   - documentationApa/chapters/05-tables-figures.tex
+%   - documentationApa/chapters/06-citations-references.tex
+% rules: [R-FONT-7, R-PAGE-2]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-07.2 --- User manual: code lines run into the margin or off the page}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Four verbatim blocks of the manual are wider than the text block; two of them are cut off at the page edge, so the alt text and a closing brace are lost. Finding F-P607-2 of \verb|docs/review/P6-07.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-07.tex| (the findings and the evidence); \verb|docs/spec/apa7-rules.tex| (R-FONT-7, R-PAGE-2)
+  \item the local EN and ES manuals (\verb|docs/spec/sources.tex|), sections EN \S2.19 (computer code), \S2.22 (margins)
+\end{itemize}
+
+\section{Evidence}
+Printed page 25, the first example of \verb|\tablenote*| is 4~pt over the margin; page 26 (the wide table, row \verb|1. Sleep|) ends about 60~pt past it; page 27 (\verb|Participants \seriation{...|) runs off the page, so the closing brace and period are not printed; page 28 shows two \verb|apafigure| lines cut at the page edge, inside the alt text (\verb|dark blue at|, \verb|an arro|). Evidence: \verb|build/P6-07/pg-32.png| to \verb|pg-35.png|; found with \verb|pdftotext -bbox| (words with xMax above 541 on PDF pages 31 to 35).
+
+\section{Steps}
+\begin{enumerate}
+  \item Break each long line of the verbatim blocks in \verb|05-tables-figures.tex| (the \verb|\tablenote*| line, the wide-table row, the \verb|\seriation| line, the two \verb|\begin{apafigure}| lines) at a natural place, as a reader would type it (an argument per line). Do not shrink the font (R-FONT-7 says 10~pt).
+  \item Check \verb|06-citations-references.tex| (the citation table, page 30 to 31) and the other chapters for lines near the limit; the script of P6-07.1 lists any.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] No word of the built manual lies beyond the right margin (check (b) of \verb|scripts/check_manual.py|, task P6-07.1); the test fails on the sources before the edit.
+  \item[$\boxtimes$] The alt text and the closing braces of the examples are fully visible; the examples still compile if copied (the line breaks are legal LaTeX).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+cd documentationApa; latexmk main.tex   # then the new check, see the acceptance criteria
+rm -rf build/P6-07.2; APAX_TEST_OUT=build/P6-07.2 make test
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-07: created from the review of P6-07 (user manual page by page).
+2026-12-07 worker-p6-07-2: broke the long verbatim lines in 05-tables-figures.tex (tablenote x2, wide-table header and row, both apafigure alt texts); the seriation example was a \verb line in the text, now a verbatim block with two lines. 06-citations-references.tex needed no change. Switched on --overflow in tests/docmanual/manual.expect (not in owned_files but named by the orchestrator). Evidence: before the edit the check listed 13 overflow words on PDF pages 31 to 35; after: ``47 numbered pages, no duplicate number, no overflow''. The long optional argument of apafigure now sits on the next line (the o argument skips spaces).
+2026-12-07 orchestrator (review): independent reviewer approved (strings match the ES manual examples; manual builds with no overflow and the examples still parse). Done.
+\end{document}

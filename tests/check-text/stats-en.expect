@@ -1,0 +1,4 @@
+# R-NUM-2, R-STAT-5, R-STAT-P604-a, R-STAT-P604-b, R-EQ-4 warn
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py stats-en "^warn\\tR-NUM-2\\t.*p = 0\.0" "^warn\\tR-NUM-2\\t.*r = -0\.4" "^warn\\tR-STAT-5\\t" "^advisory\\tR-STAT-P604-a\\t" "^advisory\\tR-STAT-P604-b\\t.*mean" "^warn\\tR-EQ-4\\t.*Eq\. 3"

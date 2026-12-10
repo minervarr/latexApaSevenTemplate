@@ -1,0 +1,4 @@
+# every check of the plugin stays silent: same silent cases in Spanish
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py silent-es --none

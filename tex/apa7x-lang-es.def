@@ -27,6 +27,7 @@
 \apax@defstr{approval}{Página de aprobación}
 \apax@defstr{correspondence}{La correspondencia referente a este artículo debe dirigirse a}
 \apax@defstr{orcid}{ORCID iD}
+\apax@defstr{email}{Correo electrónico}
 \apax@defstr{introduction}{Introducción}
 \apax@defstr{month-1}{enero}
 \apax@defstr{month-2}{febrero}
@@ -48,4 +49,55 @@
 \apax@defstr{bib-nodate}{s.f.}
 \apax@defstr{bib-retrieved}{Recuperado}
 \apax@defstr{bib-from}{de}
+% ES manual 9.40, 9.41, 10.6, 10.7, 10.10, 10.4, 9.42 (R-REF-9, F-P605-1 to 4, 23, 24).
+\apax@defstr{bib-origyear}{obra original publicada en}
+\apax@defstr{bib-version}{versi\'on}
+\apax@defstr{bib-reviewof}{rese\~na de}
+\apax@defstr{bib-publication}{publicaci\'on}
+\apax@defstr{bib-number}{No.}
+\apax@defstr{bib-bce}{A.E.C.}
+% ES manual 11.5--11.9 (R-LEGAL-3, R-REF-9; F-P611-1): strings spanish-apa.lbx lacks, as in the reference list
+% (Ex. 17, 18, 24--28). \DefineBibliographyStrings takes one string for the long and the short form, so the
+% abbreviation of the book is used (``Enm.'', ``S.'', ``H.R.'', ``Res.'', ``Rep.'').
+\apax@defstr{bib-amendment}{Enm.}
+\apax@defstr{bib-repealed}{derogada}
+\apax@defstr{bib-proposed}{propuesto}
+\apax@defstr{bib-senate}{S.}
+\apax@defstr{bib-house}{H.R.}
+\apax@defstr{bib-resolution}{Res.}
+\apax@defstr{bib-report}{Rep.}
+\apax@defstr{bib-section}{\S}
+% Narrative \textcite of a constitution (ES 11.9 Ex. 26, 28: ``enmienda XVIII de la Constitución'', ``de la Carta''): both link words are ``de la''.
+\apax@defstr{bib-tothe}{de la}
+\apax@defstr{bib-ofthe}{de la}
+\apax@defstr{bib-usconst}{Const. de E.U.}
+\apax@defstr{bib-unchart}{Carta de las N.U.}
+% ES manual Ch. 10 examples (P6-05.5; R-REF-9): wording of the book where spanish-apa.lbx differs (Ex. 87: ``Guionista y director'',
+% ``[Episodio de serie de TV]''; ``Anfitri\'on''; ``Reimpreso de''). One value sets the long and the short form.
+\apax@defstr{bib-writer}{Guionista}
+\apax@defstr{bib-writers}{Guionistas}
+\apax@defstr{bib-host}{Anfitri\'on}
+\apax@defstr{bib-hosts}{Anfitriones}
+\apax@defstr{bib-tvepisode}{episodio de serie de TV}
+\apax@defstr{bib-reprintfrom}{Reimpreso de}
+% Equation references and added emphasis (P6-04.5; R-EQ-4, R-QUOTE-7).
+\apax@defstr{equation}{Ecuación}
+\apax@defstr{emphasisadded}{énfasis añadido}
+% Confidence interval pattern: #1 level (number), #2 the bracketed interval (P6-04.6; R-STAT-P604-a, 6.43).
+\NewExpandableDocumentCommand\apax@cipattern{mm}{IC\nobreakspace #1\%\nobreakspace #2}
+% Keywords without an abstract (P6-03.3; R-ABS-5).
+\apax@defstr{nokeywordsabs}{Las palabras clave no se imprimen: APA 7, seccion 2.10, las coloca una linea bajo un resumen y no hubo un resumen bajo el cual imprimirlas}
+\apax@defstr{nokeywordsabs-stu}{Las palabras clave no se imprimen: APA 7, seccion 2.10, las coloca una linea bajo un resumen y no hubo un resumen bajo el cual imprimirlas (no se requieren en trabajos estudiantiles salvo que el docente o la institucion las pida)}
+\apax@defstr{numinput}{\string\apaxnum\space espera solo dígitos con punto decimal (sin comas ni texto); se imprime sin cambios:}
+% Unit symbols that follow the language (P6-08.5; R-ABBR-4, R-ABBR-5; 6.27, 6.28): hour, inch.
+\apax@defstr{unit-hr}{h}
+\apax@defstr{unit-in}{pulg.}
+% Statistical abbreviations (P6-01.7; R-EQ-2, R-STAT-4; ES 6.44 Table 6.5).
+\apax@defstr{stat-sd}{DE}
+\apax@defstr{stat-se}{EE}
+\apax@defstr{stat-sem}{EEM}
+\apax@defstr{stat-ll}{LI}
+\apax@defstr{stat-ul}{LS}
+\apax@defstr{stat-ci}{IC}
+\apax@defstr{stat-df}{gl}
 \endinput

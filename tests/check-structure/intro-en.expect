@@ -1,0 +1,4 @@
+# R-TEXT-3: Introduction heading, any case, with a final period
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py intro-en "^warn\\tR-TEXT-3\\t"

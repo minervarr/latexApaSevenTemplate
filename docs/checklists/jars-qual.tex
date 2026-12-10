@@ -1,0 +1,56 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x checklist (task P6-10.3): JARS-Qual checklist (Table 3.2, Sections 3.13 to 3.16)
+% Rules: R-JARS-1 (also R-ETH-2, R-ETH-5, R-ETH-7). Plain article source, read as text, never compiled. Each item is \ck{English}{Spanish}{section}{place EN}{place ES}.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,array,amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4\baselineskip}
+\newcommand{\ck}[5]{$\square$ & #1 & #2 & #3 & #4 / #5 \\}
+\newcommand{\ckgroup}[2]{\multicolumn{5}{@{}l}{\textbf{#1 / #2}} \\}
+
+\title{JARS-Qual checklist (Table 3.2, Sections 3.13 to 3.16)}
+\date{}
+
+\begin{document}
+\maketitle
+\section*{Read this first / Lea esto primero}
+\textbf{English.} Qualitative research. Table 3.2 gives basic expectations; not every element fits every qualitative method. The authors decide the sections: Results and Discussion may be combined and headings such as Findings are allowed (\S3.13--3.16). This list is the author's own tool. It does not replace the instructions of the journal, the publisher, the instructor or the institution, and it does not certify anything: the author, not the class, certifies that the requirements are met (\S12.13). Where the information goes in the paper is flexible (\S3.1), except the title page, the abstract and the author note. The items are short paraphrases; the full wording is in the APA manual at the section named in each row.
+
+\textbf{Español.} Investigación cualitativa. La Tabla 3.2 da las expectativas básicas; no todos los elementos son adecuados para todo método cualitativo. Los autores deciden las secciones: Resultados y Discusión pueden combinarse y se admiten encabezados como Hallazgos (\S3.13--3.16). Esta lista es una herramienta del propio autor. No reemplaza las instrucciones de la revista, de la editorial, del profesor ni de la institución, y no certifica nada: el autor, no la clase, certifica que se cumplen los requisitos (\S12.13). El lugar donde va la información en el escrito es flexible (\S3.1), salvo la página de título, el resumen y la nota del autor. Los puntos son paráfrasis breves; el texto completo está en el manual de la APA, en la sección que indica cada fila.
+
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+ & \textbf{English} & \textbf{Español} & \textbf{\S} & \textbf{Place / Lugar} \\
+\endhead
+\ckgroup{Title page and abstract}{Página de título y resumen}
+\ck{The title names the key issues or topic under study.}{El título identifica los temas o asuntos clave bajo estudio.}{\S3.13, Table 3.2}{title page}{página de título}
+\ck{Funding and contributors are acknowledged; conflicts of interest, if any, are stated.}{Se reconocen el financiamiento y los colaboradores; se declaran los conflictos de intereses, si los hay.}{\S3.13, \S1.20}{author note}{nota del autor}
+\ck{The abstract gives the problem or question, the design, the types of participants or data sources, the analytic strategy, the main findings and the implications.}{El resumen da el problema o pregunta, el diseño, los tipos de participantes o fuentes de datos, la estrategia analítica, los hallazgos principales y las implicaciones.}{\S3.3, \S3.13}{abstract}{resumen}
+\ck{Five keywords; consider one for the method and one for the participants or phenomenon.}{Cinco palabras clave; considere una para el método y otra para los participantes o el fenómeno.}{\S3.13}{abstract}{resumen}
+\ckgroup{Introduction}{Introducción}
+\ck{The problem or question is framed in its context, with a critical synthesis of the literature that shows gaps or needs.}{El problema o pregunta se enmarca en su contexto, con una síntesis crítica de la literatura que muestre vacíos o necesidades.}{\S3.4, \S3.13}{Introduction}{Introducción}
+\ck{Purpose, aims or goals; target audience if specific; why the design fits them; the approach to inquiry when it helps.}{Propósito, metas u objetivos; público destinatario si es específico; por qué el diseño es adecuado; el enfoque de investigación cuando ayude.}{\S3.4, \S3.13}{Introduction}{Introducción}
+\ck{Relation to earlier articles from the same study; each manuscript has its own focus.}{Relación con artículos anteriores del mismo estudio; cada manuscrito tiene su propio enfoque.}{\S3.13}{Introduction}{Introducción}
+\ckgroup{Method (\S3.14)}{Método (\S3.14)}
+\ck{Overview of the design: data collection, analysis, approach to inquiry and the reason for the design.}{Panorama del diseño: recolección de datos, análisis, enfoque de investigación y la razón del diseño.}{\S3.14}{Method}{Método}
+\ck{Researcher description: background and prior understandings of the phenomenon and how they were managed (reflexivity).}{Descripción del investigador: formación y comprensiones previas del fenómeno y cómo se manejaron (reflexividad).}{\S3.14}{Method}{Método}
+\ck{Participants or data sources: numbers, characteristics, existing sources, repository for shared data, archival search.}{Participantes o fuentes de datos: números, características, fuentes existentes, repositorio de datos compartidos, búsqueda en archivos.}{\S3.14}{Method}{Método}
+\ck{Relationship between researchers and participants and its effect on the research.}{Relación entre investigadores y participantes y su efecto en la investigación.}{\S3.14}{Method}{Método}
+\ck{Recruitment: process, incentives, ethics and consent (institutional review), how the number was set, attrition, reason to stop collecting.}{Reclutamiento: proceso, incentivos, ética y consentimiento (revisión institucional), cómo se fijó el número, desgaste, razón para dejar de recolectar.}{\S3.14, \S1.11}{Method}{Método}
+\ck{Selection: how participants or sources were chosen and the context (when, where); no minimum number, but a reason for the number.}{Selección: cómo se eligió a participantes o fuentes y el contexto (cuándo, dónde); no hay un mínimo, pero sí una razón para el número.}{\S3.14}{Method}{Método}
+\ck{Data collection: form of data, origin of the protocol, changes made, duration, engagement, kinds of questions.}{Recolección de datos: forma de los datos, origen del protocolo, cambios hechos, duración, grado de involucramiento, tipo de preguntas.}{\S3.14}{Method}{Método}
+\ck{Recording and transformation: audio or video, field notes, transcription.}{Registro y transformación: audio o video, notas de campo, transcripción.}{\S3.14}{Method}{Método}
+\ck{Analysis: methods and purpose, coding steps, who analyzed, how categories arose, units, software, reasons for choices.}{Análisis: métodos y propósito, pasos de codificación, quién analizó, cómo surgieron las categorías, unidades, programa, razones de las decisiones.}{\S3.14}{Method}{Método}
+\ck{Methodological integrity: adequacy of the data, grounding in evidence, handling of contradictions, checks used (for example member checks).}{Integridad metodológica: adecuación de los datos, sustento en la evidencia, manejo de contradicciones, verificaciones usadas (por ejemplo, con los participantes).}{\S3.14}{Method}{Método}
+\ckgroup{Findings and Discussion (\S3.15--3.16)}{Hallazgos y Discusión (\S3.15--3.16)}
+\ck{Findings (themes, categories, narratives) presented in a way that fits the design, with quotes or excerpts that support, not replace, the description.}{Hallazgos (temas, categorías, narraciones) presentados de modo coherente con el diseño, con citas o extractos que apoyen, no sustituyan, la descripción.}{\S3.15}{Results}{Resultados}
+\ck{Synthesizing illustrations (diagram, table, model) when they help.}{Ilustraciones de síntesis (diagrama, tabla, modelo) cuando ayuden.}{\S3.15}{Results}{Resultados}
+\ck{Quotations from participants are formatted as the manual requires and protect confidentiality (pseudonyms).}{Las citas de participantes se formatean como indica el manual y protegen la confidencialidad (seudónimos).}{\S8.36, \S1.19}{Results}{Resultados}
+\ck{Central contributions and their significance; relation to earlier theory and research; alternative explanations.}{Contribuciones centrales y su importancia; relación con teoría e investigación previas; explicaciones alternativas.}{\S3.16}{Discussion}{Discusión}
+\ck{Strengths, limitations and the limits of transferability.}{Fortalezas, limitaciones y límites de la transferibilidad.}{\S3.16}{Discussion}{Discusión}
+\ck{Ethical dilemmas met and advice for later researchers; implications for research, policy or practice.}{Dilemas éticos encontrados y consejos para futuros investigadores; implicaciones para la investigación, las políticas o la práctica.}{\S3.16}{Discussion}{Discusión}
+\ck{Qualitative meta-analysis: see jars-special.tex.}{Meta-análisis cualitativo: véase jars-special.tex.}{\S3.17}{any section}{cualquier sección}
+\end{longtable}
+\end{document}

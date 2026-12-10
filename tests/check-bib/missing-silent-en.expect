@@ -1,0 +1,4 @@
+# all cited keys exist: silent (also on the first run, when biblatex has no data yet)
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/report_has.py missing-silent-en --none

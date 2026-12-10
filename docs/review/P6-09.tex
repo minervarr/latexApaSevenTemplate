@@ -1,0 +1,251 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Review report of task P6-09. Method: docs/review/method.tex. Sections and owners: docs/review/coverage.tex.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+\setlength{\LTpre}{0pt}
+
+\title{P6-09 --- Review: writing style and bias-free language (Chapters 4 and 5)}
+\date{2026-12-06}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-09-review-style-bias.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN \S4.1--4.30 and \S5.1--5.10; ES \S4.1--4.28 and \S5.1--5.10 (the Spanish chapter 4 is shifted: EN \S4.4--4.18 is ES one number lower, EN \S4.20--4.30 is ES two numbers lower, EN \S4.3 and \S4.19 have no ES counterpart). Rules: R-STYLE-1 to R-STYLE-23 and R-BIAS-1 to R-BIAS-10. Compiled documents looked at: the six starters in \verb|templates/|, \verb|docs/ai-guide.tex|, \verb|docs/usage.tex|, \verb|docs/recipes/|, \verb|documentationApa/chapters/| (as a corpus for false alarms; the compiled manual itself belongs to P6-07). No page was compiled: chapters 4 and 5 produce no layout, so \verb|build/P6-09/| stays empty. Manuals: local EN and ES copies; nothing is copied here beyond short word lists and phrases (the book's own examples, each at most a few words).
+
+Images: the EN Markdown has no images in chapters 4 and 5 (the highlighted words of the redundancy list are lost in the text export). The ES manual has them; the ones that matter here were viewed in the ES images folder: \verb|000095.jpg| (redundant phrases, ES \S4.4), \verb|000097.jpg| and \verb|000098.jpg| (``mientras'', ES \S4.20), \verb|000099.jpg| (parallel ``que'', ES \S4.22), \verb|000100.jpg| (``entre \dots\ y'', also \emph{entre 2.5-4.0}), \verb|000101.jpg| (``tanto \dots\ como'' and ``tanto \dots\ así como''), \verb|000102.jpg| (``ni \dots\ ni'', ``o \dots\ o''), \verb|000107.jpg| and \verb|000108.jpg| (editorial ``nosotros''). The other chapter 4 images (\verb|000096|, \verb|000103|--\verb|000106|, \verb|000109|--\verb|000112|) are Spanish grammar examples (collective nouns, ``ninguno'', relative pronouns, series) that are author-only.
+
+\section{Principles used to decide the level}
+\begin{itemize}
+  \item A style or bias check may use \emph{only} words and phrases that are printed in the book as examples of what to avoid (or as the recommended alternative). Nothing is added from outside knowledge. A phrase the book prints only in a quotation of what is wrong, with no instruction, is still the book's own example; where the book words it as ``may'' or ``often'', the entry is tier 2 (see below).
+  \item Two tiers, so a noisy list can be switched without losing the quiet one. \textbf{Tier 1}: an exact term or phrase that is almost never right in the author's own words (``the homeless'', ``period of time''). Enabled by the opt-in switch. \textbf{Tier 2}: the term is in the book, but the same string is common in correct text (homographs, ``seniors'' in ``high school seniors'', ``minorities'' in ``sexual and gender minorities''), or the book words the rule softly. Enabled only by a second switch. Both tiers are \emph{advisory}: they never become errors under \verb|check=strict|.
+  \item Every finding says what the book recommends instead, and cites the section (EN and ES numbers).
+  \item The class never rewrites; a finding is a log line and a line in the report file.
+\end{itemize}
+
+\section{Sections reviewed}
+Result: \emph{conforms} (the spec row and the planned level are right), \emph{finding} (Id), or \emph{recorded reason}. ``Tier'' in the note means the check tier of this report. The level column is the confirmed level (A0 author only, A1 documented, A3 checked; no row is A2 or A4 here: nothing in chapters 4--5 can be made automatic without touching the author's words, and no macro would help).
+\begin{longtable}{@{}p{0.42in}p{0.42in}p{1.05in}p{0.55in}p{3.0in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (rule IDs; images)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+4.1 & 4.1 & conforms & A0 & R-STYLE-1. Logical order and consistency cannot be read by a program. \\
+4.2 & 4.2 & finding F-P609-12 & A0, A3 for one list & R-STYLE-1. Transitions are judgment. Only the sentence-initial adverbs ``importantly'' and ``interestingly'' that the book says can often be omitted are a tier 2 candidate. Punctuation balance: A0. \\
+4.3 & --- & conforms & A0 & R-STYLE-2, no ES counterpart. Noun strings need a part-of-speech tagger; the book's examples are not a usable list. \\
+4.4 & 4.3 & finding F-P609-5 & A1, A3 for lists & R-STYLE-3 (and proposed R-STYLE-24). Word choice, consistent terms, synonyms, metaphors, ``feel'' for ``think'', ``significant''. Only ``feel that'' after a first person pronoun is checkable (tier 2). \\
+4.5 & 4.4 & finding F-P609-5 & A3 & R-STYLE-3. Exact printed phrases (EN list of 15, ES list from \verb|000095.jpg|). Tier 1. \\
+4.6 & 4.5 & finding F-P609-4 & A3 & R-STYLE-4 omits the paragraph clause: a paragraph longer than one double-spaced page is too long. Measurable from the line count. Single-sentence paragraphs: no threshold in the book, so A0. \\
+4.7 & 4.6 & conforms & A0 & R-STYLE-5. The book's contrast (``did not address'' versus ``completely overlooked'') needs judgment. \\
+4.8 & 4.7 & finding F-P609-8 & A3 (EN) & R-STYLE-6. Contractions exist only in EN; ES \S4.7 is about colloquialisms only and its two examples are translation artefacts (F-P609-24). \\
+4.9 & 4.8 & conforms & A0 & R-STYLE-7. ``Define on first use'' is a judgment about which terms are specialized. \\
+4.10 & 4.9 & conforms & A0 & R-STYLE-8. Logical comparisons need parsing. \\
+4.11 & 4.10 & finding F-P609-13 & A0, A3 for 3 phrases & R-STYLE-9. The book prints three wrong examples. Tier 2. \\
+4.12 & 4.11 & conforms & A0 & R-STYLE-10 and Table 4.1 (tense by section). Tense cannot be checked reliably; the table is the author's guide (A1). \\
+4.13 & 4.12 & conforms & A0 & R-STYLE-11. Active versus passive is a preference (``both are permitted''); a passive detector would have many false alarms. \\
+4.14 & 4.13 & finding F-P609-6 & A0, A3 for one phrase & R-STYLE-12 (mood). Subjunctive: A0. The hedge ``it would appear that'' is printed with its replacement; proposed R-STYLE-25. \\
+4.15 & 4.14 & finding F-P609-9 & A0 & R-STYLE-13. ES gives other agreement rules (see the finding). \\
+4.16 & 4.15 & findings F-P609-1, F-P609-15 & A1, A3 & R-STYLE-14. ``The author(s)'' is checkable (tier 1); ``we'' for a sole author needs the author count (tier 2). The sole-author man starters break the rule. \\
+4.17 & 4.16 & conforms & A0 & R-STYLE-15; ES \verb|000107.jpg|, \verb|000108.jpg|. Editorial ``we'' is the pronoun in a good sentence too (``As nurses, we \dots''); not detectable. \\
+4.18 & 4.17 & findings F-P609-2, F-P609-14 & A1, A3 & R-STYLE-16. Forms ``(s)he'', ``s/he'', ``he/she'' (tier 1); ``he or she'' (tier 2). The ES section does not discuss ``they'' but ES \S5.5 does give ``elles''. \\
+4.19 & --- & finding F-P609-10 & A3 (tier 2) & R-STYLE-17, EN only. Detectable only with a verb after ``that''. \\
+4.20 & 4.18 & findings F-P609-9, F-P609-10 & A3 (tier 2) & R-STYLE-18. ES \S4.18 teaches ``que/quien'', which is not who/whom. EN: ``preposition + who'' and ``whom + verb'' are printed as errors. \\
+4.21 & 4.19 & findings F-P609-9, F-P609-11 & A3 (tier 2, VERIFY) & R-STYLE-19. ES \S4.19 is about ``que'' with or without commas, not that/which. Very high false-alarm risk in EN. \\
+4.22 & 4.20 & recorded reason & A0 & R-STYLE-20. ``While''/``since'' (``mientras''/``desde'') are only wrong when not temporal, which a program cannot tell; images \verb|000097.jpg|, \verb|000098.jpg|. One ES phrase (``mientras que'') is a tier 2 option; EN none. \\
+4.23 & 4.21 & conforms & A0 & R-STYLE-21. Misplaced and dangling modifiers need parsing. The ES table is a translation of the EN one. \\
+4.24 & 4.22 & finding F-P609-7 & A0, A3 for 3 patterns & R-STYLE-22 (and proposed R-STYLE-27). Printed errors: ``between 2.5--4.0'', ``both \dots\ as well as''; ES \verb|000100.jpg|, \verb|000101.jpg|. \\
+4.25--4.30 & 4.23--4.28 & conforms & A0 & R-STYLE-23. Writing process advice; nothing to check. Mentioned in the guide only as a pointer (F-P609-23). \\
+5.1 & 5.1 & finding F-P609-16 & A1, A0 & R-BIAS-1. Specificity and relevance are judgment. The ``specificity by topic'' bullets are an A1 checklist. \\
+5.2 & 5.2 & finding F-P609-16 & A1, A3 for 5 nouns & R-BIAS-2. Adjectives as nouns (``the gays'', ``schizophrenics'') are printed; ordering of groups and false hierarchies are A0 (also relevant to tables, P6-01). \\
+5.3 & 5.3 & finding F-P609-17 & A1, A3 & R-BIAS-3. \\
+5.4 & 5.4 & finding F-P609-18 & A1, A3 & R-BIAS-4. Person-first and identity-first are both allowed: no check may prefer one. \\
+5.5 & 5.5 & finding F-P609-19 & A1, A3 & R-BIAS-5 and proposed R-BIAS-16. \\
+5.6 & 5.6 & finding F-P609-3 & A1, A3 & R-BIAS-6 and proposed R-BIAS-12. ``Subjects'' is acceptable: it is not flagged. \\
+5.7 & 5.7 & finding F-P609-20 & A1, A3 & R-BIAS-7 (R-CAP-2) and proposed R-BIAS-13. The ES manual capitalizes group names in a way Spanish orthography does not: no ES capitalization check. \\
+5.8 & 5.8 & finding F-P609-21 & A1, A3 & R-BIAS-8 and proposed R-BIAS-14. Defining ``LGBTQ'' on first use is the abbreviation check of P6-13 (\S6.25). \\
+5.9 & 5.9 & finding F-P609-22 & A1, A3 & R-BIAS-9 and proposed R-BIAS-15. \\
+5.10 & 5.10 & conforms & A0 & R-BIAS-10. Reporting by intersecting groups (the book's example of ``20 participants were \dots'') is a data-reporting choice. \\
+\end{longtable}
+
+\section{Findings}
+Class: violation, free choice, publisher typesetting, limit, content rule not yet in the spec. Level: confirmed A0--A4. ``VERIFY'' marks an entry that needs a look at the printed book or a decision of the owner.
+\begin{longtable}{@{}p{0.55in}p{0.8in}p{0.6in}p{1.55in}p{0.6in}p{0.3in}p{0.9in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P609-1 & R-STYLE-14 & \S4.16 / \S4.15 & Book: ``do not use the pronoun we to refer to yourself if you do not have coauthors''. The two sole-author starters \verb|templates/man-en| and \verb|man-es| (author Ana Lopez, line 16: ``We have no known conflict of interest to disclose'', ES ``No tenemos conflictos de interés que declarar'') break it. The jou starters have two authors, so ``We'' is correct there. The same sentence is the example in \verb|docs/usage.tex| line 156 (one author) and \verb|docs/ai-guide.tex| line 381. & violation & A3 & P6-09.1 (fix); P6-17 (check C-05) \\
+F-P609-2 & R-STYLE-16 & \S4.18 / \S4.17, \S5.5 & The spec says ES \S4.17 ``does not discuss singular they''. True for \S4.17, but ES \S5.5 (``Género y uso de pronombres'') recommends the neutral ``elles''/``ellxs'' and ``su'' for a person whose pronouns are unknown, and says to avoid ``él o ella'', ``él/ella''. The spec also lacks ``themself'' as acceptable and the forms to avoid. & violation (spec text) & A1 & Spec amendment A-1, merged by P6-18 \\
+F-P609-3 & R-BIAS-6 & \S5.6 / \S5.6 & Book: ``participants'' and ``subjects'' are both acceptable; ``subjects'' and ``sample'' are \emph{also} customary in established terms. The spec says only the second half, so a reader may think ``subjects'' is discouraged (the task text of P6-09 had the same idea). Missing from the spec: patient or client, case versus person, ``borderline'' and ``at risk'', ``failed'', ``participants were run''. & content rule not yet in the spec & A1, A3 & R-BIAS-12 (proposed); C-23, C-24 for P6-17 \\
+F-P609-4 & R-STYLE-4 & \S4.6 / \S4.5 & Book: paragraphs longer than one double-spaced manuscript page risk losing readers; single-sentence paragraphs are abrupt. The spec has only the sentence clause. & content rule not yet in the spec & A3 & Amendment A-2; check C-08 for P6-17 \\
+F-P609-5 & R-STYLE-3 & \S4.4--4.5 / \S4.3--4.4 & Book \S4.5 prints 3 wordy and 14 redundant phrases (ES: \verb|000095.jpg|). Book \S4.4 also asks: use a term consistently, use synonyms with care, avoid mixed metaphors, clichés, heavy alliteration; ``feel'' for ``think''. None of it is in the spec beyond ``avoid wordiness''. & content rule not yet in the spec & A1, A3 & R-STYLE-24 (proposed); checks C-01, C-06 \\
+F-P609-6 & R-STYLE-12 & \S4.14 / \S4.13 & Book: do not use ``would'' to hedge: ``it would appear that'' becomes ``it appears that''. ES: ``parece que'' instead of ``parecería que'' for a highly verifiable fact. Not in the spec. & content rule not yet in the spec & A3 & R-STYLE-25 (proposed); check C-07 \\
+F-P609-7 & R-STYLE-22 & \S4.24 / \S4.22 & Book: ``between 2.5 and 4.0 years old'', not ``between 2.5--4.0''; never ``both \dots\ as well as''; ES ``entre 2.5 y 4.0'' (\verb|000100.jpg|) and never ``tanto \dots\ así como'' (\verb|000101.jpg|). The spec has only the generic parallelism rule. & content rule not yet in the spec & A3 & R-STYLE-27 (proposed); checks C-09, C-10 \\
+F-P609-8 & R-STYLE-6 & \S4.8 / \S4.7 & Contractions: the book allows them only in a direct quotation, as a linguistic example, or in an idiom. EN only. The rule is in the spec but nothing checks it. & limit & A3 & C-02 for P6-17 \\
+F-P609-9 & R-STYLE-13, R-STYLE-18, R-STYLE-19 & \S4.15, 4.20, 4.21 / \S4.14, 4.18, 4.19 & The spec cites the ES sections as counterparts, but the Spanish text says other things. ES \S4.14: with ``junto con'' and ``así como'' the verb may be singular or plural; with ``o''/``ni'' and a singular and a plural noun the verb is \emph{always plural} (EN: agrees with the nearer noun). ES \S4.18 and \S4.19 teach ``que''/``el que''/``el cual''/``quien'' and, for ``que'', the \emph{especificativa} (no commas) versus \emph{explicativa} (commas) clause. They do not teach who/whom or that/which. & free choice & A0 & Amendment A-3; no ES check \\
+F-P609-10 & R-STYLE-17, R-STYLE-18 & \S4.19, 4.20 / \S4.18 & ``Who'' for people (EN only); ``whom'' after a preposition. Printed errors: ``the students that completed'', ``each of who'', ``whom passed''. No check exists. & limit & A3 (tier 2) & C-11, C-12 for P6-17 \\
+F-P609-11 & R-STYLE-19 & \S4.21 / \S4.19 & Printed: ``which'' for nonrestrictive (comma) only. EN ``which'' without a comma is right in questions, after prepositions (``in which'') and in ``determine which''. & limit & A3 (tier 2, VERIFY) & C-13 for P6-17, optional \\
+F-P609-12 & R-STYLE-1 & \S4.2 / \S4.2 & Book names ``importantly'' and ``interestingly'' as adverbs that can often be omitted; ES gives ``importantemente'', ``interesantemente''. & limit & A3 (tier 2) & C-14 for P6-17, optional \\
+F-P609-13 & R-STYLE-9 & \S4.11 / \S4.10 & Three printed wrong examples: ``rat couples'', ``the theory concludes'', ``the study extrapolated''. & limit & A3 (tier 2) & C-15 for P6-17, optional \\
+F-P609-14 & R-STYLE-16 & \S4.18, \S5.5 / \S4.17, \S5.5 & Book: avoid ``(s)he'', ``s/he'', ``he/she''; ``he or she'' and ``she or he'' only sparingly; do not alternate he and she; do not use ``he'' or ``she'' alone as generic. Only the first group is a fixed string. & content rule not yet in the spec & A3 & R-STYLE-26 (proposed); C-03 for P6-17 \\
+F-P609-15 & R-STYLE-14 & \S4.16 / \S4.15 & Book: never ``the author(s)'' or ``the researcher(s)'' for oneself or coauthors; ``we'' for a sole author is wrong. No check. & limit & A3 & C-04, C-05 for P6-17 \\
+F-P609-16 & R-BIAS-1, R-BIAS-2 & \S5.1--5.2 / \S5.1--5.2 & Missing from the spec: avoid adjectives as nouns (printed: ``the gays'', ``the poor'', ``schizophrenics'', ``the learning disabled'', ``drug users''); avoid false hierarchies (``normal'', the order of groups: do not list the dominant group first by default; also for table and graph order); operational labels (``LD group'') and series abbreviations. & content rule not yet in the spec & A1, A3 & R-BIAS-11 (proposed); C-16 for P6-17; table order to P6-01 as a note \\
+F-P609-17 & R-BIAS-3 & \S5.3 / \S5.3 & Spec has older adults, ``seniors'', ``elderly'' and open-ended ages. Missing: ``senile'' (use ``dementia''), group names as adjectives only (``young-old individuals''), generational names only for studies of generations, ``males''/``females'' as nouns with the broad-age exception. & content rule not yet in the spec & A1, A3 & Amendment A-4; C-17 for P6-17 \\
+F-P609-18 & R-BIAS-4 & \S5.4 / \S5.4 & Spec lists a few terms. The book prints a longer list with replacements (below, table of C-18). & content rule not yet in the spec & A1, A3 & Amendment A-5; C-18 \\
+F-P609-19 & R-BIAS-5 & \S5.5 / \S5.5 & Missing from the spec: ``preferred pronouns'', ``opposite sex'', ``mankind'', gendered occupational titles, ``transgender'' and ``cisgender'' as nouns, the disparaging terms ``tranny'' and ``transvestite'' (EN) and ``transsexual'' as outdated. & content rule not yet in the spec & A1, A3 & R-BIAS-16 (proposed); C-19 \\
+F-P609-20 & R-BIAS-7, R-CAP-2 & \S5.7 / \S5.7 & Missing from the spec: outdated or pejorative terms (``Caucasian'', ``Oriental'', ``Negro'', ``Afro-American'', ``Eskimo'', ``tribe''), ``the Black race'' (essentialism), ``minorities'', non-parallel pairs, capitalization of ``Indigenous''/``Aboriginal'' and lowercase ``black''/``white'' for people. ES \S5.7 capitalizes names such as ``Negro'', ``Blanco'', ``Asiático Americano'' and ``Pueblos Indígenas'' following the English; this is not Spanish orthography (VERIFY with the owner; free choice). & content rule not yet in the spec & A1, A3 (EN); none for ES capitalization & R-BIAS-13 (proposed); C-20 \\
+F-P609-21 & R-BIAS-8 & \S5.8 / \S5.8 & Missing from the spec: avoid ``homosexual'' and ``homosexuality''; ``gay men'' or ``gay people'', not ``gays''; ``LGBT'' is outdated; ``sexual identity'' and ``sexual orientation identity''. & content rule not yet in the spec & A1, A3 & R-BIAS-14 (proposed); C-21 \\
+F-P609-22 & R-BIAS-9 & \S5.9 / \S5.9 & Missing from the spec: printed pejorative terms (``ghetto'', ``poverty stricken'', ``welfare reliant'', ``welfare mothers''), deficit-based labels (``high school dropouts'', ``poorly educated''), ``achievement gap'' versus ``opportunity gap''. & content rule not yet in the spec & A1, A3 & R-BIAS-15 (proposed); C-22 \\
+F-P609-23 & R-STYLE-14..16, R-BIAS-1, 2, 4--7, 10 & \S4.16--4.18, ch.~5 / same & The A1 rows promise a checklist or recipe. \verb|docs/ai-guide.tex|, \verb|docs/usage.tex| and \verb|docs/recipes/| say nothing about style or bias-free language (grep for ``bias'', ``contraction'', ``singular they'' finds only ROADMAP and the spec). An author or agent using the guides gets no help. & limit & A1 & P6-09.2 \\
+F-P609-24 & R-STYLE-6, R-BIAS-5, 6, 7 & \S4.7, 5.5, 5.6, 5.7 / same & Several ES passages are translations whose examples are not good Spanish or conflict with another ES section, so they cannot feed a Spanish check (list in section ``Spanish entries that must not be checked''). The class chooses not to check them. & free choice & A0 & none; VERIFY items for the owner \\
+\end{longtable}
+
+\section{Proposed rules}
+Wording in my own words, each with its section. The orchestrator or P6-18 merges them. Levels as confirmed above.
+\begin{longtable}{@{}p{0.85in}p{3.1in}p{0.8in}p{0.35in}p{0.45in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-STYLE-24 & Word choice: use a word or phrase consistently (do not alternate between two ways of naming the same condition); use synonyms with care because they can suggest a difference; do not use ``feel'' for ``think'' or ``believe''; use a word with several meanings (such as ``significant'') only in the sense you make clear; use metaphors and figurative language sparingly; avoid mixed metaphors, clichés, heavy alliteration, rhyme and words with unintended meanings. Wordy phrases and redundant pairs (lists in \S4.5) are replaced by the short form. & \S4.4--4.5 / \S4.3--4.4 & A1, A3 & proposed \\
+R-STYLE-25 & Do not use ``would'' to hedge a statement (write ``it appears that'', not ``it would appear that''); ``would'' keeps its habitual and conditional meanings. In Spanish, the simple conditional is for hypotheses and not for softening a claim (``parece que'' for ``parecería que'' when the fact can be verified). & \S4.14 / \S4.13 & A3 & proposed \\
+R-STYLE-26 & Generic third-person pronouns: use singular ``they'' (forms they, them, their, theirs, themselves, themself); do not use ``he'' or ``she'' alone as generic; do not use ``(s)he'', ``s/he'', ``he/she''; do not alternate he and she; ``he or she''/``she or he'' only sparingly and only if they match the people described; rewrite (rephrase, plural, article, drop the pronoun) when ``they'' is awkward. In Spanish prefer a neutral or plural construction and the person's own pronoun; ES \S5.5 gives ``elles''/``ellxs'' and warns against ``él o ella'' and ``él/ella''. & \S4.18, \S5.5 / \S4.17, \S5.5 & A3 & proposed \\
+R-STYLE-27 & Paired coordinating conjunctions: put the first one immediately before the first member of the parallel pair. Print a range with ``between'' as ``between X and Y'', not with a dash; never combine ``both'' with ``as well as'' (ES: ``tanto'' with ``así como''); in a clause with two parts no comma or semicolon before the conjunction; repeat ``that'' (``que'') in both parts. & \S4.24 / \S4.22 & A3 & proposed \\
+R-BIAS-11 & Labels: do not use an adjective as a noun for people (``the gays'', ``the poor''); do not equate people with a condition (``schizophrenics'', ``drug users''); use an adjective form or a noun with a descriptive phrase (``gay men'', ``people living in poverty''). Compare groups without a norm group (``normal'', ``the general public''), use parallel designations, do not list the dominant group first by default (alphabetical or sample-size order, the same order throughout; also in tables and graphs). Operational group labels are clear and descriptive, not series abbreviations (``LD group''); a pejorative label is never used. & \S5.2 / \S5.2 & A1, A3 & proposed \\
+R-BIAS-12 & Participation in research: ``participants'', ``respondents'', ``subjects'', ``college students'', ``children'' and similar terms are all acceptable. Use ``patient'' for a person who receives health care services and ``client'' (or another term) where that fits the setting. Do not call a person a ``case'' (``people with bipolar disorder were treated''); avoid ``patient management'' and ``patient placement'' (use ``coordination of care'', ``supportive services'', ``assistance''); explain broad terms such as ``borderline'' and ``at risk'' and say who is at risk; avoid ``failed'' for participants (``did not complete''); describe participant actions in the active voice (avoid ``participants were run''). & \S5.6 / \S5.6 & A1, A3 & proposed \\
+R-BIAS-13 & Race and ethnicity, specific terms: avoid ``Caucasian'' (use ``White'' or ``European American'' or a regional or national origin), ``Oriental'' for people, ``Negro'', ``Afro-American'', ``Eskimo''; call an Indigenous group a ``people'' or ``nation'' rather than a ``tribe''; do not use essentialist phrases (``the Black race'', ``the White race''); use parallel designations (``Black and White'', ``Asian Americans and African Americans''); avoid ``minorities'' (use ``people of color'', ``underrepresented groups'', or a modifier such as ``ethnic minority'', or the group's own name); do not assume that members of minority groups are underprivileged. & \S5.7 / \S5.7 & A1, A3 (EN) & proposed \\
+R-BIAS-14 & Sexual orientation, terms: avoid ``homosexual'' and ``homosexuality'' and use identity terms (``bisexual people'', ``queer people''); ``gay men'' or ``gay people'', not ``gays''; ``lesbians'' and ``lesbian women'' are interchangeable; ``straight'' and ``heterosexual'' are both acceptable; ``LGBT'' is considered outdated and any abbreviation is defined on first use; ``sexual identity'' and ``sexual orientation identity'' are replaced by ``sexual orientation''. & \S5.8 / \S5.8 & A1, A3 & proposed \\
+R-BIAS-15 & Socioeconomic status, terms: avoid broad, pejorative or generalizing terms (``the homeless'', ``inner-city'', ``ghetto'', ``poverty stricken'', ``welfare reliant'', ``welfare mothers''); use specific person-first language; avoid deficit-based labels (``high school dropouts'', ``poorly educated'') in favour of specific descriptors (``people who do not have a high school diploma or equivalent''); write ``opportunity gap'' instead of ``achievement gap''; include racial and ethnic descriptors within SES categories. & \S5.9 / \S5.9 & A1, A3 & proposed \\
+R-BIAS-16 & Gendered words: avoid ``preferred pronouns'' (use ``pronouns'' or ``self-identified pronouns''); avoid ``opposite sex'' and ``opposite gender'' (``another sex'', ``mixed gender'', ``same gender''); avoid ``mankind'' and generic ``man'' for all human beings; avoid gendered endings in occupational titles (``police officer'', ``homemaker''); ``transgender'' and ``cisgender'' are adjectives, not nouns; ``birth sex'' and ``natal sex'' are avoided for ``sex assigned at birth''; ``tranny'' and ``transvestite'' are disparaging and ``transsexual'' is outdated and used only for a person who claims it. Where a source uses the dated term, give the historical context. & \S5.5 / \S5.5 & A1, A3 & proposed \\
+\end{longtable}
+
+\subsection{Amendments to existing rules (additions and corrections; proposed, to be merged with a task)}
+\begin{description}[style=nextline,leftmargin=2em]
+  \item[A-1 R-STYLE-16] Replace ``ES \S4.17 does not discuss singular ``they''; it recommends neutral or plural constructions and the person's own pronoun'' by: ES \S4.17 recommends a neutral or plural construction and the person's own pronoun; ES \S5.5 gives the neutral ``elles''/``ellxs'' with ``su'' and warns against ``él o ella'' and ``él/ella''. Add: ``themself'' is acceptable (EN \S4.18). Cross-reference R-STYLE-26.
+  \item[A-2 R-STYLE-4] Add the paragraph clause: paragraphs longer than one double-spaced page are too long; single-sentence paragraphs are abrupt and rare (\S4.6; ES \S4.5).
+  \item[A-3 R-STYLE-13, 18, 19] Add the Spanish differences: ES \S4.14 allows a singular or plural verb after ``junto con'', ``además de'', ``así como'' according to the hierarchy of the subjects, and uses a plural verb for a compound subject with ``o''/``ni'' (EN: the nearer noun); ES \S4.18--4.19 teach the relative pronouns \emph{que/quien/el cual} and explanatory clauses with commas, not who/whom or that/which. Replace ``ES \S4.18 for relative pronouns'' and ``ES \S4.19'' by ``no direct ES counterpart; ES teaches the equivalent distinction''.
+  \item[A-4 R-BIAS-3] Add: ``senile'' and ``senility'' are avoided (``dementia'', specify the type); combined group names for older adults are adjectives, with specific ages; generational names are used only when studies of generations are discussed; avoid ``aging dependents'' and negative attitudes to ageing; ``males'' and ``females'' as nouns are appropriate only for a broad age range.
+  \item[A-5 R-BIAS-4] Add the printed terms: avoid ``AIDS victim'', ``brain damaged'', ``cripple'', ``substance abuser'', ``the mentally retarded'', ``a paraplegic'', ``an epileptic'' (person-first alternatives printed: ``person with AIDS'', ``person with a traumatic brain injury'', ``person with a physical disability'', ``people with substance use disorders'', ``people with intellectual disabilities'', ``a person with paraplegia'', ``a youth with epilepsy''); identity-first constructions allowed (``blind person'', ``autistic person'', ``amputee''); the label of the group wins over style; mention a disability only when relevant.
+  \item[A-6 R-BIAS-6] Replace ``\dots\ `subjects' and `sample' remain customary in established statistical terms'' by: ``participants'' and ``subjects'' are both acceptable; ``subjects'' and ``sample'' are also customary in established statistical terms and designs. Move the rest to R-BIAS-12.
+  \item[A-7 R-STYLE-5 and R-STYLE-7] Optional: add the printed contrast (``did not address'' acceptable, ``completely overlooked'' not) and the euphemistic-jargon example, for the guide.
+\end{description}
+
+\section{Requests to check tasks (A3)}
+All requests are for \textbf{P6-17} (\verb|tex/apa7x-check-style.lua|, \verb|tex/apa7x-lang-check-style-en.def|, \verb|tex/apa7x-lang-check-style-es.def|) unless another task is named, and need \textbf{P6-12} (the framework) for the points of the next subsection. The check of paragraph length also needs access to the typeset lines; the check on single authorship needs the author list from the class.
+
+\subsection{What the framework must offer (request to P6-12)}
+\begin{itemize}
+  \item A \emph{style} group with its own switch, off by default: tier 1 with \verb|style=on|, tier 1 and 2 with \verb|style=all| (names are a proposal). The group is \emph{never} escalated by \verb|check=strict|, because the rules are advisory.
+  \item Text to scan: only the author's text of the language in force at that point (an English word list is not run over a Spanish passage and the other way round). Not scanned: class-generated strings (headings such as ``References'', labels, table captions' ``Table 1'' prefix), the reference list, bibliography data, citations, URLs, verbatim and listings, math, code, \verb|\verb|, and the text of a block quotation or any quotation marks (a direct quotation keeps the participant's or the author's words; book \S5.2 even warns that participants may use slurs and that the author must be careful before repeating them). Footnotes, table cells, table notes, captions and headings \emph{are} scanned.
+  \item A way to mark a \emph{mention}: a word shown as a linguistic example or discussed as a term (for example the user manual that explains why ``Caucasian'' is discouraged) is exempt. It may be the same in-place suppression the framework already has for one finding.
+  \item Each finding carries: rule ID, EN and ES section, the matched text, the book's alternative (a language file string with the term as a parameter), page. One finding per occurrence; a repeated term may be summarized in the report file but each page is listed.
+  \item Match rules: case-insensitive unless a row says otherwise; whole words only; no stemming; a term is matched across a line break and across normal inter-word spaces; hyphen and non-breaking hyphen count as the same hyphen (``wheelchair-bound'' and ``wheelchair bound''). Matching never touches a word in a citation call.
+\end{itemize}
+
+\subsection{Checks}
+Level of each check: tier 1 (T1) or tier 2 (T2); language EN or ES. ``Silent'' lists the contexts where the check must say nothing, in addition to the general exclusions above. The term lists are described in the next subsection; P6-17 builds them from the local manuals.
+\begin{longtable}{@{}p{0.45in}p{0.85in}p{0.3in}p{1.7in}p{1.4in}p{0.3in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule, section EN / ES} & \textbf{Lang} & \textbf{Pattern} & \textbf{Silent also when} & \textbf{Tier} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C-01 & R-STYLE-3, \S4.5 / \S4.4 & EN, ES & Exact phrase of the EN or ES list of C-01 (see the list table). & A quotation; the phrase inside a longer idiom is still reported (exact phrase from the book). & T1 \\
+C-02 & R-STYLE-6, \S4.8 / --- & EN & Contraction: a lowercase letter group followed by n't, 're, 've, 'll, 'm or 'd; or one of it's, let's, that's, there's, here's, what's, who's, where's, he's, she's. A possessive 's after a noun and a plural possessive are \emph{not} matched. The message for ``can't'' says ``cannot''; for ``it's'' it says ``is it a contraction of it is or it has? possessive is its'' (book: ``its purpose was''). & Direct quotation (the book keeps a participant's ``let's go''); a word quoted as a linguistic example (``who's'' versus ``whose''); an idiom or saying (``you can't take it with you''), which the author marks as mention; names with an apostrophe (O'Brien, D'Angelo) are not matched because the stem before the apostrophe is not lowercase. & T1 \\
+C-03 & R-STYLE-26, \S4.18, \S5.5 / \S4.17, \S5.5 & EN, ES & EN: (s)he, s/he, he/she, she/he. ES: él/ella, ella/él. List C-03. & Quotation; a source's title. & T1 \\
+C-03b & same & EN, ES & EN: he or she, she or he. ES: él o ella, ella o él. Message: ``use sparingly, only if the people described use these pronouns; otherwise ``they'' or rewrite'' (EN); ``construcción neutral o plural'' (ES). & Quotation. & T2 \\
+C-04 & R-STYLE-14, \S4.16 / \S4.15 & EN, ES & EN: the author(s), the researcher(s). ES: el/los autor(es), el/los investigador(es), el(los) autor(es). The literal ``(s)'' makes it a generic reference to oneself. & Quotation; a source's title. & T1 \\
+C-05 & R-STYLE-14, \S4.16 / \S4.15 & EN, ES & A document with exactly one declared author and a text that uses first person plural: EN we, our, ours, us, ourselves; ES nosotros, nosotras, nuestro, nuestra, nuestros, nuestras. The author list comes from the class. & Quotation; a document whose single author is a group or an organization (the check cannot tell: that is why it is tier 2; the framework may offer a per-rule switch). Starter sentences in \verb|disclosures| and \verb|acknowledgments| are scanned too (see F-P609-1). Spanish verb endings (``evaluamos'') are \emph{not} detected. & T2 \\
+C-06 & R-STYLE-24, \S4.2--4.4 / \S4.2--4.3 & EN, ES & ``feel that'' preceded by I or we (EN); ``siento que'', ``sentimos que'' (ES); sentence-initial ``Importantly,'' ``Interestingly,'' ``More importantly,'' (EN) and ``Importantemente,'' ``Interesantemente,'' (ES). & Quotation; participants' feelings (``participants feel that'' is not matched: only a first person subject). & T2 \\
+C-07 & R-STYLE-25, \S4.14 / \S4.13 & EN, ES & EN ``it would appear that'' (T1); ES ``parecería que'' (T2, because the ES manual limits it to highly verifiable facts). & Quotation. & T1 / T2 \\
+C-08 & R-STYLE-4, \S4.6 / \S4.5 & both & A body paragraph whose typeset height is larger than the text height of one page. Report once per paragraph with its first words. The framework may count lines instead of height. Single-sentence paragraphs are not reported (the book gives no number). & A block quotation, a list, a table, an equation, the abstract, the reference list, a title page and a figure; a paragraph that is itself split by a float. & T1 \\
+C-09 & R-STYLE-27, \S4.24 / \S4.22 & EN, ES & ``between'' (``entre'') followed by two numbers joined by a hyphen or an en dash (printed: between 2.5--4.0; entre 2.5-4.0). The message gives the book's form ``between X and Y''. & Quotation; a date range of a title; ``between'' separated from the numbers by words (not matched). & T1 \\
+C-10 & R-STYLE-27, \S4.24 / \S4.22 & EN, ES & EN: ``both'' and, in the same sentence with no ``and'' between, ``as well as''. ES: ``tanto'' and, in the same sentence with no ``como'' between, ``así como''. & Quotation; the pair crosses a sentence end. & T1 \\
+C-11 & R-STYLE-17, \S4.19 / --- & EN & ``that'' after a plural noun of the people-noun list (design notes), when the next word is a form of be or have, a modal, or ends in -ed (a relative clause); not when the next word is a determiner, pronoun or noun (``told participants that the task''). The message: ``who'' for people. & Quotation; animals (``the rats that'' is correct and is not in the list). & T2 \\
+C-12 & R-STYLE-18, \S4.20 / --- & EN & A preposition (of, to, with, for, by, from, about, in, on, at) followed by ``who'' (printed: each of who); and ``whom'' followed by a verb form (was, were, is, are, had, have, has) or a word ending in -ed (printed: whom passed). Not ``whom'' followed by do, did, does or by a determiner or noun. & Quotation; ``Who'' at the start of a title or a question; ``to whom'' is not matched. & T2 \\
+C-13 & R-STYLE-19, \S4.21 / --- & EN & ``which'' with no comma before it, following a noun, and followed by a verb form (was, were, is, are, has, had, have, ends in -ed). Not preceded by a preposition, a conjunction (and, or, but), a verb of asking or knowing (know, ask, determine, decide, see, show, learn, identify, examine, test, indicate, whether, about) or at the start of a sentence. Optional: leave unbuilt if the first run still gives noise. VERIFY. & Quotation. & T2 \\
+C-14 & R-STYLE-9, \S4.11 / \S4.10 & EN, ES & Exact phrases: EN ``rat couples'', ``theory concludes'', ``theory concluded'', ``study extrapolated''; ES ``parejas de ratas'', ``la teoría concluye'', ``el estudio extrapoló''. & Quotation. & T2 \\
+C-15 & R-STYLE-6 (colloquialisms), \S4.8 / \S4.7 & EN, ES & EN T1 ``gonna''; T2 ``quite a large part'', ``practically all'', ``very few'', ``to write up''. ES T2 ``una parte bastante grande'', ``prácticamente todo'', ``muy poco''. The message names the book's reason (approximations weaken empirical statements). & Quotation; ``write-up'' as a noun; the ES examples ``redactar'' and ``ir'' are \emph{not} used (F-P609-24). & T1 / T2 \\
+C-16 & R-BIAS-11, \S5.2, \S5.8 / same & EN, ES & List of this check (adjectives as nouns).. & Quotation; title of a reference. & T1 / T2 \\
+C-17 & R-BIAS-3, \S5.3 / same & EN, ES & List of this check (age).. & Quotation; ``high school seniors'' and ``college seniors'' (``seniors'' in tier 2, silent after high school, college, university or a school year word); an eligibility criterion cannot be detected, so the open-ended ages are tier 2 and the message says ``unless it is an eligibility criterion''. & T1 / T2 \\
+C-18 & R-BIAS-4, \S5.4 / same & EN, ES & List of this check (disability).. & Quotation; title of a scale or instrument; the capitalized label ``Deaf''. & T1 / T2 \\
+C-19 & R-BIAS-16, R-BIAS-5, \S5.3, \S5.5 / same & EN, ES & List of this check (gender and sex).. & Quotation; the discussion of the term itself (mention); ``males''/``females'' in animal research (cannot be detected: tier 2 with the message naming the exception). & T1 / T2 \\
+C-20 & R-BIAS-13, R-BIAS-7, \S5.7 / same & EN (ES partly) & List of this check (race and ethnicity).. Capitalization: lowercase ``black'' or ``white'' directly before a people noun (design notes). & Quotation; a reference title; an organization or historical name (``United Negro College Fund'': the reason ``Negro'' is tier 2). & T1 / T2 \\
+C-21 & R-BIAS-14, \S5.8 / same & EN, ES & List of this check (sexual orientation).. & Quotation; names of organizations (``LGBT Center'') and references; historical or clinical discussion marked as mention. & T1 / T2 \\
+C-22 & R-BIAS-15, \S5.9 / same & EN, ES & List of this check (socioeconomic status).. & Quotation; reference titles (``achievement gap'' is common in titles). & T1 / T2 \\
+C-23 & R-BIAS-12, \S5.6 / same & EN (ES partly) & EN T1 ``patient management'', ``patient placement'', ``participants were run'', ``subjects were run''; T2 ``participants failed to'' and the same with subjects, respondents, children, students, patients, clients; ``at-risk students'', ``the diagnosis was borderline'' (message: say who is at risk, and the clinical meaning). ES T1 ``manejo del paciente'', ``ubicación del paciente''; T2 ``fallaron al completar'' with a people noun, ``estudiantes en riesgo'', ``el diagnóstico fue limítrofe''. & Quotation; ``failed to converge'' (subject is not a people noun, not matched). & T1 / T2 \\
+C-24 & R-BIAS-12, R-BIAS-6, \S5.6 / same & EN, ES & \textbf{Negative request}: do \emph{not} flag ``subjects'', ``sample'' or ``muestra'', ``sujetos''. The book says they are acceptable (\S5.6 first paragraph). A test must prove silence on ``between-subjects design''. & --- & --- \\
+\end{longtable}
+
+\subsection{Term lists: what is recorded here and what is not}
+The book is copyrighted. This report therefore does \emph{not} reproduce its term lists. For each list it gives the check id, the rule, the sections, the approximate number of terms and at most three short examples. P6-17 builds each list by reading the cited sections of the local EN and ES manuals at implementation time. If a check needs a term list in the repository, the list stores only the terms needed for detection, and P6-17 justifies each term in the task Log (section of the book, tier, silent contexts). The book's alternative wording is not stored either: the message points to the section (EN and ES numbers), and a short alternative may be quoted only when it is a few words.
+
+\begin{longtable}{@{}p{0.4in}p{0.6in}p{0.9in}p{0.45in}p{2.5in}p{0.55in}@{}}
+\toprule
+\textbf{Check} & \textbf{Rule} & \textbf{Sections EN / ES} & \textbf{Terms} & \textbf{Examples (from the book)} & \textbf{Tier} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C-01 EN & R-STYLE-3 & \S4.5 & about 15 & ``at the present time'', ``period of time'', ``a sum total'' & T1 \\
+C-01 ES & R-STYLE-3 & \S4.4 (image \texttt{000095.jpg}) & about 15 & ``suma total'', ``periodo de tiempo'', ``resumir brevemente'' & T1 \\
+C-03 & R-STYLE-26 & \S4.18, \S5.5 / \S4.17, \S5.5 & 4 EN, 2 ES (T1); 2 EN, 2 ES (T2) & ``s/he'', ``(s)he''; ES ``él/ella'' & T1, T2 \\
+C-04 & R-STYLE-14 & \S4.16 / \S4.15 & 2 EN, 3 ES & ``the author(s)''; ES ``el/los autor(es)'' & T1 \\
+C-15 & R-STYLE-6 & \S4.8 / \S4.7 & 1 + 4 EN, 3 ES & ``gonna''; ES ``prácticamente todo'' & T1, T2 \\
+C-14 & R-STYLE-9 & \S4.11 / \S4.10 & 4 EN, 3 ES & ``rat couples'', ``theory concludes'' & T2 \\
+C-16 & R-BIAS-11 & \S5.2, \S5.8 / same & about 6 EN, 7 ES & ``the gays'', ``schizophrenics'', ``drug users'' & T1, T2 \\
+C-17 & R-BIAS-3 & \S5.3 / same & about 15 EN, 10 ES & ``the elderly'', ``senile'', ``under 18 years'' & T1, T2 \\
+C-18 & R-BIAS-4 & \S5.4 / same & about 20 EN, 15 ES & ``hearing-impaired'', ``wheelchair bound'', ``high functioning'' & T1, T2 \\
+C-19 & R-BIAS-16 & \S5.5, \S5.3 / same & about 13 EN, 6 ES & ``birth sex'', ``opposite sex'', ``preferred pronouns'' & T1, T2 \\
+C-20 & R-BIAS-13, R-BIAS-7 & \S5.7 / same & about 35 EN, 12 ES & ``Caucasian'', ``Asian-American'' (hyphen), lowercase ``black'' before a people noun & T1, T2 \\
+C-21 & R-BIAS-14 & \S5.8 / same & about 10 EN, 8 ES & ``sexual preference'', ``homosexual'' & T1, T2 \\
+C-22 & R-BIAS-15 & \S5.9 / same & about 12 EN, 10 ES & ``the homeless'', ``welfare mothers'', ``achievement gap'' & T1 \\
+C-23 & R-BIAS-12 & \S5.6 / same & about 8 EN, 5 ES & ``patient management'', ``participants were run'' & T1, T2 \\
+\end{longtable}
+
+Design notes that stay (they are decisions of this review, not book text):
+\begin{itemize}
+  \item People nouns for C-11 and C-20 (participants, students, children, patients, women, men, people, and similar): a proposal of about 16 nouns, not a quotation.
+  \item Identity-first terms that \S5.4 accepts (for example ``autistic person'') are never flagged; ``subjects'' and ``sample'' are never flagged (C-24).
+  \item Terms left out on purpose because the same string is ordinary in correct text: EN ``invalid'', ``nuts'', ``alcoholic'' (singular), ``the projects''; ES ``inválido'', ``loco'', ``señores'', ``arrabal'', ``humanidad'', ``hombre'' as a generic, ``travesti'' (also a self-identification term in Latin America; VERIFY with the owner).
+  \item Context-dependent entries stay tier 2: ``the poor'' (only before a verb or punctuation), ``seniors'' (silent after high school, college, university), ``minorities'' (silent after ethnic, racial, sexual, gender, and in ``sexual and gender minorities''), ``tribe'' (only near Indigenous or Native), ``Negro'' (names of organizations), ``males''/``females'' as nouns (animal research), open-ended ages (eligibility criteria), ES ``necesidades especiales''.
+  \item No ES capitalization or hyphen check for racial and ethnic names: the ES manual copies the English capitals, which conflicts with Spanish orthography (free choice, VERIFY).
+\end{itemize}
+
+\subsection{Tests the check task must write}
+For every check: one document that must warn (with the term, the section and the book's alternative in the message) and one that must stay silent: the same term inside a quotation, inside a reference-list title, inside \verb|verbatim|, and as a marked mention. Tier 2 terms warn only with \verb|style=all|. Silence tests for the homographs named above: ``between-subjects design'', ``high school seniors'', ``sexual and gender minorities'', ``failed to converge'', ``Oriental rug'', ``alcoholic beverages'', ``invalid data'', ``the poor quality'', ``write-up''. The user manual \verb|documentationApa/| must compile without a style warning (it is the project's dogfood corpus; see the next section).
+
+\subsection{Spanish entries that must not be checked (F-P609-24)}
+\begin{itemize}
+  \item ES \S4.7 colloquialism examples ``redactar'' for ``reportar'' and ``ir'' for ``asistir a'': they translate the English ``write up'' and ``gonna'' pair; ``redactar'' and ``ir'' are normal Spanish.
+  \item ES \S5.6 ``los participantes fueron evaluados'' as a passive to avoid: a translation of ``the participants were run''; the same ES manual uses a passive example in \S4.12 and \S4.13 as acceptable. Not checked.
+  \item ES \S5.5 ``travesti'', ES \S5.1 and \S5.5 ``hombre''/``humanidad'', ES \S5.4 ``inválido'', ``loco'', ES \S5.9 ``arrabal'': see the table notes above.
+  \item ES \S5.7 capitalization of ethnic and racial names and hyphenation: not checked (above).
+  \item ES \S5.5 ``elles''/``ellxs'': the manual recommends them, but the Spanish Academy norm differs. The class does not check or suggest ``elles'': the message for \verb|él/ella| recommends a neutral or plural construction (the wording of ES \S4.17), and quotes \S5.5 as the place to read.
+\end{itemize}
+
+\section{Corpus test of the lists (false alarms)}
+The tier 1 lists described above (wordiness, contractions, pronoun forms, ``the author(s)'', ``it would appear that'', ``between X--Y'', ``both \dots\ as well as'', the bias terms with homographs excluded) were run as case-insensitive regular expressions over the project's own sources: \verb|documentationApa/**/*.tex|, \verb|templates/**/*.tex| and \verb|tests/**/*.tex| (comments removed). Result: \textbf{no hit} for contractions, ``the author(s)'', ``he/she'' forms, wordy and redundant phrases, ``between X--Y'', ``both \dots\ as well as'', ``it would appear'', who/that, which without comma, ``gonna'' and approximations, and the bias terms. The only hits were first person plural (``We'') in the \verb|disclosures| and \verb|acknowledgments| texts of the sole-author man starters and some tests (F-P609-1) and in the user manual, whose author is the group ``The apa7x Project'' (the false alarm of C-05, which is why it is tier 2). The scan was a throwaway script outside the repository; P6-17 repeats it as a test over these folders.
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-09.1-single-author-voice.tex|: the sole-author man starters (man-en, man-es), usage and guide examples use ``We''/``Tenemos''; fix them, with a script test (F-P609-1).
+  \item \verb|tasks/P6-09.2-guide-style-bias.tex|: add the A1 guidance (style and bias-free checklist) to \verb|docs/ai-guide.tex|, \verb|docs/usage.tex| and a new recipe (F-P609-23; also records the proposed-rule IDs and the option names of P6-17).
+  \item Check requests C-01 to C-24 for P6-17 (and the framework request for P6-12) are in the section above; the spec text (A-1 to A-7 and the proposed rules) is merged by P6-18.
+\end{itemize}
+
+\section{Summary}
+Sections owned: 40 EN sections (30 in chapter 4, 10 in chapter 5) in 35 table rows; ES counterpart for 38. Conforms: 16 sections (A0, or the spec row and level are already right); recorded reason: 1 (EN \S4.22); with findings: 23. Findings: 24 (violation 2, free choice 2, publisher typesetting 0, limit 7, content rule not in spec 13). Proposed new rules: 10 (R-STYLE-24 to R-STYLE-27, R-BIAS-11 to R-BIAS-16) and 7 amendments (A-1 to A-7). Fix tasks: 2 (P6-09.1, P6-09.2). Check requests: 25 for P6-17 (C-01 to C-22 with C-03b, C-23, C-24, the last one a negative request) and one framework request group for P6-12. Not checked: the printed English book (to confirm which words are highlighted in the redundancy list, see C-01); the Spanish images of chapter 4 not named in the scope are grammar examples and author-only.
+\end{document}

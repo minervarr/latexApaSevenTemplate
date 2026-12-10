@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Skeleton: literature review article (manual \S1.6). Replaces the body of a starter; see scripts/new-paper.sh.
+% The book does not prescribe Method, Results or Discussion sections for a review: it says what a review does, not how to head it (\S1.6). Arrange the sections by concept or theory, by method, or by the history of the field (\S1.6); the headings below are the skeleton's own suggestion.
+% Abstract (\S2.9, \S3.3): edit it in the preamble. It states the scope of the literature and the number of items, the period covered, and the general conclusions.
+% Everything from here on is the text of the paper.
+% Level 1 heading: \section. Level 2: \subsection. Level 3: \subsubsection. Levels 4 and 5: \paragraph and \subparagraph.
+% Citations: \parencite{key} gives (Author, year); \textcite{key} gives Author (year). Keys come from refs.bib.
+% The paper starts with the text itself: no "Introduction" heading (the title acts as the Level 1 heading, \S2.27).
+% Opening (\S1.6): define and clarify the problem.
+Write the opening paragraph here. Define the problem and say why it matters.
+Sleep supports learning \parencite{grady2019}. According to \textcite{jackson2019}, the evidence is not always consistent.\footnote{Footnotes are optional; write a brief aside here.}
+\section{State of the Research}
+% \S1.6: summarize earlier investigations so that readers know the state of the research. Group them in one of the ways named above.
+\subsection{First Line of Research}
+Summarize and evaluate this group of studies \parencite{aron2019}.
+\subsection{Second Line of Research}
+Summarize and evaluate this group of studies \parencite{kessler2018}.
+\section{Relations, Contradictions and Gaps}
+% \S1.6: point out relations, contradictions, gaps and inconsistencies in the literature.
+Describe what the studies agree on, where they conflict and what is missing.
+\section{Next Steps}
+% \S1.6: suggest next steps toward solving the problem.
+Suggest what research or practice should do next.
+See the~\ref{app:a} for how the sources were found.
+% The reference list, built by biber from refs.bib. Keep it before the appendices.
+\printreferences
+
+% Appendices: \appendix, then one \section per appendix. \ref{label} prints the word (Appendix); the letter appears only with two or more appendices (Appendix A). Do not type the word yourself.
+\appendix
+\section{Search and Selection of Sources}\label{app:a}
+Put material that is too long for the text here (for example, how you found the sources).

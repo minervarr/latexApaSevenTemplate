@@ -1,0 +1,4 @@
+# R-TABLE-P601-c en español
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py place-es "^warn\\tR-TABLE-P601-c\\t.*\\tla tabla de arriba\\t" "^warn\\tR-TABLE-P601-c\\t.*\\tla figura de abajo\\t" "^warn\\tR-TABLE-P601-c\\t.*en la p.gina 3" "^warn\\tR-TABLE-P601-c\\t.*\\t[Pp]oner la [Tt]abla 1 aqu"

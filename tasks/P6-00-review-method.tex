@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-00
+% title: Review method and coverage map of the whole book
+% phase: P6
+% status: done
+% depends_on: []
+% owned_files:
+%   - docs/review/method.tex
+%   - docs/review/coverage.tex
+%   - docs/review/template.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-00 --- Review method and coverage map of the whole book}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Define how every review task works and map \textbf{every section of both manuals} (EN 337 numbered sections, ES 336) to what the class does about it. Conformance means following what the book \emph{says}, not only how it looks.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Extract the section list of EN and ES (chapters 1--12, plus the appendices of the book) and write \verb|docs/review/coverage.tex|: one row per section with the review task that covers it.
+  \item Give every row an \textbf{automation level}: \textbf{A0} author only (the class cannot know); \textbf{A1} documented (checklist or recipe in the guides); \textbf{A2} assisted (a macro or starter that makes the right thing the easy thing); \textbf{A3} checked (the class warns when the text breaks the rule); \textbf{A4} automatic (the class does it, safe because it never changes the author's words). Prefer the highest level that is safe; never rewrite the author's text silently.
+  \item Classify each difference found by a review: \textbf{violation}, \textbf{free choice}, \textbf{publisher typesetting} (not a rule for papers), \textbf{limit} (rule not implemented), \textbf{content rule not yet in the spec}.
+  \item Every finding records: rule ID (existing or proposed), manual section (EN and ES), evidence (image file or rendered page), difference class, automation level, fix or check task.
+  \item List the rules of the book that are missing from \verb|docs/spec/apa7-rules.tex| (it has little on ch.~4, 5 and 6.1--6.31). Missing rules are added to the spec with their section; unsure ones are marked \verb|[VERIFY]| (AGENTS.md \S7).
+  \item Review the compiled output too, not only the class: the user manual \verb|documentationApa/| is a paper written with apa7x and must obey what it teaches (the P5-03 audit did not check it; see the Table~2 finding of 2026-12-06 in \verb|docs/known-issues.tex|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every section of both manuals has a row, an owner task and an automation level.
+  \item[$\boxtimes$] Missing spec rules are listed with the proposed ID.
+  \item[$\boxtimes$] The method needs no further explanation to a reviewer.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p600: claimed.
+2026-12-06 worker-p600: done, status review. Created docs/review/method.tex, coverage.tex (EN 337 rows, ES 337 sections: 335 matched, 2 ES-only 11.11-11.12; 2 EN rows without ES: 4.3, 4.19; ES TOC omits 7.4, 7.9 which exist in text), template.tex. Added 126 rules to docs/spec/apa7-rules.tex (STYLE, BIAS, PUNCT, SPELL, CAP, ITAL, ABBR, NUM-5..10, STAT, EQ-3..5, TABLE-16..20, FIG-9..10, QUOTE-10..13, CITE, ETH, JARS, LEGAL, PUB, TEXT-4..5); 4 rules carry [VERIFY] (BIAS-4, BIAS-5, PUNCT-7 Spanish placement, ABBR-8). Levels in coverage are provisional. Verified: make lint ok; make test 170 tests 0 failed. Open: ES 7.9 title inferred; no per-section rules for ch.9-10 on purpose (R-REF-8); reviewers should re-check wording of new rules.
+2026-12-06 worker-p600: review returned; fixing.
+2026-12-06 worker-p600: review fixes done, status review. Coverage re-levelled (A4 only where the class does it fully with no author content and no checker; counts now A0 68, A1 101, A2 52, A3 81, A4 35, target 2 over 339 rows incl. 2 ES-only); sample papers/tables/figures/reference examples use 'target' (legend added); ch.9-10 split note (typography A4 by biblatex-apa, data A3 via P6-16 or A1); 6.12 limited to TeX line breaking; 8.34 row and summary agree; ownership-authority note (P6-04 Goal overlap); Goal counts fixed (EN 337, ES 336: ES 7.9 has no heading, ES 7.4 exists, so EN rows without ES are 4.3, 4.19, 7.9); ES 4.17 note; method.tex: EN-only/ES-only rows, check and fix tasks in scope, limits need task or reason in definition of done, A4 definition; template.tex: no-ES-counterpart wording, no \verb in Evidence column. Spec: items 9-19 applied (R-PUNCT-7, BIAS-4/5, ABBR-8 without VERIFY; CAP-5, STYLE-16, CITE-3, CITE-4, QUOTE-12, ETH-3, FIG-10, PUB-3); zero VERIFY rules remain. make lint ok; make test see below.
+2026-12-06 orchestrator (review): three independent reviewers checked the new rules against EN/ES text (none invented) and the coverage map; 19 fixes applied by the worker; make lint ok, make test 170/0. Done.
+\end{document}

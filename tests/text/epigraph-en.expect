@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+tagged: yes
+apatest: blockquote-leftmargin = 0.5in +- 0.5pt
+apatest: epigraph-credit-left = 0.5in +- 0.5pt
+text: — Credit Author Name, Source Title
+text: thirteen.
+text: eight. (Cited, 2020)
+text-order: Opening text < Epigraphword < — Credit Author Name < Body after the first < Citedword < (Cited, 2020) < Body after the second

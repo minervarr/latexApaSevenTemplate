@@ -1,0 +1,4 @@
+# two subsections, none, and a skipped level (already warned by the class): silent of the lone check
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py lone-silent-en --absent "R-HEAD-P604-a"

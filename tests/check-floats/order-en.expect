@@ -1,0 +1,4 @@
+# R-TABLE-7, R-FIG-21 (first mention order), R-TABLE-16 (Table 3 is never called out)
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py order-en "^warn\\tR-TABLE-7\\t" "^warn\\tR-FIG-21\\t" "^warn\\tR-TABLE-16\\t.*\\tTable 3\\t"

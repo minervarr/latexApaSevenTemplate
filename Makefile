@@ -56,7 +56,7 @@ APAX_INSTALL = $(TEXMFHOME)/tex/lualatex/apa7x
 install:
 	@test -n "$(TEXMFHOME)" || { echo "make install: TEXMFHOME is empty"; exit 1; }
 	mkdir -p "$(APAX_INSTALL)"
-	cp tex/*.cls tex/*.sty tex/*.def "$(APAX_INSTALL)/"
+	cp tex/*.cls tex/*.sty tex/*.def tex/*.lua "$(APAX_INSTALL)/"
 	@echo "make install: installed in $(APAX_INSTALL)"
 
 uninstall:
@@ -72,7 +72,7 @@ package:
 dist:
 	rm -rf build/dist/apa7x
 	mkdir -p build/dist/apa7x/tex build/dist/apa7x/docs
-	cp tex/*.cls tex/*.sty tex/*.def build/dist/apa7x/tex/
+	cp tex/*.cls tex/*.sty tex/*.def tex/*.lua build/dist/apa7x/tex/
 	cp README.md LICENSE CHANGELOG.tex build/dist/apa7x/
 	cp -r docs/*.tex docs/spec docs/recipes docs/audit build/dist/apa7x/docs/
 	cp -r templates build/dist/apa7x/templates

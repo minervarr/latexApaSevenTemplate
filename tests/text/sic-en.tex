@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+% R-QUOTE-10: \sic gives [sic]; R-QUOTE-7: [emphasis added]; R-EQ-4: full-word equation reference.
+% Both \sic and \emphadded print one space whether or not the author typed a space before them.
+She wrote that they was late\sic{} and \textit{never}\emphadded.
+
+They said it was late \sic{} and \textit{never} \emphadded{} again.
+
+\makeatletter
+\setbox0=\hbox{A\sic{}B}\setbox2=\hbox{A \sic{}B}
+\apax@testlog{sic-gap}{\the\dimexpr\wd0-\wd2\relax}
+\setbox0=\hbox{A\emphadded{}B}\setbox2=\hbox{A \emphadded{}B}
+\apax@testlog{emphadded-gap}{\the\dimexpr\wd0-\wd2\relax}
+\makeatother
+
+\begin{equation}\label{eq:one}
+  y = a + bx
+\end{equation}
+See \eqnref{eq:one} and~\eqref{eq:one}.
+\end{document}

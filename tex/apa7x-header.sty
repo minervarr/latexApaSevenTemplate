@@ -43,12 +43,15 @@
 \edef\apax@rhead@on{\apax@opt{runninghead}}
 \def\apax@rhead@true{true}
 \ifx\apax@rhead@on\apax@rhead@true
+  % printed length: purify (\& is one character, font commands vanish), then count
+  \ExplSyntaxOn
+  \cs_new:Npn \apaxrheadcount #1 { \int_eval:n { \str_count:e { \text_purify:n {#1} } } }
+  \ExplSyntaxOff
   \renewcommand\apax@headerleft{\apax@rhead@text}
-  % --- R-RHEAD-2: at most 50 characters (utf8.len after expansion) ---------
+  % --- R-RHEAD-2: at most 50 characters (utf8.len of the purified, printed text) ---------
   \AtBeginDocument{%
     \begingroup
-      \protected@edef\apax@rhead@expanded{\apax@shorttitle}%
-      \edef\apax@rhead@len{\directlua{tex.sprint(utf8.len(token.get_macro('apax@rhead@expanded')) or 0)}}%
+      \edef\apax@rhead@len{\expandafter\apaxrheadcount\expandafter{\apax@shorttitle}}%
       \apax@testlog{rhead-length}{\apax@rhead@len}%
       \ifnum\apax@rhead@len>50
         \ClassWarning{apa7x}{The running head has \apax@rhead@len\space characters; APA 7 allows

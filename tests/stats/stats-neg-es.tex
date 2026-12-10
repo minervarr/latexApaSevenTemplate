@@ -1,0 +1,11 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es,decimal=comma]{apa7x}
+\makeatletter
+\begin{document}
+% R-NUM-2: a negative value keeps its sign and loses the zero (P6-04.1, P6-01.6)
+Negative: \rstat\ = \stat{-0.43}; \stat{-.43}; \stat{0.43}; \stat{-0.08}; \stat{-1.5}; \stat{+0.2}.
+\apax@testlog{nolead-neg}{\apax@nolead{-0.43}}
+\apax@testlog{nolead-neg-kept}{\apax@nolead{-1.5}}
+\end{document}

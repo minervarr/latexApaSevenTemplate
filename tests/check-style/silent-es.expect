@@ -1,0 +1,4 @@
+# las mismas palabras en sentidos correctos, citas, cursiva, codigo, cita en bloque y referencias: ningun hallazgo
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py silent-es --none

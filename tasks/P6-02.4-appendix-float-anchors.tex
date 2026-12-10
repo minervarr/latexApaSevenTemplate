@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02.4
+% title: Figure A1 and Table A1 link to Figure 1 and Table 1 (duplicate hyperref anchors)
+% phase: P6
+% status: todo
+% depends_on: [P6-02, P6-01.4]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01; shared with P6-01 fixes: do the change after them or merge)
+%   - tex/apa7x-appendix.sty (only if the anchor prefix is set there)
+%   - tests/appx/
+% rules: [R-APPX-4, R-A11Y-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02.4 --- Figure A1 and Table A1 link to Figure 1 and Table 1 (duplicate hyperref anchors)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+The appendix gives figures and tables a letter prefix (Figure A1) by resetting the counter, but hyperref names the anchor from the counter value only, so \verb|figure.1| exists twice (body Figure 1 and Figure A1). Every \verb|\ref| to Figure A1 jumps to Figure 1. Set \verb|\theHfigure| and \verb|\theHtable| with the same prefix as the visible number (also for \verb|equation| and \verb|footnote| if they have the same problem; check).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-02.tex| (finding F-P602-4); \verb|docs/review/method.tex|
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-APPX-4, R-A11Y-4
+\end{itemize}
+
+\section{Evidence (from the review P6-02)}
+\verb|build/P6-02/app.tex|: the log has the warning ignoring duplicate destination with the name figure.1 (4 times) and \verb|qpdf --qdf| shows three link annotations all with \verb|/D (figure.1)|, including the two that cite Figure A1.
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|\apax@floatsetprefix| define the hyperref counter name so it contains the prefix (for example \verb|\theH<type>| = prefix + arabic counter, empty prefix = plain), for tables and figures; check the long-table path (\verb|apalongtable|) and \verb|apafigure*|.
+  \item Test: a body figure and table plus an appendix figure and table; the log has no duplicate destination and a \verb|script:| check shows that the link of the appendix reference points to a distinct destination.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] No ``duplicate destination'' warning in the log of the test (\verb|log-no: duplicate destination|).
+  \item[$\square$] The link of \verb|\ref| to an appendix figure resolves to its own anchor.
+  \item[$\square$] The new test fails without the change; \verb|make test| and \verb|make lint| pass (golden snapshots changed only on purpose, said in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-02.4; APAX_TEST_OUT=build/P6-02.4 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-02: created by the review P6-02.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

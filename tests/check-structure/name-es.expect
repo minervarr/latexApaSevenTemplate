@@ -1,0 +1,4 @@
+# R-TITLE-12 in Spanish: Dra.
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py name-es "^warn\\tR-TITLE-12\\t"

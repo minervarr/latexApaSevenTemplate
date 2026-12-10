@@ -1,0 +1,69 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-16
+% title: Bibliography: linter and citation/reference consistency
+% phase: P6
+% status: done
+% depends_on: [P6-12, P6-05, P6-11, P6-12.1]
+% owned_files:
+%   - scripts/apax-bib-lint.py
+%   - tex/apa7x-check-bib.lua
+%   - tex/apa7x-lang-check-bib-en.def
+%   - tex/apa7x-lang-check-bib-es.def
+%   - tests/check-bib/
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-16 --- Bibliography: linter and citation/reference consistency}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Implement the A2/A3 items of P6-05 and P6-11 without touching how biblatex-apa formats (R-REF-8).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item A \verb|.bib| linter (script, no compile needed): DOI given as a link (known issue), proper nouns not protected in titles, missing required fields for each entry type of Chapter 10, wrong entry types (for example \verb|@article| for a newspaper), \verb|entrysubtype| set, Spanish fields.
+  \item In the compile: every cited key is in the list and every listed entry is cited (\S8.4); personal communications are not in the list (\S8.9); et al.\ and same-author-same-year disambiguation are biblatex-apa's, only verify them in tests.
+  \item Legal entries of Chapter 11: recipes and warnings where the driver is missing.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The linter has a test with a bad \verb|.bib| and a good one.
+  \item[$\boxtimes$] Each compile check has a test that warns and a test that stays silent.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-08 worker-p6-16: claimed; reading the check requests C1 to C8 of P6-05, 1 and 2 of P6-11, C-P607-4 of P6-07 and C4 of P6-10.
+2026-12-08 worker-p6-16: implemented. Linter scripts/apax-bib-lint.py (no compile; messages EN and ES with --lang; ``--nocheck'' tag or rule ID; exit 1 only with --strict and a warn finding). Checks (rule/tag, section): R-REF-16/hash (9.35, bare \# outside braces), R-REF-16/pct (9.35, \% in url), R-REF-16/pubsplit (9.29, ``and'' followed by a company suffix or a lower-case word in publisher, organization, institution, location; silent for a second proper-name publisher), R-REF-12/doilink (9.35), R-REF-5/suffix (9.8, Family, Given, Jr.), R-REF-16/forthcoming (9.14, pubstate forthcoming with a date on an article), R-REF-8/version, typeno, edition (advisory), subtype (10.1, 10.10, 10.4, 10.2, 10.12; entrysubtype values other than the four of known-issues), R-LANG-4/caps (9.19, advisory: capital after . ? !, unprotected acronym, month, weekday, country; only English: langid english, or no langid with --lang en; never legal entries; silent after a colon, in braces, for Roman numerals and single letters, after a short word such as Dr.), R-REF-5/group, allcaps, handle (9.8, 9.9, 9.11), R-REF-15/need-journal, need-booktitle, need-editor (advisory), need-url (9.4, 9.34, 9.16, 10.3, 10.12; need-url only for @online, since a film or an app is cited without an address; nodate-urldate advisory; site: video or audio with organization and no publisher), R-CITE-6/pcomm (8.9, note or title), R-LEGAL-2/isdot (11.3, advisory, legal types), R-LEGAL-3/underscore (11.4, bare underscore in citation, location, title, note of a legal type; url, doi, file are silent).
+2026-12-08 worker-p6-16: compile plugin tex/apa7x-check-bib.lua (area bib, already in the list of areas of apa7x-check.sty) with tex/apa7x-lang-check-bib-en.def and -es.def. It reads the lists of biblatex (blx@nocites, blx@directcites, blx@bibfiles) at finish; no .bbl is needed except for the meta keyword. Rules: R-CITE-3 (8.4) entry listed by nocite and never cited, optional tier style and advisory; R-CITE-P616-a (8.4, provisional ID, request C2) a cited key that is in no .bib file (read from the files themselves, so the first run and a stale .bbl stay silent); R-CITE-1 (8.1, advisory, request C-P607-4) \printreferences with nothing cited, no nocite and a .bib with entries. Silent: nocite star, keyword meta, text typed by hand.
+2026-12-08 worker-p6-16: decision: R-CITE-3 (request C1) is an optional tier (checktiers={style}) and not a default check, because the documents tests/citations/legal-en, legal-es and es-strings list works with nocite on purpose and the brief demands zero findings there (the orchestrator or P6-18 decides whether it becomes default). AtEveryCitekey never runs for a missing key, so C2 uses the biblatex list of direct cites against the .bib files.
+2026-12-08 worker-p6-16: requests skipped. C4 of P6-10 (asterisk for meta-analysis entries and the statement under the label): it needs a class feature (A2, owner P6-05) and the declared article type of P6-15; the keyword meta is already honoured as an exception of R-CITE-3. A2 macro of C8 (personal communication macro): class change, not a check. C5 case words: no list of proper nouns beyond months, weekdays and 19 country names (a title with an unprotected proper noun is not detectable). C6 no date: biblatex-apa prints n.d. by itself (checked: ``(n.d.)'' in EN), so a missing date is correct APA and is silent; need-url for @software, @video, @audio and @dataset skipped (a film, an app, a data set may have no address, 10.10, 10.12). Wrong entry type (newspaper written as @article): no safe pattern, ambiguous. Spanish fields of the step list: no request names a check. C9 (8.17, 8.18 tests) already exist in tests/citations.
+2026-12-08 worker-p6-16: findings on the shipped data (linter, request to the owner of the file): docs/recipes/refs.bib line 116 entry ted2018 has organization YouTube and no publisher: the site name is not printed (R-REF-15/site, F-P605-5), owner of docs/recipes. tests/citations/guide.bib: the 7 findings are the documented pitfalls (whobad, doibad, subtypebad, ptdatabad, ptreportbad, ptpubl, ptedition), true findings by design. The 8 starter refs.bib, documentationApa/refs.bib, docs/recipes/legal.bib, tests/citations/legal.bib, es-strings.bib, etal.bib: 0 findings. Compile checks: 0 findings from the bib plugin on every tests/citations document, the 8 starters (jou-en, man-es, stu-en rebuilt in build/P6-16/ex after a corrupt shared aux of a parallel run) and documentationApa.
+2026-12-08 worker-p6-16: verified: APAX_TEST_OUT=build/P6-16/tests make test T=check-bib 16 tests 0 failed; T=citations 21 tests 0 failed; T=check and T=smoke 33 tests, 3 failed checks that are not mine: check/code-silent and check/float-once report R-TABLE-16 (a new rule of the floats plugin, P6-14) and the count of float-once changes with it. make lint ok. Open: the linter is not wired into make (no Makefile ownership); an owner may add a make target or a CI call; rule IDs R-REF-15, R-REF-16 and R-CITE-P616-a are provisional until P6-18.
+2026-12-08 worker-p6-16: reopened by the independent review (linter false alarms); fixed in scripts/apax-bib-lint.py and tex/apa7x-check-bib.lua: pcomm uses word boundaries and reads note and type only; the required-field checks skip entries with crossref or xdata and count eprint as an address; the case check reads booktitle only for incollection, inbook and inreference; an edition ending in ``ed.'' or ``rev.'' is accepted; pubsplit keeps only the company-suffix branch; R-CITE-3 skips nocite keys that are in no .bib file and bibkeys finds entries anywhere on a line. New must-stay-silent fixtures: lint-silent2 (all repros) and uncited-nokey-en. T=check-bib 18 tests 0 failed; T=citations 21 tests 0 failed.
+2026-12-08 worker-p6-16: second review: the hash check was a false alarm (a backslash-hash compiles in titles and notes). It now reads url and doi only, with the message about the percent-5C output; lint-bad.bib line 3 is a url case; lint-good.bib has a title, subtitle and note with the escaped sign. T=check-bib 18 tests 0 failed.
+2026-12-08 orchestrator (review): rejected twice (linter false alarms, then the hash check); second review confirmed every remaining finding by building it; the hash fix checked by the orchestrator (lint-good silent, url \# flagged). Open for owners: ted2018 site name in docs/recipes/refs.bib and tests/ref/refs.bib; wiring the linter into make (P6-18). Done.
+\end{document}

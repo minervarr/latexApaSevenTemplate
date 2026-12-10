@@ -1,0 +1,4 @@
+# R-TITLE-11: a title that starts with A Study of
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py title-en "^advisory\\tR-TITLE-11\\t.*\\ta study of"

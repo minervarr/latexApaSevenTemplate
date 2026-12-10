@@ -1,0 +1,27 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+
+\section{Results}
+Tables~\ref{tab:a} and~\ref{tab:b} and~\ref{tab:c} show the intervals.
+
+\begin{apatable}{Intervals Without a Level}{tab:a}
+\begin{tabular}{@{}ll@{}}\toprule Group & 95\% CI \\ \midrule A & [.12, .34] \\ \bottomrule\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\begin{apatable}{Intervals Without a Level}{tab:b}
+\begin{tabular}{@{}ll@{}}\toprule Group & CI \\ \midrule A & [.12, .34] \\ \bottomrule\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\begin{apatable}{Brackets Only}{tab:c}
+\begin{tabular}{@{}ll@{}}\toprule Group & Effect \\ \midrule A & [.12, .34] \\ \bottomrule\end{tabular}
+\tablenote{Scores.}
+\end{apatable}
+\end{document}

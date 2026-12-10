@@ -1,0 +1,4 @@
+# R-CITE-P616-a: a citation whose key is in no .bib file (the typed personal communication is not a cite command)
+build: ok
+script: python3 tests/check-bib/report_has.py missing-en "^warn\\tR-CITE-P616-a\\t.*\\tghost2020\\t"
+script: python3 tests/check-bib/report_has.py missing-en --absent "personal"

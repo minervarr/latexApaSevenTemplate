@@ -1,0 +1,4 @@
+# check=off: the plugin is not loaded and the floats are typeset as before
+build: ok
+log-no: ^! 
+log-no: R-TABLE-19

@@ -1,0 +1,4 @@
+# R-CITE-3 is optional (tier style): without checktiers it stays silent (\nocite is also used on purpose)
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/report_has.py uncited-default-en --none

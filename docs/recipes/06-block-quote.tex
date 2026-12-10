@@ -2,9 +2,12 @@
 % Recipe: a block quotation of 40 words or more (R-QUOTE-2 to R-QUOTE-4). \blockquote takes the citation in
 % brackets and the text in braces; the class removes the quotation marks and indents the block.
 % A shorter quotation stays in the paragraph: \textquote{...} with the citation after it.
+% \blockcquote takes the citation from refs.bib: [prenote][page]{key}{text}; it prints (Author, year, p. 5) after the
+% final punctuation, with no period after it (R-QUOTE-4, R-QUOTE-9). Never type the quotation marks.
 % Build: cd docs/recipes && latexmk 06-block-quote.tex
 \DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
 \documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{refs.bib}
 \title{Quoting a Source}
 \author{Ana Lopez}
 \affiliation{Department of Psychology, University of Somewhere}
@@ -18,4 +21,12 @@ Researchers have studied how people talk to themselves:
 \blockquote[Smith, 2020, p. 5]{Self-talk is a pervasive feature of everyday thought. People rehearse arguments, plan their day, and comment on their own mistakes, often without noticing that they do so. The content of this inner speech shapes mood, motivation, and the way that later events are remembered by the person.}
 
 The text continues here, without a first-line indent, after the block.
+
+The same with the citation read from the bibliography file:
+
+\blockcquote[][207]{grady2019}{Storybooks give young readers their first view of how people feel, and the feelings that appear on the page are not spread evenly across the characters. Characters from some groups are shown with a narrow set of emotions, while others are shown with a wide one, so that children may learn who is allowed to feel what from the books they read.}
+
+A short quotation stays in the paragraph: \textcquote[][208]{grady2019}{a narrow set of emotions}.
+
+\printreferences
 \end{document}

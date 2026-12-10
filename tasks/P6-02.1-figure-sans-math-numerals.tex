@@ -1,0 +1,76 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02.1
+% title: Numerals inside pgfplots and TikZ figures are set in a serif math font
+% phase: P6
+% status: done
+% depends_on: [P6-02, P6-06.1, P6-04.7]
+% owned_files:
+%   - tex/apa7x-figures.sty (taken over from P2-02)
+%   - tex/apa7x-fonts.sty (only if the math version is defined there; then say so in the Log)
+%   - tests/fig/
+% rules: [R-FIG-5, R-FONT-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02.1 --- Numerals inside pgfplots and TikZ figures are set in a serif math font}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Text inside the image part of a figure must be sans serif, 8 to 14 pt (EN/ES \S7.26, \S7.2, figure checklist \S7.35). \verb|\figurefont| gives Heros 10 pt, but numerals that a chart package sets in math mode (pgfplots tick labels, \verb|$...$| in nodes) stay in the serif math font (TeX Gyre Termes Math). The result is a chart whose axis numbers are serif.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-02.tex| (finding F-P602-1); \verb|docs/review/method.tex|
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-FIG-5, R-FONT-4
+\end{itemize}
+
+\section{Evidence (from the review P6-02)}
+Build \verb|build/P6-02/pgf.tex| (pgfplots axis inside \verb|\figuregraphic{\figurefont ...}| with \verb|tick label style={font=\figurefont}|). \verb|pdffonts| lists TeXGyreTermesMath next to TeXGyreHeros, and the page \verb|build/P6-02/pgfz-2.png| shows the tick numbers (1, 1.5, 2, 4) in serif while the axis labels are sans serif. The Book samples (\verb|PublicationManual...APA_images/000039.jpg|, \verb|000040.jpg|) set every numeral in sans serif.
+
+\section{Steps}
+\begin{enumerate}
+  \item Make \verb|\figurefont| (or \verb|\figuregraphic|) switch the math version so that digits and Latin letters in math mode use the sans serif face (options: a unicode-math math version with \verb|\setmathfont[version=...,range=...]{TeX Gyre Heros}| for digits and letters, or \verb|\mathversion|; verify with \verb|pdffonts| that TeXGyreTermesMath is not used for the tick numbers). Keep the tagging and the alt text working.
+  \item Add a pgfplots example to the Log and to the test. pgfplots is available in TeX Live; the test document loads it.
+  \item Do not touch the font size: the 8--14 pt range stays as it is.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] In a figure made with pgfplots inside \verb|\figuregraphic{\figurefont ...}| no serif math font is embedded for the tick numbers (test: \verb|pdffonts| in a \verb|script:| check).
+  \item[$\boxtimes$] Math outside figures is unchanged (the existing \verb|tests/stats| and \verb|tests/font| pass).
+  \item[$\boxtimes$] The new test fails without the change; \verb|make test| and \verb|make lint| pass (golden snapshots changed only on purpose, said in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-02.1; APAX_TEST_OUT=build/P6-02.1 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-02: created by the review P6-02.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-02-1: claimed.
+2026-12-08 worker-p6-02-1: tex/apa7x-figures.sty only (fonts.sty untouched): math version apaxfig defined at begin document from \verb|\apax@mathfontname| plus TeX Gyre Heros for upright and italic Latin letters and digits; \verb|\apax@figurefont| (so \figurefont) selects it outside math mode. Size unchanged. P6-06 float code and P6-04.7 Greek fallback untouched.
+2026-12-08 worker-p6-02-1: test tests/fig/pgfplots (pgfplots axis plus tests/fig/nomath.py: pdffonts must list no Math font). Before: the same document built with the old figures module embeds TeXGyreTermesMath; after: none. Groups fig, stats, font, table, a11y, check, smoke green (see report); make lint ok. check group: 29 of 30 pass; check/setup-body fails with ``Erroneous variable $\backslash$g\_apax\_opt\_masked\_tl'' at \verb|\begin{document}|, from the in-progress masked option (P6-11.5, apa7x.cls and apa7x-titlepage.sty), not from this change. No golden changed.
+2026-12-08 worker-p6-02-1: claimed again after review REJECTED (apaxfig held only the Heros ranges: Missing character for alpha and others, \verb|\mathrm| undefined, \verb|\mathit| in CMTI, \verb|\figurefont| in math mode errored).
+2026-12-08 worker-p6-02-1: fix in tex/apa7x-figures.sty. Cause 1: setmathfont takes the version in the leading options, the trailing bracket I used was a font feature, so the full font never entered the version. Cause 2: the version key redeclares the version (wipes earlier calls), so the overrides run with DeclareMathVersion made a no-op. Now: apaxfig = full document math font, then Heros (upright) for Latin letters, digits and the punctuation of numbers (period, comma, colon, semicolon, parentheses, slash, brackets, minus), Heros Italic for italic Latin; SetMathAlphabet for mathrm, mathit (sans oblique), mathbf, mathsf, mathtt; the whole of figurefont is a no-op in math mode.
+2026-12-08 worker-p6-02-1: tests: nomath.py now fails on Math fonts (pgfplots test) and on Computer Modern or Latin Modern fonts unless font=cm; new mathsym-default, -cm, -georgia, -lucida (alpha, pm, leq, sum, int, mathrm, mathit, mathbf, figurefont in math, pgfplots ticks) with log-no for errors and ``Missing character''. Georgia and Lucida are not installed here, so those builds use the fallback fonts. Versus HEAD: pgfplots fails (Termes Math embedded); versus the rejected version: mathsym fails with Missing character and the mathrm error. T=fig 15 ok, font 16, stats 4, a11y 7, lint ok.
+2026-12-08 worker-p6-02-1: claimed again after round two REJECTED: body math changed (Heros in ordinary math).
+2026-12-08 worker-p6-02-1: cause confirmed: a unicode-math range override declares a new symbol font for every math version, and the character mapping is global, so a range override cannot be limited to one math version. Took the narrower fix. The whole math-version code is removed from apa7x-figures.sty. New pgfplots style ``apax figure'' (defined at begin document when pgfplots is loaded): tick labels in text mode (assume math mode) plus figurefont, labels and legend in figurefont. \verb|\figurefont| is now a no-op in math mode. Dollar math inside a figure node stays in the document math font; this needs a line in docs/known-issues.tex (not owned here): request to the orchestrator.
+2026-12-08 worker-p6-02-1: tests: pgfplots (style apax figure, no Math font embedded), bodymath (new regression: body math and bold math version, no Heros embedded, font list identical to HEAD), mathsym-default, -cm, -georgia, -lucida (symbols and alphabets inside a figure: no error, no missing character, no stray Computer Modern). Fails before: pgfplots against HEAD (style undefined, and TermesMath embedded); bodymath against the round-two version (Heros embedded). Results: fig 16 ok, font 16, stats 8, a11y 7, lint ok, check see report.
+2026-12-08 worker-p6-02-1: per the coordinator: inside apafigure every pgfplots axis now gets the style ``apax figure'' automatically (\verb|\pgfplotsset{every axis/.append style=...}| run at the start of the figure body, local to the figure group; axes outside apafigure are unchanged; the named style stays for them). Documented in the module header. tests/fig/pgfplots has no explicit style inside the figure and still gets sans ticks (fails without the hook: TermesMath embedded, checked on a copy), plus a named-style axis outside; bodymath has an unstyled axis outside a figure and still embeds no Heros. T=fig 16 ok, T=stats 8 ok.
+2026-12-08 worker-p6-02-1: closed the remaining pgfplots gaps inside the style ``apax figure'' (applied automatically in apafigure): (1) log axes: \verb|log number format basis| prints the basis and a superscript exponent in text mode; (2) scaled tick label: xtick, ytick and ztick scale label code print a centered dot, 10 and a superscript in text mode (the key tick scale binop is ignored); (3) every axis title in the figure font; (4) true minus: pgf prints the sign of a negative number as a discretionary hyphen, so \verb|typeset ticklabel| now boxes the label and a small Lua pass turns glyph 45 (also inside discretionaries and nested boxes) into U+2212; the same box wrapper handles the log and scale labels. tests/fig/pgfplots has a plain axis with title, a loglogaxis, a scaled axis with negative values (1e5), and a named-style axis outside; checks: no Math or Computer Modern font (nomath.py), true minus and no hyphen minus (new minus.py). T=fig 16 ok, T=stats 8 ok, lint ok.
+2026-12-08 worker-p6-02-1: for the known-issues line: not covered are dollar math inside figure nodes (stays in the math font); a user-set typeset ticklabel, xticklabel or log/scale code wins over the style (not overridden); pgfplots axes made outside tikzpicture-in-apafigure need the named style; the scale label ignores tick scale binop.
+2026-12-08 orchestrator (review): rejected twice (missing math glyphs; then body math changed), approved on the third round with caveats; the caveats (log ticks, scale label, title, true minus) were then closed and checked by the orchestrator. Known-issues line goes to P6-18 (math in TikZ nodes; user tick label code wins; axes outside apafigure need the named style). Done.
+\end{document}

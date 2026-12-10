@@ -1,0 +1,4 @@
+# R-TEXT-3 in Spanish and mode stu
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py intro-stu-es "^warn\\tR-TEXT-3\\t"

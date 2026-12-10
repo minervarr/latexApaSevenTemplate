@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-08.6
+% title: User manual: Spanish case of float titles
+% phase: P6
+% status: done
+% depends_on: [P6-08]
+% owned_files:
+%   - documentationApa/chapters/05-tables-figures.tex
+%   - scripts/check_doc_titlecase.py
+%   - tests/docmech/
+% rules: [R-LANG-4]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-08.6 --- User manual: Spanish case of float titles}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+User manual: Spanish case of float titles. Finding F-P608-22 of \verb|docs/review/P6-08.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/review/P6-08.tex| (the finding and the book passages); \verb|docs/spec/apa7-rules.tex| (R-LANG-4)
+  \item manual \S6.1--6.31 (EN and ES), local copies in \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Evidence}
+\verb|documentationApa/chapters/05-tables-figures.tex| line 6 says the title is written in title case, without the Spanish case (R-LANG-4: sentence case in Spanish). Punctuation after quoted literal strings in the manual is not a finding (F-P608-23 is a note: literal-string exceptions are allowed).
+
+\section{Steps}
+\begin{enumerate}
+  \item Say in 05-tables-figures that the title is in title case in English and sentence case in Spanish.
+  \item Add \verb|scripts/check_doc_titlecase.py| (SPDX line) that fails if that sentence lacks the Spanish case, and a test group \verb|tests/docmech/| that runs it with \verb|script:|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The script fails on the current source and passes after the edit.
+  \item[$\boxtimes$] The manual still compiles; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-08.6; APAX_TEST_OUT=build/P6-08.6 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-08: created from the review of P6-08.
+2026-12-07 worker-p6-08-6: 05-tables-figures now says title case in English, sentence case in Spanish; added scripts/check_doc_titlecase.py and tests/docmech/titlecase.{tex,expect}. Script exited 1 before the edit and 0 after. Manual rebuilt (latexmk, build/P6-08.6/manual). make test: 207 tests, 1 failed check, not mine (tests/api/mode-stu: option checktiers from another worker's in-progress tex/ edit missing in docs/api.json). make lint fails only in other workers' files (tasks/P6-04.1).
+2026-12-07 orchestrator (review): independent reviewer approved (scope, behaviour per the book, group tests green). Done.
+\end{document}

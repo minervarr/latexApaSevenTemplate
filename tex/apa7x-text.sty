@@ -2,13 +2,18 @@
 % apa7x-text.sty -- block quotes, footnotes, equations.
 % Task: P1-09. Rules implemented: R-QUOTE-1 (short quotes stay inline: csquotes \textquote),
 %   R-QUOTE-2 (block quote of 40 words or more: no marks, 0.5 in indent, double spaced, no extra space),
-%   R-QUOTE-3 (further paragraphs: extra 0.5 in first-line indent), R-QUOTE-4 (citation after the final
+%   R-QUOTE-3 (further paragraphs: extra 0.5 in first-line indent), R-QUOTE-4, R-QUOTE-9 (cquote citation in parentheses via \SetCiteCommand{\parencite}; citation after the final
 %   punctuation: \blockquote[cite]{...}), R-FOOT-1 (superscript Arabic callouts, consecutive),
-%   R-FOOT-2 (page bottom, single spaced, smaller font; or Footnotes page after the references),
+%   R-FOOT-2 (a \label in a stored note keeps its number; page bottom, single spaced, smaller font; or Footnotes page after the references),
 %   R-EQ-1 (centered display, number (n) flush right), R-PAGE-7 (single-spaced footnotes, display spacing).
 % Task: P1-10. R-EQ-2 (italic statistical symbol macros \M \SD \tstat \Fstat \rstat \Nsize \nsize \statsym,
 %   upright \chisq), R-NUM-2 (no leading zero in \pval and \stat), R-NUM-3 (\pval: exact p, p < .001 below .001,
 %   spaces around = and <). Decimal mark from the language layer (\apax@num).
+% Task: P6-04.4. R-QUOTE-12 (\epigraph[citation]{text}{credit}).
+% Task: P6-04.5. R-QUOTE-7, R-QUOTE-10 (\sic, \emphadded), R-EQ-4 (\eqnref).
+% Task: P6-08.4. R-ABBR-1, R-ABBR-2, R-ABBR-3 (\abbr: define at first use, then the abbreviation only; plural).
+% Task: P6-08.5. R-ABBR-4, R-ABBR-5 (\apaxunit: number and unit symbol, language-aware).
+% Task: P6-01.7. R-EQ-2, R-STAT-4, R-LANG-1 (\SD \SE \SEM \LL \UL \CI \df follow the language: ES DE EE EEM LI LS IC gl; ES 6.44, 7.15).
 % Packages: amsmath, csquotes (loaded by apa7x-lang).
 \ProvidesPackage{apa7x-text}[2026/12/05 v0.1.0 apa7x module text]
 
@@ -16,6 +21,12 @@
 % csquotes decides inline or block with \textquote/\blockquote: 40 words or more is a block.
 \ExecuteQuoteOptions{thresholdtype=words}
 \SetBlockThreshold{39}
+
+% R-QUOTE-4/9: bibliographic quotes (\textcquote, \blockcquote) cite as APA parenthetical citations,
+% so the citation is "(Grady et al., 2019, p. 5)" after the quotation. Set at the start of the document
+% (biblatex is loaded by then) so that it follows the biblatex load; \blockcquote puts it after the
+% final punctuation and adds no period.
+\AtBeginDocument{\SetCiteCommand{\parencite}}
 
 % The whole block is indented 0.5 in; the first line is not indented, later paragraphs are indented a
 % further 0.5 in. No vertical space: the spacing is the double line spacing.
@@ -95,6 +106,213 @@
 \ExplSyntaxOff
 \SetBlockEnvironment{quote}
 
+% --- R-QUOTE-12: epigraph (APA 7 section 8.35) -----------------------------------
+% \epigraph[citation]{text}{credit}: a block like a block quotation (0.5 in, no marks, double spaced).
+% Without the optional citation the credit (an em dash, then the author's full name, a comma and the title
+% in italics, as the author writes it) is on its own line flush right. With it, the credit is not printed
+% and the citation follows the end punctuation on the same line, in parentheses.
+\NewDocumentCommand \epigraph { o m m }
+  {
+    \begin{quote}
+      \apax@ctx@flag{epigraph}
+      #2
+      \IfValueTF {#1}
+        { \unskip\ (#1) \par }
+        {
+          \par \nobreak
+          { \raggedleft \noindent \textemdash \ #3
+            \apax@testlog{epigraph-credit-left}{\the\@totalleftmargin} \par }
+        }
+    \end{quote}
+  }
+
+% --- R-QUOTE-7/10, R-EQ-4: quotation marks of the author and the full-word equation reference ----
+% \sic prints a space and [sic] with sic in italic (APA 7 section 8.29); \emphadded prints a space and [emphasis added]
+% (section 8.31), the words come from the language file; \eqnref{label} prints "Equation 3" (section 6.47),
+% the word from the language file, a non-breaking space and the linked number (\eqref prints (3) only).
+\NewDocumentCommand \sic { } {\unskip\space[\textit{sic}]}
+\NewDocumentCommand \emphadded { } {\unskip\space[\apax@str{emphasisadded}]}
+\NewDocumentCommand \eqnref { m } {\apax@str{equation}~\ref{#1}}
+
+% --- R-ABBR-1/2/3: \abbr, an abbreviation defined at first use (APA 7 sections 6.24--6.26) ------------------------
+% \abbr{ADHD}{attention-deficit/hyperactivity disorder}: the first use prints the full term and the abbreviation
+% in parentheses, "attention-deficit/hyperactivity disorder (ADHD)"; every later use prints "ADHD". The macro never
+% touches a word the author wrote outside it.
+%   \abbr*{IQ}{intelligence quotient}  plural: a lowercase s without apostrophe after the abbreviation (IQs, 6.26).
+%       The full term is printed as the author wrote it; for a plural first use give its plural form with the
+%       key longplural (a warning reminds the author when it is missing).
+%   \abbr[paren]{...}{...}  the first use is inside parentheses: the abbreviation goes in square brackets
+%       (6.25). A macro cannot know whether it stands inside parentheses, so the author says so.
+%   Keys of the optional argument: plural, paren, longplural=<text>.
+% Tracking: per document; inside a table or figure it starts again in each float (the caption hook opens the float
+% scope), because every table and figure defines its own abbreviations (6.25, 7.15). In a heading the full term is
+% printed and nothing is defined: the definition comes at the next appearance in the body text (6.25). The macro is
+% expandable and prints the full term in moving arguments (table of contents, running head, bookmarks).
+% The abstract has its own scope as well (defined there and again in the text). Invariable siglas (Spanish: la ONG,
+% las ONG) take the plain \abbr; \abbr* adds the s that both manuals prescribe for most abbreviations (EN 6.26,
+% ES 6.26: "add only a lowercase s without apostrophe"). A definition in a float title is allowed (EN 7.15).
+% Use counter: the log key abbr-<ABBR> holds the number of uses in the body at the end of the document
+% (\apax@abbr@uses{ABBR} gives it) so that a check can warn about fewer than three uses (6.24).
+\ExplSyntaxOn
+\clist_new:N \g__apax_abbr_doc_clist
+\clist_new:N \g__apax_abbr_float_clist
+\seq_new:N \g__apax_abbr_all_seq
+\bool_new:N \l__apax_abbr_float_bool
+\bool_new:N \l__apax_abbr_heading_bool
+\bool_new:N \l__apax_abbr_plural_bool
+\bool_new:N \l__apax_abbr_paren_bool
+\tl_new:N \l__apax_abbr_longpl_tl
+\bool_new:N \l__apax_abbr_haslongpl_bool
+\keys_define:nn { apax / abbr }
+  {
+    plural .bool_set:N = \l__apax_abbr_plural_bool ,
+    plural .default:n = true ,
+    paren .bool_set:N = \l__apax_abbr_paren_bool ,
+    paren .default:n = true ,
+    longplural .code:n = { \tl_set:Nn \l__apax_abbr_longpl_tl {#1} \bool_set_true:N \l__apax_abbr_haslongpl_bool } ,
+  }
+\msg_new:nnn { apax } { abbr-plural-long }
+  { \string\abbr*{#1}~is~used~for~the~first~time~without~the~key~longplural:~the~full~term~is~printed~as~written. }
+% a heading is typeset in a group opened by \apax@headstyle: mark that group
+\AddToHook { cmd / apax@headstyle / after } { \bool_set_true:N \l__apax_abbr_heading_bool }
+% The list of the open scope is global because a title is typeset inside \textit (a group): a local list would lose
+% the definition made in the title. The scope flag is local to the float (or abstract) group; opening clears the list.
+\cs_new_protected:Npn \__apax_abbr_scope_open:
+  { \bool_set_true:N \l__apax_abbr_float_bool \clist_gclear:N \g__apax_abbr_float_clist }
+% a float is typeset in its own group: its scope of definitions starts before the caption title is typeset (the
+% title may define an abbreviation: 7.15 allows it) and is kept for the body and the notes. The hook before
+% caption lines opens it for apatable and apafigure; the hook after the caption does it for a title-less
+% (inline) caption and for a long table. Floats do not nest.
+\AddToHook { cmd / apax@floatcaption / before } { \__apax_abbr_scope_open: }
+\AddToHook { apax / floatcaption / after } { \bool_if:NF \l__apax_abbr_float_bool { \__apax_abbr_scope_open: } }
+% the abstract is a scope of its own: it is read apart from the paper, so the abbreviation is defined there and
+% again at first use in the text (the group opened before the abstract page closes after it)
+\AddToHook { cmd / apax@typesetabstract / before } { \group_begin: \__apax_abbr_scope_open: }
+\AddToHook { cmd / apax@typesetabstract / after } { \group_end: }
+% hyperref (bookmarks) and other string contexts: the full term
+\NewExpandableDocumentCommand \apax@abbr@string { s O{} m m } {#4}
+\AtBeginDocument
+  {
+    \cs_if_exist:NT \pdfstringdefDisableCommands
+      { \pdfstringdefDisableCommands { \cs_set_eq:NN \abbr \apax@abbr@string } }
+  }
+\cs_new_protected:Npn \__apax_abbr_count:n #1
+  {
+    \int_if_exist:cF { g__apax_abbr_count_ #1 _int }
+      {
+        \int_new:c { g__apax_abbr_count_ #1 _int }
+        \seq_gput_right:Nn \g__apax_abbr_all_seq {#1}
+      }
+    \int_gincr:c { g__apax_abbr_count_ #1 _int }
+  }
+\cs_new_protected:Npn \__apax_abbr_typeset:nnnn #1#2#3#4
+  {
+    \bool_set:Nn \l__apax_abbr_plural_bool { \str_if_eq_p:nn {#1} { true } }
+    \bool_set_false:N \l__apax_abbr_paren_bool
+    \bool_set_false:N \l__apax_abbr_haslongpl_bool
+    \tl_set:Nn \l__apax_abbr_longpl_tl {#4}
+    \keys_set:nn { apax / abbr } {#2}
+    \bool_if:NTF \l__apax_abbr_heading_bool
+      { \bool_if:NTF \l__apax_abbr_plural_bool { \l__apax_abbr_longpl_tl } {#4} }
+      {
+        \__apax_abbr_count:n {#3}
+        \bool_if:NTF \l__apax_abbr_float_bool
+          { \clist_if_in:NnTF \g__apax_abbr_float_clist {#3} { \use_i:nn } { \use_ii:nn } }
+          { \clist_if_in:NnTF \g__apax_abbr_doc_clist {#3} { \use_i:nn } { \use_ii:nn } }
+          { #3 \bool_if:NT \l__apax_abbr_plural_bool { s } }
+          {
+            \bool_if:NTF \l__apax_abbr_plural_bool
+              {
+                \bool_if:NF \l__apax_abbr_haslongpl_bool { \msg_warning:nnn { apax } { abbr-plural-long } {#3} }
+                \l__apax_abbr_longpl_tl
+              }
+              {#4}
+            \c_space_tl
+            \bool_if:NTF \l__apax_abbr_paren_bool { \char_generate:nn { 91 } { 12 } } { \char_generate:nn { 40 } { 12 } }
+            #3 \bool_if:NT \l__apax_abbr_plural_bool { s }
+            \bool_if:NTF \l__apax_abbr_paren_bool { \char_generate:nn { 93 } { 12 } } { \char_generate:nn { 41 } { 12 } }
+            \bool_if:NTF \l__apax_abbr_float_bool
+              { \clist_gput_right:Nn \g__apax_abbr_float_clist {#3} }
+              { \clist_gput_right:Nn \g__apax_abbr_doc_clist {#3} }
+          }
+      }
+  }
+\NewExpandableDocumentCommand \abbr { s O{} m m }
+  {
+    \ifx \protect \@typeset@protect
+      \IfBooleanTF {#1}
+        { \__apax_abbr_typeset:nnnn { true } {#2} {#3} {#4} }
+        { \__apax_abbr_typeset:nnnn { false } {#2} {#3} {#4} }
+    \else
+      #4
+    \fi
+  }
+\NewExpandableDocumentCommand \apax@abbr@uses { m }
+  { \int_if_exist:cTF { g__apax_abbr_count_ #1 _int } { \int_use:c { g__apax_abbr_count_ #1 _int } } { 0 } }
+\AtEndDocument
+  { \seq_map_inline:Nn \g__apax_abbr_all_seq { \apax@testlog { abbr-#1 } { \apax@abbr@uses {#1} } } }
+\ExplSyntaxOff
+
+% --- R-ABBR-4/5: \apaxunit, a number with its unit symbol (APA 7 sections 6.27, 6.28; ES the same) ---------------------
+% \apaxunit{5}{hr}  ->  5 hr (EN) / 5 h (ES): a non-breaking space between number and symbol, no period, never a plural.
+%   \apaxunit{45}{deg} -> 45° (angles: no space);  \apaxunit{22}{degC} -> 22 °C;  \apaxunit{50}{pct} -> 50% (no space, 6.44).
+%   \apaxunit{}{ms}  the symbol alone (row and column headings, 6.27);  \apaxunit*{1234}{m}  number without thousands separator.
+%   \apaxunit{3}{Pa.s}  compound of symbols: a dot between symbols prints a centered dot with spaces (6.27).
+% The number goes through \apaxnum (language decimal mark, true minus; anything but plain digits warns and prints
+% as typed). Symbols known here: hr/h (hour: "hr" in English, "h" in Spanish, 6.28), in (inch: "in." / "pulg.",
+% the one symbol that takes a period, 6.27), deg, degC, degF, pct, ug, um, ohm, angstrom; any other symbol prints as
+% given. The class never plurals, never defines and never rewrites the number.
+\ExplSyntaxOn
+\seq_new:N \l__apax_unit_seq
+\tl_new:N \l__apax_unit_tl
+\bool_new:N \l__apax_unit_tight_bool
+\cs_new_protected:Npn \__apax_unit_sym:n #1
+  {
+    \str_case:nnF {#1}
+      {
+        { hr } { \apax@str { unit-hr } }
+        { h } { \apax@str { unit-hr } }
+        { in } { \apax@str { unit-in } }
+        { deg } { ° }
+        { degC } { °C }
+        { degF } { °F }
+        { pct } { \% }
+        { ug } { μg }
+        { um } { μm }
+        { ohm } { Ω }
+        { angstrom } { Å }
+      }
+      {#1}
+  }
+\cs_new_protected:Npn \__apax_unit_typeset:nnn #1#2#3
+  {
+    \bool_set_false:N \l__apax_unit_tight_bool
+    \bool_set:Nn \l__apax_unit_tight_bool { \str_if_eq_p:nn {#3} { deg } || \str_if_eq_p:nn {#3} { pct } }
+    \seq_set_split:Nnn \l__apax_unit_seq { . } {#3}
+    \tl_clear:N \l__apax_unit_tl
+    \seq_map_indexed_inline:Nn \l__apax_unit_seq
+      {
+        \int_compare:nNnF {##1} = { 1 }
+          { \tl_put_right:Nn \l__apax_unit_tl { \nobreakspace · \nobreakspace } }
+        \tl_put_right:Nn \l__apax_unit_tl { \__apax_unit_sym:n {##2} }
+      }
+    % in math the symbol and the number are upright text, not math italic
+    \mode_if_math:TF { \text { \__apax_unit_body:nn {#1} {#2} } } { \__apax_unit_body:nn {#1} {#2} }
+    % "in." already ends the sentence: a period typed right after it is dropped (6.27)
+    \str_if_eq:nnT {#3} { in } { \peek_charcode_remove:NT . { } }
+  }
+\cs_new_protected:Npn \__apax_unit_body:nn #1#2
+  {
+    \tl_if_empty:nF {#2}
+      {
+        \IfBooleanTF {#1} { \apaxnum* {#2} } { \apaxnum {#2} }
+        \bool_if:NF \l__apax_unit_tight_bool { \nobreakspace }
+      }
+    \l__apax_unit_tl
+  }
+\NewDocumentCommand \apaxunit { s m m } { \__apax_unit_typeset:nnn {#1} {#2} {#3} }
+\ExplSyntaxOff
+
 % --- R-FOOT-1/2: footnotes -------------------------------------------------------
 % Callout: superscript Arabic number (kernel default). The note at the page bottom is single spaced in
 % \footnotesize (apa7x-fonts sets the size). The kernel hook "fntext" runs before the font is selected:
@@ -135,7 +353,12 @@
   }
 % One note: a regular paragraph (indented, double spaced) starting with the superscript number.
 \NewDocumentCommand \apax@fn@item { m m }
-  { \par \apax@endnotemark { #1 } \space #2 \par }
+  {
+    \par \apax@endnotemark { #1 } \space
+    % R-FOOT-2: a \label inside the note must record the note number, not the counter of this page
+    \group_begin: \protected@edef \@currentlabel { #1 } #2 \group_end:
+    \par
+  }
 % Prints the notes collected so far on a new page and empties the list. It can run several times: before the
 % appendices (\appendix, \printreferences) and again after each appendix, so the notes of an appendix
 % (A1, B1) get their own "Footnotes" page after it (APA does not say where; no note is lost).
@@ -167,29 +390,62 @@
 \NewDocumentCommand \statsym { m }
   { \mode_if_math:TF { \mathit { #1 } } { \textit { #1 } } }
 \NewDocumentCommand \M { } { \statsym { M } }
-\NewDocumentCommand \SD { } { \statsym { SD } }
+% Abbreviations the Spanish edition translates (ES 6.44 Table 6.5): text from the language layer.
+\NewDocumentCommand \SD { } { \statsym { \apax@str { stat-sd } } }
+\NewDocumentCommand \SE { } { \statsym { \apax@str { stat-se } } }
+\NewDocumentCommand \SEM { } { \statsym { \apax@str { stat-sem } } }
+\NewDocumentCommand \LL { } { \statsym { \apax@str { stat-ll } } }
+\NewDocumentCommand \UL { } { \statsym { \apax@str { stat-ul } } }
+% CI/IC is an abbreviation, not a statistic symbol: roman, like the label of \ci (EN 6.43, ES 6.43).
+\NewDocumentCommand \CI { }
+  { \mode_if_math:TF { \mathrm { \apax@str { stat-ci } } } { \apax@str { stat-ci } } }
+\NewDocumentCommand \df { } { \statsym { \apax@str { stat-df } } }
 \NewDocumentCommand \tstat { } { \statsym { t } }
 \NewDocumentCommand \Fstat { } { \statsym { F } }
 \NewDocumentCommand \rstat { } { \statsym { r } }
 \NewDocumentCommand \Nsize { } { \statsym { N } }
 \NewDocumentCommand \nsize { } { \statsym { n } }
 \NewDocumentCommand \chisq { } { \ensuremath { \symup { \chi } ^ { 2 } } }
-% \apax@nolead{0.043} -> .043 ; values that already start with "." are kept.
+% \apax@nolead{0.043} -> .043 ; -0.43 -> -.43 (the zero after an optional sign goes, the sign stays, 6.36);
+% values that already start with "." are kept.
 \NewExpandableDocumentCommand \apax@nolead { m }
   {
-    \str_if_eq:eeTF { \str_range:nnn {#1} { 1 } { 2 } } { 0. }
-      { \str_range:nnn {#1} { 2 } { -1 } }
-      {#1}
+    \bool_lazy_or:nnTF
+      { \str_if_eq_p:ee { \str_item:nn {#1} { 1 } } { - } }
+      { \str_if_eq_p:ee { \str_item:nn {#1} { 1 } } { + } }
+      { \str_item:nn {#1} { 1 } \exp_args:Ne \apax@nolead { \str_range:nnn {#1} { 2 } { -1 } } }
+      {
+        \str_if_eq:eeTF { \str_range:nnn {#1} { 1 } { 2 } } { 0. }
+          { \str_range:nnn {#1} { 2 } { -1 } }
+          {#1}
+      }
   }
+% Hook for the number checks of P6-13 (kind: stat or pval). It does nothing by default.
+\NewDocumentCommand \apax@statcheck { m m } { }
 % \stat{value}: a value that cannot exceed 1 (correlation, proportion): no leading zero, language decimal mark.
-\NewDocumentCommand \stat { m } { \exp_args:Ne \apax@num { \apax@nolead { #1 } } }
+\NewDocumentCommand \stat { m }
+  { \apax@statcheck { stat } { #1 } \exp_args:Ne \apax@num { \apax@nolead { #1 } } }
 % \pval{value}: p = .043 ; below .001 prints p < .001 (R-NUM-3).
 \NewDocumentCommand \pval { m }
   {
+    \apax@statcheck { pval } { #1 }
     \fp_compare:nNnTF { \apax@nolead { #1 } } < { 0.001 }
       { \statsym { p } \nobreakspace < \nobreakspace \apax@num { .001 } }
       { \statsym { p } \nobreakspace = \nobreakspace \exp_args:Ne \apax@num { \apax@nolead { #1 } } }
   }
+% \ci{level}{LL}{UL}: 95\% CI [LL, UL] (ES: IC 95\% [LI, LS]); \ci*{LL}{UL}: the interval alone, for a series
+% that repeats the same level (6.43, R-STAT-P604-a). Limits go through \apaxnum; the separator inside the brackets
+% is a comma, and a semicolon when the decimal mark is a comma so that the limits stay readable.
+\NewDocumentCommand \ci { s }
+  { \IfBooleanTF {#1} { \__apax_ci_interval:nn } { \__apax_ci_full:nnn } }
+\cs_new_protected:Npn \__apax_ci_interval:nn #1#2
+  {
+    [ \apaxnum {#1}
+    \str_if_eq:eeTF { \apax@opt { decimal } } { comma } { ; } { , }
+    \nobreakspace \apaxnum {#2} ]
+  }
+\cs_new_protected:Npn \__apax_ci_full:nnn #1#2#3
+  { \apax@cipattern {#1} { \__apax_ci_interval:nn {#2} {#3} } }
 \ExplSyntaxOff
 \apax@testlog{footnotes}{\apax@opt{footnotes}}
 \endinput

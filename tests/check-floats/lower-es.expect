@@ -1,0 +1,4 @@
+# R-CAP-7 (español), R-LANG-2 (palabras en inglés), R-TABLE-19
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py lower-es "^warn\\tR-CAP-7\\t.*\\ttabla 2" "^warn\\tR-CAP-7\\t.*\\tfigura 3" "^warn\\tR-CAP-7\\t.*\\tap.ndice B" "^warn\\tR-LANG-2\\t.*\\tTable 4" "^warn\\tR-LANG-2\\t.*\\tFigure 5" "^warn\\tR-TABLE-19\\t.*\\tTabla 1A"

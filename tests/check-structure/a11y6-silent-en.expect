@@ -1,0 +1,4 @@
+# same language: silent (all other tests too)
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py a11y6-silent-en --absent "R-A11Y-6"

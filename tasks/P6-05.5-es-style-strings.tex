@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-05.5
+% title: Spanish style strings that differ from the Spanish manual (roles, TV episode, reprint, edition)
+% phase: P6
+% status: done
+% depends_on: [P6-05.3]
+% owned_files:
+%   - tex/apa7x-bib.sty
+%   - docs/citations.tex
+%   - docs/known-issues.tex
+%   - tests/citations/ (new test files; comments in patterns-es.expect)
+% rules: [R-REF-8, R-REF-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-05.5 --- Spanish style strings that differ from the Spanish manual}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+P6-05.3 found Spanish strings of \verb|spanish-apa.lbx| that print a word other than the one the Spanish manual uses in its Chapter 10 examples. They are strings, so the class can set them (configuration only, R-REF-8), as P6-05.1 and P6-11.1 did:
+\begin{itemize}
+  \item the writer role ``Escritor'' where the manual writes ``Guionista'' (Example 87, ``Guionista y director'');
+  \item the television episode bracket ``[Episodio de serie de televisión]'' where the manual writes ``[Episodio de serie de TV]'';
+  \item ``Productores ejecutivos'' where the manual writes ``Directores ejecutivos'';
+  \item the podcast host ``Presentador'' where the manual writes ``Anfitrión'';
+  \item ``Reimp.\ de'' where the manual writes ``Reimpreso de'';
+  \item the edition ``7.a ed.'' where the manual writes ``7a ed.'';
+  \item the data set ``Versión V1'' where the ES manual example keeps ``Version V1'' (check first: if the manual is inconsistent, keep ``Versión'' and record why).
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item For each item, find the string key in \verb|spanish-apa.lbx| and check the form in the ES manual's examples (quote at most a few words).
+  \item Set the keys in \verb|tex/apa7x-bib.sty| inside the \verb|lang=es| guard, texts in \verb|tex/apa7x-lang-es.def| (\verb|bib-*| keys), as P6-05.1 did. Remember that \verb|\DefineBibliographyStrings| sets the long and the short form from one value.
+  \item Remove the matching ``Differs from the book'' notes in \verb|docs/citations.tex|, the known-issues entries and the comments above the pinned lines in \verb|tests/citations/patterns-es.expect|; update the expected text.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Each changed string prints the ES manual's form in a test that fails now.
+  \item[$\boxtimes$] English output unchanged (all \verb|tests/citations| EN expects pass).
+  \item[$\boxtimes$] \verb|make test T=citations| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+APAX_TEST_OUT=build/P6-05.5 make test T=citations
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-08 orchestrator: created from the P6-05.3 Log (strings fixable by configuration). Not fixable by strings and left in known-issues: the ES date range inside one month, the comma outside the quotation mark in a reprint, ``the film'' and ``Dir.'' in a film review, ``ca.'' before an ancient year.
+2026-12-08 worker-p6-05-5: Set in apa7x-bib.sty (lang=es guard) with texts in apa7x-lang-es.def (bib-* keys): writer/writers ``Guionista/Guionistas'', host/hosts ``Anfitri\'on/Anfitriones'', execproducers ``Directores ejecutivos'', tvepisode ``episodio de serie de TV'', reprintfrom ``Reimpreso de'' (the lbx long form read ``reimpresi\'o de''; one value sets both forms). Edition: babel's \verb|\sptext| adds a dot (``7.a''); the book has ``7a'', so \verb|\mkbibordedition| is redefined in a \verb|\DefineBibliographyExtras{spanish}| (code, not a string; ES only). Singular ``Productor ejecutivo'' kept (the manual's own template writes it; only the plural is attested as ``Directores ejecutivos''). Data set: kept ``Versi\'on'': the ES manual template and software examples write ``Versi\'on 1.2'' and only the two ICPSR examples keep ``Version V1'' (one string serves both). Removed the matching notes in docs/citations.tex, the known-issues entry (rewritten) and the comments in patterns-es.expect; updated the ES expects (patterns, books, authors, web). Evidence: with the new strings, the old expects failed (10 checks, e.g. ``Escritor'', ``Reimp.\ de'', ``7.a ed.''); after updating the expects, make test T=citations: 21 tests, 0 failed. EN expects untouched and passing. make lint: my files clean; it fails only on tex/apa7x-figures.sty:51 (another worker's file, not touched).
+2026-12-08 worker-p6-05-5: Review fix: removed the execproducers override (the manual uses both ``Productores ejecutivos'' in the series example and ``Directores ejecutivos'' in Example 87); singular unchanged; Example 87 recorded as a known difference in known-issues, in the TV recipe of docs/citations.tex and as a comment in patterns-es.expect. T=citations rerun below.
+2026-12-08 orchestrator (review): rejected once (plural executive producers: the ES manual uses both forms; upstream ``Productores ejecutivos'' kept, Example 87 recorded as a known difference); fix checked. Done.
+\end{document}

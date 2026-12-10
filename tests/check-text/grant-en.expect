@@ -1,0 +1,4 @@
+# R-TITLE-9: grant number with No. in the author note
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py grant-en "^warn\\tR-TITLE-9\\t"

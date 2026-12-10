@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-15
+% title: Checks: document structure (headings, front matter, appendices)
+% phase: P6
+% status: done
+% depends_on: [P6-12, P6-03, P6-06, P6-12.1]
+% owned_files:
+%   - tex/apa7x-check-structure.lua
+%   - tex/apa7x-lang-check-structure-en.def
+%   - tex/apa7x-lang-check-structure-es.def
+%   - tests/check-structure/
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-15 --- Checks: document structure (headings, front matter, appendices)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Implement the A2/A3 items of P6-03, P6-04 and P6-06.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Candidates: skipped heading level or a lone subheading (\S2.27); abstract above 250 words and keyword form (\S2.9--2.10); missing required title-page elements for the mode (student: course, instructor, due date; professional: author note and running head); missing alt text with tagging on; appendix without a title; mode-specific rules.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Each check has a test that warns and a test that stays silent.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-08 worker-p6-15: claimed.
+2026-12-08 worker-p6-15: plugin tex/apa7x-check-structure.lua with messages in apa7x-lang-check-structure-\{en,es\}.def; 55 tests in tests/check-structure (warn and silent, EN and ES, strict, nocheck, masked).
+2026-12-08 worker-p6-15: implemented (rule, section): R-RHEAD-1 (2.8) mode man only, silent with runninghead=false, stu, jou; R-RHEAD-4 (2.8) ``Running head:'' label; R-TITLE-6 (2.2, 2.3) advisory, one finding naming the missing items, silent with masked and nocheck; R-TITLE-12 (2.5, provisional) title or degree token, suffix after comma; R-TITLE-13 (2.6, provisional) more than two affiliations, unmatched ids; R-ETH-8 (1.20, 2.7) advisory, no disclosures; R-TITLE-14 (2.7, provisional) advisory, no contact, email with final period, ORCID bad check digit or without URL; R-ABS-4 and R-ABS-3 (2.9) 250 words and several paragraphs (counted from the typeset paragraphs because the stored text loses the breaks), silent in long; R-ABS-5 (2.10) advisory: final period, semicolons, count 3 to 5 in man and jou; R-TEXT-3 (2.11) first level 1 heading Introduction, any case, ES too; R-HEAD-6 (2.27) ``1. Method''; R-HEAD-P604-a (2.26, provisional) advisory lone subsection; R-CAP-5 (6.17) title case EN and De/Del/En/Para/Con/Por copied from English in ES, tier style (opt-in checktiers=style, advisory); R-APPX-7 and R-APPX-2 (2.14) appendix not mentioned and order of first mention, from the text (word plus letter), silent for one appendix, in long, and with an unresolved reference; R-A11Y-6 (provisional) PDF language from the document properties versus lang; R-TEXT-1 (2.17) heading after the reference list, list printed twice; R-LONG-2 (2.18) mode long, one-page title page and next page with the same number and numeral style.
+2026-12-08 worker-p6-15: skipped: grant number (done by P6-13, R-TITLE-9); capital-start keywords (a proper noun cannot be told apart; the manual starter has ``Spanish''); missing abstract or author note advisory (ambiguous); roman or letter numbered headings (initials such as ``J. Smith''); R-FOOT-P604-a callout in a heading and R-LIST-5 (no list or footnote context in the paragraph event); verbatim line width C-P607-2 (TeX already gives an overfull box, no hook); R-CAP-7 and table titles (P6-14).
+2026-12-08 worker-p6-15: API requests: (1) mode long redefines apax@checklevel without the heading event and \maketitle without the titlepage event, so the heading, intro and title page checks do nothing in long; (2) mode jou has no titlepage, abstract-flag or keywords event, the plugin reads the stored macros at the end instead; (3) the abstract text stored by the class loses paragraph breaks (apax@abstracttext), so the abstract event paragraphs is unreliable; (4) other groups: with the checker on, test fixtures without course or shorttitle or with two keywords give advisory or warn lines (abs, check-text/grant, mode-jou, mode-stu); these are true findings of minimal fixtures, no test failed because of them after R-TITLE-6 became advisory and R-RHEAD-1 man only.
+2026-12-08 worker-p6-15: starters (8) and documentationApa (long): 0 findings of any rule. Verified: make lint clean for my files; T=check-structure 55 ok; T=abs, T=title, T=api, T=mode-jou, T=mode-stu, T=mode-long, T=smoke run; remaining failures there come from R-TABLE-16 and R-LANG-2 of other plugins (T=check code-silent and float-once also R-TABLE-16).
+2026-12-09 worker-p6-15: rework after the rejected review: R-APPX-7 and R-APPX-2 expand ranges (A--C, A-C) and count a mention in a footnote as a mention but not for the order (order check skipped when a letter is named only in a footnote); R-CAP-5 no longer flags a capitalized up, off, in, on or by (adverbs and particles); the R-TITLE-6 quote words now come from the lang defs (EN and ES). New fixtures: appx-range-en, appx-range2-en, appx-footnote-en, case-particles-silent-en.
+2026-12-09 worker-p6-15: requests to the owner of tex/apa7x-check.lua (not fixed here): (1) R-ABS-4 does not fire when the abstract environment is in the preamble, because the abstract event is lost (it is emitted before the checker has its handlers); (2) R-ABS-3 does not fire in mode=jou: the journal abstract is not flagged as abstract context and the stored text has no paragraph breaks, so neither the flag count nor the event count sees a second paragraph.
+2026-12-09 reviewer-p6-15: re-review. Ranges, footnote order and particles fixed; manual with checktiers=\{style\} has no R-CAP-5; T=check-structure 59, check 31, abs 14, title 27 pass. REJECT: ``Appendices A through D'' still warns R-APPX-7; expand word connectors as a range.
+2026-12-09 worker-p6-15: the connectors through, to, a (ES) and hasta followed by a letter now expand as a range like A--D. New silent fixtures appx-through-en (``Appendices A through D'') and appx-through-es (``Apéndices A a D'').
+2026-12-09 orchestrator: the reviewer approved everything but word ranges; that fix is in (appx-through-en/es silent fixtures) and T=check-structure passes (61 tests, 0 failed). Done.
+\end{document}

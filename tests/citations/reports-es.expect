@@ -4,7 +4,7 @@ log-no: ^!
 log-no: Warning: (Citation|Reference)
 tagged: yes
 text: @@kessler2018 (Kessler & Smith, 2018) || Kessler y Smith (2018)
-text: Kessler, R. C., & Smith, A. (2018). Mental health in the workplace (Technical report N.o 18-04). National Institute of Mental Health. https://www.example.org/report-1804
+text: Kessler, R. C., & Smith, A. (2018). Mental health in the workplace (Technical report No. 18-04). National Institute of Mental Health. https://www.example.org/report-1804
 text: @@harris2014 (Harris, 2014) || Harris (2014)
 text: Harris, L. (2014). Examining influences on first-year college persistence [Doctoral dissertation]. University of Texas at Austin.
 text: @@mueller2017 (Mueller & Oppenheimer, 2017) || Mueller y Oppenheimer (2017)
@@ -14,4 +14,4 @@ text: Chen, W., & Li, X. (2020, 12 de mayo). Neural correlates of attention. Psy
 text: @@pew2020 (Pew Research Center, 2020) || Pew Research Center (2020)
 text: Pew Research Center. (2020). American trends panel wave 64. https://www.pewresearch.org/dataset64
 text: @@rcore2021 (R Core Team, 2021) || R Core Team (2021)
-text: R Core Team. (2021). R: A language and environment for statistical computing (Ver. 4.1.0). R Foundation for Statistical Computing. https://www.R-project.org/
+text: R Core Team. (2021). R: A language and environment for statistical computing (Versión 4.1.0). R Foundation for Statistical Computing. https://www.R-project.org/

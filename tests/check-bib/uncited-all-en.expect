@@ -1,0 +1,4 @@
+# \nocite{*} lists everything on purpose: silent even with the tier on
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/report_has.py uncited-all-en --none

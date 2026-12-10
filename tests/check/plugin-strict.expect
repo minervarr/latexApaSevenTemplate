@@ -1,0 +1,4 @@
+# advisory findings are reported but never make check=strict fail
+build: ok
+log-has: Package apa7x Info: \[R-TEST-2\]
+log-no: ^! 

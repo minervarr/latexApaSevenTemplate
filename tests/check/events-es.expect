@@ -1,0 +1,6 @@
+# the same API in Spanish: language per run (the document language is es), Spanish messages
+build: ok
+tagged: yes
+log-has: Package apa7x Warning: \[R-NUM-4\] Signo de porcentaje
+log-has: Package apa7x Info: \[R-TEST-4\] Evento de prueba
+script: python3 tests/check/report_has.py events-es "\\tes \\[\\] PROBEllano\\t" "\\tes \\[footnote\\] PROBEnota" "\\ten \\[\\] PROBEenglish\\t" "\\tes \\[mono\\] PROBEcodigo\\t" "\\ttitlepage authors=1 affiliations=1 " "\\theading level=1 title=M"

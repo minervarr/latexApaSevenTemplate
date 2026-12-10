@@ -1,0 +1,74 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-18
+% title: Review wrap-up: fixes, spec, guides, audit, release
+% phase: P6
+% status: todo
+% depends_on: [P6-01, P6-02, P6-03, P6-04, P6-05, P6-06, P6-07, P6-08, P6-09, P6-10, P6-11, P6-12, P6-13, P6-14, P6-15, P6-16, P6-17]
+% owned_files:
+%   - docs/review/summary.tex
+%   - docs/audit/checklist.tex
+%   - docs/api.json (taken over from P0-03)
+%   - docs/ai-guide.tex (taken over from P4-03)
+%   - docs/usage.tex (taken over from P4-02)
+%   - CHANGELOG.tex (taken over from P5-04)
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-18 --- Review wrap-up: fixes, spec, guides, audit, release}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Close the review: every violation fixed with a test that fails without the fix, the new rules in the spec, and the guides and API describing the checker.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Check the coverage map: every section has a done task or a recorded reason. Refresh \verb|docs/audit/checklist.tex| (now with images and content rules).
+  \item Update \verb|docs/api.json|, \verb|docs/ai-guide.tex| (a fresh agent should know that \verb|check=warn| exists and how to read the report), \verb|docs/usage.tex|, starters and \verb|CHANGELOG.tex|. Rebuild the user manual with the checker on; it must be clean.
+  \item \verb|make test|, \verb|make lint| and CI pass.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] No open violations; limits are in \verb|docs/known-issues.tex|.
+  \item[$\square$] The user manual compiles with \verb|check=strict| and no findings.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-07 orchestrator: follow-up for the wrap-up: class warnings in tex/apa7x-fonts.sty (lines about 81, 88 and the new missing-character warning of P6-04.7) and tex/apa7x-abstract.sty are literal English; move them to the language files (AGENTS \S6.6) or record why not. Also: \verb|\apax@statcheck| (P6-04.1) is an internal hook to document if P6-13 uses it.
+2026-12-07 orchestrator: follow-up: with footnotes=end a \verb|\ref| to a footnote label links to the previous heading anchor, not to the Footnotes page (P6-04.3 review); add a per-note anchor or record it in known-issues.
+2026-12-07 orchestrator: follow-up from P6-08.2: declare \verb|sentencespace| as a class option in tex/apa7x.cls (now only a \verb|\apaxsetup| key in apa7x-page.sty) and document it.
+2026-12-07 orchestrator: follow-up: \verb|\textcite| of a constitution or charter prints a space before the following punctuation in EN and ES (``U.S. Const. ;''); trace it (biblatex-apa narrative legal macros vs class) and fix by configuration or record in known-issues.
+2026-12-07 orchestrator: follow-ups: (a) \verb|\__apax_float_boxes:n| reads \verb|\prevdepth| without a vertical-mode guard (P6-06.1 review nit); (b) the user manual Table 1 asterisk note should be a specific note with a superscript letter (EN \S7.14 keeps asterisks for probability); (c) vanishing apalongtable rows seen once by the P6-07.4 worker, not reproduced by two agents; long-edge tests guard it.
+2026-12-08 orchestrator: follow-ups from P6-11.5 and P6-04.6: document the option masked and the macros \verb|\apaxnum| and \verb|\ci| wherever api.json lists them (ai-guide, architecture option table); optional log hint under masked=true to mask the text.
+2026-12-08 orchestrator: follow-up from P6-02.1: add to docs/known-issues.tex (figures) that math typed as \verb|$..$| inside a TikZ node or pgfplots label stays in the document math font (unicode-math range overrides are global to all math versions); pgfplots tick labels are set in text mode in \verb|\figurefont|.
+2026-12-08 orchestrator: follow-up from P6-03.3: the keywords warning says there was no abstract also when keywords were given after the abstract; reword for that case. XMP has no keywords (Info dictionary only).
+2026-12-08 orchestrator: follow-up from P6-04.8 review: \verb|\apaxnum{1234.5}| with decimal=comma and thousands=comma prints 1,234,5; reject that option pair (or warn).
+2026-12-08 orchestrator: follow-ups from P6-16: wire scripts/apax-bib-lint.py into make (lint or test); fix ted2018 (\verb|@video| with organization and no publisher) in docs/recipes/refs.bib and tests/ref/refs.bib. From P6-15: mode=long emits no heading or title-page events and mode=jou no titlepage or keywords event (checker API requests).
+2026-12-09 orchestrator: follow-ups. (a) tex/apa7x-check-text.lua masks quotations with a bracket character class that splits the UTF-8 bytes of a curly apostrophe, so quoted text can stay unmasked (found and fixed in check-style by P6-17; same pattern in check-text). (b) Spanish starters and sample tables write \verb|$DE$| by hand; switch them to \verb|\SD| (P6-01.7).
+2026-12-09 orchestrator: follow-up (c) loading amssymb after the class fails with ``Command \verb|\eth| already defined'' (class font setup against amssymb, found by the P6-01.7 review); document it in known-issues or guard it.
+2026-12-09 orchestrator: follow-up (d) docs/ai-guide.tex still says to never type ``Table 1''; point it to \verb|\tabref| and \verb|\figref| (P6-08.3).
+2026-12-09 orchestrator: follow-ups. (e) \verb|\tabref|/\verb|\figref| in a heading: hyperref drops them from the bookmark (add \verb|\pdfstringdefDisableCommands|); a figure label given to \verb|\tabref| prints ``Table'' with no warning. (f) Recipe 20 and the guide: ES 5.5 allows ``\'el o ella'' sparingly (only the slash form is to avoid); EN 4.18 prints only (s)he and s/he, not he/she; recipe 20 writes el/ella without the accent; docs/ai-guide.tex line 289 cites ``section 6.1'' without naming the document.
+\end{document}

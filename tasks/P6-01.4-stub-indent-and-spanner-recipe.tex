@@ -1,0 +1,68 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.4
+% title: Subordinate stub entries, decked heads and table spanners: a helper, a recipe and the table checklist
+% phase: P6
+% status: todo
+% depends_on: [P6-01, P6-01.8]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01; new macro for stub indentation)
+%   - tests/table/ (new test)
+%   - docs/recipes/16-table-structure.tex (new: decked heads, column and table spanners, totals row, subordinate entries)
+%   - docs/table-checklist.tex (new: the checklist of EN and ES \S7.20 as steps for authors, own words)
+%   - docs/ai-guide.tex (list of recipes, one paragraph with the table content rules)
+%   - tests/recipes/build_recipes.py (EXPECT entry)
+% rules: [R-TABLE-3, R-TABLE-4, R-TABLE-20, R-TABLE-P601-e (proposed)]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.4 --- Subordinate stub entries, decked heads and table spanners: a helper, a recipe and the table checklist}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Findings F-P601-5 and the checklist row of \S7.20. EN \S7.12 and ES \S7.12: show subordination in the stub column by an indentation of 0.15 in (one em), set with paragraph formatting, never with a second column or the tab key; a wrapped entry keeps a hanging indent (\S7.13). Samples: Tables 7.1 (table spanners \emph{Wave 1}, \emph{Wave 2}, a rule above totals), 7.2, 7.3, 7.6, 7.12, 7.14, 7.18. The class has the rules (booktabs) and the column types, but no construct for subordinate stub entries and no guide or recipe for decked heads, column spanners, table spanners or a totals rule. Authors invent \verb|\hspace{0.15in}|, which AGENTS.md forbids in templates, and the wrapped line then lines up under the first line instead of 0.15 in further in. The table checklist (\S7.20) is not in any guide (the figure checklist has task P6-02.6).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|build/P6-01/p1-3.png| (Table 2, written with \verb|\hspace|): ``University or / postgraduate degree'' wraps to the same x as its first line; book image EN \verb|000026.jpg| (``High school/some / college'') and ES \verb|000039.jpg| indent the continuation further. \verb|build/P6-01/p1-2.png| (Table 1) shows that \verb|\multicolumn{5}{C}{Wave 1}|, \verb|\cmidrule(lr)| and \verb|\midrule| already reproduce Table 7.1 of the book; what is missing is that nobody tells the author. No tagging warning was produced by \verb|\multicolumn| in this build.
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\stubsub{text}| (name to be confirmed): in an \verb|l| stub column it indents the entry 0.15 in and gives a wrapped line a further 0.15 in; for an \verb|L{w}| column it also works. Level 2 is \verb|\stubsub[2]{text}| (0.30 in), optional.
+  \item Write the recipe from the book samples (Table 7.1 structure, Table 7.2 subordination, Table 7.3), in English, with the Spanish equivalents of the heading words in the Spanish recipe note.
+  \item Write \verb|docs/table-checklist.tex|: the \S7.20 questions as author steps in own words (no copy), with the class's helper or check for each (see the check requests in the review).
+  \item Log the new macro and the guide paragraph for P6-18 (\verb|docs/api.json|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] The recipe builds (\verb|tests/recipes|) and its output shows indented subordinate entries, a column spanner with its rule and a table spanner row.
+  \item[$\square$] A test measures the x position of a subordinate entry and of its wrapped line (0.15 in and 0.30 in from the stub's left edge); it fails without the macro.
+  \item[$\square$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.4; APAX_TEST_OUT=build/P6-01.4 make test T=table
+APAX_TEST_OUT=build/P6-01.4 make test T=recipes
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

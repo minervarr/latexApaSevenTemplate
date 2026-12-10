@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-REF-8 (generated from the compiled output; see docs/citations.tex, section "Patterns of Chapter 10")
+# Lines marked "known issue" pin an output that differs from the APA manual: see docs/known-issues.tex.
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@ptsession (Fistek et al., 2017) || Fistek et al. (2017)
+text: @@ptpaper (Maddox et al., 2016) || Maddox et al. (2016)
+text: @@ptposter (Pearson, 2018) || Pearson (2018)
+text: @@ptspecialsec (Lilienfeld, 2018) || Lilienfeld (2018)
+text: @@ptspecialper (McDaniel et al., 2017) || McDaniel et al. (2017)
+text: @@ptspecialiss (McDaniel et al., 2018) || McDaniel et al. (2018)
+text: @@ptadvance (Huestegge et al., 2019) || Huestegge et al. (2019)
+text: @@ptnarr (Cain, 2012) || Cain (2012)
+text: @@pttv (Barris, 2017) || Barris (2017)
+text: @@ptpodcast (Glass, 2011) || Glass (2011)
+# known issue (reprint): the comma stays outside the closing quotation mark; the book puts it inside; pinned as printed
+text: @@ptreprint (Shore, 1981/2014) || Shore (1981/2014)
+# known issue (docs/known-issues.tex, review of a film): the book writes ``Review of the film ..., by E. Brodsky''; pinned as printed
+text: @@ptreview (Mirabito & Heck, 2016) || Mirabito and Heck (2016)
+text: @@ptcomment (KS in NJ, 2019) || KS in NJ (2019)
+text: @@ptdata (D’Souza & Wiseheart, 2018) || D’Souza and Wiseheart (2018)
+text: @@ptdatabad (D’Souza & Wiseheart, 2019) || D’Souza and Wiseheart (2019)
+text: @@ptsoft (Borenstein et al., 2014) || Borenstein et al. (2014)
+text: @@ptreport (Lichtenstein, 2013) || Lichtenstein (2013)
+text: @@ptreportbad (Lichtenstein, 2014) || Lichtenstein (2014)
+text: @@ptmulti (Goldin-Meadow, 2015) || Goldin-Meadow (2015)
+text: @@ptmultibad (Goldin-Meadow, 2016) || Goldin-Meadow (2016)
+# known issue (ancient works): no ``ca.'' before the year; pinned as printed
+text: @@ptancient (Aristotle, 350 B.C.E./1994) || Aristotle (350 B.C.E./1994)
+text: @@pthash (Cole, 2019) || Cole (2019)
+text: @@ptpercent (Office of Advocacy, 2013) || Office of Advocacy (2013)
+text: @@ptpubl (Christian & Griffiths, 2016) || Christian and Griffiths (2016)
+text: @@ptpublok (Christian & Griffiths, 2017) || Christian and Griffiths (2017)
+text: @@ptjr (King, 1963) || King (1963)
+text: @@ptedition (Zalta, 2019) || Zalta (2019)
+text: @@ptedition2 (Zalta, 2020) || Zalta (2020)
+text: @@ptes (Huestegge, 2019) || Huestegge (2019)
+# known issue (ancient works): no ``ca.'' before the year; pinned as printed
+text: Aristotle. (1994). Poetics (S. H. Butcher, Trans.). The Internet Classics Archive. http://classics.mit.edu/Aristotle/poetics.html (Original work published 350 B.C.E.)
+text: Barris, K. (Writer). (2017, January 11). Lemons (Season 3, Episode 12) [TV series episode]. In K. Barris & J. Groff (Executive Producers), Black-ish. Wilmore Films; Artists First.
+text: Borenstein, M., Hedges, L., Higgins, J., & Rothstein, H. (2014). Comprehensive meta-analysis (Version 3.3.070) [Computer software]. Biostat. https://www.meta-analysis.com/
+text: Cain, S. (2012). Quiet: The power of introverts in a world that can’t stop talking (K. Mazur, Narr.) [Audiobook]. Random House Audio. http://bit.ly/2G0BpbI
+# pitfall on purpose: single braces split the publisher
+text: Christian, B., & Griffiths, T. (2016). Algorithms to live by: The computer science of human decisions. Henry Holt; Co.
+text: Christian, B., & Griffiths, T. (2017). Algorithms to live by: The computer science of human decisions. Henry Holt and Co.
+text: Cole, A. (2019). Section 5 #1: Why the number sign needs braces. Sage.
+text: D’Souza, A., & Wiseheart, M. (2018). Cognitive effects of music and dance training in children (ICPSR 37080; Version V1) [Data set]. ICPSR. https://doi.org/10.3886/ICPSR37080.v1
+# pitfall on purpose: ``Version'' typed in version prints twice
+text: D’Souza, A., & Wiseheart, M. (2019). Cognitive effects of music and dance training in children (ICPSR 37080; Version Version V1) [Data set]. ICPSR. https://doi.org/10.3886/ICPSR37080.v1
+text: Fistek, A., Jester, E., & Sonnenberg, K. (2017, July 12–15). Everybody’s got a little music in them: Using music therapy to connect, engage, and motivate [Conference session]. Autism Society National Conference, Milwaukee, WI, United States. https://asa.confex.com/asa/2017/webprogramarchives/Session9517.html
+text: Glass, I. (Host). (2011, August 12). Amusement park (No. 443) [Audio podcast episode]. In This American life. WBEZ Chicago. https://www.thisamericanlife.org/radio-archives/episode/443/amusement-park
+text: Goldin-Meadow, S. (2015). Gesture and cognitive development. In L. S. Liben & U. Mueller (Eds.), Handbook of child psychology and developmental science: Vol. 2. Cognitive processes (7th ed., pp. 339–380). John Wiley & Sons. https://doi.org/10.1002/9781118963418.childpsy209
+# pitfall on purpose: volumetitle is ignored and the volume goes last
+text: Goldin-Meadow, S. (2016). Gesture and cognitive development. In L. S. Liben & U. Mueller (Eds.), Handbook of child psychology and developmental science (7th ed., pp. 339–380, Vol. 2). John Wiley & Sons. https://doi.org/10.1002/9781118963418.childpsy209
+text: Huestegge, S. M. (2019). Are face-incongruent voices harder to process. Experimental Psychology. Publicación anticipada en línea. https://doi.org/10.1027/1618-3169/a000440
+text: Huestegge, S. M., Raettig, T., & Huestegge, L. (2019). Are face-incongruent voices harder to process? Effects of face–voice gender incongruency on basic cognitive information processing. Experimental Psychology. Advance online publication. https://doi.org/10.1027/1618-3169/a000440
+text: King, M. L., Jr. (1963, August 28). I have a dream [Speech audio recording]. American Rhetoric. https://www.americanrhetoric.com/speeches/mlkihaveadream.htm
+text: KS in NJ. (2019, January 15). From this article, it sounds like men are figuring something out that women have known forever. I know of many [Comment on the article “How workout buddies can help stave off loneliness”]. The Washington Post. https://wapo.st/2HDToGJ
+text: Lichtenstein, J. (2013). Profile of veteran business owners: More young veterans appear to be starting businesses (Issue Brief No. 1). U.S. Small Business Administration, Office of Advocacy. https://www.sba.gov/advocacy/issue-brief-1-veteran-business-owners
+# pitfall on purpose: ``No.'' typed in type prints twice
+text: Lichtenstein, J. (2014). Profile of veteran business owners: More young veterans appear to be starting businesses (Issue Brief No. No. 1). U.S. Small Business Administration, Office of Advocacy.
+text: Lilienfeld, S. O. (Ed.). (2018). Heterodox issues in psychology [Special section]. Archives of Scientific Psychology, 6(1), 51–104.
+text: Maddox, S., Hurling, J., Stewart, E., & Edwards, A. (2016, March 30–April 2). If mama ain’t happy, nobody’s happy: The effect of parental depression on mood dysregulation in children [Paper presentation]. Southeastern Psychological Association 62nd Annual Meeting, New Orleans, LA, United States.
+text: McDaniel, S. H., Salas, E., & Kazak, A. E. (Eds.). (2017). Teamwork in practice. American Psychologist, 72(4).
+text: McDaniel, S. H., Salas, E., & Kazak, A. E. (Eds.). (2018). The science of teamwork [Special issue]. American Psychologist, 73(4).
+# known issue (docs/known-issues.tex, review of a film): the book writes ``Review of the film ..., by E. Brodsky''; pinned as printed
+text: Mirabito, L. A., & Heck, N. C. (2016). Bringing LGBTQ youth theater into the spotlight [Review of The year we thought about love, by E. Brodsky]. Psychology of Sexual Orientation and Gender Diversity, 3(4), 499–500. https://doi.org/10.1037/sgd0000205
+text: Office of Advocacy. (2013). A url with a space in the file name. SBA. https://www.example.org/files/Issue%20Brief%201.pdf
+text: Pearson, J. (2018, September 27–30). Fat talk and its effects on state-based body image in women [Poster presentation]. Australian Psychological Society Congress, Sydney, NSW, Australia.
+# known issue (reprint): the comma stays outside the closing quotation mark; the book puts it inside; pinned as printed
+text: Shore, M. F. (2014). Marking time in the land of plenty: Reflections on mental health in the United States. American Journal of Orthopsychiatry, 84(6), 611–618. https://doi.org/10.1037/h0100165 (Reprinted from “Marking time in the land of plenty:
+text: Reflections on mental health in the United States”, 1981, American Journal of Orthopsychiatry, 51[3], 391–402, https://doi.org/10.1111/j.1939-0025.1981.tb01388.x)
+# pitfall on purpose: without ``ed.'' the edition is printed as typed
+text: Zalta, E. N. (Ed.). (2019). The Stanford encyclopedia of philosophy (Summer 2019). Stanford University. https://plato.stanford.edu/archives/sum2019/
+text: Zalta, E. N. (Ed.). (2020). The Stanford encyclopedia of philosophy (Summer 2019 ed.). Stanford University. https://plato.stanford.edu/archives/sum2019/

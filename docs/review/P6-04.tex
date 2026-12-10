@@ -1,0 +1,183 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04 --- Review: body, numbers, statistics, equations, lists, quotations}
+\date{2026-12-07}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-04-review-body.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN \S2.13, \S2.16--2.27, \S6.32--6.52, \S8.25--8.36 and the same ES numbers. Compiled documents reviewed (all in \verb|build/P6-04/|): \verb|a.tex| (headings, quotes, lists, statistics, equations), \verb|es.tex|, \verb|q.tex|, \verb|n.tex| (quotations), \verb|c.tex|, \verb|c2.tex|, \verb|c3.tex| (bibliographic quotes), \verb|h.tex| (headings, footnotes=end), \verb|fpage.tex|, \verb|fend.tex| (footnote labels), \verb|o.tex| (page order), \verb|u.tex| (fonts), \verb|l.tex| (list geometry). Book images seen: EN \verb|000076.jpg|, \verb|000077.jpg|, \verb|000064.jpg|, \verb|000023.jpg|, \verb|000002.jpg|, \verb|000004.jpg|, \verb|000006.jpg|; ES \verb|000131.jpg|, \verb|000114.jpg|. Manuals used: EN and ES local copies (not copied here). The class was good on layout: the findings are mostly content helpers and checks.
+
+\section{Sections reviewed}
+\begin{longtable}{@{}p{0.4in}p{0.4in}p{1.2in}p{0.35in}p{3.5in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2.13 & 2.13 & finding F-P604-3, 21, 28 & A2 & Callout superscript, consecutive, page-bottom single spaced, Footnotes page (build/P6-04/h.pdf, a.pdf p2). Label lost with footnotes=end; callout rules unchecked. R-FOOT-1 to 3. \\
+2.16 & 2.16 & conforms & A0 & Motivation only; no rule. \\
+2.17 & 2.17 & finding F-P604-30 & A3 & Order refs, footnotes, tables, figures, appendices is produced (build/P6-04/o.pdf); source order is not checked. \\
+2.18 & 2.18 & conforms & A4 & Page number top right on every page, title page = 1, running head left in man mode (a.pdf); student starter shows the number only. R-PAGE-3, R-RHEAD-1. \\
+2.19 & 2.19 & finding F-P604-4 & A4 & Fonts and sizes per option; one family; mono 10 pt. Missing Greek with cm and georgia. R-FONT-1 to 7. \\
+2.20 & 2.20 & finding F-P604-4 & A1 & Unicode typed in text works with the default font; see F-P604-4. \\
+2.21 & 2.21 & conforms & A4 & Line pitch 27.6 pt in pdftotext -bbox for text, quotes, lists; footnotes single; no space around headings (page-2.png). R-PAGE-6 to 8. \\
+2.22 & 2.22 & conforms & A4 & 1 in margins (test log margin-left, bbox). R-PAGE-2. \\
+2.23 & 2.23 & conforms & A4 & Ragged right, long words not hyphenated (a.pdf p2). R-PAGE-4, 5. \\
+2.24 & 2.24 & conforms & A4 & 0.5 in indent; none after a block quote when the paragraph continues; block second paragraph 1 in. R-PAGE-9. \\
+2.25 & 2.25 & recorded reason & A0 & Paper length is the author's or the journal's; no class action (R-TEXT-5). \\
+2.26 & 2.26 & finding F-P604-26 & A1 & Same level for equal topics is A0; a lone subheading is not detected. \\
+2.27 & 2.27 & finding F-P604-26, 27, 28 & A3 & Five levels match Table 2.3 and images 000076.jpg, 000077.jpg (a-2.png). Skipped level and Introduction warn; the rest is not checked. R-HEAD-1 to 10. \\
+6.32 & 6.32 & finding F-P604-13 & A3 & Numerals from 10 (R-NUM-1) not checked. \\
+6.33 & 6.33 & finding F-P604-13 & A3 & Words below 10 and at sentence start not checked. \\
+6.34 & 6.34 & recorded reason & A0 & Back-to-back modifiers: judgement of the author (R-NUM-5). \\
+6.35 & 6.35 & finding F-P604-12 & A0 & Ordinal suffix style; ES manual itself mixes forms (4o, 10.o, 3er). \\
+6.36 & 6.36 & finding F-P604-1, 10, 14 & A2 & \stat and \pval strip zero; negative value bug; decimals count not checked. R-NUM-2, 3, 7. \\
+6.37 & 6.37 & recorded reason & A0 & Roman numerals: terminology (R-NUM-8). \\
+6.38 & 6.38 & finding F-P604-8, 17 & A2 & Separators only through internal macro; no check for ungrouped digits. \\
+6.39 & 6.39 & finding F-P604-16 & A3 & Plural apostrophe not checked. \\
+6.40 & 6.40 & recorded reason & A1 & Sentence, table or figure by number count: author's choice (R-STAT-1). \\
+6.41 & 6.41 & recorded reason & A1 & Reference for a statistic: author only (R-STAT-2). \\
+6.42 & 6.42 & recorded reason & A1 & Formulas: author only (R-STAT-2). \\
+6.43 & 6.43 & finding F-P604-14, 23 & A2 & Statistics macros give correct output; CI format and level not helped. \\
+6.44 & 6.44 & finding F-P604-14, 24 & A2 & Symbols italic with macros; word versus symbol, N and n, type styles are new rules (R-STAT-P604-b, 8). \\
+6.45 & 6.45 & finding F-P604-15, 31, 33 & A3 & Spaces typed by the author; hyphen as minus not checked. Stacking and line breaks are publisher matters. \\
+6.46 & 6.46 & conforms & A2 & In-line equation $a=(1+b)/x$ stays in the line (a-4.png). R-EQ-3. \\
+6.47 & 6.47 & finding F-P604-7 & A2 & Display centered, number (n) right, punctuation typed (image ES 000131.jpg, a-4.png). Full word not helped. \\
+6.48 & 6.48 & finding F-P604-4 & A1 & Typed symbols; fallback for missing glyphs. \\
+6.49 & 6.49 & finding F-P604-29 & A2 & Serial comma EN, none in ES, semicolons if an item has a comma (a.pdf, es.pdf; ES image 000114.jpg). \\
+6.50 & 6.50 & conforms & A2 & \seriation gives (a) x, (b) y, and (c) z; ES ``y''. R-LIST-1. \\
+6.51 & 6.51 & finding F-P604-11, 29 & A2 & Arabic number and period, double spaced, no extra space (a-3.png). Label geometry is a free choice. \\
+6.52 & 6.52 & finding F-P604-11, 29, 32 & A2 & Bullets at the list indent; item punctuation not checked. \\
+8.25 & 8.25 & finding F-P604-18, 19 & A3 & Locator, 40 words, no ellipsis at the ends: nothing checked. \\
+8.26 & 8.26 & finding F-P604-2, 18, 20 & A3 & Curly marks, punctuation outside after citation with \textquote (q.pdf); cquote lacks parentheses. \\
+8.27 & 8.27 & finding F-P604-2 & A3 & \blockquote switches at 39/40 words (q.pdf); no marks; indent; two paragraphs; citation after final punctuation (a-3.png). R-QUOTE-2 to 4. \\
+8.28 & 8.28 & finding F-P604-9 & A1 & Locator without pages: guide gap only. \\
+8.29 & 8.29 & finding F-P604-6 & A2 & [sic] by hand works; no helper. \\
+8.30 & 8.30 & conforms & A2 & Changes without notice are the author's; nothing to build. \\
+8.31 & 8.31 & finding F-P604-6 & A2 & Ellipsis, brackets by hand; image EN 000064.jpg; [emphasis added] helper missing (ES string). \\
+8.32 & 8.32 & conforms & A2 & Citations inside a quotation are typed; no class action. \\
+8.33 & 8.33 & conforms & A2 & \textquote nests single marks in short quotes and double marks in a block, EN and ES (n.pdf, a.pdf). R-QUOTE-8. \\
+8.34 & 8.34 & recorded reason & A1 & Permission: shared with P6-11 (R-QUOTE-11). \\
+8.35 & 8.35 & finding F-P604-5 & A2 & No epigraph macro (build/P6-04/h.pdf shows the manual workaround). \\
+8.36 & 8.36 & finding F-P604-9 & A1 & Formatted like other quotations; guide gap only. \\
+\end{longtable}
+
+\section{Findings}
+\begin{longtable}{@{}p{0.55in}p{0.8in}p{0.7in}p{2.0in}p{0.65in}p{0.25in}p{0.8in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence} & \textbf{Class} & \textbf{A} & \textbf{Fix or check} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P604-1 & R-NUM-2 & 6.36 / 6.36 & \verb|\stat{-0.43}| prints $-$0.43 (build/P6-04/a.pdf p4, es.pdf); tex/apa7x-text.sty \verb|\apax@nolead| & violation & A2 & P6-04.1 \\
+F-P604-2 & R-QUOTE-4, 9 & 8.26, 8.27 / same & \verb|\textcquote|, \verb|\blockcquote| print the citation without parentheses (build/P6-04/c2.tex); \verb|\SetCiteCommand{\parencite}| fixes it (c3.tex) & violation & A2 & P6-04.2 \\
+F-P604-3 & R-FOOT-1, R-FOOT-P604-b (proposed) & 2.13 / 2.13 & \verb|\label| in a footnote with footnotes=end gives ``Footnote ()'' (build/P6-04/fend.tex) & violation & A2 & P6-04.3 \\
+F-P604-4 & R-FONT-1, R-FONT-P604-a (proposed) & 2.19, 2.20, 6.48 / same & Missing character for Greek with font=cm and georgia (build/P6-04/u-cm.tex, u-georgia.tex) & violation & A4 & P6-04.7 \\
+F-P604-5 & R-QUOTE-12 & 8.35 / 8.35 & No \verb|\epigraph| (grep tex/); manual workaround in h.tex & limit & A2 & P6-04.4 \\
+F-P604-6 & R-QUOTE-7, 10 & 8.29, 8.31 / same & No \verb|\sic|, \verb|\emphadded|; Spanish string needed; image EN 000064.jpg & limit & A2 & P6-04.5 \\
+F-P604-7 & R-EQ-4 & 6.47 / 6.47 & \verb|\eqref| prints (2), book wants the word Equation 3 (a-4.png) & limit & A2 & P6-04.5 \\
+F-P604-8 & R-NUM-9, R-LANG-3 & 6.38, 6.43 / same & Options decimal and thousands act only through internal \verb|\apax@num|; no public formatter or CI macro & limit & A2 & P6-04.6 \\
+F-P604-9 & R-NUM-1, R-QUOTE-9, R-FOOT-3 & 6.32--6.52, 8.25--8.36 & docs/ai-guide.tex, docs/usage.tex have no section on quotations, numbers, footnote rules & limit & A1 & P6-04.8 \\
+F-P604-10 & R-NUM-3 & 6.36 / 6.36 & \verb|\pval{.5}| and \verb|\stat{.5}| accepted; book: p to 2--3 decimals, r and proportions 2 & limit & A3 & P6-13 (hook from P6-04.1) \\
+F-P604-11 & R-LIST-2, 3 & 6.51, 6.52 / same & Label right-aligned in a 0.25 in box (1 at 117 pt, text at 132 pt, bbox of l.pdf); code comment says left; book leaves indent to the word processor & free choice & A4 & none: record as [DECISION] \\
+F-P604-12 & R-NUM-6 & 6.35 / 6.35 & Class has no ordinal macro; ES uses 4o, 10.o, 3er & free choice & A0 & none: author only \\
+F-P604-13 & R-NUM-1 & 6.32, 6.33 / same & Not checked (spec says so); see request 1 & limit & A3 & P6-13 \\
+F-P604-14 & R-EQ-2, R-NUM-2, R-NUM-3, R-STAT-5 & 6.36, 6.43--6.45 / same & Typed p=.03, p = 0.03 and plain p not caught (h.tex) & limit & A3 & P6-13 \\
+F-P604-15 & R-STAT-5 & 6.45 / 6.45 & Hyphen typed as minus not caught & limit & A3 & P6-13 \\
+F-P604-16 & R-NUM-10 & 6.39 / 6.39 & Apostrophe plural (1960's) not caught & limit & A3 & P6-13 \\
+F-P604-17 & R-NUM-9 & 6.38 / 6.38 & Ungrouped long numbers not caught & limit & A3 & P6-13 \\
+F-P604-18 & R-QUOTE-1, 2 & 8.26, 8.27 / same & \verb|\textquote| of 40 words stays inline; \verb|quote| of 5 words stays a block (q.pdf) & limit & A3 & P6-13 \\
+F-P604-19 & R-QUOTE-9 & 8.25, 8.28 / same & Quotation without locator not caught & limit & A3 & P6-13 \\
+F-P604-20 & R-QUOTE-1, 5 & 8.26 / 8.26 & Typed \verb|"| gives a closing mark at the start (h.pdf) & limit & A3 & P6-13 \\
+F-P604-21 & R-FOOT-1 & 2.13 / 2.13 & Space before the callout, callout before punctuation or after a dash not caught & limit & A3 & P6-13 \\
+F-P604-22 & R-EQ-4 & 6.47 / 6.47 & ``Eq. 3'' not caught (q.tex) & limit & A3 & P6-13 \\
+F-P604-23 & R-STAT-P604-a (proposed) & 6.43 / 6.43 & CI form and level: no rule, no check & content rule not in spec & A3 & P6-13, P6-04.6 \\
+F-P604-24 & R-STAT-P604-b (proposed) & 6.44 / 6.44 & Symbol versus word: no rule & content rule not in spec & A3 & P6-13 \\
+F-P604-25 & R-NUM-P604-a (proposed) & 6.44 / 6.44 & Repeat \% in a range; sample image EN 000006.jpg shows 60\%--80\% & content rule not in spec & A3 & P6-13 \\
+F-P604-26 & R-HEAD-P604-a (proposed) & 2.26 / 2.26 & Lone subheading; Figure 2.4 (000076.jpg) has two; h.pdf: no warning & content rule not in spec & A3 & P6-15 \\
+F-P604-27 & R-HEAD-6, R-TEXT-3 & 2.27 / 2.27 & Typed ``1. Method'' not caught; the Introduction test is an exact match & limit & A3 & P6-15 \\
+F-P604-28 & R-FOOT-P604-a (proposed) & 2.13 / 2.13 & Callout in a heading prints it (h.pdf) & content rule not in spec & A3 & P6-15 \\
+F-P604-29 & R-LIST-5 & 6.49--6.52 / same & Item capital, end punctuation and phrase versus sentence not checked & limit & A3 & P6-15 \\
+F-P604-30 & R-TITLE-10, R-TEXT-1 & 2.17 / 2.17 & Wrong order in the source is accepted & limit & A3 & P6-15 \\
+F-P604-31 & R-EQ-5 & 6.45 / 6.45 & Stacking of sub- and superscripts is decided at typesetting & publisher typesetting & A0 & none \\
+F-P604-32 & R-LIST-3 & 6.52 / 6.52 & Journal changes the bullet symbol & publisher typesetting & A0 & none \\
+F-P604-33 & R-EQ-5 & 6.45 / 6.45 & Where to break a long equation is marked for the typesetter & publisher typesetting & A0 & none \\
+\end{longtable}
+
+\section{Proposed rules}
+All IDs in this section and in the findings are provisional (the area, then P604, then a letter); final IDs are assigned by P6-18 when it merges them into the spec.
+
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{ID} & \textbf{Wording} & \textbf{EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-NUM-P604-a & Repeat the percent and currency symbol in a range of percentages or amounts (18\%--20\%). & \S6.44 / \S6.44 & A3 & proposed \\
+R-NUM-P604-b & Means and standard deviations of integer-scale data to one decimal; correlations, proportions, \emph{t}, \emph{F}, chi-square to two; exact \emph{p} to two or three. & \S6.36 / \S6.36 & A3 & proposed (extends R-NUM-3) \\
+R-STAT-P604-a & A confidence interval is written 95\% CI [LL, UL] with the level stated; the level is not repeated in a series with the same level; units are not repeated after a point estimate. & \S6.43 / \S6.43 & A2, A3 & proposed \\
+R-STAT-P604-b & In narrative use the term, not the symbol (the means were); with an operator use the symbol (\emph{M} = 7.74, not mean = 7.74). & \S6.44 / \S6.44 & A3 & proposed \\
+R-STAT-P604-c & \emph{N} is the total sample, \emph{n} a subsample; type style: upright for Greek and identifier subscripts, bold for vectors and matrices, italic for other symbols; one notation system per paper. & \S6.44 / \S6.44 & A2 & proposed \\
+R-HEAD-P604-a & Never one subheading alone in a section: two or none at that level. & \S2.26 / \S2.26 & A3 & proposed \\
+R-FOOT-P604-a & No callout in a heading; no space before a callout. & \S2.13 / \S2.13 & A3 & proposed \\
+R-FOOT-P604-b & A footnote is referred to again by ``Footnote 3'' (a cross-reference to the note number that works in both footnote modes), never by repeating the callout. & \S2.13 / \S2.13 & A2 & proposed \\
+R-FONT-P604-a & Special characters typed in text (Greek, math signs, accents) must appear in the output; if the text font lacks them the class takes them from another font or warns. & \S2.19, \S2.20 / same & A4 & proposed \\
+R-LIST-2/3 note & Label geometry: the label sits in a 0.25 in box that starts at the paragraph indent, right aligned; text starts 0.25 in plus a label gap after it. & \S6.51, \S6.52 / same & A4 & [DECISION] \\
+\end{longtable}
+
+\section{Requests to check tasks (A2 and A3)}
+General rule for all: stay silent inside math, verbatim, \verb|\url|, \verb|\doi|, citation arguments, table cells and captions unless said otherwise. Message in the language of the document, with rule ID and section.
+\subsection{For P6-13 (text)}
+\begin{enumerate}
+  \item R-NUM-1 (F-13): warn when a sentence starts with a numeral (after \verb|. |, \verb|? |, \verb|! | and a capital is not possible); when a number word of eleven to ninety-nine or ``twenty'' and above is spelled out and is not sentence-initial, not before a numeral (``ten 7-point scales''), not a fraction (``two-thirds'', ``one fifth''); when a digit 1 to 9 is directly followed by a plain count noun of a closed list (participants, students, children, people, items, trials, groups, conditions, studies, samples, adults, patients, sessions, questions) and not preceded by a label word (Table, Figure, Step, Grade, Group, Study, Item, Chapter, p., pp.). Silent when followed by a unit, time word, \%, colon, hyphen, ``times'', ``-point''. EN ``Numbers below 10 are words (\S6.33)'' / ES ``Los números menores de 10 se escriben con palabras (\S6.33)''. Advisory.
+  \item R-NUM-2, R-NUM-3, R-STAT-5, R-EQ-2 (F-14): in text mode, \emph{p} or \emph{r} (also R$^2$) followed by \verb|=|, \verb|<|, \verb|>| and a value with a leading zero (\verb|p = 0.03|) warn ``no zero before the decimal'' ; the symbols \emph{p}, \emph{M}, \emph{SD}, \emph{t}, \emph{F}, \emph{r}, \emph{N}, \emph{n} followed by a comparator and a number, not italic, warn ``statistical symbols are italic''; no space around the comparator (\verb|p=.03|) warns. Silent when inside math, \verb|\pval|, \verb|\statsym|, \verb|\emph|, \verb|\textit|, and for \emph{d}, \emph{t}, \emph{F}, \emph{M}, \emph{SD}, \emph{B} with a zero (they may exceed 1).
+  \item R-STAT-5 (F-15): a hyphen or en dash directly before a digit or a point after \verb|=|, \verb|<|, \verb|>|, \verb|[| or \verb|, | in text mode: ``use a minus sign''. Silent in ranges and math.
+  \item R-NUM-10 (F-16): \verb|\d0's| written as a decade (1960's, 30's) after ``the'', ``in'', ``the late/early''. Silent for ``Study 3's results''.
+  \item R-NUM-9 (F-17): five or more digits without a separator in text, not after p., pp., Hz, not in identifiers (ISBN, DOI, ORCID). Four-digit numbers stay silent (years).
+  \item R-QUOTE-1, 2 (F-18): count the words of each \verb|\textquote|, \verb|\enquote|, curly-quoted text and \verb|quote|, \verb|quotation| body with the csquotes counter; 40 or more inline, or fewer than 40 in a block, warns. Silent for \verb|\epigraph| (P6-04.4) and \verb|\blockquote| (it switches itself).
+  \item R-QUOTE-9 (F-19): \verb|\textquote|, \verb|\blockquote| or a \verb|quote| body without the optional argument and with no \verb|\parencite|, \verb|\textcite| or ``the form author, year, p. within the same sentence or the next paragraph start. Silent for \verb|\textcquote|, \verb|\blockcquote| and epigraphs.
+  \item R-QUOTE-1, 5 (F-20): a straight \verb|"| in running text outside code and URLs: ``use quotation macros or typed curly marks''.
+  \item R-FOOT-1 (F-21): whitespace before \verb|\footnote|, a closing brace followed by \verb|.|, \verb|,|, \verb|;|, \verb|:|, \verb|?|, \verb|!| (callout must follow the mark), \verb|---| directly before it (callout must precede the dash). Silent when the next character is a closing parenthesis.
+  \item R-EQ-4 (F-22): ``Eq.'' or ``Eqs.'' (ES ``Ec.'') followed by a number or \verb|\ref|: ``write the full word''.
+  \item R-NUM-3 (F-10): hook \verb|\apax@statcheck| of P6-04.1: \verb|\pval| value with one decimal or more than three (and not below .001), \verb|\stat| value with one decimal: ``p values take two or three decimals''.
+  \item R-STAT-P604-a (F-23): ``CI'' followed by \verb|[| without ``\%'' or digits before it and no earlier ``\% CI'' in the paragraph; silent in a series (``95\% CIs [..], [..]'').
+  \item R-STAT-P604-b (F-24): \verb|mean =|, \verb|median =|, \verb|standard deviation =| before a number, and ``the Ms'': ``use the symbol with an operator, the term in narrative''.
+  \item R-NUM-P604-a (F-25): a number, dash or ``to'', then a number and \% where the first lacks \%: ``repeat the percent sign''.
+\end{enumerate}
+\subsection{For P6-15 (structure)}
+\begin{enumerate}
+  \item R-HEAD-P604-a (F-26): when a section of level $L$ closes (next heading of level $\le L$, end of text, \verb|\printreferences|, \verb|\appendix|) and had exactly one heading of level $L+1$, warn ``a section needs two subsections or none''. The title counts as level 1 for the introduction. Silent for run-in levels 4 and 5 inside appendices when one is the only one, only if the author asks (never strict), and in a section with a skipped level (already warned).
+  \item R-HEAD-6, R-TEXT-3 (F-27): heading text starting \verb|\d+[.)] |, \verb|\d+\.\d+ |, a single letter and a period, or a Roman numeral and a period warns ``do not number or letter headings''; silent in mode long when the numbers come from the class. Make the Introduction test case-insensitive, ignoring a final period, and also for ``Introducción''.
+  \item R-FOOT-P604-a (F-28): \verb|\footnote| or \verb|\footnotemark| inside \verb|\section| to \verb|\subparagraph| arguments warns; hook through a flag set by the heading commands.
+  \item R-LIST-5 (F-29): a numbered item starting with a lowercase letter; a bulleted list with mixed capital and lowercase starts; items of one list where some end with end punctuation and some do not; a capitalized item of five words or more without end punctuation. Silent for proper nouns of fewer than five words and for items that start with a macro or digit.
+  \item R-TITLE-10, R-TEXT-1 (F-30): record events (text started, references printed, footnotes page, floats page, appendix started); warn when body headings appear after \verb|\printreferences|, references after an appendix, or \verb|\printreferences| is called twice. Silent in mode long.
+\end{enumerate}
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|P6-04.1-stat-negative-zero|: negative values keep the zero; statcheck hook (F-1, F-10).
+  \item \verb|P6-04.2-cquote-parens|: parentheses for cquote commands (F-2).
+  \item \verb|P6-04.3-footnote-label-end|: labels inside notes with footnotes=end (F-3).
+  \item \verb|P6-04.4-epigraph|: epigraph macro (F-5).
+  \item \verb|P6-04.5-sic-emphasis-eqnref|: sic, emphasis added, equation reference (F-6, F-7).
+  \item \verb|P6-04.6-apaxnum-ci|: public number formatter and CI macro (F-8).
+  \item \verb|P6-04.7-text-greek-fallback|: Greek fallback and missing-character warning (F-4).
+  \item \verb|P6-04.8-guides-body-content|: guides and API list (F-9).
+\end{itemize}
+The tasks .1 to .6 all edit \verb|tex/apa7x-text.sty|: run them in sequence (the depends\_on chain does this).
+
+\section{Summary}
+Sections owned: 46; conforms: 11; findings: 33 (violation 4, free choice 2, publisher typesetting 3, limit 19, content rule not in spec 5); recorded reason: 7 sections; proposed rules: 8 (and one decision note); fix tasks: 8; check requests: 14 (P6-13) and 5 (P6-15). Not checked: the user manual pages (P6-07), title-case of heading text (P6-08), word counts at the csquotes boundary with macros inside the quotation, ES with \verb|quotes=guillemets|.
+\end{document}

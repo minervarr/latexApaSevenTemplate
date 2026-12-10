@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-structure-en.def -- English messages of the structure checks (P6-15).
+% Rules: R-RHEAD-1, R-RHEAD-4, R-TITLE-6, R-TITLE-12, R-TITLE-13, R-ETH-8, R-TITLE-14, R-ABS-3, R-ABS-4,
+% R-ABS-5, R-TEXT-3, R-HEAD-6, R-HEAD-P604-a, R-CAP-5, R-APPX-7, R-APPX-2, R-A11Y-6, R-TEXT-1, R-LONG-2.
+% Plain text only (the Lua core prints it as it is).
+\ProvidesFile{apa7x-lang-check-structure-en.def}[2026/12/08 v0.1.0 apa7x check strings, structure (en)]
+\apax@defstr{chk-struct-rhead1}{A manuscript needs a running head: add a shorttitle (the header then shows only the page number).}
+\apax@defstr{chk-struct-rhead4}{APA 7 has no “Running head:” label; give only the shortened title.}
+\apax@defstr{chk-struct-stutitle}{The student title page lacks an element (course number and name, instructor, due date) unless the instructor says otherwise; the quote names the missing ones.}
+\apax@defstr{chk-struct-name}{The byline gives the name without professional titles or degrees (Dr., PhD, MD) and writes a suffix with a space, not a comma (Roland J. Thorpe Jr.).}
+\apax@defstr{chk-struct-affil}{Give an author at most two affiliations, and make the affiliation numbers of the authors and of the affiliation lines match.}
+\apax@defstr{chk-struct-disclosure}{The author note is expected to disclose conflicts of interest, or to say that there are none (disclosures key).}
+\apax@defstr{chk-struct-note}{Author note: give the contact paragraph (correspondence or email); write an email address without a final period, and an ORCID iD as a valid full URL.}
+\apax@defstr{chk-struct-abspar}{The abstract is one paragraph without indent; this one has more than one.}
+\apax@defstr{chk-struct-abswords}{APA suggests an abstract of at most 250 words; this one is longer.}
+\apax@defstr{chk-struct-keywords}{Keywords are separated by commas, with no period after the last one; for APA journals give three to five.}
+\apax@defstr{chk-struct-intro}{The paper does not begin with a heading “Introduction”; the title above it serves as the heading of the introduction.}
+\apax@defstr{chk-struct-headnum}{Do not number or letter headings.}
+\apax@defstr{chk-struct-lone}{A section needs two subsections or none; this one has a single subsection.}
+\apax@defstr{chk-struct-case}{Headings use title case in English (minor words of three letters or fewer lowercase, every word of four letters or more capitalized) and sentence case in Spanish; the quote shows the word.}
+\apax@defstr{chk-struct-appx}{This appendix is not mentioned in the text; refer to each appendix at least once by its label.}
+\apax@defstr{chk-struct-appxorder}{Appendices are lettered in the order of first mention in the text; the quote gives the order of mention.}
+\apax@defstr{chk-struct-pdflang}{The language of the PDF differs from the class option lang; set both to the same language.}
+\apax@defstr{chk-struct-order}{The text comes first, then the reference list, then the appendices: a heading follows the reference list, or the reference list is printed twice.}
+\apax@defstr{chk-struct-frontmatter}{The front matter command after the title page restarts the page numbers: the title page and the next page get the same number; call it before the title page.}
+\apax@defstr{chk-struct-q-course}{course number and name}
+\apax@defstr{chk-struct-q-instructor}{instructor name}
+\apax@defstr{chk-struct-q-duedate}{due date of the paper}

@@ -1,0 +1,598 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+\setlength{\LTpre}{0pt}
+\renewcommand{\arraystretch}{1.1}
+
+\title{Coverage map of the whole APA 7 book (P6-00)}
+\date{}
+
+\begin{document}
+\maketitle
+\footnotesize
+\section{How to read this map}
+One row per numbered section of the English \emph{Publication Manual} (7th ed., chapters 1--12; 337 sections) with its Spanish counterpart in the \emph{Manual de Publicaciones} (4.ª ed. en español; 336 sections). The method (levels, difference classes, findings) is in \verb|docs/review/method.tex|; each review task writes its findings in \verb|docs/review/P6-xx.tex| from \verb|docs/review/template.tex|.
+\begin{itemize}
+  \item \textbf{EN}: section number in the English manual. \textbf{ES}: number of the same content in the Spanish manual; ``---'' means the Spanish manual has no counterpart (chapter 4, see below).
+  \item \textbf{Owner (check)}: the review task that reads the section (P6-01 to P6-11) and, in parentheses, the task that builds the check or helper when the level is A3 or when a checker is the natural home (P6-13 to P6-17). P6-07 reads the compiled user manual against every section, and P6-12 builds the checker framework that P6-13 to P6-17 use.
+  \item \textbf{A}: provisional automation level (A0 author only, A1 documented, A2 assisted, A3 checked, A4 automatic; definitions in the method). A4 means the class does it fully and never touches the author's words; a row is never both A4 and owned by a checker. Where the author supplies the content (data, words, capitalization, the choice of quotation or list type, titles, headings and cell contents of tables, required elements of a paper) the level is A3 if a check task covers it, otherwise A1 or A2. \textbf{target} (sample papers, sample tables and figures, reference examples) is not a level: it marks a conformance target, a page or picture of the book that the class output must match, reviewed visually and not automated. The owner confirms or changes it in its review file; this column is a starting point and not a decision.
+  \item \textbf{Rules}: existing or newly added rule IDs of \verb|docs/spec/apa7-rules.tex|; ``---'' means no rule applies yet and the owner must propose one (or record why none is needed).
+  \item Titles are shortened to the book's own headings. The book text is never copied here.
+\end{itemize}
+
+\textbf{Ownership.} Where the Goal line of a task names a section range that overlaps this map (for example P6-04 names \S2.12--2.27 while \S2.12 is owned by P6-05 and \S2.14--2.15 by P6-06), \emph{this map is authoritative for ownership}. EN-only and ES-only rows are reviewed as explained in the method.
+
+\textbf{Chapters 9 and 10.} The typography of reference entries is biblatex-apa's (A4, R-REF-8) and is not reviewed here; the \emph{correctness and completeness of the data} are the author's: most rows are A3 through the bibliography linter of P6-16, or A1 when only guidance is possible. Typography-only rows (punctuation, order, formats of date, title, source, DOI) stay A4 without a checker.
+
+\textbf{Numbering differences.} Chapters 1--3, 5--12 use the same numbers in both manuals, with these exceptions: the Spanish manual adds \S11.11 (examples for Mexico) and \S11.12 (examples for Colombia); and its table of contents omits \S7.4 and \S7.9. ES \S7.4 (\emph{Formato de tablas y figuras}) exists in the text; ES \S7.9 has no heading in the Spanish text at all (EN \S7.9 on table components has no numbered ES counterpart; the reviewer of tables finds where the Spanish text treats it and records it). In chapter 4 the Spanish manual has 28 sections against 30: EN \S4.3 (noun strings) and EN \S4.19 (``who'' versus ``that'') are English grammar and have no Spanish counterpart; from EN \S4.4 to \S4.18 the Spanish number is the English one minus 1, and from EN \S4.20 on it is minus 2 (EN \S4.20 is ES \S4.18, EN \S4.30 is ES \S4.28). Note that ES \S4.17 is titled \emph{Problemas de género} while EN \S4.18 is \emph{Singular ``They''}: the Spanish section is about gender-inclusive writing, not about a pronoun.
+
+\textbf{Counts.} EN 337 rows (ES counterpart in 334, none in 3: \S4.3, \S4.19, \S7.9); ES 336 sections (334 matched to an EN row, 2 ES-only: \S11.11 and \S11.12).
+
+\section{Chapter 1 --- Scholarly writing principles}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.1 & Quantitative Articles & 1.1 & P6-10 & A1 & R-ETH-1 \\
+1.2 & Qualitative Articles & 1.2 & P6-10 & A1 & R-ETH-1 \\
+1.3 & Mixed Methods Articles & 1.3 & P6-10 & A1 & R-ETH-1 \\
+1.4 & Replication Articles & 1.4 & P6-10 & A1 & R-ETH-1 \\
+1.5 & Quantitative and Qualitative Meta-Analyses & 1.5 & P6-10 & A1 & R-ETH-1 \\
+1.6 & Literature Review Articles & 1.6 & P6-10 & A1 & R-ETH-1 \\
+1.7 & Theoretical Articles & 1.7 & P6-10 & A1 & R-ETH-1 \\
+1.8 & Methodological Articles & 1.8 & P6-10 & A1 & R-ETH-1 \\
+1.9 & Other Types of Articles & 1.9 & P6-10 & A1 & R-ETH-1 \\
+1.10 & Student Papers, Dissertations, and Theses & 1.10 & P6-10, P6-06 & A2 & R-ETH-1, R-MODE-1, R-LONG-* \\
+1.11 & Planning for Ethical Compliance & 1.11 & P6-10 & A1 & R-ETH-2 \\
+1.12 & Ethical and Accurate Reporting of Research Results & 1.12 & P6-10 (P6-13) & A1 & R-ETH-3 \\
+1.13 & Errors, Corrections, and Retractions After Publication & 1.13 & P6-10 & A0 & R-ETH-4 \\
+1.14 & Data Retention and Sharing & 1.14 & P6-10 & A1 & R-ETH-5 \\
+1.15 & Additional Data-Sharing Considerations for Qualitative Research & 1.15 & P6-10 & A1 & R-ETH-5 \\
+1.16 & Duplicate and Piecemeal Publication of Data & 1.16 & P6-10 & A0 & R-ETH-6 \\
+1.17 & Implications of Plagiarism and Self-Plagiarism & 1.17 & P6-10 & A0 & R-CITE-2 \\
+1.18 & Rights and Welfare of Research Participants and Subjects & 1.18 & P6-10 & A1 & R-ETH-7 \\
+1.19 & Protecting Confidentiality & 1.19 & P6-10 & A1 & R-ETH-7 \\
+1.20 & Conflict of Interest & 1.20 & P6-10, P6-03 & A1 & R-ETH-8, R-TITLE-9 \\
+1.21 & Publication Credit & 1.21 & P6-10, P6-03 & A1 & R-ETH-9, R-TITLE-3 \\
+1.22 & Order of Authors & 1.22 & P6-10, P6-03 & A1 & R-ETH-9, R-TITLE-3 \\
+1.23 & Authors’ Intellectual Property Rights During Manuscript Review & 1.23 & P6-10 & A0 & R-ETH-10 \\
+1.24 & Authors’ Copyright on Unpublished Manuscripts & 1.24 & P6-10 & A0 & R-ETH-10 \\
+1.25 & Ethical Compliance Checklist & 1.25 & P6-10 & A1 & R-ETH-2 \\
+\end{longtable}
+
+\section{Chapter 2 --- Paper elements and format}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2.1 & Professional Paper Required Elements & 2.1 & P6-03 (P6-15) & A3 & R-TEXT-4, R-MODE-1, R-MODE-2 \\
+2.2 & Student Paper Required Elements & 2.2 & P6-03 (P6-15) & A3 & R-TEXT-4, R-MODE-1, R-MODE-2 \\
+2.3 & Title Page & 2.3 & P6-03 (P6-15) & A3 & R-TITLE-1 to R-TITLE-10 \\
+2.4 & Title & 2.4 & P6-03 (P6-15) & A3 & R-TITLE-1 \\
+2.5 & Author Name (Byline) & 2.5 & P6-03 (P6-15) & A3 & R-TITLE-3 \\
+2.6 & Author Affiliation & 2.6 & P6-03 (P6-15) & A3 & R-TITLE-4, R-TITLE-5 \\
+2.7 & Author Note & 2.7 & P6-03 (P6-15) & A3 & R-TITLE-8, R-TITLE-9 \\
+2.8 & Running Head & 2.8 & P6-03 (P6-15) & A3 & R-RHEAD-1 to R-RHEAD-4 \\
+2.9 & Abstract & 2.9 & P6-03 (P6-15) & A3 & R-ABS-1 to R-ABS-4, R-ABS-6 \\
+2.10 & Keywords & 2.10 & P6-03 & A2 & R-ABS-5 \\
+2.11 & Text (Body) & 2.11 & P6-03 (P6-15) & A3 & R-TEXT-1 to R-TEXT-3 \\
+2.12 & Reference List & 2.12 & P6-05 & A4 & R-REF-1, R-REF-2 \\
+2.13 & Footnotes & 2.13 & P6-04 & A2 & R-FOOT-1 to R-FOOT-3, R-FONT-5 \\
+2.14 & Appendices & 2.14 & P6-06 (P6-15) & A3 & R-APPX-1 to R-APPX-6 \\
+2.15 & Supplemental Materials & 2.15 & P6-06 & A1 & R-TEXT-5 \\
+2.16 & Importance of Format & 2.16 & P6-04 & A0 & --- \\
+2.17 & Order of Pages & 2.17 & P6-04 (P6-15) & A3 & R-TITLE-10, R-ABS-1, R-TEXT-1, R-REF-1, R-APPX-1 \\
+2.18 & Page Header & 2.18 & P6-04 & A4 & R-PAGE-3, R-RHEAD-1 \\
+2.19 & Font & 2.19 & P6-04 & A4 & R-FONT-1 to R-FONT-7 \\
+2.20 & Special Characters & 2.20 & P6-04 & A1 & R-EQ-5 \\
+2.21 & Line Spacing & 2.21 & P6-04 & A4 & R-PAGE-6 to R-PAGE-8 \\
+2.22 & Margins & 2.22 & P6-04 & A4 & R-PAGE-2, R-LONG-5 \\
+2.23 & Paragraph Alignment & 2.23 & P6-04 & A4 & R-PAGE-4, R-PAGE-5 \\
+2.24 & Paragraph Indentation & 2.24 & P6-04 & A4 & R-PAGE-9 \\
+2.25 & Paper Length & 2.25 & P6-04 & A0 & R-TEXT-5 \\
+2.26 & Principles of Organization & 2.26 & P6-04 (P6-15) & A1 & R-HEAD-10 \\
+2.27 & Heading Levels & 2.27 & P6-04 (P6-15) & A3 & R-HEAD-1 to R-HEAD-10 \\
+2.28 & Section Labels & 2.28 & P6-03 & A4 & R-HEAD-8 \\
+\end{longtable}
+
+\section{Chapter 3 --- Journal article reporting standards}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+3.1 & Application of the Principles of JARS & 3.1 & P6-10 & A1 & R-JARS-1 \\
+3.2 & Terminology Used in JARS & 3.2 & P6-10 & A1 & R-JARS-1 \\
+3.3 & Abstract Standards & 3.3 & P6-10, P6-03 (P6-15) & A3 & R-JARS-1, R-ABS-4 \\
+3.4 & Introduction Standards & 3.4 & P6-10 & A1 & R-JARS-1, R-TEXT-3 \\
+3.5 & Basic Expectations for Quantitative Research Reporting & 3.5 & P6-10 & A1 & R-JARS-1 \\
+3.6 & Quantitative Method Standards & 3.6 & P6-10 & A1 & R-JARS-1 \\
+3.7 & Quantitative Results Standards & 3.7 & P6-10 (P6-13) & A1 & R-JARS-1, R-ETH-3, R-STAT-3 \\
+3.8 & Quantitative Discussion Standards & 3.8 & P6-10 & A1 & R-JARS-1 \\
+3.9 & Additional Reporting Standards for Typical Experimental and Nonexperimental Studies & 3.9 & P6-10 & A1 & R-JARS-1 \\
+3.10 & Reporting Standards for Special Designs & 3.10 & P6-10 & A1 & R-JARS-1 \\
+3.11 & Standards for Analytic Approaches & 3.11 & P6-10 & A1 & R-JARS-1 \\
+3.12 & Quantitative Meta-Analysis Standards & 3.12 & P6-10 & A1 & R-JARS-1 \\
+3.13 & Basic Expectations for Qualitative Research Reporting & 3.13 & P6-10 & A1 & R-JARS-1 \\
+3.14 & Qualitative Method Standards & 3.14 & P6-10 & A1 & R-JARS-1 \\
+3.15 & Qualitative Findings or Results Standards & 3.15 & P6-10 & A1 & R-JARS-1 \\
+3.16 & Qualitative Discussion Standards & 3.16 & P6-10 & A1 & R-JARS-1 \\
+3.17 & Qualitative Meta-Analysis Standards & 3.17 & P6-10 & A1 & R-JARS-1 \\
+3.18 & Basic Expectations for Mixed Methods Research Reporting & 3.18 & P6-10 & A1 & R-JARS-1 \\
+\end{longtable}
+
+\section{Chapter 4 --- Writing style and grammar}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+4.1 & Importance of Continuity and Flow & 4.1 & P6-09 & A0 & R-STYLE-1 \\
+4.2 & Transitions & 4.2 & P6-09 & A0 & R-STYLE-1 \\
+4.3 & Noun Strings & --- & P6-09 & A0 & R-STYLE-2 \\
+4.4 & Importance of Conciseness and Clarity & 4.3 & P6-09 & A0 & R-STYLE-3 \\
+4.5 & Wordiness and Redundancy & 4.4 & P6-09 (P6-17) & A3 & R-STYLE-3 \\
+4.6 & Sentence and Paragraph Length & 4.5 & P6-09 & A0 & R-STYLE-4 \\
+4.7 & Tone & 4.6 & P6-09 & A0 & R-STYLE-5 \\
+4.8 & Contractions and Colloquialisms & 4.7 & P6-09 (P6-17) & A3 & R-STYLE-6 \\
+4.9 & Jargon & 4.8 & P6-09 & A0 & R-STYLE-7 \\
+4.10 & Logical Comparisons & 4.9 & P6-09 & A0 & R-STYLE-8 \\
+4.11 & Anthropomorphism & 4.10 & P6-09 & A0 & R-STYLE-9 \\
+4.12 & Verb Tense & 4.11 & P6-09 & A0 & R-STYLE-10 \\
+4.13 & Active and Passive Voice & 4.12 & P6-09 & A0 & R-STYLE-11 \\
+4.14 & Mood & 4.13 & P6-09 & A0 & R-STYLE-12 \\
+4.15 & Subject and Verb Agreement & 4.14 & P6-09 & A0 & R-STYLE-13 \\
+4.16 & First- Versus Third-Person Pronouns & 4.15 & P6-09 & A1 & R-STYLE-14 \\
+4.17 & Editorial “We” & 4.16 & P6-09 & A1 & R-STYLE-15 \\
+4.18 & Singular “They” & 4.17 & P6-09 & A1 & R-STYLE-16 \\
+4.19 & Pronouns for People and Animals (“Who” vs. “That”) & --- & P6-09 & A0 & R-STYLE-17 \\
+4.20 & Pronouns as Subjects and Objects (“Who” vs. “Whom”) & 4.18 & P6-09 & A0 & R-STYLE-18 \\
+4.21 & Pronouns in Restrictive and Nonrestrictive Clauses (That vs. Which) & 4.19 & P6-09 (P6-17) & A3 & R-STYLE-19 \\
+4.22 & Subordinate Conjunctions & 4.20 & P6-09 (P6-17) & A3 & R-STYLE-20 \\
+4.23 & Misplaced and Dangling Modifiers & 4.21 & P6-09 & A0 & R-STYLE-21 \\
+4.24 & Parallel Construction & 4.22 & P6-09 & A0 & R-STYLE-22 \\
+4.25 & Reading to Learn Through Example & 4.23 & P6-09 & A0 & R-STYLE-23 \\
+4.26 & Writing From an Outline & 4.24 & P6-09 & A0 & R-STYLE-23 \\
+4.27 & Rereading the Draft & 4.25 & P6-09 & A0 & R-STYLE-23 \\
+4.28 & Seeking Help From Colleagues & 4.26 & P6-09 & A0 & R-STYLE-23 \\
+4.29 & Working With Copyeditors and Writing Centers & 4.27 & P6-09 & A0 & R-STYLE-23 \\
+4.30 & Revising a Paper & 4.28 & P6-09 & A0 & R-STYLE-23 \\
+\end{longtable}
+
+\section{Chapter 5 --- Bias-free language}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+5.1 & Describe at the Appropriate Level of Specificity & 5.1 & P6-09 & A1 & R-BIAS-1 \\
+5.2 & Be Sensitive to Labels & 5.2 & P6-09 & A1 & R-BIAS-2 \\
+5.3 & Age & 5.3 & P6-09 (P6-17) & A3 & R-BIAS-3 \\
+5.4 & Disability & 5.4 & P6-09 & A1 & R-BIAS-4 \\
+5.5 & Gender & 5.5 & P6-09 & A1 & R-BIAS-5 \\
+5.6 & Participation in Research & 5.6 & P6-09 & A1 & R-BIAS-6 \\
+5.7 & Racial and Ethnic Identity & 5.7 & P6-09 & A1 & R-BIAS-7, R-CAP-2 \\
+5.8 & Sexual Orientation & 5.8 & P6-09 (P6-17) & A3 & R-BIAS-8 \\
+5.9 & Socioeconomic Status & 5.9 & P6-09 (P6-17) & A3 & R-BIAS-9 \\
+5.10 & Intersectionality & 5.10 & P6-09 & A0 & R-BIAS-10 \\
+\end{longtable}
+
+\section{Chapter 6 --- Mechanics of style}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+6.1 & Spacing After Punctuation Marks & 6.1 & P6-08 & A4 & R-PUNCT-1 \\
+6.2 & Period & 6.2 & P6-08 & A0 & R-PUNCT-2 \\
+6.3 & Comma & 6.3 & P6-08 & A0 & R-PUNCT-3 \\
+6.4 & Semicolon & 6.4 & P6-08 & A0 & R-PUNCT-4 \\
+6.5 & Colon & 6.5 & P6-08 & A0 & R-PUNCT-5 \\
+6.6 & Dash & 6.6 & P6-08 & A2 & R-PUNCT-6 \\
+6.7 & Quotation Marks & 6.7 & P6-08 & A2 & R-PUNCT-7, R-QUOTE-5 \\
+6.8 & Parentheses & 6.8 & P6-08 & A0 & R-PUNCT-8 \\
+6.9 & Square Brackets & 6.9 & P6-08 & A2 & R-PUNCT-9 \\
+6.10 & Slash & 6.10 & P6-08 & A0 & R-PUNCT-10 \\
+6.11 & Preferred Spelling & 6.11 & P6-08 & A0 & R-SPELL-1 \\
+6.12 & Hyphenation & 6.12 & P6-08 & A4 & R-PAGE-5 (TeX line breaking only; compound hyphenation is the author's, R-SPELL-2) \\
+6.13 & Words Beginning a Sentence & 6.13 & P6-08 & A0 & R-CAP-1 \\
+6.14 & Proper Nouns and Trade Names & 6.14 & P6-08 & A0 & R-CAP-2 \\
+6.15 & Job Titles and Positions & 6.15 & P6-08 & A0 & R-CAP-3 \\
+6.16 & Diseases, Disorders, Therapies, Theories, and Related Terms & 6.16 & P6-08 & A0 & R-CAP-4 \\
+6.17 & Titles of Works and Headings Within Works & 6.17 & P6-08 & A1 & R-CAP-5, R-LANG-4 \\
+6.18 & Titles of Tests and Measures & 6.18 & P6-08 & A0 & R-CAP-6 \\
+6.19 & Nouns Followed by Numerals or Letters & 6.19 & P6-08 & A2 & R-CAP-7 \\
+6.20 & Names of Conditions or Groups in an Experiment & 6.20 & P6-08 & A0 & R-CAP-8 \\
+6.21 & Names of Factors, Variables, and Effects & 6.21 & P6-08 & A0 & R-CAP-9 \\
+6.22 & Use of Italics & 6.22 & P6-08 & A2 & R-ITAL-1, R-ITAL-2 \\
+6.23 & Reverse Italics & 6.23 & P6-08 & A4 & R-ITAL-3 \\
+6.24 & Use of Abbreviations & 6.24 & P6-08 (P6-13) & A3 & R-ABBR-1 \\
+6.25 & Definition of Abbreviations & 6.25 & P6-08 (P6-13) & A3 & R-ABBR-2, R-TABLE-17 \\
+6.26 & Format of Abbreviations & 6.26 & P6-08 & A1 & R-ABBR-3 \\
+6.27 & Unit of Measurement Abbreviations & 6.27 & P6-08 & A2 & R-ABBR-4 \\
+6.28 & Time Abbreviations & 6.28 & P6-08 & A2 & R-ABBR-5 \\
+6.29 & Latin Abbreviations & 6.29 & P6-08 (P6-13) & A3 & R-ABBR-6 \\
+6.30 & Chemical Compound Abbreviations & 6.30 & P6-08 & A0 & R-ABBR-7 \\
+6.31 & Gene and Protein Name Abbreviations & 6.31 & P6-08 & A1 & R-ABBR-8 \\
+6.32 & Numbers Expressed in Numerals & 6.32 & P6-04 (P6-13) & A3 & R-NUM-1 \\
+6.33 & Numbers Expressed in Words & 6.33 & P6-04 (P6-13) & A3 & R-NUM-1 \\
+6.34 & Combining Numerals and Words to Express Numbers & 6.34 & P6-04 & A0 & R-NUM-5 \\
+6.35 & Ordinal Numbers & 6.35 & P6-04 & A1 & R-NUM-6 \\
+6.36 & Decimal Fractions & 6.36 & P6-04 (P6-13) & A3 & R-NUM-2, R-NUM-3, R-NUM-7 \\
+6.37 & Roman Numerals & 6.37 & P6-04 & A0 & R-NUM-8 \\
+6.38 & Commas in Numbers & 6.38 & P6-04 & A2 & R-NUM-9, R-LANG-3 \\
+6.39 & Plurals of Numbers & 6.39 & P6-04 & A0 & R-NUM-10 \\
+6.40 & Selecting Effective Presentation & 6.40 & P6-04 & A1 & R-STAT-1 \\
+6.41 & References for Statistics & 6.41 & P6-04 & A1 & R-STAT-2 \\
+6.42 & Formulas & 6.42 & P6-04 & A1 & R-STAT-2 \\
+6.43 & Statistics in Text & 6.43 & P6-04 (P6-13) & A2 & R-STAT-3, R-NUM-3, R-EQ-2 \\
+6.44 & Statistical Symbols and Abbreviations & 6.44 & P6-04 (P6-13) & A2 & R-STAT-4, R-EQ-2 \\
+6.45 & Spacing, Alignment, and Punctuation for Statistics & 6.45 & P6-04 & A2 & R-STAT-5, R-NUM-4 \\
+6.46 & Equations in Text & 6.46 & P6-04 & A2 & R-EQ-3 \\
+6.47 & Displayed Equations & 6.47 & P6-04 & A2 & R-EQ-1, R-EQ-4 \\
+6.48 & Preparing Statistical and Mathematical Copy for Publication & 6.48 & P6-04 & A1 & R-EQ-5 \\
+6.49 & List Guidelines & 6.49 & P6-04 & A2 & R-LIST-4, R-LIST-5 \\
+6.50 & Lettered Lists & 6.50 & P6-04 & A2 & R-LIST-1 \\
+6.51 & Numbered Lists & 6.51 & P6-04 & A2 & R-LIST-2, R-LIST-5 \\
+6.52 & Bulleted Lists & 6.52 & P6-04 & A2 & R-LIST-3 \\
+\end{longtable}
+
+\section{Chapter 7 --- Tables and figures}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+7.1 & Purpose of Tables and Figures & 7.1 & P6-01, P6-02 (P6-14) & A1 & R-TABLE-20 \\
+7.2 & Design and Preparation of Tables and Figures & 7.2 & P6-01, P6-02 (P6-14) & A1 & R-TABLE-20 \\
+7.3 & Graphical Versus Textual Presentation & 7.3 & P6-01, P6-02 (P6-14) & A1 & R-TABLE-20 \\
+7.4 & Formatting Tables and Figures & 7.4 & P6-01, P6-02 & A2 & R-TABLE-1 to R-TABLE-6, R-FIG-1 to R-FIG-3 \\
+7.5 & Referring to Tables and Figures in the Text & 7.5 & P6-01, P6-02 (P6-14) & A3 & R-TABLE-7, R-TABLE-16 \\
+7.6 & Placement of Tables and Figures & 7.6 & P6-01, P6-02 & A4 & R-TABLE-8, R-FIG-6 \\
+7.7 & Reprinting or Adapting Tables and Figures & 7.7 & P6-01, P6-02, P6-11 & A2 & R-TABLE-14, R-FIG-8, R-PUB-3 \\
+7.8 & Principles of Table Construction & 7.8 & P6-01 & A2 & R-TABLE-1 to R-TABLE-6 \\
+7.9 & Table Components & --- & P6-01 & A2 & R-TABLE-1 to R-TABLE-6 \\
+7.10 & Table Numbers & 7.10 & P6-01 & A4 & R-TABLE-1, R-TABLE-7 \\
+7.11 & Table Titles & 7.11 & P6-01 & A2 & R-TABLE-2 \\
+7.12 & Table Headings & 7.12 & P6-01 & A2 & R-TABLE-4, R-TABLE-11 \\
+7.13 & Table Body & 7.13 & P6-01 & A2 & R-TABLE-5, R-TABLE-12, R-TABLE-15 \\
+7.14 & Table Notes & 7.14 & P6-01 & A2 & R-TABLE-6, R-TABLE-13, R-TABLE-14 \\
+7.15 & Standard Abbreviations in Tables and Figures & 7.15 & P6-01 (P6-14) & A3 & R-TABLE-17, R-ABBR-2 \\
+7.16 & Confidence Intervals in Tables & 7.16 & P6-01 & A2 & R-TABLE-18 \\
+7.17 & Table Borders and Shading & 7.17 & P6-01 & A4 & R-TABLE-3 \\
+7.18 & Long or Wide Tables & 7.18 & P6-01 & A2 & R-TABLE-9, R-TABLE-10 \\
+7.19 & Relation Between Tables & 7.19 & P6-01 (P6-14) & A1 & R-TABLE-19 \\
+7.20 & Table Checklist & 7.20 & P6-01 (P6-14) & A2 & R-TABLE-1 to R-TABLE-20 \\
+7.21 & Sample Tables & 7.21 & P6-01 & target & R-TABLE-* (sample Tables 7.1-7.24) \\
+7.22 & Principles of Figure Construction & 7.22 & P6-02 & A2 & R-FIG-1 to R-FIG-8 \\
+7.23 & Figure Components & 7.23 & P6-02 & A2 & R-FIG-1 to R-FIG-3 \\
+7.24 & Figure Numbers & 7.24 & P6-02 & A4 & R-FIG-1, R-FIG-4 \\
+7.25 & Figure Titles & 7.25 & P6-02 & A2 & R-FIG-2 \\
+7.26 & Figure Images & 7.26 & P6-02 (P6-14) & A2 & R-FIG-5, R-FONT-4, R-A11Y-* \\
+7.27 & Figure Legends & 7.27 & P6-02 & A2 & R-FIG-5, R-FIG-9 \\
+7.28 & Figure Notes & 7.28 & P6-02 & A2 & R-FIG-3 \\
+7.29 & Relation Between Figures & 7.29 & P6-02 (P6-14) & A1 & R-TABLE-19, R-FIG-4 \\
+7.30 & Photographs & 7.30 & P6-02 & A1 & R-FIG-10 \\
+7.31 & Considerations for Electrophysiological, Radiological, Genetic, and Other Biological Data & 7.31 & P6-02 & A1 & R-FIG-* \\
+7.32 & Electrophysiological Data & 7.32 & P6-02 & A1 & R-FIG-* \\
+7.33 & Radiological (Imaging) Data & 7.33 & P6-02 & A1 & R-FIG-* \\
+7.34 & Genetic Data & 7.34 & P6-02 & A1 & R-FIG-* \\
+7.35 & Figure Checklist & 7.35 & P6-02 (P6-14) & A2 & R-FIG-1 to R-FIG-10 \\
+7.36 & Sample Figures & 7.36 & P6-02 & target & R-FIG-* (sample Figures 7.1-7.21) \\
+\end{longtable}
+
+\section{Chapter 8 --- Works credited in the text}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+8.1 & Appropriate Level of Citation & 8.1 & P6-05 & A0 & R-CITE-1 \\
+8.2 & Plagiarism & 8.2 & P6-05, P6-10 & A0 & R-CITE-2 \\
+8.3 & Self-Plagiarism & 8.3 & P6-05, P6-10 & A0 & R-CITE-2 \\
+8.4 & Correspondence Between Reference List and Text & 8.4 & P6-05 (P6-16) & A3 & R-CITE-3 \\
+8.5 & Use of the Published Version or Archival Version & 8.5 & P6-05 (P6-16) & A1 & R-CITE-4 \\
+8.6 & Primary and Secondary Sources & 8.6 & P6-05 & A2 & R-CITE-4 \\
+8.7 & Interviews & 8.7 & P6-05 & A1 & R-CITE-5, R-QUOTE-13 \\
+8.8 & Classroom or Intranet Resources & 8.8 & P6-05 & A1 & R-CITE-5 \\
+8.9 & Personal Communications & 8.9 & P6-05 (P6-16) & A2 & R-CITE-6 \\
+8.10 & Author–Date Citation System & 8.10 & P6-05 & A4 & R-CITE-7, R-REF-8 \\
+8.11 & Parenthetical and Narrative Citations & 8.11 & P6-05 & A4 & R-CITE-7, R-REF-7 \\
+8.12 & Citing Multiple Works & 8.12 & P6-05 & A4 & R-REF-11 \\
+8.13 & Citing Specific Parts of a Source & 8.13 & P6-05 & A2 & R-CITE-8, R-QUOTE-9 \\
+8.14 & Unknown or Anonymous Author & 8.14 & P6-05 (P6-16) & A3 & R-CITE-9 \\
+8.15 & Translated, Reprinted, Republished, and Reissued Dates & 8.15 & P6-05 & A4 & R-CITE-10 \\
+8.16 & Omitting the Year in Repeated Narrative Citations & 8.16 & P6-05 & A1 & R-CITE-10 \\
+8.17 & Number of Authors to Include in In-Text Citations & 8.17 & P6-05 & A4 & R-REF-6 \\
+8.18 & Avoiding Ambiguity in In-Text Citations & 8.18 & P6-05 & A4 & R-CITE-11 \\
+8.19 & Works With the Same Author and Same Date & 8.19 & P6-05 (P6-16) & A3 & R-CITE-12 \\
+8.20 & Authors With the Same Surname & 8.20 & P6-05 & A4 & R-CITE-13 \\
+8.21 & Abbreviating Group Authors & 8.21 & P6-05 & A2 & R-CITE-14 \\
+8.22 & General Mentions of Websites, Periodicals, and Common Software and Apps & 8.22 & P6-05 & A1 & R-CITE-15 \\
+8.23 & Principles of Paraphrasing & 8.23 & P6-05 & A0 & R-CITE-16 \\
+8.24 & Long Paraphrases & 8.24 & P6-05 & A0 & R-CITE-16 \\
+8.25 & Principles of Direct Quotation & 8.25 & P6-04 (P6-13) & A3 & R-QUOTE-1, R-QUOTE-2, R-QUOTE-9 \\
+8.26 & Short Quotations (Fewer Than 40 Words) & 8.26 & P6-04 (P6-13) & A3 & R-QUOTE-1, R-QUOTE-5 \\
+8.27 & Block Quotations (40 Words or More) & 8.27 & P6-04 (P6-13) & A3 & R-QUOTE-2 to R-QUOTE-4 \\
+8.28 & Direct Quotation of Material Without Page Numbers & 8.28 & P6-04 & A1 & R-QUOTE-9 \\
+8.29 & Accuracy of Quotations & 8.29 & P6-04 & A0 & R-QUOTE-10 \\
+8.30 & Changes to a Quotation Requiring No Explanation & 8.30 & P6-04 & A2 & R-QUOTE-6, R-QUOTE-7 \\
+8.31 & Changes to a Quotation Requiring Explanation & 8.31 & P6-04 & A2 & R-QUOTE-7 \\
+8.32 & Quotations That Contain Citations to Other Works & 8.32 & P6-04 & A2 & R-QUOTE-8 \\
+8.33 & Quotations That Contain Material Already in Quotation Marks & 8.33 & P6-04 & A2 & R-QUOTE-5, R-QUOTE-8 \\
+8.34 & Permission to Reprint or Adapt Lengthy Quotations & 8.34 & P6-04, P6-11 & A1 & R-QUOTE-11, R-PUB-3 \\
+8.35 & Epigraphs & 8.35 & P6-04 & A2 & R-QUOTE-12 \\
+8.36 & Quotations From Research Participants & 8.36 & P6-04, P6-10 & A1 & R-QUOTE-13 \\
+\end{longtable}
+
+\section{Chapter 9 --- Reference list}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+9.1 & Determining the Reference Category & 9.1 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.2 & Using the Webpages and Websites Reference Category & 9.2 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.3 & Online and Print References & 9.3 & P6-05 & A1 & R-REF-4, R-REF-12 \\
+9.4 & Four Elements of a Reference & 9.4 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.5 & Punctuation Within Reference List Entries & 9.5 & P6-05 & A4 & R-REF-8 \\
+9.6 & Accuracy and Consistency in References & 9.6 & P6-05 & A1 & R-REF-8 \\
+9.7 & Definition of Author & 9.7 & P6-05 & A1 & R-REF-8 \\
+9.8 & Format of the Author Element & 9.8 & P6-05 (P6-16) & A3 & R-REF-5, R-REF-8 \\
+9.9 & Spelling and Capitalization of Author Names & 9.9 & P6-05 (P6-16) & A3 & R-REF-8, R-LANG-4 \\
+9.10 & Identification of Specialized Roles & 9.10 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.11 & Group Authors & 9.11 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.12 & No Author & 9.12 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.13 & Definition of Date & 9.13 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.14 & Format of the Date Element & 9.14 & P6-05 & A4 & R-REF-8 \\
+9.15 & Updated or Reviewed Online Works & 9.15 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.16 & Retrieval Dates & 9.16 & P6-05 (P6-16) & A3 & R-REF-4 \\
+9.17 & No Date & 9.17 & P6-05 (P6-16) & A3 & R-REF-9 \\
+9.18 & Definition of Title & 9.18 & P6-05 & A1 & R-REF-8 \\
+9.19 & Format of the Title Element & 9.19 & P6-05 & A4 & R-REF-8 \\
+9.20 & Series and Multivolume Works & 9.20 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.21 & Bracketed Descriptions & 9.21 & P6-05 & A1 & R-REF-8 \\
+9.22 & No Title & 9.22 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.23 & Definition of Source & 9.23 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.24 & Format of the Source Element & 9.24 & P6-05 & A4 & R-REF-8 \\
+9.25 & Periodical Sources & 9.25 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.26 & Online Periodicals With Missing Information & 9.26 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.27 & Article Numbers & 9.27 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.28 & Edited Book Chapter and Reference Work Entry Sources & 9.28 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.29 & Publisher Sources & 9.29 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.30 & Database and Archive Sources & 9.30 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.31 & Works With Specific Locations & 9.31 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.32 & Social Media Sources & 9.32 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.33 & Website Sources & 9.33 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.34 & When to Include DOIs and URLs & 9.34 & P6-05 (P6-16) & A3 & R-REF-4, R-REF-12 \\
+9.35 & Format of DOIs and URLs & 9.35 & P6-05 & A4 & R-REF-4, R-REF-12 \\
+9.36 & DOI or URL Shorteners & 9.36 & P6-05 & A1 & R-REF-4, R-REF-12 \\
+9.37 & No Source & 9.37 & P6-05 & A1 & R-REF-8 \\
+9.38 & Works in Another Language & 9.38 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.39 & Translated Works & 9.39 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.40 & Reprinted Works & 9.40 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.41 & Republished or Reissued Works & 9.41 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.42 & Religious and Classical Works & 9.42 & P6-05 (P6-16) & A3 & R-REF-8 \\
+9.43 & Format of the Reference List & 9.43 & P6-05 & A4 & R-REF-1, R-REF-2 \\
+9.44 & Order of Works in the Reference List & 9.44 & P6-05 & A4 & R-REF-2, R-REF-3, R-REF-10 \\
+9.45 & Order of Surname and Given Name & 9.45 & P6-05 & A4 & R-REF-2, R-REF-3, R-REF-10 \\
+9.46 & Order of Multiple Works by the Same First Author & 9.46 & P6-05 & A4 & R-REF-2, R-REF-3, R-REF-10 \\
+9.47 & Order of Works With the Same Author and Same Date & 9.47 & P6-05 & A4 & R-REF-2, R-REF-3, R-REF-10 \\
+9.48 & Order of Works by First Authors With the Same Surname & 9.48 & P6-05 & A4 & R-REF-2, R-REF-3, R-REF-10 \\
+9.49 & Order of Works With No Author or an Anonymous Author & 9.49 & P6-05 & A4 & R-REF-2, R-REF-3, R-REF-10 \\
+9.50 & Abbreviations in References & 9.50 & P6-05 & A4 & R-REF-8 \\
+9.51 & Annotated Bibliographies & 9.51 & P6-05 & A1 & R-REF-8 \\
+9.52 & References Included in a Meta-Analysis & 9.52 & P6-05 & A1 & R-REF-8 \\
+\end{longtable}
+
+\section{Chapter 10 --- Reference examples}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+10.1 & Periodicals & 10.1 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.2 & Books and Reference Works & 10.2 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.3 & Edited Book Chapters and Entries in Reference Works & 10.3 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.4 & Reports and Gray Literature & 10.4 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.5 & Conference Sessions and Presentations & 10.5 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.6 & Dissertations and Theses & 10.6 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.7 & Reviews & 10.7 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.8 & Unpublished Works and Informally Published Works & 10.8 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.9 & Data Sets & 10.9 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.10 & Computer Software, Mobile Apps, Apparatuses, and Equipment & 10.10 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.11 & Tests, Scales, and Inventories & 10.11 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.12 & Audiovisual Works & 10.12 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.13 & Audio Works & 10.13 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.14 & Visual Works & 10.14 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.15 & Social Media & 10.15 & P6-05 (P6-16) & A3 & R-REF-8 \\
+10.16 & Webpages and Websites & 10.16 & P6-05 (P6-16) & A3 & R-REF-8 \\
+\end{longtable}
+
+\section{Chapter 11 --- Legal references}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+11.1 & APA Style References Versus Legal References & 11.1 & P6-11 (P6-16) & A1 & R-LEGAL-1 \\
+11.2 & General Forms & 11.2 & P6-11 (P6-16) & A1 & R-LEGAL-1 \\
+11.3 & In-Text Citations of Legal Materials & 11.3 & P6-11 (P6-16) & A1 & R-LEGAL-2 \\
+11.4 & Cases or Court Decisions & 11.4 & P6-11 (P6-16) & A1 & R-LEGAL-3 \\
+11.5 & Statutes (Laws and Acts) & 11.5 & P6-11 (P6-16) & A1 & R-LEGAL-3 \\
+11.6 & Legislative Materials & 11.6 & P6-11 (P6-16) & A1 & R-LEGAL-3 \\
+11.7 & Administrative and Executive Materials & 11.7 & P6-11 (P6-16) & A1 & R-LEGAL-3 \\
+11.8 & Patents & 11.8 & P6-11 (P6-16) & A1 & R-LEGAL-3 \\
+11.9 & Constitutions and Charters & 11.9 & P6-11 (P6-16) & A1 & R-LEGAL-3 \\
+11.10 & Treaties and International Conventions & 11.10 & P6-11 (P6-16) & A1 & R-LEGAL-3 \\
+--- & \emph{ES only:} Ejemplos para el caso de México & 11.11 & P6-11, P6-06 & A1 & R-LEGAL-3 (ES only) \\
+--- & \emph{ES only:} Ejemplos para el caso de Colombia & 11.12 & P6-11, P6-06 & A1 & R-LEGAL-3 (ES only) \\
+\end{longtable}
+
+\section{Chapter 12 --- The publication process}
+\begin{longtable}{@{}p{0.4in}p{2.0in}p{0.4in}p{0.75in}p{0.3in}p{1.7in}@{}}
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{EN} & \textbf{Title (EN)} & \textbf{ES} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+12.1 & Adapting a Dissertation or Thesis Into a Journal Article & 12.1 & P6-11, P6-06 & A1 & R-PUB-1, R-LONG-* \\
+12.2 & Selecting a Journal for Publication & 12.2 & P6-11 & A0 & R-PUB-1 \\
+12.3 & Prioritizing Potential Journals & 12.3 & P6-11 & A0 & R-PUB-1 \\
+12.4 & Avoiding Predatory Journals & 12.4 & P6-11 & A0 & R-PUB-1 \\
+12.5 & Editorial Publication Process & 12.5 & P6-11 & A0 & R-PUB-1 \\
+12.6 & Role of the Editors & 12.6 & P6-11 & A0 & R-PUB-1 \\
+12.7 & Peer Review Process & 12.7 & P6-11 & A0 & R-PUB-1 \\
+12.8 & Manuscript Decisions & 12.8 & P6-11 & A0 & R-PUB-1 \\
+12.9 & Preparing the Manuscript for Submission & 12.9 & P6-11 & A1 & R-PUB-2 \\
+12.10 & Using an Online Submission Portal & 12.10 & P6-11 & A1 & R-PUB-2 \\
+12.11 & Writing a Cover Letter & 12.11 & P6-11 & A1 & R-PUB-2 \\
+12.12 & Corresponding During Publication & 12.12 & P6-11 & A1 & R-PUB-2 \\
+12.13 & Certifying Ethical Requirements & 12.13 & P6-11, P6-10 & A1 & R-PUB-2, R-ETH-2 \\
+12.14 & General Guidelines for Reprinting or Adapting Materials & 12.14 & P6-11 & A2 & R-PUB-3, R-TABLE-14, R-FIG-8 \\
+12.15 & Materials That Require a Copyright Attribution & 12.15 & P6-11 & A2 & R-PUB-3, R-TABLE-14, R-FIG-8 \\
+12.16 & Copyright Status & 12.16 & P6-11 & A2 & R-PUB-3, R-TABLE-14, R-FIG-8 \\
+12.17 & Permission and Fair Use & 12.17 & P6-11 & A2 & R-PUB-3, R-TABLE-14, R-FIG-8 \\
+12.18 & Copyright Attribution Formats & 12.18 & P6-11 & A2 & R-PUB-3, R-TABLE-14, R-FIG-8 \\
+12.19 & Article Proofs & 12.19 & P6-11 & A0 & R-PUB-4 \\
+12.20 & Published Article Copyright Policies & 12.20 & P6-11 & A0 & R-PUB-4 \\
+12.21 & Open Access Deposit Policies & 12.21 & P6-11 & A0 & R-PUB-4 \\
+12.22 & Writing a Correction Notice & 12.22 & P6-11 & A0 & R-PUB-4, R-ETH-4 \\
+12.23 & Sharing Your Article Online & 12.23 & P6-11 & A0 & R-PUB-4 \\
+12.24 & Promoting Your Article & 12.24 & P6-11 & A0 & R-PUB-4 \\
+\end{longtable}
+
+\section{Parts of the books without a section number}
+\begin{longtable}{@{}p{2.3in}p{1.0in}p{0.3in}p{2.0in}@{}}
+\toprule
+\textbf{Part (EN / ES)} & \textbf{Owner (check)} & \textbf{A} & \textbf{Rules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sample papers: student and professional (end of ch.~2; ES same) & P6-03, P6-07 & target & R-TITLE-*, R-HEAD-*, R-REF-* \\
+Reporting-standard tables 3.1--3.3 (JARS checklists) & P6-10 & A1 & R-JARS-1 \\
+Table 4.1 (verb tense by section) & P6-09 & A0 & R-STYLE-10 \\
+Tables 6.1--6.5 (hyphenation, units, statistical symbols) & P6-08, P6-04 & A2 & R-SPELL-2, R-ABBR-4, R-STAT-4 \\
+Sample tables 7.1--7.24 and sample figures 7.1--7.21 & P6-01, P6-02 & target & R-TABLE-*, R-FIG-* \\
+Figures 8.1--8.7 (citation and quotation examples) & P6-05, P6-04 & target & R-CITE-*, R-QUOTE-* \\
+Tables 9.1--9.2 and figures 9.1--9.4 (reference elements, order) & P6-05 & target & R-REF-* \\
+Reference templates and examples of chapter 10 (about 114 examples) & P6-05 & target & R-REF-8 \\
+Table 11.1 and legal examples & P6-11 & A1 & R-LEGAL-* \\
+Figure 12.1 (editorial process), copyright attribution examples & P6-11 & A0 & R-PUB-* \\
+Preface, what is new, credits, index (EN and ES front and back matter) & none & --- & Not rules: publisher material (recorded here as the reason). \\
+\end{longtable}
+
+\section{Compiled documents (all chapters)}
+The class is not the only thing that must follow the book. Every compiled document written with apa7x is reviewed against the sections above: \verb|documentationApa/| page by page (P6-07, which found the Table~2 problem of 2026-12-06 in \verb|docs/known-issues.tex|), the starters and the test documents (owner of the matching chapter: P6-01 to P6-06). A finding in a compiled page cites the rule and the section of the table above.
+
+\section{Rules missing from the spec, added by P6-00}
+Before P6-00, \verb|docs/spec/apa7-rules.tex| had no rule for chapters 4 and 5, almost none for \S6.1--6.31, and little for chapters 1, 3, 11 and 12. P6-00 added the rules below, each with its section, in the spec (new sections marked \verb|[P6-00]|). A rule marked \verb|[VERIFY]| in the spec still needs its reviewer to re-check the wording against the book.
+\begin{longtable}{@{}p{1.1in}p{1.3in}p{3.2in}@{}}
+\toprule
+\textbf{Area} & \textbf{New IDs} & \textbf{Content (book sections)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+STYLE & R-STYLE-1 to 23 & Chapter 4: continuity, concision, tone, contractions, jargon, tense, voice, pronouns, parallelism, writing process (\S4.1--4.30). \\
+BIAS & R-BIAS-1 to 10 & Chapter 5: specificity, labels, age, disability, gender, participation, race and ethnicity, sexual orientation, SES, intersectionality (\S5.1--5.10). \\
+PUNCT & R-PUNCT-1 to 10 & Spacing, period, comma, semicolon, colon, dash, quotation marks, parentheses, brackets, slash (\S6.1--6.10). \\
+SPELL, CAP & R-SPELL-1 to 2, R-CAP-1 to 9 & Spelling, hyphenation, capitalization of sentences, proper nouns, titles, tests, series nouns, conditions, variables (\S6.11--6.21). \\
+ITAL & R-ITAL-1 to 3 & Italics and reverse italics (\S6.22--6.23). \\
+ABBR & R-ABBR-1 to 8 & Abbreviations: use, definition, plurals, units, time, Latin, chemical, genes (\S6.24--6.31). \\
+NUM, STAT & R-NUM-5 to 10, R-STAT-1 to 5 & Number forms and statistics presentation (\S6.34--6.45). \\
+EQ & R-EQ-3 to 5 & Equations in text and displayed (\S6.46--6.48). \\
+TABLE, FIG & R-TABLE-16 to 20, R-FIG-9 to 10 & Callouts, abbreviations, confidence intervals, relation between tables, legends, photographs (\S7.1--7.5, 7.15--7.19, 7.27, 7.30). \\
+QUOTE & R-QUOTE-10 to 13 & Accuracy, permission, epigraphs, participant quotations (\S8.29, 8.34--8.36). \\
+CITE & R-CITE-1 to 16 & Level of citation, plagiarism, correspondence, secondary sources, interviews, personal communications, specific parts, anonymous works, same author and year, group authors, paraphrase (\S8.1--8.24). \\
+ETH, JARS & R-ETH-1 to 10, R-JARS-1 & Chapters 1 and 3: article types, ethics, data, authorship, reporting standards. \\
+LEGAL, PUB & R-LEGAL-1 to 3, R-PUB-1 to 4 & Chapters 11 and 12: legal references, publication process, copyright attribution. \\
+TEXT & R-TEXT-4 to 5 & Required elements of student and professional papers; supplemental materials and length (\S2.1--2.2, 2.15, 2.25). \\
+\end{longtable}
+
+\textbf{Still without a rule (the owner proposes one or records why not).} Sections whose Rules column says ``---'' or that name only an area family. Not covered on purpose: \S2.16 (importance of format, motivation only), \S12.1--12.24 beyond the advice in R-PUB-* (editor-facing process), and the 114 reference examples (they follow R-REF-8: biblatex-apa decides, and P6-05 and P6-16 check the data, not the format). Chapters 9 and 10 have no per-section rule on purpose: R-REF-8 forbids changing how biblatex-apa formats.
+
+\section{Summary by owner}
+P6-01 tables (\S7.1--7.21 and sample tables); P6-02 figures (\S7.22--7.36); P6-03 front matter (\S1.20--1.22, 2.1--2.11, 2.28, 3.3); P6-04 body (\S2.13, 2.16--2.27, 6.32--6.52, 8.25--8.36; coverage is authoritative where the Goal of P6-04 says \S2.12--2.27); P6-05 citations and references (\S2.12, 8.1--8.24, chapters 9 and 10); P6-06 appendices, modes, Spanish, accessibility (\S2.14, 2.15, 1.10, 11.11--11.12); P6-07 the compiled user manual (all); P6-08 mechanics (\S6.1--6.31); P6-09 style and bias (chapters 4 and 5); P6-10 principles and reporting standards (chapters 1 and 3); P6-11 legal and publishing (chapters 11 and 12, plus \S7.7 and \S8.34, both shared with the owner of that section).
+
+\end{document}

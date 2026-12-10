@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-06.4
+% title: Guides: supplemental materials, student papers and modes
+% phase: P6
+% status: done
+% depends_on: [P6-06]
+% owned_files:
+%   - docs/ai-guide.tex
+%   - docs/usage.tex
+%   - tests/recipes/guide.tex (one added check, if the guide test lists keywords)
+% rules: [R-TEXT-5, R-MODE-1, R-MODE-2, R-MODE-4, R-LONG-8]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-06.4 --- Guides: supplemental materials, student papers and modes}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Findings F-P606-8 and F-P606-9. The guides never mention supplemental materials (EN \S2.15 / ES \S2.15) and say little about what APA leaves to the instructor (EN \S1.10 / ES \S1.10). An author or an agent should read: (a) supplemental materials are online-only files, described briefly in the text or a footnote, with the accessibility guidance and the file-format advice of \S2.15; the class does not produce them; a table or figure sent there is only called out (\S7.6); (b) for student work, theses and dissertations the instructor or institution rules (\S1.10); \verb|mode=long| is a convention and a university profile goes in \verb|\apaxsetup| (R-LONG-8); \verb|mode=jou| is not for submission.
+
+\section{Evidence (from the review P6-06)}
+\verb|grep -in supplement docs/ai-guide.tex docs/usage.tex documentationApa/chapters/*.tex| finds nothing; coverage.tex marks \S2.15 as A1.
+
+\section{Steps}
+\begin{enumerate}
+  \item Add one short section to \verb|docs/ai-guide.tex| and the same points to \verb|docs/usage.tex| (plain article class, no manual spacing).
+  \item Mention the ES wording (Materiales suplementarios) only as the manual's term, no new UI string.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Both files contain the points (a) and (b) in English; \verb|make lint| passes.
+  \item[$\boxtimes$] A test (grep in \verb|tests/recipes| or the guide test) fails when the section ``supplemental'' is removed.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make lint
+APAX_TEST_OUT=build/P6-06.4 make test T=recipes
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-06: created by the review P6-06.
+2026-12-09 worker-p6-06-4: added section ``Supplemental materials and what the instructor decides'' to docs/ai-guide.tex and ``Supplemental materials and local rules'' to docs/usage.tex (points a and b; ES term only as the manual's name, no UI string). Added one script: line to tests/recipes/guide.expect (guide.tex is only a stub and cannot hold a check) that fails if either guide loses ``Supplemental materials'', ``instructor or the institution'' or ``apaxsetup''. Verified: make test T=recipes ok (build, guide); chktex clean on my files. make lint fails only on tasks/P6-17-checks-style.tex (another worker's file, line 63-64 straight quote and bracket).
+2026-12-09 reviewer-p6-06-4: APPROVE. Claims match EN 2.15, 1.10, 7.6; chktex clean; make test T=recipes ok; guide.expect script fails when either section is removed.
+2026-12-09 orchestrator: review approved (claims match sections 1.10, 2.15, 7.6; guide.expect check proven; T=recipes pass). Done.
+\end{document}

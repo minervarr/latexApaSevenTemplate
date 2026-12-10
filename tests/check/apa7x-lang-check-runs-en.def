@@ -1,0 +1,3 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\ProvidesFile{apa7x-lang-check-runs-en.def}[2026/12/08 runs check strings (en)]
+\apax@defstr{chk-runs-1}{Runs probe (en)}

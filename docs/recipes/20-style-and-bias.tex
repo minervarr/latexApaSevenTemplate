@@ -1,0 +1,68 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: writing style and bias-free language (R-STYLE-14, R-STYLE-15, R-STYLE-16, R-BIAS-1, R-BIAS-2, R-BIAS-4,
+% R-BIAS-5, R-BIAS-6, R-BIAS-7, R-BIAS-10; APA 7 chapters 4 and 5, ES chapters 4 and 5).
+% The words below are the checklist; the paragraphs are a short paper that follows it. Section numbers are the English
+% manual's; the Spanish number follows after a slash. Nothing here is a rule of the class: the class types no words for you.
+% The option checktiers={style} (P6-17, tex/apa7x-check-style.lua) is switched on here so that you can see it stay silent.
+% Build: cd docs/recipes && latexmk 20-style-and-bias.tex
+%
+% FIRST PERSON (4.16 / 4.15, R-STYLE-14). Sole author: ``I''. Coauthors: ``we''. Never ``we'' for oneself, and never
+%   ``the author(s)'' or ``the researcher(s)'' for oneself or for coauthors. Third person only for the contribution of one
+%   named coauthor. Checked by the style tier: ``the author(s)'' and ``the researcher(s)''. NOT checked: ``we'' by a sole
+%   author (the tier does not know how many authors there are), so read your own text.
+% EDITORIAL ``WE'' (4.17 / 4.16, R-STYLE-15). Do not use ``we'' for people in general; name the group (people, nurses,
+%   psychologists). ``We'' is fine once the topic names the group. Not checked.
+% SINGULAR THEY (4.18 / 4.17, R-STYLE-16). ``They'' for a person who uses it, and for a generic person whose gender is
+%   unknown or irrelevant; rewrite in the plural when you can. Avoid ``(s)he'', ``s/he'', ``he/she'' (checked), ``he or she''
+%   only sparingly (not checked); never ``he'' alone for everybody, never alternate he and she. SPANISH: section 4.17 asks
+%   for a neutral or plural construction; section 5.5 gives ``elles'' (or ``ellxs'') for unknown pronouns and says to avoid
+%   ``el o ella'' and ``el/ella'' (the form with a slash is checked).
+% WHO AND THAT, CONTRACTIONS (4.19--4.21, 4.8 / 4.7; R-STYLE-6, R-STYLE-17 to R-STYLE-19). ``Who'' for people (English only),
+%   ``whom'' as the object, ``which'' with commas. Contractions only in a quotation, an example of language or an idiom;
+%   write ``cannot'' for the contraction. Spanish has no contraction rule (ES 4.7 is about colloquialisms). Checked:
+%   contractions (English). Not checked: who and that, which, whom (too many correct uses).
+% BIAS-FREE LANGUAGE (chapter 5, same numbers in ES).
+%   5.1 R-BIAS-1: be specific; mention a characteristic only when it is relevant; bias is a kind of imprecision.
+%   5.2 R-BIAS-2: call people what they call themselves; labels change and members of a group may disagree; ask the
+%       participants or a self-advocacy group. Do not make an adjective a noun for people. Checked: some of the adjective-as-noun
+%       forms the book prints (``the gays'' and similar).
+%   5.3 age: report ages in the Method section. Use ``older adults''. Checked: ``the elderly'', ``the aged''.
+%   5.4 R-BIAS-4: disability. Follow the group's own choice; person-first and identity-first language are both correct. Use the
+%       examples of the book: ``hard of hearing'', ``wheelchair user''. Checked: ``hearing impaired'' and ``wheelchair bound''
+%       among the terms the book lists, and a few others (see the file). The tier does NOT prefer person-first to identity-first.
+%   5.5 R-BIAS-5: do not conflate gender and sex; report gender identities explicitly; ``cisgender'' and ``transgender'' are
+%       adjectives. Do not write ``birth sex'' or ``natal sex'' (checked; ES ``sexo de nacimiento'', ``sexo natal''). Avoid
+%       ``preferred pronouns'' (checked) and ``opposite sex'' (checked).
+%   5.6 R-BIAS-6: ``participants'', ``respondents'', ``college students'' are fine; ``subjects'' and ``sample'' stay correct in
+%       established terms (between-subjects design) and are NEVER flagged. Use active verbs for what participants did. Checked:
+%       ``patient management'' and ``participants were run''.
+%   5.7 R-BIAS-7: be specific; capitalize Black, White, Indigenous; no hyphen in ``Asian American participants'' even as a
+%       modifier; no racial label for an ethnic group. Checked: ``Caucasian'', the hyphenated group names. Not checked:
+%       lowercase ``black''/``white'' and any Spanish capitalization (the ES manual and Spanish orthography differ).
+%   5.8 sexual orientation, not ``sexual preference'' (checked). 5.9 socioeconomic status in the Method section; ``the homeless''
+%       and ``welfare mothers'' are checked.
+%   5.10 R-BIAS-10: intersectionality: be careful with the way identities intersect. Judgement of the author; not checked.
+% WHAT THE STYLE TIER IS (P6-17). It is opt-in (checktiers={style}); every finding is a note, never an error, and check=strict
+%   does not escalate it. It reads the running text only: words inside quotation marks, italics, block quotations, code and
+%   references are skipped, and \apaxcheckignore{...} silences a passage. It is a list of strings the book itself prints,
+%   not a grammar checker: a clean log does not mean the text is free of bias or well written.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en,checktiers={style}]{apa7x}
+\addbibresource{refs.bib}
+\title{Writing Style and Bias-Free Language in a Student Paper}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\course{PSY 201: Research Methods}
+\instructor{Dr. Jane Smith}
+\duedate{2026-03-03}
+\begin{document}
+\maketitle
+I examined how adults in a community sample describe their own sleep. I wrote the questionnaire, and my advisor, Dr. Jane
+Smith, trained the interviewers. Psychologists often argue that routines matter; nurses report the same pattern on night shifts.
+
+Participants were 40 older adults, 20 women and 20 men, who identified as Black, Latina, or White. Each participant completed the
+survey and gave their own account of their sleep. Participants who use a wheelchair or hearing aids described the same routines as
+the rest. I asked each person how they describe their gender and used the pronouns they gave. The reading list included \textcite{grady2019}.
+
+\printreferences
+\end{document}

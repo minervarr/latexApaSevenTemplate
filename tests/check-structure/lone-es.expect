@@ -1,0 +1,4 @@
+# R-HEAD-P604-a at the end of the document, in Spanish
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py lone-es "^advisory\\tR-HEAD-P604-a\\t"

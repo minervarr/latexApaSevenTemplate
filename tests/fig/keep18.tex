@@ -1,0 +1,16 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-6, R-TABLE-21 (7.6): number, title, image and note of an in-place figure stay together
+% (P6-02.2 merged here). With 16 filler lines the image fits but its note does not; with 18 the
+% caption would be stranded. Either way the whole block moves to the next page.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\title{T}\author{A}\affiliation{U}\course{C}\instructor{I}\duedate{2026-03-03}
+\begin{document}
+\maketitle
+\newcounter{k}\loop\ifnum\value{k}<18 \stepcounter{k}Filler \thek\par\repeat
+\begin{apafigure}{Keepcaptionb}{fig:k18}[A blue gradient with a black square.]
+  \figureimage[width=2in]{tests/fig/assets/sample.png}
+  \figurenote{Notetextb.}
+\end{apafigure}
+End.
+\end{document}

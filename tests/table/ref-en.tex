@@ -1,0 +1,16 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-CAP-7: \tabref and \figref print the label word of the document language, capitalized.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=stu,lang=en]{apa7x}
+\usepackage{cleveref}
+\begin{document}
+Callout \tabref{tab:r} and \figref{fig:r}.
+
+\begin{apatable}{Ref}{tab:r}
+  \begin{tabular}{@{}l@{}}\toprule Alpha \\ \bottomrule\end{tabular}
+\end{apatable}
+
+\begin{apafigure}{Ref}{fig:r}[A framed box.]
+  \fbox{img}
+\end{apafigure}
+\end{document}

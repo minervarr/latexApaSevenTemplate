@@ -1,0 +1,4 @@
+# the style tier is off by default: nothing is reported
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py off-en --none

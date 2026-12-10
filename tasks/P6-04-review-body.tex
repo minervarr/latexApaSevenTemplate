@@ -1,0 +1,57 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-04
+% title: Review: body, numbers, statistics, equations, lists, quotations
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-04.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-04 --- Review: body, numbers, statistics, equations, lists, quotations}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Conformance of R-PAGE, R-FONT, R-HEAD, R-LIST, R-QUOTE, R-FOOT, R-EQ, R-NUM with EN/ES \S2.13 and \S2.16--2.27 (\S2.12 belongs to P6-05, \S2.14--2.15 to P6-06; see \verb|docs/review/coverage.tex|), \S6.32--6.52 and \S8.25--8.35.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Layout: five heading levels against the manual's table of levels, spacing around block quotes, lists, headings, footnotes and equations.
+  \item Content: heading structure (\S2.26--2.27: no level skipped, no lone subheading); numerals versus words (\S6.32--6.39); statistics in text (\S6.42--6.45: spacing, italics, p-values, no leading zero, confidence intervals); quotation rules (\S8.25--8.35: fewer than 40 words inline, 40 or more as a block, locator for every direct quotation, ellipses and brackets, epigraphs); list rules (\S6.49--6.52). Decide A0--A4 and hand A2/A3 ones to P6-13 and P6-15.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every rule row has evidence and a level.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-07 worker-p6-04: review done, report docs/review/P6-04.tex. 46 sections, 33 findings (violation 4, free choice 2, publisher 3, limit 19, content rule 5); 8 fix tasks P6-04.1 to P6-04.8; requests to P6-13 (14) and P6-15 (5); 8 proposed rules. make test not run (orchestrator).
+2026-12-07 worker-p6-04: review fixes: proposed IDs made provisional (P604 letters, final IDs by P6-18); F-P604-3 now cites R-FOOT-2 and provisional R-FOOT-P604-b; P6-04.1 Log notes it absorbs P6-01.6; P6-04.8 has a failing-without-change check (scripts/check_ai_guide.py, check_api.py).
+2026-12-07 orchestrator (review): independent reviewer findings fixed and verified (provisional rule IDs, citations, test criteria; for P6-09 also the jou-author error and the shortened term lists). Done.
+\end{document}

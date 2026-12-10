@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-05.1
+% title: Spanish reference strings differ from the ES manual
+% phase: P6
+% status: done
+% depends_on: [P6-05]
+% owned_files:
+%   - tex/apa7x-bib.sty
+%   - tex/apa7x-lang-es.def
+%   - tests/citations/ (new test es-strings)
+% rules: [R-REF-9]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-05.1 --- Spanish reference strings differ from the ES manual}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+With \verb|lang=es| four strings of the reference list come out as \verb|spanish-apa.lbx| has them and not as the ES manual prints them: the original-date note (``Fecha inicial de publicaci\'on 1900''; ES \S9.40, \S9.41 and Ch.\,10 print ``(Obra original publicada en 1900)'' and ``ca. 350 A.E.C.''), the software version (``Ver. 4.1.0''; ES \S10.10 prints ``Versi\'on 3.3.070''), the review prefix (``[Revisi\'on de ...]''; ES \S10.7 prints ``Rese\~na del libro ...'', ``Rese\~na de la pel\'{\i}cula ...'') and the thesis number: the string \verb|publication| is untranslated, so biblatex warns and prints ``(publicationN.o 10289373)''; ES \S10.6 prints ``(Publicaci\'on No. 10289373)''. A fifth string is the report number: biblatex-apa Spanish prints ``N.o'' (``Technical report N.o 18-04'', pinned in \verb|tests/citations/reports-es.expect| line 7), a form the ES manual never prints; it prints ``Reporte No.'', ``Informe tem\'atico No.'', ``Pub. L. No.'' (finding F-P605-23). The era suffix of negative years is ``a.e.c.'' and the manual writes ``A.E.C.'' (F-P605-24). This is a configuration gap (R-REF-9 lists the strings we override), not a change of how biblatex-apa formats.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-05.tex| (finding Ids F-P605-1 to F-P605-4, F-P605-23, F-P605-24); \verb|docs/known-issues.tex|
+  \item R-REF-8: never change how biblatex-apa formats entries; only configure it.
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Override the strings with \verb|\DefineBibliographyStrings{spanish}| in \verb|tex/apa7x-bib.sty|, with the texts kept in \verb|tex/apa7x-lang-es.def| (keys \verb|bib-*|): \verb|origpubas|/the string biblatex-apa uses for ``Original work published'', \verb|version|, \verb|reviewof|, \verb|publication|, \verb|number| (``No.'' in place of ``N.o''; also inside \verb|publication|, ``Publicaci\'{\i}on No.'') and the era suffix of negative years (A.E.C.). Find the exact string names in \verb|spanish-apa.lbx| and \verb|apa.bbx|.
+  \item Check the ES manual text of each (\S9.40, \S9.41, \S10.6, \S10.7, \S10.10) before writing the strings; never copy more than a few words. Where the manual is inconsistent, record a \verb|[DECISION]| in the Log.
+  \item Update R-REF-9 wording through the orchestrator (list the new strings in the Log); update the ES reference lines of \verb|docs/citations.tex| only if the task that owns it is scheduled (P6-05.2).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New tests \verb|tests/citations/es-strings.tex| and \verb|tests/citations/es-strings.expect| (with \verb|lang=es|, a \verb|.bib| of their own or entries added to \verb|tests/citations/guide.bib|): an entry with \verb|origdate|, a \verb|@software| with \verb|version|, a \verb|@thesis| with \verb|number|, a \verb|@report| with \verb|type| and \verb|number|, a \verb|reviewof| related entry and an \verb|origdate| of \verb|-0349|. The \verb|.expect| has \verb|log-no: untranslated| and \verb|text:| lines with ``Obra original publicada en'', ``Versi\'on'', ``Rese\~na'', ``Publicaci\'on No. 10289373'', ``Reporte No. 18-04''-type text and ``A.E.C.''. The test \textbf{fails without the change} (the old output has ``Fecha inicial de publicaci\'{\i}on'', ``Ver.'', ``Revisi\'on de'', ``publicationN.o'', ``N.o'' and ``a.e.c.'' and the untranslated warning).
+  \item[$\boxtimes$] \verb|tests/citations/reports-es.expect| line 7 is updated on purpose (``N.o 18-04'' becomes ``No. 18-04''; reason: ES manual \S10.4 never prints ``N.o''); write this in the Log. Other ES expectations that contain ``N.o'' or ``Ver.'' are updated the same way.
+  \item[$\boxtimes$] EN output unchanged (\verb|make test T=citations| green).
+  \end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-05.1; APAX_TEST_OUT=build/P6-05.1 make test T=citations
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-05: created by the review P6-05.
+2026-12-07 worker-p6-05-1: claimed; developed in build/P6-05.1/tex (private latexmkrc), written back after it compiled.
+2026-12-07 worker-p6-05-1: tex/apa7x-bib.sty overrides in \DefineBibliographyStrings{spanish}: origyear, version, reviewof, publication, number, beforecommonera; texts in tex/apa7x-lang-es.def (bib-origyear, bib-version, bib-reviewof, bib-publication, bib-number, bib-bce). New R-REF-9 strings (for the orchestrator to list in the spec): ``obra original publicada en'' (ES 9.40, 9.41), ``versi\'on'' (ES 10.10), ``rese\~na de'' (ES 10.7), ``publicaci\'on'' (ES 10.6), number ``No.'' (ES 10.4, 10.6, 9.50), era ``A.E.C.'' (ES 9.42).
+2026-12-07 worker-p6-05-1: [DECISION] origyear is ``Obra original publicada en'' also for ancient dates: ES Ch.10 Ex. 36 prints ``publicada ca. 350 A.E.C.'' (no ``en''), a form biblatex-apa cannot produce for one string; we print ``publicada en 350 A.E.C.''. [DECISION] reviewof is ``Rese\~na de'' (the manual's ``del libro'' / ``de la pel\'{\i}cula'' needs the type word, which biblatex-apa does not emit; the related entry's own text can add it, see F-P605-16). The ``Informe tem\'atico'' and ``Reporte'' words are the user's \verb|type|; ``No.'' comes from the number string. Long form of number is also ``No.'' (single string).
+2026-12-07 worker-p6-05-1: tests/citations/es-strings.{tex,bib,expect} new (log-no untranslated, six text lines). Fails before: first run with the old strings printed ``Fecha inicial de publicaci\'on 350 a.e.c.'', ``publicationN.o'', ``Reporte N.o'', ``Revisi\'on de'', ``Ver.'' and the warning ``string publication untranslated''; passes after.
+2026-12-07 worker-p6-05-1: expectations updated ON PURPOSE (reason: ES manual never prints ``N.o'', ``Ver.'' or ``Fecha inicial de publicaci\'on''): tests/citations/reports-es.expect (``N.o 18-04'' to ``No. 18-04'', ``Ver. 4.1.0'' to ``Versi\'on 4.1.0'') and tests/citations/books-es.expect (``Fecha inicial de publicaci\'on 1900'' to ``Obra original publicada en 1900''). docs/citations.tex ES lines left for P6-05.2.
+2026-12-07 worker-p6-05-1: verification: make test T=citations 15 tests 0 failed; T=smoke 2 ok; make lint fails only on tex/apa7x-check-text.lua (UI strings Figura/Tabla, another worker) and chktex long-line warnings elsewhere; T=lang has 1 failure (shorthands-es, R-QUOTE-5 warning) from another worker's checker work, not related.
+2026-12-07 orchestrator (review): independent reviewer approved (strings match the ES manual examples; manual builds with no overflow and the examples still parse). Done.
+\end{document}

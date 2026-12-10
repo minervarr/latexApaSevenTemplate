@@ -13,16 +13,18 @@
 % Affiliation: department and institution.
 \affiliation{Department of Psychology, University of Somewhere}
 % Author note: ORCID iD, disclosures and the contact for correspondence.
-\authornote{orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097}, disclosures={We have no known conflict of interest to disclose.}, correspondence={Ana Lopez, Department of Psychology, University of Somewhere. Email: ana@example.org}}
+% Author note (manual \S1.20, \S2.7): the conflict-of-interest sentence below is a placeholder; confirm or replace it. Study registration, previous publication of the data, funding and acknowledgments also go in the disclosures text, as separate paragraphs joined with \par.
+\authornote{orcid={Ana Lopez https://orcid.org/0000-0002-1825-0097}, disclosures={I have no known conflict of interest to disclose.}, correspondence={Ana Lopez, Department of Psychology, University of Somewhere. Email: ana@example.org}}
 % Keywords: three to five, separated by commas.
 \keywords{sleep, memory, students}
 % Abstract: optional in student papers, required in manuscripts.
 \begin{abstract}
-Write the abstract here: one paragraph of 150 to 250 words that states the problem, the method, the main results and the conclusion, without citations.
+Write the abstract here: one paragraph of no more than 250 words. For an empirical study state the problem and main hypotheses, the participants or data sources, the method (design, analytic strategy, data collection, sample size, measures, whether the study is a secondary data analysis), the findings with effect sizes and confidence intervals, and the conclusions and implications. Cite the work that your study extends or replicates.
 \end{abstract}
 
 \begin{document}
 \maketitle
+% BODY START (scripts/new-paper.sh can replace everything up to BODY END with a skeleton for an article type)
 % Everything from here on is the text of the paper.
 % Level 1 heading: \section. Level 2: \subsection. Level 3: \subsubsection. Levels 4 and 5: \paragraph and \subparagraph.
 % The paper starts with the text itself: no "Introduction" heading (the title acts as the Level 1 heading).
@@ -31,12 +33,15 @@ Write the opening paragraph here. State the topic, why it matters, and what this
 Sleep supports learning \parencite{grady2019}. According to \textcite{jackson2019}, group differences matter for how results are interpreted.\footnote{Footnotes are optional; write a brief aside here.}
 % A footnote: \footnote{...}. Use it sparingly.
 Related work appears in \parencite{aron2019,kessler2018}.
+% Introduction (manual \S3.4, \S1.12): the Introduction states the hypotheses in three groups: planned primary, planned secondary and exploratory (post hoc).
 \section{Method}
+% Method (manual \S1.11, \S3.6): report the institutional review board approval and the informed consent obtained from participants.
 \subsection{Participants}
 Fifty students took part (\textcite{fagan2019} describes a similar sample).
-\subsubsection{Procedure}
+\subsection{Procedure}
 Describe what the participants did, in the order in which it happened.
 \section{Results}
+% Results (manual \S3.7, R-STAT-3): give an effect size and its confidence interval next to each inferential test.
 Table~\ref{tab:res} shows the means and Figure~\ref{fig:res} shows the same data.
 % A table: it needs a title, a label and a note. Cross-refer with Table~\ref{label}. Write no vertical rules.
 \begin{apatable}{Mean Recall Scores by Sleep Condition}{tab:res}
@@ -53,13 +58,15 @@ Table~\ref{tab:res} shows the means and Figure~\ref{fig:res} shows the same data
   \figureimage[width=3in]{figures/sample.png}
 \end{apafigure}
 \section{Discussion}
+% Discussion (manual \S3.8): state the limitations of the study and its implications.
 Interpret the results, state the limitations and suggest what to do next.
-See~\ref{app:a} for the questionnaire.
+See the~\ref{app:a} for the questionnaire.
 % The reference list, built by biber from refs.bib. Keep it before the appendices.
 \printreferences
 
-% Appendices: \appendix, then one \section per appendix. \ref{label} prints the word and the letter (Appendix A), so do not type the word yourself.
+% Appendices: \appendix, then one \section per appendix. \ref{label} prints the word (Appendix); the letter appears only with two or more appendices (Appendix A). Do not type the word yourself.
 \appendix
 \section{Sample Questionnaire}\label{app:a}
 Put material that is too long for the text here (questionnaires, instructions, extra tables).
+% BODY END
 \end{document}

@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-11
+% title: Review: legal references and publishing (Chapters 11 and 12)
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-11.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11 --- Review: legal references and publishing (Chapters 11 and 12)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Chapter 11 (legal references) and Chapter 12 (publication process, copyright and permission) against what the class does.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Ch.~11: cases, statutes, legislative and administrative materials, patents, constitutions, treaties. Compare with the biblatex-apa drivers and the entry-type gaps in \verb|docs/known-issues.tex|; propose recipes or documented workarounds (A1/A2) and limits.
+  \item Ch.~12: copyright attribution formats (\S12.14--12.18) for tables and figures (A2: a helper that writes the attribution at the end of the general note), converting a dissertation into an article (\S12.1: recipe from \verb|mode=long| to \verb|mode=jou|/\verb|man|). The rest (journals, peer review, cover letters) is A0.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every section of Ch.~11 and 12 has a level; gaps are recorded as limits or fix tasks.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-11: claimed.
+2026-12-07 worker-p6-11: review done, report docs/review/P6-11.tex. 17 findings (violation 1, free choice 2, limit 14), 3 proposed rules (R-PUB-5, R-LEGAL-4, R-PUB-6), fix tasks P6-11.1 to P6-11.6, 4 check requests (P6-13, P6-14, P6-16 twice). P6-01 C11 (attribution helper) is P6-11.4; P6-06 request (ES 11.11-11.12) is P6-11.3. make lint ok. Not run: make test (orchestrator).
+2026-12-07 worker-p6-11: rework after independent review: F-P611-8 (ES N.o) is a violation fixed by P6-05.1 (step dropped from P6-11.1); P6-11.5 states why it depends on P6-12; evidence paths corrected to build/P6-11/out and plain; owned_files parentheticals removed.
+2026-12-07 orchestrator (review): independent reviewer fixes applied and verified (N.o reclassified as violation, owned by P6-05.1; evidence paths; reason for the P6-12 dependency). Done.
+\end{document}

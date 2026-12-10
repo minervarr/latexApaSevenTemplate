@@ -1,0 +1,5 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\ProvidesFile{apa7x-lang-check-events-en.def}[2026/12/07 events plugin strings (en)]
+\apax@defstr{chk-events-ev}{Test event}
+\apax@defstr{chk-events-run}{Test run context}
+\apax@defstr{chk-events-style}{Test style tier}

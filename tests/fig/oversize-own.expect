@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: is larger than the text block
+script: python3 tests/fig/imgsize.py eq:200,216

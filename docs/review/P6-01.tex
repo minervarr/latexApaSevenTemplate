@@ -1,0 +1,165 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01 --- Review: tables (R-TABLE-*), text and sample images}
+\date{2026-12-06}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-01-review-tables.tex|. Sections owned (\verb|docs/review/coverage.tex|): EN \S7.1--7.21 (EN \S7.9 has no numbered ES section; the ES manual treats table components inside its \S7.8, before the sample Table 7.1), ES \S7.1--7.21. Compiled documents reviewed in \verb|build/P6-01/|: \verb|t1.tex| (Tables 7.1, 7.2, 7.6, 7.10, 7.14 reproduced; pages \verb|p1-2.png| to \verb|p1-4.png|), \verb|t2.tex| and variants (multipage table, \verb|p2d-3.png|, \verb|m2e.png|), \verb|t3.tex| (24 columns in landscape, \verb|p3-3.png|), \verb|t4en.tex| and \verb|t4es.tex| (citations in tables), \verb|t5.tex| (statistics macros), \verb|t6.tex| (numbering with \verb|floats=end|); the starters, recipes 01, 02, 03 and the usage guide were read. Manuals used: EN and ES local copies (not copied here). Hand-offs: A2/A3 content checks go to P6-14 (and P6-13 where noted).
+
+Book images seen. EN (\verb|PublicationManual...APA_images/|): \verb|000025.jpg| (Table 7.1), \verb|000026.jpg| (7.2), \verb|000027.jpg| (7.4, two pages), \verb|000028.jpg| (7.6), \verb|000029.jpg| (7.8), \verb|000030.jpg| (7.9), \verb|000031.jpg| (7.10), \verb|000032.jpg| (7.11), \verb|000033.jpg| (7.14), \verb|000034.jpg| and \verb|000035.jpg| (7.15), \verb|000036.jpg| (7.17), \verb|000037.jpg| (7.20). The EN manual has no image for Tables 7.3, 7.5, 7.7, 7.12, 7.13, 7.16, 7.18, 7.19, 7.21 to 7.24 (the Markdown has them as text); for those the ES image of the same table was used as shape evidence. ES (\verb|ManualdepublicacionesdelaAPA...Moderno_images/|): \verb|000019.jpg| (7.1), \verb|000039.jpg| (7.2), \verb|000050.jpg| (7.3), \verb|000060.jpg| (7.4), \verb|000061.jpg| (7.5), \verb|000062.jpg| (7.6), \verb|000063.jpg| (7.7), \verb|000064.jpg| (7.8), \verb|000020.jpg| (7.9), \verb|000021.jpg| (7.10), \verb|000022.jpg| (7.11), \verb|000023.jpg| (7.12), \verb|000024.jpg| (7.13), \verb|000025.jpg| (7.14), \verb|000026.jpg| and \verb|000027.jpg| (7.15), \verb|000028.jpg| (7.16), \verb|000029.jpg| (7.17), \verb|000030.jpg| (7.18), \verb|000031.jpg| (7.19), \verb|000032.jpg| (7.20), \verb|000033.jpg| (7.21), \verb|000034.jpg| (7.22), \verb|000035.jpg| (7.23), \verb|000036.jpg| (7.24).
+
+\section{Sections reviewed}
+\begin{longtable}{@{}p{0.5in}p{0.5in}p{1.1in}p{0.4in}p{3.3in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (images seen, rule IDs checked)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+7.1 & 7.1 & recorded reason & A1 & Purpose of tables: author judgement, R-TABLE-20 (A0). No guide paragraph yet; part of the checklist of P6-01.4. \\
+7.2 & 7.2 & recorded reason & A1 & Design and preparation: tables self-explanatory, abbreviations defined (checked as R-TABLE-17, F-P601-15). \\
+7.3 & 7.3 & recorded reason & A0 & Graphic versus text: judgement. R-TABLE-20. \\
+7.4 & 7.4 & conforms & A2 & Formatting: same structure for tables and figures; table functions, not tabs or spaces. The class uses \verb|tabular|, so conforms. Number, title, body, notes as R-TABLE-1 to -6 (rendered \verb|p1-2.png|). \\
+7.5 & 7.5 & finding F-P601-10, -11, -12 & A3 & Callouts: numbering by first mention (R-TABLE-7), every table called out (R-TABLE-16), no ``above/below'' or page numbers (proposed R-TABLE-P601-a). \\
+7.6 & 7.6 & finding F-P601-1 & A4 & Placement: left margin, after a full paragraph, blank double-spaced line, both placements (R-TABLE-8, R-TABLE-15) conform (\verb|t6.tex|, \verb|p1-2.png|); caption stranded at a page foot is F-P601-1 (task P6-06.1 already exists). Dissertation placement: P6-06. \\
+7.7 & 7.7 & finding F-P601-20 & A2 & Reprint or adapt: the attribution is written by hand in the general note and renders as in EN \verb|000033.jpg| / ES \verb|000025.jpg| (\verb|p1-4.png|); no helper. Shared with P6-11 (R-TABLE-14, R-PUB-3). \\
+7.8 & 7.8 & recorded reason & A0 & Principles of construction: logic of the layout, author only. The ES Tabla 7.1 (\verb|000019.jpg|) matches EN \verb|000025.jpg|. \\
+7.9 & 7.8 (part) & conforms & A2 & Components (EN only number; ES inside \S7.8): number bold, title italic, headings, body 1/1.5/2 spacing, notes. ES title text says sentence case, EN title case: R-LANG-4 covers it, the ES starters use sentence case. Table 7.1 images \verb|000025.jpg|, \verb|000019.jpg|; \verb|p1-2.png| reproduces it. \\
+7.10 & 7.10 & finding F-P601-10 & A3 & Number bold flush left conforms (R-TABLE-1); order of first mention is not checked (\verb|t6.tex| numbers by source order). \\
+7.11 & 7.11 & finding F-P601-17 & A3 & Title italic, double-spaced below the number conforms (R-TABLE-2); title case (EN) and sentence case (ES, R-LANG-4) are not checked. A specific note on the title is not warned (F-P601-14). \\
+7.12 & 7.12 & findings F-P601-5, -17 & A2 & Headings centered (\verb|\stubhead|, \verb|C|) conform; sentence case unchecked; subordination by indentation has no construct (F-P601-5); numbering stub entries only in correlation tables is author only. Images \verb|000025|, \verb|000026|, \verb|000030|, \verb|000031|. \\
+7.13 & 7.13 & findings F-P601-3, -7, -9, -21, -22, -23 & A2 & Body: hanging indent 0.15 in (\verb|L{w}|) conforms; decimals centered (free choice, F-P601-23); empty cell and dash author text; leading zero in negatives (F-P601-7); ampersand in cell citations (F-P601-3); spacing switch (F-P601-9). \\
+7.14 & 7.14 & findings F-P601-4, -14, -19, -20 & A2 & Notes: order general, specific, probability and run-in specific notes conform (\verb|p1-2.png|, tests/table/notes); superscript asterisks missing (F-P601-4); mark order and orphan marks unchecked (F-P601-14); probability consistency unchecked (F-P601-19). \\
+7.15 & 7.15 & finding F-P601-15 & A3 & Standard abbreviations: advisory check. ES forms (DE, EE, gl) are F-P601-8. \\
+7.16 & 7.16 & finding F-P601-16 & A3 & Confidence intervals: bracket and two-column forms are plain text; the level is not checked. \\
+7.17 & 7.17 & finding F-P601-13 & A3 & Borders: booktabs rules, no vertical rules, no shading in the class (conforms); nothing stops an author from omitting them (the user-manual defect of 2026-12-06). \\
+7.18 & 7.18 & findings F-P601-2, -6 & A2 & Head repeats (conforms); stub column does not repeat on a too-wide table (limit, sized); longtable tail (F-P601-6). \\
+7.19 & 7.19 & finding F-P601-18 & A3 & Relation between tables: consistent terminology is A0; ``Table 1A'' labels are detectable. \\
+7.20 & 7.20 & finding F-P601-5 & A1 & Checklist: no table checklist in any guide; task P6-01.4 writes it. \\
+7.21 & 7.21 & findings F-P601-24 to -26 & target & Samples 7.1 to 7.24: see the next section. \\
+\end{longtable}
+
+\section{Sample tables compared (EN \S7.21 and Table 7.1)}
+Each row: the book image (EN / ES) and the result against the class. ``Reproducible'' means the structure can be written with the class today and \verb|build/P6-01/| shows a conforming rendering or the only differences are typeface and cell padding.
+\begin{longtable}{@{}p{0.45in}p{1.1in}p{1.1in}p{3.6in}@{}}
+\toprule
+\textbf{Table} & \textbf{EN image} & \textbf{ES image} & \textbf{Result} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+7.1 & 000025 & 000019 & Reproducible (\verb|p1-2.png|): top rule, partial rule under spanners, rule under heads, table spanners, rule above totals, bottom rule, notes in order. Book vertically centers nothing but the spanner row; class top-aligns (free choice). \\
+7.2 & 000026 & 000039 & Reproducible with F-P601-5: subordinate entries need a helper; wrapped entries need the extra 0.15 in. \\
+7.3 & --- & 000050 & Reproducible (three rules, indented subscales via F-P601-5). \\
+7.4 & 000027 & 000060 & Reproducible (\verb|apalongtable|, \verb|t2.tex|): head and rules repeat, note on the last page; recipe draws a bottom rule on every page and the note leaves an empty row (F-P601-6). ``\&'' in the study column cell: F-P601-3. \\
+7.5 & --- & 000061 & Reproducible; ES image draws the bottom rule twice (book defect, F-P601-26). \\
+7.6 & 000028 & 000062 & Reproducible (parenthetical values, $<$.001). \\
+7.7 & --- & 000063 & Reproducible: spanners with \verb|\cmidrule|, \verb|$\chi^2$| head, hanging entries. \\
+7.8 & 000029 & 000064 & Reproducible; heads vertically top-aligned as in EN. \\
+7.9 & 000030 & 000020 & Reproducible with a hand-written subscript (no helper, free choice); ES image shows superscript letters though ES \S7.14 says subscript (book defect, F-P601-26). \\
+7.10 & 000031 & 000021 & Reproducible except F-P601-4 and F-P601-7. \\
+7.11 & 000032 & 000022 & Same. \\
+7.12, 7.13 & --- & 000023, 000024 & Reproducible. \\
+7.14 & 000033 & 000025 & Reproducible (\verb|t1.tex| Table 5); attribution by hand (F-P601-20). EN sample has no rule above Factor 2 and 3, ES sample has (book inconsistency, R-TABLE-3 says rule above spanners; F-P601-26). \\
+7.15 to 7.18 & 000034, 000035, 000036 & 000026 to 000030 & Reproducible; confidence-interval forms are plain text (F-P601-16). \\
+7.19 to 7.21 & --- & 000031 to 000033 & Reproducible. \\
+7.22 to 7.24 & --- & 000034 to 000036 & Reproducible with \verb|L{w}| columns; ES images justify the text in cells, the class sets ragged right (R-PAGE-4, free choice). \\
+\end{longtable}
+
+\section{Findings}
+\begin{longtable}{@{}p{0.55in}p{0.75in}p{0.65in}p{1.5in}p{0.65in}p{0.25in}p{0.9in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence (book image or text; rendered page or source line)} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P601-1 & R-TABLE-15 & \S7.6 / \S7.6 & Text: fits on one page if possible. \texttt{build/P6-01/p1-2.png}: ``Table 2'' and title end page 2, body on page 3. & violation & A4 & P6-06.1 (exists; also tables) \\
+F-P601-2 & R-TABLE-10 & \S7.18 / \S7.18 & Text: stub column repeats. \texttt{p3-3.png}, \texttt{t3.tex}: 24 columns, Overfull 843 pt, columns 11 to 24 lost, no warning. & limit & A4 and A3 & P6-01.1 (large); warning in P6-14 \\
+F-P601-3 & R-REF-7, R-TABLE-P601-a (proposed) & \S7.13, \S8.17 / \S7.13, \S8.17 & EN 000027 (``MacDonald \& Carter''); \texttt{t4en.tex} prints ``and'' in a cell: violation for English. Spanish: ES \S7.13 says ``si redacta en ingles'' use \&, ES \S8.17 is unconditional, ES narrative citations use ``y'', and ES image 000060 prints \&; the manual is ambiguous, so Spanish stays ``y'' (orchestrator decision, as in P6-02), free choice [VERIFY]; \texttt{t4es.tex} prints ``y''. & violation (EN), free choice (ES) & A4 & P6-01.2 (EN only; after P6-02.5) \\
+F-P601-4 & R-TABLE-13, R-TABLE-P601-b (proposed) & \S7.14 / \S7.14 & EN 000031, 000032, 000034; ES 000021, 000028. \texttt{p1-3.png}: full-size asterisks; recipe 01 line 27 and 33, usage line 212. & violation & A2 & P6-01.3 \\
+F-P601-5 & R-TABLE-4, R-TABLE-20, R-TABLE-P601-e (proposed) & \S7.12, \S7.13, \S7.20 / same & EN 000026, ES 000039. \texttt{p1-3.png} Table 2: wrapped line not indented further; no recipe for spanners; no table checklist. & limit & A2, A1 & P6-01.4 \\
+F-P601-6 & R-TABLE-9, R-TABLE-3 & \S7.18, \S7.17 / same & \texttt{p2d-3.png}: empty row before the bottom rule when \verb|\tablenote| follows the last row; \texttt{m2e.png}: rule at each page foot with \verb|\endfoot|. EN 000027. [VERIFY] first-page foot is hidden in the image. & violation (low) & A4, A1 & P6-01.5 \\
+F-P601-7 & R-NUM-2, R-TABLE-12 & \S6.36, \S7.13 / same & EN 000031 (``$-$.08**''); \texttt{t5.tex}: \verb|\stat{-0.45}| prints $-$0.45. & violation & A2 & P6-01.6 (overlaps P6-04) \\
+F-P601-8 & R-EQ-2, R-STAT-4, R-STAT-P601-a (proposed) & \S6.44, \S7.15 / \S6.44 (Table 6.5), \S7.15 & ES 000039, 000050, 000064; ES Markdown line 4831 (SD $\to$ DE). \verb|\SD| prints SD in Spanish (\verb|apa7x-text.sty| line 170). & violation & A2 & P6-01.7 (overlaps P6-04) \\
+F-P601-9 & R-TABLE-5 & \S7.13 / \S7.13 & Text: 1, 1.5 or 2. Only the internal \verb|\apax@tablespacing| exists (\verb|tests/table/spacing.tex| line 15). & limit & A2 & P6-01.8 \\
+F-P601-10 & R-TABLE-7 & \S7.10, \S7.5 / same & \texttt{t6.tex}: text mentions Table 2 first; numbers follow source order, no warning. & limit & A3 & P6-14 (request C1) \\
+F-P601-11 & R-TABLE-16 & \S7.5 / \S7.5 & Text: every table is called out. No label is checked. & limit & A3 & P6-14 (C2) \\
+F-P601-12 & R-TABLE-P601-a (proposed) & \S7.5 / \S7.5 & Text: no ``table above'', page numbers or ``place Table 1 here''. & content rule not yet in the spec & A3 & P6-14 (C3) \\
+F-P601-13 & R-TABLE-3 & \S7.17 / \S7.17 & Text; the user-manual defect of 2026-12-06 (known-issues). & limit & A3 & P6-14 (C4) \\
+F-P601-14 & R-TABLE-13 & \S7.14 / \S7.14 & Text: letters a, b, c in reading order; no specific note on the title. & limit & A3 & P6-14 (C5) \\
+F-P601-15 & R-TABLE-17 & \S7.15 / \S7.15 & Text; EN 000027 note defines AX-CPT, DPX. & limit & A3 advisory & P6-14 (C6) \\
+F-P601-16 & R-TABLE-18 & \S7.16 / \S7.16 & Text; EN 000035, 000036 (``95\% CI''). & limit & A3 & P6-14 (C7) \\
+F-P601-17 & R-TABLE-2, R-TABLE-11, R-LANG-4 & \S7.11, \S7.12 / same & Text; ES 000039 (sentence-case titles). Class never changes case. & limit & A3 advisory & P6-14 (C8; share with P6-08) \\
+F-P601-18 & R-TABLE-19 & \S7.19 / \S7.19 & Text: no ``Table 1A''. & limit & A3 & P6-14 (C9) \\
+F-P601-19 & R-TABLE-P601-b (proposed) & \S7.14 / \S7.14 & Text: same asterisks for the same $p$ in all tables; no $p$ below .001. & content rule not yet in the spec & A3 & P6-14 (C10) \\
+F-P601-20 & R-TABLE-14, R-PUB-3 & \S7.7, \S7.14 / same & EN 000033, ES 000025; \texttt{p1-4.png} (by hand, output right). No helper. & limit & A2 & P6-14 (C11) with P6-11 \\
+F-P601-21 & R-NUM-2, R-TABLE-12 & \S7.13 / \S7.13 & Text: no zero for values that cannot exceed 1; tables and notes are inside macro arguments. & limit & A3 & P6-13 (C12) \\
+F-P601-22 & R-TABLE-12 & \S7.13 / \S7.13 & Same decimals for comparable values. EN 000028 shows .843, 759, .001 in one column. A column check would warn on the book's own sample. & recorded reason & A1 & none (written in the checklist, P6-01.4) \\
+F-P601-23 & R-TABLE-4, R-TABLE-12 & \S7.13 / \S7.13 & ``may also be aligned on the decimal'': the class centers; none provided. & free choice & A4 & none \\
+F-P601-24 & R-TABLE-4 & \S7.12 / \S7.12 & Book samples inset cell text from the rule ends; class trims (\verb|@{}|), text flush with the rule. Spec says flush left to the margin. & free choice & A4 & none \\
+F-P601-25 & R-TABLE-6 & \S7.14 / \S7.14 & ``lengthy specific notes may be on separate lines'': class always runs them together. & free choice & A4 & none \\
+F-P601-26 & R-TABLE-3, R-TABLE-13 & \S7.21 / \S7.21 & Book sample defects: ES 000020 superscript letters, ES 000021 stray rule, ES 000061 double bottom rule, EN 000033 no rule above Factor 2 (ES 000025 has it). Text wins. & recorded reason & A0 & none \\
+\end{longtable}
+
+\section{Proposed rules}
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording (own words)} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-TABLE-P601-a & In English tables and figures, citations use an ampersand between names, in parenthetical and narrative citations alike (Spanish: ambiguous in the manual, [VERIFY], class keeps ``y''). & \S7.13, \S8.17 / \S7.13, \S8.17 & A4 & proposed [VERIFY] ES \\
+R-TABLE-P601-b & Probability marks: superscript asterisks or daggers right after the entry and right before the $p$ in the note; the same mark means the same $p$ across the paper; no $p$ below .001; one-tailed and two-tailed marks are told apart in the note. & \S7.14 / \S7.14 & A2, A3 & proposed \\
+R-TABLE-P601-c & Do not locate a table or figure by position (``above'', ``below'', a page number) and do not write ``place Table 1 here''; refer by number. & \S7.5 / \S7.5 & A3 & proposed \\
+R-TABLE-P601-d & Significant differences between means are marked with lowercase subscript letters, explained in the general note. & \S7.14 / \S7.14 & A1 & proposed \\
+R-TABLE-P601-e & Subordination in the stub column is shown by indentation, not by an extra column; stub entries are numbered only in correlation tables or when the text cites them by number. & \S7.12 / \S7.12 & A2, A0 & proposed \\
+R-STAT-P601-a & Spanish documents use the Spanish statistical abbreviations of ES Table 6.5 (DE, EE, EEM, LI, LS, IC, gl). & \S6.44 / \S6.44, \S7.15 & A2 & proposed (owner P6-04) \\
+\end{longtable}
+Note: all proposed IDs are provisional (R-TABLE-P601-a to -e, R-STAT-P601-a); final IDs are assigned by P6-18. The ampersand rule P601-a applies to English; for Spanish see F-P601-3 (free choice, [VERIFY]). R-TABLE-2 should gain ``(Spanish: sentence case, R-LANG-4)'', an editorial addition, not a new rule.
+
+\section{Requests to check tasks (A2 and A3)}
+All for P6-14 unless noted. The checker reads the raw body of the table environments (the \verb|+b| argument), the title argument and the notes. A false alarm is worse than a miss: each item lists the silent cases.
+\begin{itemize}
+  \item C1 R-TABLE-7: record each table label at its first \verb|\ref|, \verb|\autoref| or \verb|\cref| in the running text; at the end compare with the table numbers. Silent when the order agrees, for references inside table or figure environments (notes), for appendix tables (A1, B1). Message EN ``Table 3 is mentioned before Table 2 (APA 7 \S7.10).'' ES ``La Tabla 3 se menciona antes que la Tabla 2 (APA 7 \S7.10).'' Optional later follow-up: renumber automatically under \verb|floats=end|.
+  \item C2 R-TABLE-16: a table label never referenced. Silent for tables with an empty title (appendix stand-in) and for labels referenced only from another table's note. EN ``Table 1 is never called out in the text.'' ES ``La Tabla 1 no se menciona en el texto.''
+  \item C3 R-TABLE-P601-c (F-P601-12): in running text the patterns \verb!(the|this) (table|figure) (above|below)!, \verb!(table|figure) on page \d+!, \verb|\pageref| to a table or figure label, \verb|place Table \d+ here|, \verb|put Figure \d+ here|; ES \verb!la (tabla|figura) (de arriba|de abajo|anterior|siguiente)!, \verb|en la pagina|, \verb|poner la Tabla 1 aqui|. Silent inside quotations and block quotes, in verbatim, and for ``above'' or ``below'' not adjacent to the noun (``the scores above 10''). Warning, not error.
+  \item C4 R-TABLE-3: in \verb|apatable|, \verb|apatable*|, \verb|apalongtable|: no \verb|\toprule|, \verb|\midrule| or \verb|\bottomrule| (or \verb|\hline|) in the body; \verb|\vline| or a vertical bar in a column spec; \verb|\cellcolor|, \verb|\rowcolor| or \verb|\columncolor| when the general note has no word for shading (``shad'', ``sombre''). Silent when the body has no \verb|tabular| (a picture), when rules sit in \verb|\endhead| (apalongtable). EN ``Table 1 has no horizontal rules; APA 7 \S7.17 wants a rule at the top, under the column headings and at the bottom.''
+  \item C5 R-TABLE-13: letters of \verb|\tablenotemark| in source order must run a, b, c without gaps or reordering; every mark has a \verb|\tablenote[x]|; every specific note has a mark; \verb|\tablenotemark| or \verb|\footnote| inside the title argument. Silent for repeated use of the same letter, non-letter labels, marks inside a repeated head of apalongtable (count once).
+  \item C6 R-TABLE-17 (advisory, opt-in): all-capital tokens of two to six letters in cells or title (outside math and \verb|\cite| arguments) that are not defined in the title or notes by \verb|TOKEN =| or \verb|(TOKEN)| and are not on the standard list (M, SD, SE, F, df, n, p, N, r, t, no., \%, Greek, units of ES and EN Tables 6.4 and 6.5, which P6-13 supplies). Silent: tokens in the list, one-letter tokens, Roman numerals, tokens inside \verb|\cite|. Never \verb|strict|.
+  \item C7 R-TABLE-18: the table (title, body or notes) contains ``CI'' (ES ``IC'') or a bracket pair like \verb|[.12, .34]| in a cell or ``confidence interval'' and no level \verb|\d\d ?\%| anywhere in the table or its notes. Silent when a percentage level appears. EN ``Table 2 shows confidence intervals but does not state the confidence level (APA 7 \S7.16).''
+  \item C8 R-TABLE-2, R-LANG-4 (advisory): table title in EN: a word of four or more letters (after the first, and after a colon) that starts lowercase, unless it has an inner capital, a digit, a hyphen or is one letter; in ES: three or more words with at least two non-first words of four letters or more starting uppercase. Share the word logic with the heading check of P6-08. Silent for titles of fewer than three words.
+  \item C9 R-TABLE-19: running text or titles with \verb|Tables? \d+[A-Za-z]| (ES \verb|Tablas? \d+[A-Za-z]|). Silent for appendix labels ``Table A1''.
+  \item C10 R-TABLE-P601-b (proposed): in probability notes, the same mark string with different thresholds in two tables (\verb|*p < .05| in one, \verb|*p < .01| in another); any \verb|p < .000\d|. Silent with a single table.
+  \item C11 R-TABLE-14 (A2): helper for the attribution at the end of the general note, for example \verb|\tablenote{... \reprintedfrom{...}}| forms ``From'' or ``Adapted from'' (ES ``De'', ``Adaptado de'') plus the Copyright line; coordinate with P6-11 (\S12.14--12.18). The helper must not rewrite author text.
+  \item C12 R-NUM-2 for P6-13: the leading-zero check for values like $p$ = 0.04 or $r$ = 0.45 must also scan table bodies and notes, which live inside macro arguments. Silent in columns of means or counts.
+  \item C13 R-TABLE-10 (small first step of F-P601-2): in \verb|apatable| and \verb|apatable*| measure the \verb|tabular| box; when wider than \verb|\linewidth| warn ``Table 1 is wider than the page; split the table or see \S7.18'' (ES equivalent). Silent when it fits.
+\end{itemize}
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-01.1-wide-table-stub-repeat.tex|: split an over-wide landscape table by columns, stub column repeated (F-P601-2). Size: large.
+  \item \verb|tasks/P6-01.2-table-body-citation-ampersand.tex|: ampersand in narrative citations in cells, after P6-02.5 (F-P601-3).
+  \item \verb|tasks/P6-01.3-probability-marks.tex|: superscript marks helper and teaching material (F-P601-4).
+  \item \verb|tasks/P6-01.4-stub-indent-and-spanner-recipe.tex|: stub indentation helper, spanner recipe, table checklist (F-P601-5, F-P601-22).
+  \item \verb|tasks/P6-01.5-longtable-tail-and-bottom-rule.tex|: empty last row and foot rule in long tables (F-P601-6).
+  \item \verb|tasks/P6-01.6-stat-negative-leading-zero.tex|: \verb|\stat| of negative values (F-P601-7).
+  \item \verb|tasks/P6-01.7-es-statistic-abbreviations.tex|: Spanish DE, EE, gl (F-P601-8).
+  \item \verb|tasks/P6-01.8-table-spacing-switch.tex|: public command for the body spacing (F-P601-9).
+  \item Already written by another review and covering tables: \verb|tasks/P6-06.1-float-caption-keep.tex| (F-P601-1), \verb|tasks/P6-06.2-table-header-cells.tex| (TH cells, not re-checked here), \verb|tasks/P6-02.5-float-note-ampersand.tex| (notes).
+\end{itemize}
+
+\section{Summary}
+Sections owned: 21 EN (21 ES counterparts, EN 7.9 inside ES 7.8); conforms: 2 (7.4, 7.9); recorded reason: 4; findings: 26 (violation 6 (F-P601-3 English only; its Spanish half is free choice), free choice 3, publisher typesetting 0, limit 13, content rule not in spec 2, recorded reason 2); proposed rules: 6; fix tasks written: 8 (plus 3 existing tasks of other reviews); check requests: 13. Not checked: tagging of tables (P6-06.2), jou-mode two-column tables, the table-related rules of appendices (P6-06), the user-manual tables (P6-07).
+\end{document}

@@ -4,6 +4,8 @@
 %   R-REF-2 (double spacing, 0.5 in hanging indent), R-REF-3 and R-REF-10 (sorting, done by biblatex-apa),
 %   R-REF-4, R-REF-5, R-REF-6, R-REF-7, R-REF-11, R-REF-12 (formatting by biblatex-apa; only configured here),
 %   R-REF-8 (entries are never reformatted), R-REF-9 (Spanish strings from spanish-apa.lbx; ES 9.4, 9.16 replace ``s. f.'' and ``Consultado'').
+%   Task P6-05.1: R-REF-9 also overrides origyear, version, reviewof, publication, number (``No.'') and the era suffix (A.E.C.).
+%   Task P6-11.1: R-LEGAL-3 (legal strings in Spanish; usconst and unchart strings in both languages).
 %
 % Public: \printreferences. The user adds \addbibresource{...} in the preamble.
 % Order of the end matter (APA 7 manual 2.17): references, footnotes, tables, figures, appendices.
@@ -14,17 +16,73 @@
 \DeclareLanguageMapping { english } { english-apa }
 \DeclareLanguageMapping { spanish } { spanish-apa }
 
+% R-CITE-11 (P6-05.4, APA 7 manual 8.18): three or more authors that would shorten to the same ``First et al., year''
+% print as many names as tell them apart, then ``et al.'' (``Kapoor, Bloom, Montez, et al., 2017''). biber already computes
+% the needed count (uniquelist=minyear); pluralothers=true (biblatex-apa) prints the one hidden name instead of
+% ``et al.'', so it is switched off (it only matters when exactly one name would be hidden). Reference list unchanged (R-REF-8).
+\ExecuteBibliographyOptions{pluralothers=false}
+
 % R-REF-7, R-REF-9 (Spanish only). ES 9.8 / 8.17: the ampersand stays in the reference list and in parenthetical
 % citations, and ``y'' is used in narrative citations; this is what biblatex-apa does, so nothing is overridden
 % for the conjunction. Only the strings that differ from the ES manual are replaced (strings come from apa7x-lang-es.def).
+% R-LEGAL-3 (P6-11.1): source={usconst} / source={unchart} print the abbreviated name, not bold (F-P611-2).
+% spanish-apa.lbx does not declare the legal strings (american-apa.lbx does), so declare them here (declaring twice is harmless).
+\NewBibliographyString{amendment}
+\NewBibliographyString{repealed}
+\NewBibliographyString{proposed}
+\NewBibliographyString{senate}
+\NewBibliographyString{houseofrepresentatives}
+\NewBibliographyString{resolution}
+\NewBibliographyString{report}
+\NewBibliographyString{section}
+\NewBibliographyString{tothe}
+\NewBibliographyString{ofthe}
+\NewBibliographyString{usconst}
+\NewBibliographyString{unchart}
 \ExplSyntaxOn
-\str_if_eq:eeT { \apax@opt { lang } } { es }
+\str_if_eq:eeTF { \apax@opt { lang } } { es }
   {
     \ExplSyntaxOff
     \DefineBibliographyStrings{spanish}{%
       nodate={\apax@str{bib-nodate}},
       retrieved={\apax@str{bib-retrieved}},
       from={\apax@str{bib-from}},
+      origyear={\apax@str{bib-origyear}},
+      version={\apax@str{bib-version}},
+      reviewof={\apax@str{bib-reviewof}},
+      publication={\apax@str{bib-publication}},
+      number={\apax@str{bib-number}},
+      beforecommonera={\apax@str{bib-bce}},
+      amendment={\apax@str{bib-amendment}},
+      repealed={\apax@str{bib-repealed}},
+      proposed={\apax@str{bib-proposed}},
+      senate={\apax@str{bib-senate}},
+      houseofrepresentatives={\apax@str{bib-house}},
+      resolution={\apax@str{bib-resolution}},
+      report={\apax@str{bib-report}},
+      section={\apax@str{bib-section}},
+      tothe={\apax@str{bib-tothe}},
+      ofthe={\apax@str{bib-ofthe}},
+      usconst={{\apax@str{bib-usconst}}{}},
+      unchart={{\apax@str{bib-unchart}}{}},
+      writer={\apax@str{bib-writer}},
+      writers={\apax@str{bib-writers}},
+      host={\apax@str{bib-host}},
+      hosts={\apax@str{bib-hosts}},
+      tvepisode={\apax@str{bib-tvepisode}},
+      reprintfrom={\apax@str{bib-reprintfrom}},
+    }
+    % P6-05.5 (ES manual 10.4, 10.12, 10.13; R-REF-9): the edition ordinal is ``7a'' (superscript a, no dot) as in the book, not babel's ``7.a''.
+    \DefineBibliographyExtras{spanish}{\protected\def\mkbibordedition#1{\stripzeros{#1}\textsuperscript{a}}}
+    % R-CITE-11 (ES manual 8.18): the comma before ``et al.'' after one or more names is kept; Spanish has no \finalandcomma.
+    \AtBeginDocument{\DeclareDelimFormat[cite,parencite,textcite,nptextcite,smartcite,autocite]{andothersdelim}{\ifnum\value{listcount}>1 \addcomma\fi\addspace}}
+    \ExplSyntaxOn
+  }
+  {
+    \ExplSyntaxOff
+    \DefineBibliographyStrings{english}{%
+      usconst={{\apax@str{bib-usconst}}{}},
+      unchart={{\apax@str{bib-unchart}}{}},
     }
     \ExplSyntaxOn
   }

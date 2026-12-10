@@ -1,0 +1,4 @@
+# R-QUOTE-2 (long inline), R-QUOTE-9 (no locator), R-QUOTE-1 (short block), R-QUOTE-5 (typed mark), R-PUNCT-7 warn
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py quotes-en "^warn\\tR-QUOTE-2\\t" "^advisory\\tR-QUOTE-9\\t" "^warn\\tR-QUOTE-1\\t.*five words" "^advisory\\tR-QUOTE-5\\t" "^advisory\\tR-PUNCT-7\\t"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9 (ES 2.7): Correo electrónico: a@b.org''; a period already typed after the text is not doubled.
+log-no: ^! 
+tagged: yes
+text-order: La correspondencia referente a este artículo debe dirigirse a Ana López, Universidad de X. Correo electrónico: a@b.org

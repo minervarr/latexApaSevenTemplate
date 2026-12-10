@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-11.6
+% title: Recipe: turn a long-mode thesis into a journal manuscript (12.1)
+% phase: P6
+% status: review
+% depends_on: [P6-11]
+% owned_files:
+%   - docs/recipes/19-thesis-to-article.tex
+%   - docs/ai-guide.tex
+%   - docs/usage.tex
+% rules: [R-PUB-1, R-PUB-2, R-MODE-2, R-LONG-1]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11.6 --- Recipe: turn a long-mode thesis into a journal manuscript (12.1)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P611-16 (shared with P6-06 for \S12.1). Nothing tells the author how to move from \verb|mode=long| to \verb|mode=man|. Verified in the review: changing the option alone stops at the first long-only command (\verb|\dedication| is undefined in \verb|man|).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-11.tex| (findings and evidence); \verb|docs/spec/apa7-rules.tex|
+  \item test documents of the review: \verb|build/P6-11/| (\verb|fin-en.tex|, \verb|fin.bib|, \verb|attr-en.tex|)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Recipe showing the steps: change the mode; delete long-only commands (\verb|\documenttype|, \verb|\dedication|, \verb|\acknowledgments|, \verb|\tableofcontents|, \verb|\listoftables|, \verb|\listoffigures|); \verb|\chapter| becomes \verb|\section| (Level 1); drop \verb|\include| per chapter or keep it; shorten per the checklist of \S12.1 (length, references, introduction, method, results and discussion, tables and figures), the author's decision (A0).
+  \item Verify each command named against the class before writing; list the recipe in \verb|docs/ai-guide.tex| and \verb|docs/usage.tex|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The recipe compiles (\verb|tests/recipes/build_recipes.py| builds it) and its text matches the class.
+  \item[$\square$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-11: created by the review P6-11.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-09 worker-p6-11-6: claimed. Verified in the class: \verb|\dedication| etc. exist only in mode-long.sty; \verb|\shorttitle|, \verb|\keywords|, \verb|\authornote| (key disclosures) in man.
+2026-12-09 worker-p6-11-6: added \verb|docs/recipes/19-thesis-to-article.tex| (mode=man, comments list the steps, body shows chapters turned into sections, author note names the dissertation, APA 12.1 and 2.7), a row in \verb|docs/ai-guide.tex|, a subsection ``From a long document to a journal article'' in \verb|docs/usage.tex| (the 12.1 checklist; F-P611-17: posting statement is outside the class), and its EXPECT entry in \verb|tests/recipes/build_recipes.py| (shared file, added).
+2026-12-09 worker-p6-11-6: verification: \verb|build_recipes.py 19-thesis-to-article| ok; \verb|make test T=mode-long| and \verb|T=smoke| ok; \verb|make lint| ok; check\_ai_guide ok. Open: \verb|make test T=recipes| (all) failed when I ran it only because another worker's recipe 18 had no EXPECT entry nor guide row yet; second criterion left unchecked until the full suite is run by the orchestrator. Did not test that removed long-only options (chapternumbers etc.) error in man; the recipe only says to remove them.
+\end{document}

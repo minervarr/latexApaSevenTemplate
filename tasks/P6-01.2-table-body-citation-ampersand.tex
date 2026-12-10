@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.2
+% title: Narrative citations inside table cells use an ampersand (English)
+% phase: P6
+% status: todo
+% depends_on: [P6-01, P6-02.5]
+% owned_files:
+%   - tex/apa7x-floats.sty (wrap the body of apatable, apatable* and apalongtable with the delimiter switch of P6-02.5)
+%   - tests/table/ (new citation tests), tests/citations/ (shared with P6-02.5)
+% rules: [R-REF-7, R-TABLE-P601-a (proposed)]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.2 --- Narrative citations inside table cells use an ampersand (English)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P601-3 (English only; the Spanish half is a free choice, see the review). EN \S7.13 (Citations in Tables), EN \S8.17: in tables and figures use an ampersand between names in both parenthetical and narrative citations, to save space; sample Table 7.4 shows ``MacDonald \& Carter (2003)'' in a cell. ES \S7.13 and ES \S8.17 say the same (the ES \S7.13 wording ``si redacta en ingles'' is an oddity; ES \S8.17 states it for tables without condition, and the ES Table 7.4 image prints ``\&''). The task P6-02.5 already switches the delimiter inside \verb|\tablenote| and \verb|\figurenote|; table \emph{cells} are not covered by it. This task extends the same hook to the table body.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|build/P6-01/t4en.tex|, \verb|t4es.tex| (run with biber): a cell with \verb|\textcite{mueller2017}| prints ``Mueller and Oppenheimer (2017)'' (EN) and ``Mueller y Oppenheimer (2017)'' (ES); the book prints ``Mueller \& Oppenheimer (2017)''. biblatex-apa \verb|apa.cbx| lines 50 to 54 (textcite \verb|finalnamedelim| with \verb|\bibstring{and}|) and line 532 (the \verb|nptextcite| alias to the parencite delimiter) show the mechanism.
+
+\section{Steps}
+\begin{enumerate}
+  \item Reuse, do not duplicate, the switch written by P6-02.5 (same flag, same file). Apply it in English documents (not for \verb|lang=es|) for the whole content of \verb|apatable|, \verb|apatable*| and \verb|apalongtable| (cells, notes) and restore it after.
+  \item Do not change how biblatex-apa formats reference entries (R-REF-8): only the delimiter between the last two names of narrative citations inside tables.
+  \item Test EN (ampersand) and ES (stays ``y''): \verb|\textcite| of a two-author work in a cell and in a note prints ``\&'' in English only; the same \verb|\textcite| in running text still prints ``and'' / ``y''.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] EN test: ampersand in a cell and a note, ``and'' outside; fails without the change. ES test: the same \verb|\textcite| in a cell still prints ``y'' (Spanish keeps ``y'': orchestrator decision, [VERIFY] free choice, the ES manual is ambiguous).
+  \item[$\square$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.2; APAX_TEST_OUT=build/P6-01.2 make test T=table
+APAX_TEST_OUT=build/P6-01.2 make test T=citations
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+\end{document}

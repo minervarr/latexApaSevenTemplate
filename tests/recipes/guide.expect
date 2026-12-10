@@ -2,3 +2,5 @@
 # P4-03: every public item of docs/api.json and every recipe file is in docs/ai-guide.tex.
 log-no: ^! 
 script: python3 scripts/check_ai_guide.py
+# P6-06.4: both guides keep the supplemental-materials and instructor-rules section (R-TEXT-5, R-LONG-8).
+script: python3 -c "import sys,pathlib; bad=[f for f in ('docs/ai-guide.tex','docs/usage.tex') if not all(k in pathlib.Path(f).read_text() for k in ('Supplemental materials','instructor or the institution','apaxsetup'))]; sys.exit('missing in '+str(bad) if bad else 0)"

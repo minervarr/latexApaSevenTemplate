@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-9: email= alone prints just the Email:'' line.
+log-no: ^! 
+tagged: yes
+text-order: Author Note < Email: a@b.org

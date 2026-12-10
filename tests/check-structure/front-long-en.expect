@@ -1,0 +1,4 @@
+# R-LONG-2: frontmatter after maketitle
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py front-long-en "^warn\\tR-LONG-2\\t"

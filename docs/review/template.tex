@@ -1,0 +1,72 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Skeleton for docs/review/P6-xx.tex. Copy this file, replace every <...>, delete these comment lines.
+% Method: docs/review/method.tex. Sections and owners: docs/review/coverage.tex.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-<xx> --- Review: <subject>}
+\date{<YYYY-MM-DD>}
+
+\begin{document}
+\maketitle
+\section{Scope}
+Task \verb|tasks/P6-<xx>-<name>.tex|. Sections owned (from \verb|docs/review/coverage.tex|): EN \S<a>--<b>, ES \S<a>--<b>. Compiled documents reviewed: <list, with the build folder \verb|build/P6-<xx>/|>. Manuals used: EN and ES local copies (not copied here).
+
+\section{Sections reviewed}
+Every section owned in \verb|coverage.tex| appears once. Result is one of: \emph{conforms}, \emph{finding} (give the Id), \emph{recorded reason} (publisher typesetting, author only, not applicable). The ES column may say \emph{no ES counterpart} (EN-only row) and the EN column \emph{ES only} (ES-only row).
+\begin{longtable}{@{}p{0.5in}p{0.5in}p{1.1in}p{0.4in}p{3.3in}@{}}
+\toprule
+\textbf{EN} & \textbf{ES} & \textbf{Result} & \textbf{A} & \textbf{Note (images seen, rule IDs checked)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+<7.10> & <7.10> & conforms & A4 & <Image files seen; rules R-TABLE-1, R-TABLE-7> \\
+<7.12> & <7.12> & finding F-P6<xx>-1 & A4 & <...> \\
+\end{longtable}
+
+\section{Findings}
+One row per difference. Fields are defined in \verb|docs/review/method.tex|. Class: violation, free choice, publisher typesetting, limit, content rule not yet in the spec. Level: A0--A4. Fix: a new task \verb|P6-<xx>.<n>|, a check task (P6-13 to P6-17), or ``none'' with the reason.
+\begin{longtable}{@{}p{0.55in}p{0.75in}p{0.65in}p{1.5in}p{0.65in}p{0.25in}p{0.9in}@{}}
+\toprule
+\textbf{Id} & \textbf{Rule ID} & \textbf{Section EN / ES} & \textbf{Evidence (book image or text; rendered page or source line)} & \textbf{Class} & \textbf{A} & \textbf{Fix or check task} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F-P6<xx>-1 & R-TABLE-<n> & \S7.12 / \S7.12 & <book image 00xxxx.jpg in the manual's images folder; rendered page \texttt{build/P6-<xx>/page-03.png}> & violation & A4 & P6-<xx>.1 \\
+\end{longtable}
+If there are no findings, write ``None'' and say which sections give the reader the confidence.
+
+\section{Proposed rules}
+Rules the book has and \verb|docs/spec/apa7-rules.tex| does not have. Do not edit the spec: the orchestrator or P6-18 merges these. Mark unsure wording \verb|[VERIFY]|.
+\begin{longtable}{@{}p{0.9in}p{3.0in}p{0.8in}p{0.4in}p{0.5in}@{}}
+\toprule
+\textbf{Proposed ID} & \textbf{Wording (own words, no long copy from the book)} & \textbf{Section EN / ES} & \textbf{A} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-<AREA>-<n> & <rule text> & \S<x.y> / \S<x.y> & A<n> & <proposed or VERIFY> \\
+\end{longtable}
+
+\section{Requests to check tasks (A2 and A3)}
+For each item that should become a helper or a warning: rule ID, the pattern to detect, the silent cases (when not to warn), the message in English and Spanish, and the target task (P6-13 to P6-17).
+\begin{itemize}
+  \item <R-...>: <pattern>; silent when <...>; message EN ``<...>'', ES ``<...>''; for P6-<nn>.
+\end{itemize}
+
+\section{Follow-up tasks}
+\begin{itemize}
+  \item \verb|tasks/P6-<xx>.1-<name>.tex|: <one line; finding Ids it fixes>.
+\end{itemize}
+
+\section{Summary}
+Sections owned: <n>; conforms: <n>; findings: <n> (violation <n>, free choice <n>, publisher typesetting <n>, limit <n>, content rule not in spec <n>); proposed rules: <n>; fix tasks: <n>; check requests: <n>.
+\end{document}

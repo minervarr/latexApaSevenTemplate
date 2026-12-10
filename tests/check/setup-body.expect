@@ -1,0 +1,3 @@
+# check= can be changed after \begin{document}; off stops the reporting of later paragraphs
+build: ok
+log-has: Conformance check: 1 finding

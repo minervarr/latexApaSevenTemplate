@@ -10,3 +10,4 @@ snapshot: page=2
 snapshot: page=3
 font: Italic
 text: Keywords: memory, attention
+log-no: Keywords are not printed

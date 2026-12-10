@@ -1,0 +1,8 @@
+# nivel style en espanol: palabreria, tercera persona, formas combinadas, pares paralelos, plurales neutros latinos
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py style-es "^advisory\\tR-STYLE-3\\t.*\\ten el momento presente" "^advisory\\tR-STYLE-3\\t.*\\tuna suma total" "^advisory\\tR-STYLE-3\\t.*\\tperiodo de tiempo"
+script: python3 tests/check-style/report_has.py style-es "^advisory\\tR-STYLE-14\\t.*\\tel/los autor\\(es\\)" "^advisory\\tR-STYLE-14\\t.*\\tel/los investigador\\(es\\)"
+script: python3 tests/check-style/report_has.py style-es "^advisory\\tR-STYLE-26\\t.*\\tél/ella"
+script: python3 tests/check-style/report_has.py style-es "^advisory\\tR-STYLE-27\\t.*\\tentre 2.5-4.0" "^advisory\\tR-STYLE-27\\t.*\\ttanto la primera tarea así como"
+script: python3 tests/check-style/report_has.py style-es "^advisory\\tR-SPELL-3\\t.*\\tcurrícula"

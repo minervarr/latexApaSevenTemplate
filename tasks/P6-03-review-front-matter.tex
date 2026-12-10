@@ -1,0 +1,56 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-03
+% title: Review: title page, running head, abstract, start of text
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-03.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03 --- Review: title page, running head, abstract, start of text}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Conformance of R-TITLE, R-RHEAD, R-ABS, R-TEXT with EN/ES \S2.1--2.11 and the sample papers (student and professional).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Layout: compare each starter's first pages with the sample pages line by line, in all four modes and both languages.
+  \item Content: required title-page elements by paper type (student: course, instructor, due date; professional: author note, running head); title length and form (\S2.4); abstract length and form (\S2.9); keyword count and form (\S2.10). Decide the level of each; hand A3 ones to P6-15.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every rule row has an image or page reference and a level.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-03: Claimed and reviewed. Report: docs/review/P6-03.tex. Built the six starters and 12 edge-case documents (build/P6-03/, t/). Layout of title page, running head, author note, abstract, keywords and text start matches the EN and ES sample images in both languages; the findings are content rules and silent failures. 18 findings: violation 2 (running head count with markup, starters say abstract without citations), free choice 1 (ES keywords label), limit 9, content rule not in spec 5, conforms-with-note 1. Fix tasks: P6-03.1 to P6-03.6. Check requests: 9 to P6-15, 1 to P6-17. Proposed rules R-TITLE-11 to 15, R-ABS-8, R-ABS-9, R-RHEAD-5. Verification: chktex clean on my files; make lint fails only on UI-string hits in files of concurrent work (apa7x-check.lua, mode-jou, page, titlepage, cls), not on my files; make test not run (orchestrator). Not checked: iD symbol look, long mode title page, jou layout. Needs a reviewer other than the author.
+2026-12-07 orchestrator (review): independent reviewer approved; all 16 owned rows present, spot-checked claims hold. Notes for scheduling: P6-03.4 then P6-03.5 (same file); starter tasks P6-03.6, P6-06.3, P6-10.1 to be merged or chained. Done.
+\end{document}

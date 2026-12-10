@@ -1,0 +1,14 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-A11Y-5: \apaxheaderrows{0} warns and falls back to one heading row.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=man,lang=en]{apa7x}
+\title{Tables}
+\author{Ana Lopez}
+\begin{document}
+\maketitle
+\apaxheaderrows{0}
+\begin{apatable}{Means by group}{t:a}
+\begin{tabular}{@{}lC@{}}\toprule \stubhead{Group} & Mean\\ \midrule A & 1.5\\ \bottomrule\end{tabular}
+\end{apatable}
+\end{document}

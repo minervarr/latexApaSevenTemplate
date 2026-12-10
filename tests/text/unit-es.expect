@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+log-no: Overfull
+log-no: Package apax Warning
+log-no: Missing character
+tagged: yes
+text: Horas: 5 h and 4.5 m.
+text: Angulo: 45° and temperature 22 °C and share 50%.
+text: Heading: lag in ms, inch 3 pulg., compound 3 Pa · s, minus −2.5 mg.
+text: Sentence end: it was 3 pulg. Next sentence with 𝑥 = 2 h in math.
+apatest: unit-gap = 0pt +- 0.01pt
+apatest: deg-gap = 0pt +- 0.01pt

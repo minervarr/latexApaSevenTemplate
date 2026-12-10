@@ -1,0 +1,4 @@
+# advisory findings (R-NUM-1) never fail check=strict
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py advisory-strict-en "^advisory\\tR-NUM-1\\t"

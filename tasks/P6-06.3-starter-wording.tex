@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-06.3
+% title: Starters: Spanish and English wording against the manual
+% phase: P6
+% status: done
+% depends_on: [P6-06, P6-03.6]
+% owned_files:
+%   - templates/stu-en/main.tex
+%   - templates/stu-es/main.tex
+%   - templates/man-en/main.tex
+%   - templates/man-es/main.tex
+%   - templates/jou-en/main.tex
+%   - templates/jou-es/main.tex
+%   - templates/long-en/chapters/03-results.tex
+%   - templates/long-es/chapters/03-results.tex
+%   - tests/smoke/ (new starter-wording test)
+% rules: [R-LANG-2, R-APPX-2]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-06.3 --- Starters: Spanish and English wording against the manual}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Findings F-P606-6 and F-P606-7. (a) The Spanish author note of \verb|man-es| and \verb|jou-es| ends ``Correo: ana@example.org''; the Spanish manual (ES \S2.7, fourth paragraph) writes ``Correo electr\'onico:''. (b) \verb|\ref| to a sole appendix prints only ``Ap\'endice'' / ``Appendix'' (correct), so the starter sentences ``V\'ease Ap\'endice para el cuestionario'' and ``See Appendix for the questionnaire'' read badly; write ``V\'ease el \verb|\ref|'' (ES) and ``See the \verb|\ref|'' (EN), or give the starter two appendices. (c) The starter comment ``\verb|\ref{etiqueta}| imprime la palabra y la letra (Ap\'endice A)'' is wrong for a sole appendix: say the letter appears only with two or more appendices.
+
+\section{Evidence (from the review P6-06)}
+Rendered text of \verb|build/P6-06/man-es/main.pdf| page 1 and 4, \verb|stu-es| page 4, \verb|long-es| page 9 (\verb|build/P6-06/*-m.png|). ES manual \S2.7: ``Correo electr\'onico:'' (same wording in the EN manual: ``Email:'').
+
+\section{Steps}
+\begin{enumerate}
+  \item Change the strings in the starters listed above (comments too). No manual spacing is added.
+  \item Add a test that builds nothing new but reads the starter sources (\verb|script:| directive) and fails on ``Correo:'' and on ``V\'ease~\verb|\ref|'' without ``el''.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The starters no longer contain the wrong strings and still compile clean (\verb|make examples|).
+  \item[$\boxtimes$] The new test fails on the old text; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make examples
+rm -rf build/P6-06.3; APAX_TEST_OUT=build/P6-06.3 make test T=smoke
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-06: created by the review P6-06.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-07 worker-p6-06-3: starters (stu/man/jou, EN+ES, long chapters/03-results) now read ``V\'ease el \verb|\ref|'' / ``See the \verb|\ref|''; appendix comment says the letter appears only with two or more appendices. ``Correo electr\'onico'' was already done by P6-03.6. New test tests/smoke/starter-wording (check\_wording.py, script: directive); run against the HEAD stu-es starter it exits 1 (fails before), passes after. make examples ok; make test T=smoke ok; full run see report. Note: owned list names templates/*/main.tex; the long-*/main.tex appendix comment was also changed (same sentence, consistent) --- request orchestrator to accept.
+2026-12-07 worker-p6-06-3: my full make test run was stopped on the coordinator's request (machine overload); only make test T=smoke (2 tests, 0 failed) and make examples (all ok) were verified here. The orchestrator runs the full suite. The two long-*/main.tex comment edits were accepted by the coordinator; lint reported clean by the coordinator.
+2026-12-07 orchestrator (review): independent reviewer approved (tests fail on HEAD, pass now; default output unchanged). Done.
+\end{document}

@@ -1,0 +1,61 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01
+% title: Review: tables (R-TABLE-*), text and sample images
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-01.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01 --- Review: tables (R-TABLE-*), text and sample images}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Conformance of tables with EN/ES \S7.6--7.21, the table checklist and every sample table image (Tables 7.1--7.24).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Layout: rules (top, under heads, under each decked level, above totals, around table spanners), no vertical lines, alignment, hanging indent, subordinate stub entries, notes order and spacing, multipage head repeat and where the bottom rule and note go, landscape, placement and spacing.
+  \item Content (\S7.10--7.16): numbered in order of first mention; every table called out in the text; sentence case in headings and cells; same decimals in comparable values; empty cell versus dash; no leading zero where the value cannot exceed 1; confidence level stated; p-value notes; abbreviations explained.
+  \item For each content rule decide the level A0--A4 and hand the A2/A3 ones to P6-14.
+  \item Known open limit to size: the stub column does not repeat on a landscape table that is still too wide (R-TABLE-10).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every R-TABLE-* and every \S7.6--7.21 rule has a row with image evidence and a level.
+  \item[$\boxtimes$] Every violation has a fix task.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-06 worker-p6-01: claimed; review done, report in docs/review/P6-01.tex.
+2026-12-07 worker-p6-01: Findings 26 (violation 6, limit 13, free choice 3, content rule not in spec 2, recorded reason 2); fix tasks P6-01.1 to .8; 13 check requests for P6-14/P6-13; 6 proposed rules (R-TABLE-21..25, R-STAT-6). make lint ok (make test not run, by instruction). Reused P6-06.1, P6-06.2, P6-02.5. Open: EN has no images for 9 sample tables (ES used); first-page foot of the multipage sample is hidden (F-P601-6 marked VERIFY).
+2026-12-07 worker-p6-01: Rejected review fixed: ES ampersand is free choice [VERIFY] (English only violation; P6-01.2 tests ES prints ``y''); proposed IDs renamed provisional R-TABLE-P601-a..e, R-STAT-P601-a (final IDs by P6-18); P6-01.6 blocked:merged-into-P6-04.1; P6-01.7 depends on P6-04.5; P6-01.5 has failing-test criterion. make lint ok.
+2026-12-07 orchestrator (review): first review rejected (ES ampersand, ID collisions, duplicate P6-01.6, ordering of P6-01.7, failing test for P6-01.5); all five fixed and verified. Done.
+\end{document}

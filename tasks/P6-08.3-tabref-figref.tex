@@ -1,0 +1,66 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-08.3
+% title: Language-aware helpers for ``Table 1'' and ``Figure 2''
+% phase: P6
+% status: done
+% depends_on: [P6-08, P6-02.7]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tests/table/ (shared with P2-01)
+% rules: [R-CAP-7]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-08.3 --- Language-aware helpers for ``Table 1'' and ``Figure 2''}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Language-aware helpers for ``Table 1'' and ``Figure 2''. Finding F-P608-15 of \verb|docs/review/P6-08.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/review/P6-08.tex| (the finding and the book passages); \verb|docs/spec/apa7-rules.tex| (R-CAP-7)
+  \item manual \S6.1--6.31 (EN and ES), local copies in \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Evidence}
+APA \S6.19: a noun followed by a numeral that gives a place in a series is capitalized (Table 1, Figure 3; ES Tabla, Figura). The guides tell authors to type \verb|Table~\ref{tab:x}|, which prints ``Table 1'' in a Spanish paper; capital and language depend on the author. There is no helper (the appendix \verb|\ref| prints the word by itself).
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\tabref{label}| and \verb|\figref{label}|: print the label string of the document language (\verb|\apax@str{table}|, \verb|\apax@str{figure}|), a non-breaking space and the number, as a hyperlink when hyperref is active. They must keep working inside tagged PDFs.
+  \item Do not change \verb|\ref|. Note the new names in the Log for P6-18 (ai-guide, api.json, starters).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] A test in en and es prints ``Table 1'' and ``Tabla 1'' (``Figure 2'', ``Figura 2'') from the helpers; it fails without the change.
+  \item[$\boxtimes$] No literal UI string outside the \verb|.def| files; \verb|make lint| passes.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-08.3; APAX_TEST_OUT=build/P6-08.3 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-08: created from the review of P6-08.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-09 worker-p6-08-3: claimed.
+2026-12-09 worker-p6-08-3: added \verb|\tabref| and \verb|\figref| to \verb|tex/apa7x-floats.sty| (via \verb|\apax@calloutref|): label word from \verb|\apax@str|, nonbreaking space, number, the whole phrase one \verb|\hyperref| link (\verb|\ref*| inside). \verb|\ref| untouched. Tests \verb|tests/table/ref-en| and \verb|ref-es| load cleveref (no clash) and print ``Table 1 and Figure 1'' and ``Tabla 1 y Figura 1'' (tagging on). Fails before: with the HEAD copy of the sty, lualatex gives ``Undefined control sequence'' on ref-es.tex. Passes after.
+2026-12-09 worker-p6-08-3: added api.json entries and ai-guide items for both (check\_api and check\_ai\_guide ok), for P6-18 to use in the guides and starters (the ``Never type Table 1'' text there is still to be updated by P6-18).
+2026-12-09 worker-p6-08-3: verification: test groups table (21), check-floats (19), api (4), recipes (2), smoke (2) all pass. make lint: only failures are in tasks/P6-17-checks-style.tex (another worker's file); my files are clean.
+2026-12-09 reviewer-p6-08-3: APPROVE. Probes EN, ES, appendix (Table A1), floats=end, mode=jou, cleveref, varioref and fancyref all print the right word with a nonbreaking space; the checkers R-TABLE-16, R-LANG-2 and R-CAP-7 stay silent. Non-blocking: inside a heading hyperref warns ``Token not allowed in a PDF string'' and the bookmark drops the callout, and a figure label given to \verb|\tabref| silently prints ``Table N''.
+2026-12-09 orchestrator: review approved (EN/ES, appendix, floats=end, jou, missing label, cleveref; checker counts the output as a callout; T=table, check-floats, api, smoke pass). Done.
+\end{document}

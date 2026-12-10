@@ -1,0 +1,58 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-08
+% title: Review: mechanics of style (Chapter 6, §6.1–6.31)
+% phase: P6
+% status: done
+% depends_on: [P6-00]
+% owned_files:
+%   - docs/review/P6-08.tex
+% rules: []
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-08 --- Review: mechanics of style (Chapter 6, \S6.1--6.31)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Conformance of punctuation, capitalization, italics and abbreviations with EN/ES \S6.1--6.31 (not covered by any earlier task).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|ROADMAP.tex| (section 3b, the principle of this phase), \verb|docs/review/method.tex| (from P6-00), \verb|docs/spec/apa7-rules.tex|, \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Sources: the local EN and ES manuals (\verb|docs/spec/sources.tex|). Read the section \emph{text}, look at every sample image of it (image files sit next to each \verb|.md|, in \verb|*_images/|), and do it in \textbf{both} languages.
+  \item Spacing after punctuation (\S6.1), period, comma, semicolon, colon, dash, quotation marks, parentheses (\S6.2--6.8); spelling and hyphenation (\S6.11--6.12); capitalization (\S6.13--6.21: sentence case, title case, proper nouns, job titles, titles of works); italics and reverse italics (\S6.22--6.23); abbreviations (\S6.24--6.31: define at first use, format, units, Latin, chemical, gene names).
+  \item Spanish differences (the ES manual has its own punctuation and capitalization rules; check them, do not assume the EN ones).
+  \item For each rule decide the level; typical A2/A3 candidates: title and sentence case helpers, abbreviation tracking (first use defined, never used once), dash and quotation-mark helpers, space after punctuation. Hand them to P6-13.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Every \S6.1--6.31 rule has a row with a level, and the missing ones are in the spec (add only).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint; findings or code reviewed by a different agent.
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 orchestrator: created.
+2026-12-07 worker-p6-08: review done, report in docs/review/P6-08.tex. 31 sections (EN/ES): 9 conform, 22 with findings; 23 finding rows (3 violation, 1 free choice, 8 limit, 10 content rule not in spec, 1 record). 6 fix tasks P6-08.1 to P6-08.6; 8 proposed new rules and 17 amendments (notably R-PUNCT-3: no serial comma in Spanish; R-ABBR-5: ES hour is h). Check requests for P6-13/15/14/17 are in the report. Verification: chktex clean on the report and tasks; make test not run (orchestrator). Open: ES manual inconsistent on title case of Spanish titles in text (VERIFY); P6-04 cross-refs (\\SD prints SD in Spanish, starter says cincuenta).
+2026-12-07 worker-p6-08: review fixes: F-P608-2 reclassified free choice (task renamed P6-08.2-sentence-space, adds option); F-P608-23 now a documentation note (literal strings), P6-08.6 renamed and reduced to F-P608-22; counts updated (violation 1, free choice 3, limit 8, content rule 10, record 1); rule IDs kept.
+2026-12-07 orchestrator (review): independent reviewer approved with fixes (F-P608-2 free choice, F-P608-23 documentation note); both applied and verified. Done.
+\end{document}

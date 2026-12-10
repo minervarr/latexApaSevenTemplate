@@ -1,0 +1,4 @@
+# R-ABBR-3 (plural unit), R-ABBR-4 (no space), R-ABBR-5 (yr) warn
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py units-en "^advisory\\tR-ABBR-3\\t.*4 cms" "^advisory\\tR-ABBR-4\\t.*5cm" "^warn\\tR-ABBR-5\\t.*3 yrs"

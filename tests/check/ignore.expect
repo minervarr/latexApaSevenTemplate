@@ -1,0 +1,6 @@
+# \apaxcheckignore{} typesets its text normally and no check reads it
+build: ok
+text: the form 50 % is wrong
+log-has: Conformance check: 1 finding\(s\)
+script: python3 tests/check/report_has.py ignore "60 %"
+script: python3 tests/check/report_has.py ignore --absent "50 %"

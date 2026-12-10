@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-1, R-TITLE-8 (EN 2.4, 2.7): a note of 20 sentences keeps the title page to one page,
+# the title moves up before the label rises, and the class does not warn.
+log-no: ^! 
+log-no: does not fit on the title page
+tagged: yes
+pages: 2

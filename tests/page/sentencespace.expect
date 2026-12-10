@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+# default: the gap after a period, question mark and colon equals a normal word gap (3.0 pt)
+apatest: gap-plain = 3.0pt ± 0.01pt
+apatest: gap-period = 3.0pt ± 0.01pt
+apatest: gap-question = 3.0pt ± 0.01pt
+apatest: gap-colon = 3.0pt ± 0.01pt

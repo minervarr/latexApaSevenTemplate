@@ -1,0 +1,8 @@
+# check=off: no Lua core, no callback, no report file
+build: ok
+apatest: check-mode = off
+apatest: check-loaded = 0
+log-no: Package apa7x (Warning|Info)
+log-no: apa7x-check\.lua
+log-no: apa7x-lang-check
+script: python3 tests/check/report_absent.py off

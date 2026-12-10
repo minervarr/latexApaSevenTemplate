@@ -1,0 +1,42 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\addbibresource{tests/citations/etal.bib}
+\begin{document}
+@@d509 \parencite{d509}
+
+@@d510 \parencite{d510}
+
+@@d511 \parencite{d511}
+
+@@both \parencite{d509,d511}
+
+@@narr509 \textcite{d509}
+
+@@narr511 \textcite{d511}
+
+@@two \parencite{t2}
+
+@@three \parencite{t3}
+
+@@k1 \parencite{k1}
+
+@@k2 \parencite{k2}
+
+@@k1narr \textcite{k1}
+
+@@k2narr \textcite{k2}
+
+@@a1 \parencite{a1}
+
+@@a2 \parencite{a2}
+
+@@a12 \parencite{a1,a2}
+
+\nocite{a1,a2,d509,d510,d511,t2,t3,k1,k2}
+\printreferences
+\end{document}

@@ -1,0 +1,4 @@
+# R-CITE-3 in Spanish
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/report_has.py uncited-es "^advisory\\tR-CITE-3\\t.*Esta entrada está en la lista.*\\tunused\\t"

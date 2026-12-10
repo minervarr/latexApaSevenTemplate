@@ -1,0 +1,5 @@
+# a paragraph that starts on one page and ends on the next: the finding gets the page of its line
+build: ok
+apatest: check-exact = 1
+script: python3 tests/check/report_has.py page-span "^warn\\tR-NUM-4\\t2\\t.*9 %"
+script: python3 tests/check/page_of.py page-span "Start" 1 "here." 2

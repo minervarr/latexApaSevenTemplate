@@ -1,0 +1,5 @@
+# R-HEAD-P604-a: one subsection under a section
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py lone-en "^advisory\\tR-HEAD-P604-a\\t"
+script: python3 tests/check-structure/report_has.py lone-en "R-HEAD-P604-a.*level 1"

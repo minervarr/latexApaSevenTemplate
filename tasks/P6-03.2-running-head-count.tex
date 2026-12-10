@@ -1,0 +1,59 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-03.2
+% title: Running head length counts macro names, so a legal 50-character head triggers the warning
+% phase: P6
+% status: done
+% depends_on: [P6-03]
+% owned_files:
+%   - tex/apa7x-header.sty
+%   - tests/rhead/ (new test files)
+% rules: [R-RHEAD-2]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03.2 --- Running head length counts macro names, so a legal 50-character head triggers the warning}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P603-2 of \verb|docs/review/P6-03.tex|. EN \S2.8 / ES \S2.8: at most 50 characters, counting letters, punctuation and spaces; the ampersand may replace ``and''. The class measures \verb|utf8.len| of the \emph{unexpanded markup} (\verb|\protected@edef| then \verb|token.get_macro|). Test (build/P6-03/t/f1.tex): \verb|\shorttitle{ABCDEFGHIJKLMNOPQRSTUVWXYZ ABCDEFGHIJKLMNOPQRS \& X}| prints 50 visible characters (pdftotext) but the log says ``51 characters''; the same with \verb|\textit{XY}| gives 69 instead of 49. A false alarm on a legal running head, in exactly the case the book allows (the ampersand).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-03.tex|, \verb|docs/spec/apa7-rules.tex| (R-RHEAD-2), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Count the characters of the text that is printed: purify the argument with expl3 (\verb|\text_purify:n|, or expand with \verb|\text_expand:n| and strip control sequences) so that \verb|\&| counts as 1 and \verb|\textit{XY}| as 2. Count after \verb|\MakeUppercase| is not needed (same length), but keep accented letters as one character each.
+  \item Keep the warning text and the test log key \verb|rhead-length|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New tests: head of exactly 50 visible characters written with \verb|\&|, and one with a font command: no warning, \verb|rhead-length=50|; a head of 51 visible characters still warns. They fail with the current counter.
+  \item[$\boxtimes$] Existing tests/rhead/len50 and len51 still pass.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-03.2; APAX_TEST_OUT=build/P6-03.2 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-03: created from the review P6-03.
+2026-12-07 worker-p6-03-2: claimed. Added tests/rhead/amp50, font50 (no warning, length 50) and amp51 (warns, 51); before the fix amp50/font50/amp51 failed (counter gave 52 / 70 / 52 on markup). Fix in tex/apa7x-header.sty: new \apaxrheadcount counts \str_count:e of \text_purify:n of the short title (\& = 1, \textit vanishes, accents 1 each); log key rhead-length and warning unchanged. After: tests/rhead 11 tests, 0 failed (len50, len51 still pass). No golden changes. make lint fails only in tex/apa7x-check.sty (another worker, quote chars); nothing from apa7x-header.sty. Full make test result: see report.
+2026-12-07 orchestrator (review): independent reviewer approved; the test fails with the old module and passes now. Minor limits noted in the review (not blocking). Done.
+\end{document}

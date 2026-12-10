@@ -1,0 +1,46 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x checklist (task P6-10.3): Additional JARS standards: designs, analytic approaches and meta-analysis
+% Rules: R-JARS-1 (also R-ETH-2, R-ETH-5, R-REF-8). Plain article source, read as text, never compiled. Each item is \ck{English}{Spanish}{section}{place EN}{place ES}.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,array,amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4\baselineskip}
+\newcommand{\ck}[5]{$\square$ & #1 & #2 & #3 & #4 / #5 \\}
+\newcommand{\ckgroup}[2]{\multicolumn{5}{@{}l}{\textbf{#1 / #2}} \\}
+
+\title{Additional JARS standards: designs, analytic approaches and meta-analysis}
+\date{}
+
+\begin{document}
+\maketitle
+\section*{Read this first / Lea esto primero}
+\textbf{English.} Special designs, analytic approaches and meta-analysis (\S3.9--3.12, \S3.17). Use the flowchart of Figure~3.1 to pick the tables; the full tables are on the JARS website, and this list only summarizes the sections of the manual. This list is the author's own tool. It does not replace the instructions of the journal, the publisher, the instructor or the institution, and it does not certify anything: the author, not the class, certifies that the requirements are met (\S12.13). Where the information goes in the paper is flexible (\S3.1), except the title page, the abstract and the author note. The items are short paraphrases; the full wording is in the APA manual at the section named in each row.
+
+\textbf{Español.} Diseños especiales, enfoques analíticos y meta-análisis (\S3.9--3.12, \S3.17). Use el diagrama de flujo de la Figura~3.1 para elegir las tablas; las tablas completas están en el sitio web de los JARS, y esta lista solo resume las secciones del manual. Esta lista es una herramienta del propio autor. No reemplaza las instrucciones de la revista, de la editorial, del profesor ni de la institución, y no certifica nada: el autor, no la clase, certifica que se cumplen los requisitos (\S12.13). El lugar donde va la información en el escrito es flexible (\S3.1), salvo la página de título, el resumen y la nota del autor. Los puntos son paráfrasis breves; el texto completo está en el manual de la APA, en la sección que indica cada fila.
+
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+ & \textbf{English} & \textbf{Español} & \textbf{\S} & \textbf{Place / Lugar} \\
+\endhead
+\ckgroup{Experimental and nonexperimental designs (\S3.9)}{Diseños experimentales y no experimentales (\S3.9)}
+\ck{Random assignment: the unit of randomization and how assignments were generated; the unit is also used in the analysis; masking of the randomization.}{Asignación aleatoria: la unidad de aleatorización y cómo se generaron las asignaciones; la unidad se usa también en el análisis; enmascaramiento de la aleatorización.}{\S3.9}{Method}{Método}
+\ck{Nonrandom assignment: the unit and the rules of assignment, restrictions (blocking, stratification), and how selection bias was reduced (matching, propensity scores).}{Asignación no aleatoria: la unidad y las reglas de asignación, restricciones (bloques, estratificación) y cómo se redujo el sesgo de selección (emparejamiento, puntajes de propensión).}{\S3.9}{Method}{Método}
+\ck{Clinical trial: the extra standards apply, and the registration is reported in the author note and in the text.}{Ensayo clínico: se aplican los estándares adicionales y el registro se menciona en la nota del autor y en el texto.}{\S3.9, \S1.25}{author note or Method}{nota del autor o Método}
+\ck{Nonexperimental design: design, selection and sampling (prospective, retrospective, case-control, cohort), data sources, definition of variables, role of predictors and confounders, limits such as unmeasured confounding.}{Diseño no experimental: diseño, selección y muestreo (prospectivo, retrospectivo, de casos y controles, de cohorte), fuentes de datos, definición de variables, papel de predictores y factores de confusión, límites como la confusión no medida.}{\S3.9}{Method or Results}{Método o Resultados}
+\ckgroup{Special designs (\S3.10)}{Diseños especiales (\S3.10)}
+\ck{Longitudinal: recruitment and retention, attrition at each wave, handling of missing data, contextual changes and changes of instruments, on top of the standards of the base design.}{Longitudinal: reclutamiento y retención, desgaste en cada oleada, manejo de datos faltantes, cambios de contexto y de instrumentos, además de los estándares del diseño de base.}{\S3.10}{Method or Results}{Método o Resultados}
+\ck{N-of-1: design type, phases and their order, whether and how randomization was used, the sequence each participant completed, with raw data; results of cases are not averaged.}{N de 1: tipo de diseño, fases y su orden, si se usó aleatorización y cómo, la secuencia que completó cada participante, con datos brutos; los resultados de los casos no se promedian.}{\S3.10}{Method or Results}{Método o Resultados}
+\ck{Replication: the type (direct, approximate, conceptual) is stated; the original and the replication are compared on recruitment, participants, instruments and procedures.}{Replicación: se indica el tipo (directa, aproximada, conceptual); se comparan el estudio original y la replicación en reclutamiento, participantes, instrumentos y procedimientos.}{\S3.10, \S1.4}{Method or Results}{Método o Resultados}
+\ckgroup{Analytic approaches (\S3.11)}{Enfoques analíticos (\S3.11)}
+\ck{Structural equation modeling: data preparation, initial model, estimation, fit assessment, respecification and results.}{Modelado de ecuaciones estructurales: preparación de los datos, modelo inicial, estimación, evaluación del ajuste, reespecificación y resultados.}{\S3.11}{Method or Results}{Método o Resultados}
+\ck{Bayesian techniques: model specification, distributions (described and plotted), computation, Bayes factors and model averaging when used.}{Técnicas bayesianas: especificación del modelo, distribuciones (descritas y graficadas), cálculo, factores de Bayes y promedio de modelos si se usan.}{\S3.11}{Method or Results}{Método o Resultados}
+\ckgroup{Meta-analysis (\S3.12, \S3.17)}{Meta-análisis (\S3.12, \S3.17)}
+\ck{Quantitative meta-analysis: apply the standards of the JARS website; studies included are listed in the reference list with an asterisk and the explanatory sentence.}{Meta-análisis cuantitativo: aplique los estándares del sitio web de los JARS; los estudios incluidos van en la lista de referencias con un asterisco y la frase explicativa.}{\S3.12, \S9.52}{reference list}{lista de referencias}
+\ck{Qualitative meta-analysis: report the aggregative process (how studies were chosen, weighed and integrated) and the situatedness of the primary authors.}{Meta-análisis cualitativo: reporte el proceso agregativo (cómo se eligieron, ponderaron e integraron los estudios) y la situacionalidad de los autores primarios.}{\S3.17, \S9.52}{Results or Discussion}{Resultados o Discusión}
+\ck{The abstract states the inclusion criteria, the synthesis method and the number of studies.}{El resumen indica los criterios de inclusión, el método de síntesis y el número de estudios.}{\S3.3, \S1.5}{abstract}{resumen}
+\ckgroup{Choosing tables}{Elección de tablas}
+\ck{Table 3.1 plus at least one additional table for every quantitative study; the flowchart of Figure~3.1 lists the tables.}{La Tabla 3.1 más al menos una tabla adicional para todo estudio cuantitativo; el diagrama de la Figura~3.1 enumera las tablas.}{\S3.5, \S3.9}{any section}{cualquier sección}
+\end{longtable}
+\end{document}

@@ -1,0 +1,4 @@
+# a title in quotation marks inside a citation, followed by the year, is silent for R-PUNCT-7
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py punct7-silent-en --absent "R-PUNCT-7"

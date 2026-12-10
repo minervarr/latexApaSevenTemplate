@@ -1,0 +1,35 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+
+\section{Results}
+Tables~\ref{tab:a}, \ref{tab:b} and~\ref{tab:c}, and Figures~\ref{fig:a} and~\ref{fig:b}, are reprinted.
+
+\begin{apatable}{Source Missing}{tab:a}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Copyright 2020 by the Publisher. Reprinted with permission.}
+\end{apatable}
+\begin{apatable}{Mixed Wording}{tab:b}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{Adapted from Smith (2020). Copyright 2020 by the Publisher. Reprinted with permission.}
+\end{apatable}
+\begin{apatable}{Complete}{tab:c}
+\begin{tabular}{@{}ll@{}}\toprule A & B \\ \midrule 1 & 2 \\ \bottomrule\end{tabular}
+\tablenote{From Smith (2020). Copyright 2020 by the Publisher. Reprinted with permission.}
+\end{apatable}
+\begin{apafigure}{Error Bars}{fig:a}[Bars.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Error bars show the spread. From Smith (2020), with a licence of Creative Commons CC BY.}
+\end{apafigure}
+\begin{apafigure}{Intervals}{fig:b}[Bars.]
+\figureimage[width=1in]{tests/fig/assets/sample.png}
+\figurenote{Bands are confidence intervals. Adapted from Smith (2020). Copyright 2020 by the Publisher. Adapted with permission.}
+\end{apafigure}
+\end{document}

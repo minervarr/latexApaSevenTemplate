@@ -1,0 +1,65 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-01.1
+% title: Too-wide landscape table: split the columns across pages and repeat the stub column (R-TABLE-10)
+% phase: P6
+% status: todo
+% depends_on: [P6-01, P6-11.4]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01)
+%   - tests/table/ (new wide-split tests and a checker script)
+% rules: [R-TABLE-10]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-01.1 --- Too-wide landscape table: split the columns across pages and repeat the stub column (R-TABLE-10)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P601-2. EN \S7.18 and ES \S7.18: a wide table may go in landscape; if it is still too wide for one page, the stub column (left column) repeats on each following page; if it is too wide and too long, make separate tables. \verb|apatable*| only rotates the page. A table wider than the landscape text block is clipped at the page edge with no message except an Overfull \verb|\hbox| line in the log; the columns that do not fit are lost from the PDF. This is the open limit sized in the review (size: large, one worker, about one day; the check in P6-14 is the small first step).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-01.tex| (the finding named in the Goal); \verb|docs/spec/apa7-rules.tex| and the rules above
+  \item the manual sections named in the Goal (EN and ES local copies, \verb|docs/spec/sources.tex|)
+\end{itemize}
+
+\section{Evidence (from the review P6-01)}
+\verb|build/P6-01/t3.tex|: 24 data columns of three-digit values plus a stub, in \verb|apatable*|. Log: Overfull \verb|\hbox| (843 pt too wide). \verb|build/P6-01/p3-3.png| shows the landscape page cut after column 10; columns 11 to 24 do not exist in the PDF. Practical limit with a 2.1 in stub and 0.6 in columns: about 11 data columns; correlation matrices of 15 to 30 variables are common. The recipe \verb|docs/recipes/03-landscape-table.tex| uses 12 narrow columns and fits.
+
+\section{Steps}
+\begin{enumerate}
+  \item Decide the interface and write it in the Log first. Recommended: keep \verb|apatable*| and split automatically only when the natural width of the \verb|tabular| exceeds the landscape \verb|\linewidth|; alternative: a new environment \verb|apawidetable| with the same two arguments. The author's source stays one ordinary \verb|tabular| (first column = stub).
+  \item Implementation outline: collect the body (the environments already take it as \verb|+b|); split it into rows at the top-level \verb|\\| and cells at the top-level \verb|&|; measure each column's natural width in a box (\verb|\settowidth|, once, with the table font); pack columns greedily into chunks whose width (stub plus data columns) fits \verb|\linewidth|; typeset each chunk as a \verb|tabular| on its own landscape page, stub column first, with the same head rules (\verb|\toprule|, \verb|\midrule|, \verb|\bottomrule|). Number and title on the first chunk only (no new number), notes after the last chunk. Do not print ``(continued)'': the manual does not ask for it.
+  \item Supported input: plain rows, \verb|\toprule|, \verb|\midrule|, \verb|\bottomrule|, \verb|\stubhead|, \verb|\tablenotemark|, \verb|\tablenote|. Not supported (emit a class warning and fall back to one overflowing page, as today): \verb|\multicolumn| or \verb|\cmidrule| that crosses a chunk boundary, \verb|L{w}| columns wider than a page. A \verb|\multicolumn| inside one chunk may be allowed if the parser can keep it whole.
+  \item Keep tagging valid (each chunk is a normal tagged table).
+  \item Document the behaviour in the Log for P6-18 (\verb|docs/known-issues.tex|, \verb|docs/ai-guide.tex|, \verb|docs/api.json|); remove the ``open limit'' paragraph of known-issues there.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\square$] A test table with 24 data columns in \verb|apatable*| compiles without Overfull, on at least two landscape pages; every column heading appears exactly once and the stub entries appear on every page (use \verb|text:| and a small script with \verb|pdftotext -bbox| like \verb|tests/table/check_stub.py|).
+  \item[$\square$] The table number and title appear once (the \verb|caption-table| log line shows Table 1 only once); the note appears after the last chunk.
+  \item[$\square$] A table that fits is unchanged (existing goldens and \verb|tests/table/landscape| still pass without regeneration).
+  \item[$\square$] The tests fail without the change; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-01.1; APAX_TEST_OUT=build/P6-01.1 make test T=table
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-01: created by the review P6-01.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+\end{document}

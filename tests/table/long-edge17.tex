@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-TABLE-9, R-TABLE-21 (P6-06.1): a long table with wrapped rows starting near a page foot (17 filler lines)
+% loses no row or note; the keep logic never applies to apalongtable.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\begin{document}
+\newcounter{k}\loop\ifnum\value{k}<17 \stepcounter{k}Filler \thek\par\repeat
+\begin{apalongtable}{@{}p{0.2\textwidth}p{0.6\textwidth}@{}}{Wrapped Table}{tab:wrap}
+  \toprule Head & Text \\ \midrule \endhead \bottomrule \endfoot
+  Wraprow1 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow2 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow3 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow4 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow5 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow6 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow7 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow8 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow9 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow10 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow11 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow12 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow13 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  Wraprow14 & Some long text that wraps over more than one line in the cell, so that each row is two or three lines tall and the table runs over a page. \\
+  \tablenote{Wrapnote text.}
+\end{apalongtable}
+End text.
+\end{document}

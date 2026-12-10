@@ -1,0 +1,4 @@
+# sentence case, a place name: silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py case-silent-es --absent "R-CAP-5"

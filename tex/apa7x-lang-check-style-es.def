@@ -1,0 +1,25 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-style-es.def -- mensajes en espanol de los chequeos consultivos de estilo y lenguaje sin sesgo (P6-17, nivel style).
+% Reglas: R-STYLE-3, R-STYLE-14, R-STYLE-26, R-STYLE-27, R-TITLE-11, R-SPELL-3, R-BIAS-3, R-BIAS-4, R-BIAS-5, R-BIAS-7,
+% R-BIAS-8, R-BIAS-9, R-BIAS-11, R-BIAS-12, R-BIAS-16 (las demas reglas solo aplican al ingles).
+% Solo texto plano (el nucleo Lua lo imprime tal cual).
+\ProvidesFile{apa7x-lang-check-style-es.def}[2026/12/08 v0.1.0 apa7x check strings, style and bias (es)]
+\apax@defstr{chk-style-wordy}{Palabrería o redundancia: el manual enumera esta frase como una que se acorta o se elimina (por ejemplo ahora en lugar de en el momento presente, para en lugar de con el propósito de); dígalo una vez y use la estructura de la oración para dar énfasis.}
+\apax@defstr{chk-style-contraction}{Evite los coloquialismos en la escritura académica; use un lenguaje preciso.}
+\apax@defstr{chk-style-authors}{No se refiera a sí mismo ni a sus coautores como el autor o los autores entre paréntesis (autor(es), investigador(es)): use la primera persona (yo, nosotros).}
+\apax@defstr{chk-style-appear}{Use el modo indicativo para los hechos y no suavice con el condicional.}
+\apax@defstr{chk-style-heshe}{Evite combinaciones como él/ella: busque una construcción neutral o plural (por ejemplo, esa persona, los terapeutas).}
+\apax@defstr{chk-style-parallel}{Pares paralelos: escriba entre X y Y, no entre X-Y con guion, y nunca tanto con así como (tanto X como Y).}
+\apax@defstr{chk-style-title}{El título no empieza con una frase como un estudio de o una investigación experimental sobre: añade palabras sin información.}
+\apax@defstr{chk-style-tech}{Plurales neutros de origen latino (currícula, córpora, memoranda, referenda): no se recomiendan en español; prefiera el plural invariable (el corpus, los corpus) o el plural en español.}
+\apax@defstr{chk-style-hyphen}{Guion en compuestos temporales: consulte las Tablas 6.1 a 6.3 del manual.}
+\apax@defstr{chk-style-trademark}{No ponga el símbolo de marca registrada o de marca comercial después de un nombre de marca en un trabajo académico.}
+\apax@defstr{chk-style-labels}{No use un adjetivo ni una condición como sustantivo para las personas: use un adjetivo con un sustantivo (hombres gais) o un sustantivo con una frase descriptiva (personas con esquizofrenia, personas que consumen drogas).}
+\apax@defstr{chk-style-age}{Edad: evite ancianos, los viejos y senil; el manual prefiere personas mayores y adultos mayores, y demencia en lugar de senilidad.}
+\apax@defstr{chk-style-disability}{Discapacidad: evite las etiquetas negativas o pictóricas; el manual propone usuario de silla de ruedas, persona con SIDA, persona con una lesión cerebral traumática, persona con una discapacidad física. Siga la preferencia del grupo.}
+\apax@defstr{chk-style-sex}{Asignación de sexo: sexo de nacimiento y sexo natal se consideran despectivos; escriba sexo asignado al nacer o sexo asignado.}
+\apax@defstr{chk-style-binary}{No escriba sexo opuesto ni género opuesto (escriba otro sexo, otro género), ni llame pronombres preferidos a los pronombres de una persona (escriba pronombres o pronombres con los que se identifica).}
+\apax@defstr{chk-style-race}{Identidad racial y étnica: se desaconseja caucásico como alternativa a blanco o europeo; sea más específico sobre el origen regional o nacional.}
+\apax@defstr{chk-style-orientation}{Orientación sexual: escriba orientación sexual y no preferencia sexual; evite homosexual y homosexualidad y use términos específicos (hombres gais, mujeres lesbianas, personas bisexuales).}
+\apax@defstr{chk-style-ses}{Nivel socioeconómico: evite las etiquetas peyorativas o generalizadoras; el manual propone un lenguaje específico basado en la persona (madres que reciben beneficios de TANF).}
+\apax@defstr{chk-style-research}{Participación en la investigación: no se maneja ni se ubica a los pacientes (escriba coordinación de la atención, servicios de apoyo o asistencia).}

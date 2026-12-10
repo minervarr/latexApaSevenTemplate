@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,check=warn]{apa7x}
+\begin{document}
+% R-ABBR-4/5: \apaxunit prints number, non-breaking space, symbol; hour is hr in English.
+Hours: \apaxunit{5}{hr} and \apaxunit{4.5}{m}.
+
+Angle: \apaxunit{45}{deg} and temperature \apaxunit{22}{degC} and share \apaxunit{50}{pct}.
+
+Heading: lag in \apaxunit{}{ms}, inch \apaxunit{3}{in}, compound \apaxunit{3}{Pa.s}, minus \apaxunit{-2.5}{mg}.
+
+Sentence end: it was \apaxunit{3}{in}. Next sentence with $x = \apaxunit{2}{hr}$ in math.
+
+\makeatletter
+\setbox0=\hbox{\apaxunit{5}{hr}}\setbox2=\hbox{5~hr}
+\apax@testlog{unit-gap}{\the\dimexpr\wd0-\wd2\relax}
+\setbox0=\hbox{\apaxunit{45}{deg}}\setbox2=\hbox{45°}
+\apax@testlog{deg-gap}{\the\dimexpr\wd0-\wd2\relax}
+\makeatother
+\end{document}

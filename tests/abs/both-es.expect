@@ -3,3 +3,4 @@ log-no: ^!
 log-no: Warning
 pages: 3
 text-order: Resumen < Palabras clave: memoria, atención < Memory and Attention in Young Adults < Texto del cuerpo
+log-no: Keywords are not printed

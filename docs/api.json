@@ -215,6 +215,24 @@
       ]
     },
     {
+      "key": "sentencespace",
+      "values": [
+        "one",
+        "tex"
+      ],
+      "default": "one",
+      "rules": [
+        "R-PUNCT-1"
+      ],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "note": "Set with \\apaxsetup{sentencespace=tex} in the preamble (not a class option). one = one space after sentence-end marks (frenchspacing); tex = keep TeX's wider gap for a publisher or instructor (APA 6.1)."
+    },
+    {
       "key": "twoside",
       "values": [
         "true",
@@ -281,6 +299,21 @@
       ]
     },
     {
+      "key": "masked",
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "rules": ["R-PUB-5"],
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ]
+    },
+    {
       "key": "chapterstart",
       "values": [
         "auto",
@@ -333,6 +366,54 @@
         "R-LONG-5"
       ],
       "note": "Inner margin when twoside=true."
+    },
+    {
+      "key": "check",
+      "values": "off|warn|strict",
+      "example": "strict",
+      "default": "warn",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-4"
+      ],
+      "note": "Conformance checker: warn lists findings in the log and <jobname>.apax-report; strict makes them an error at the end (advisory findings never fail); off loads nothing."
+    },
+    {
+      "key": "nocheck",
+      "values": "list of rule IDs",
+      "example": "{R-NUM-4}",
+      "default": "(empty)",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-4"
+      ],
+      "note": "Switches single checks off by rule ID; repeated use accumulates."
+    },
+    {
+      "key": "checktiers",
+      "values": "list of tier names",
+      "example": "{style}",
+      "default": "(empty)",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-4"
+      ],
+      "note": "Switches on optional tiers of checks (rules whose tier is not core); their findings are advisory and never an error in check=strict."
     }
   ],
   "macros": [
@@ -688,6 +769,20 @@
       "status": "implemented"
     },
     {
+      "name": "\\tabref",
+      "args": "{label}",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-CAP-7"],
+      "status": "implemented"
+    },
+    {
+      "name": "\\figref",
+      "args": "{label}",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-CAP-7"],
+      "status": "implemented"
+    },
+    {
       "name": "\\stubhead",
       "args": "{text}",
       "modes": [
@@ -701,6 +796,21 @@
       ],
       "status": "implemented",
       "note": "First cell of the heading row of a table whose stub column is l: centers the stub heading above the flush-left entries."
+    },
+    {
+      "name": "\\apaxheaderrows",
+      "args": "{n}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-A11Y-5"
+      ],
+      "status": "implemented",
+      "note": "Number of heading rows tagged as header cells (TH) in the tagged PDF for the tables that follow in the current group; default 1 (the row above the first midrule)."
     },
     {
       "name": "\\tablenotemark",
@@ -824,6 +934,49 @@
       "status": "implemented"
     },
     {
+      "name": "\\SE",
+      "args": "",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-EQ-2", "R-STAT-4"],
+      "status": "implemented"
+    },
+    {
+      "name": "\\SEM",
+      "args": "",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-EQ-2", "R-STAT-4"],
+      "status": "implemented"
+    },
+    {
+      "name": "\\LL",
+      "args": "",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-EQ-2", "R-STAT-4"],
+      "status": "implemented"
+    },
+    {
+      "name": "\\UL",
+      "args": "",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-EQ-2", "R-STAT-4"],
+      "status": "implemented"
+    },
+    {
+      "name": "\\CI",
+      "args": "",
+      "note": "Roman (an abbreviation, not a statistic symbol), like the label of \\ci; ES prints IC.",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-EQ-2", "R-STAT-4"],
+      "status": "implemented"
+    },
+    {
+      "name": "\\df",
+      "args": "",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-EQ-2", "R-STAT-4"],
+      "status": "implemented"
+    },
+    {
       "name": "\\tstat",
       "args": "",
       "modes": [
@@ -909,6 +1062,22 @@
       "note": "Upright Greek chi squared."
     },
     {
+      "name": "\\apaxnum",
+      "args": "{value}",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-NUM-9", "R-LANG-3"],
+      "status": "implemented",
+      "note": "Public number formatter: language separators, leading zero kept, real minus. The star form \\apaxnum*{value} gives no thousands separator (the exceptions of 6.38: page, serial number, degrees of freedom). Input is plain digits with a point as decimal mark (no commas); anything else warns and is printed unchanged. The zero prints as typed: type .35 for statistics that cannot exceed 1 (6.36), or use \\stat/\\pval."
+    },
+    {
+      "name": "\\ci",
+      "args": "{level}{LL}{UL}",
+      "modes": ["stu", "man", "jou", "long"],
+      "rules": ["R-STAT-3", "R-STAT-P604-a"],
+      "status": "implemented",
+      "note": "95% CI [LL, UL] (ES: IC 95% [LI, LS]); \\ci*{LL}{UL} prints the interval alone for a series with the same level (6.43). Limits follow the \\apaxnum input rules (plain digits, point as decimal mark; a typed comma warns) and print with the document's decimal mark and a true minus; the zero prints as typed: type .35 for a value that cannot exceed 1 (6.36), or use \\stat/\\pval. [DECISION] class choice, not APA: with decimal=comma the limits are separated by a semicolon."
+    },
+    {
       "name": "\\stat",
       "args": "{value}",
       "modes": [
@@ -937,6 +1106,113 @@
       ],
       "status": "implemented",
       "note": "p = .043; below .001 prints p < .001."
+    },
+    {
+      "name": "\\epigraph",
+      "args": "[citation]{text}{credit}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-QUOTE-12"
+      ],
+      "status": "implemented",
+      "note": "Epigraph block, 0.5 in, no marks; credit flush right after an em dash, or the citation in parentheses after the text."
+    },
+    {
+      "name": "\\orcidid",
+      "args": "{name}{id}",
+      "modes": [
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-9"
+      ],
+      "status": "implemented",
+      "note": "One ORCID line for the orcid key of \\authornote: name, iD symbol and the full https://orcid.org/ URL as one link; one indented paragraph per call."
+    },
+    {
+      "name": "\\abbr",
+      "args": "*[keys]{ABBR}{full term}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-ABBR-1",
+        "R-ABBR-2",
+        "R-ABBR-3"
+      ],
+      "status": "implemented",
+      "note": "Defines an abbreviation at first use (full term and (ABBR)), then prints only ABBR; tracking restarts in each table and figure; in a heading it prints the full term and defers the definition. Star or key plural adds s (give longplural=... for a plural first use); key paren uses square brackets inside parentheses. Siglas that do not change in the plural (ES: las ONG) use plain \\abbr. Each table and figure has its own scope, title included (7.15); [DECISION] class choice, the manuals are silent: the abstract has a scope of its own, so the text defines the term again at its first use. Log key abbr-<ABBR> holds the number of uses (APA 7 sections 6.24 to 6.26, 7.15)."
+    },
+    {
+      "name": "\\apaxunit",
+      "args": "*{number}{symbol}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-ABBR-4",
+        "R-ABBR-5"
+      ],
+      "status": "implemented",
+      "note": "Number and unit symbol: the number goes through \\apaxnum (language decimal mark; star form: no thousands separator), then a non-breaking space and the symbol; no plural, no period. Symbols known: hr or h (hour: hr in English, h in Spanish), in (inch: in. / pulg.), deg (45 degrees, no space), degC, degF, pct (50%, no space), ug, um, ohm, angstrom; a dot joins symbols of a compound with a centered dot (Pa.s); an empty number prints the symbol alone (table headings); any other symbol prints as given (APA 7 sections 6.27, 6.28, 6.44)."
+    },
+    {
+      "name": "\\sic",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-QUOTE-10"
+      ],
+      "status": "implemented",
+      "note": "Prints one space and [sic] with sic in italic; write \\sic{} (with braces) when text follows; put it right after the source error in a quotation (APA 7 section 8.29)."
+    },
+    {
+      "name": "\\emphadded",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-QUOTE-7"
+      ],
+      "status": "implemented",
+      "note": "Prints one space and [emphasis added]; write \\emphadded{} (with braces) when text follows (ES [énfasis añadido]); put it right after the words you italicized in a quotation (section 8.31)."
+    },
+    {
+      "name": "\\eqnref",
+      "args": "{label}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-EQ-4"
+      ],
+      "status": "implemented",
+      "note": "Full-word reference to a numbered equation: Equation 3 (ES Ecuación 3), linked; \\eqref prints only (3)."
     },
     {
       "name": "\\chaptermark",
@@ -980,6 +1256,66 @@
       ],
       "status": "implemented",
       "note": "Preamble only. Optional PDF /Subject."
+    },
+    {
+      "name": "\\apaxchecksuspend",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-4"
+      ],
+      "status": "implemented",
+      "note": "Paragraphs set until \\apaxcheckresume are not checked (nestable). Put it between paragraphs."
+    },
+    {
+      "name": "\\apaxcheckresume",
+      "args": "",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-4"
+      ],
+      "status": "implemented",
+      "note": "Ends one \\apaxchecksuspend. Put it between paragraphs."
+    },
+    {
+      "name": "\\apaxcheckload",
+      "args": "{area}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-4"
+      ],
+      "status": "implemented",
+      "note": "Loads an extra check plugin apa7x-check-<area>.lua (area may start with a path)."
+    },
+    {
+      "name": "\\apaxcheckignore",
+      "args": "{text}",
+      "modes": [
+        "stu",
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-NUM-4"
+      ],
+      "status": "implemented",
+      "note": "Typesets the text as usual; no conformance check reads it (a mention of a term, an example of a mistake)."
     }
   ],
   "environments": [
@@ -1169,6 +1505,17 @@
       ],
       "rules": [
         "R-TITLE-8"
+      ]
+    },
+    {
+      "key": "email",
+      "modes": [
+        "man",
+        "jou",
+        "long"
+      ],
+      "rules": [
+        "R-TITLE-9"
       ]
     }
   ]

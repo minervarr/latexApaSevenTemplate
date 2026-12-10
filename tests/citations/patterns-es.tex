@@ -1,0 +1,80 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+\DocumentMetadata{lang=es, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=es]{apa7x}
+\addbibresource{tests/citations/guide.bib}
+\begin{document}
+@@ptsession \parencite{ptsession} || \textcite{ptsession}
+
+@@ptpaper \parencite{ptpaper} || \textcite{ptpaper}
+
+@@ptposter \parencite{ptposter} || \textcite{ptposter}
+
+@@ptspecialsec \parencite{ptspecialsec} || \textcite{ptspecialsec}
+
+@@ptspecialper \parencite{ptspecialper} || \textcite{ptspecialper}
+
+@@ptspecialiss \parencite{ptspecialiss} || \textcite{ptspecialiss}
+
+@@ptadvance \parencite{ptadvance} || \textcite{ptadvance}
+
+@@ptnarr \parencite{ptnarr} || \textcite{ptnarr}
+
+@@pttv \parencite{pttv} || \textcite{pttv}
+
+@@ptpodcast \parencite{ptpodcast} || \textcite{ptpodcast}
+
+@@ptreprint \parencite{ptreprint} || \textcite{ptreprint}
+
+@@ptreview \parencite{ptreview} || \textcite{ptreview}
+
+@@ptcomment \parencite{ptcomment} || \textcite{ptcomment}
+
+@@ptdata \parencite{ptdata} || \textcite{ptdata}
+
+@@ptdatabad \parencite{ptdatabad} || \textcite{ptdatabad}
+
+@@ptsoft \parencite{ptsoft} || \textcite{ptsoft}
+
+@@ptreport \parencite{ptreport} || \textcite{ptreport}
+
+@@ptreportbad \parencite{ptreportbad} || \textcite{ptreportbad}
+
+@@ptmulti \parencite{ptmulti} || \textcite{ptmulti}
+
+@@ptmultibad \parencite{ptmultibad} || \textcite{ptmultibad}
+
+@@ptancient \parencite{ptancient} || \textcite{ptancient}
+
+@@pthash \parencite{pthash} || \textcite{pthash}
+
+@@ptpercent \parencite{ptpercent} || \textcite{ptpercent}
+
+@@ptpubl \parencite{ptpubl} || \textcite{ptpubl}
+
+@@ptpublok \parencite{ptpublok} || \textcite{ptpublok}
+
+@@ptjr \parencite{ptjr} || \textcite{ptjr}
+
+@@ptedition \parencite{ptedition} || \textcite{ptedition}
+
+@@ptedition2 \parencite{ptedition2} || \textcite{ptedition2}
+
+@@ptes \parencite{ptes} || \textcite{ptes}
+
+@@ptsessiones \parencite{ptsessiones} || \textcite{ptsessiones}
+
+@@ptaudiolibro \parencite{ptaudiolibro} || \textcite{ptaudiolibro}
+
+@@ptdatoses \parencite{ptdatoses} || \textcite{ptdatoses}
+
+@@ptsortes \parencite{ptsortes} || \textcite{ptsortes}
+
+@@ptinformees \parencite{ptinformees} || \textcite{ptinformees}
+
+\nocite{ptsessiones,ptaudiolibro,ptdatoses,ptsortes,ptinformees,ptsession,ptpaper,ptposter,ptspecialsec,ptspecialiss,ptspecialper,ptadvance,ptnarr,pttv,ptpodcast,ptreprint,ptreview,ptcomment,ptdata,ptdatabad,ptsoft,ptreport,ptreportbad,ptmulti,ptmultibad,ptancient,pthash,ptpercent,ptpubl,ptpublok,ptjr,ptedition,ptedition2,ptes}
+\printreferences
+\end{document}

@@ -1,0 +1,39 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Skeleton: meta-analysis, quantitative or qualitative (manual \S1.5, \S3.12, \S3.17, \S9.52). Replaces the body of a starter; see scripts/new-paper.sh.
+% A quantitative meta-analysis usually follows the structure of a quantitative study: introduction, Method, Results, Discussion (\S1.5). A qualitative one resembles a qualitative report (\S3.13) and may combine Findings and Discussion. The headings are suggestions.
+% Abstract (\S2.9, \S3.3): edit it in the preamble. It gives the questions or hypotheses, the criteria for including studies, the methods of synthesis, the main results (number of studies and participants, main effect sizes or findings) and the conclusions.
+% Everything from here on is the text of the paper.
+% Level 1 heading: \section. Level 2: \subsection. Level 3: \subsubsection. Levels 4 and 5: \paragraph and \subparagraph.
+% Citations: \parencite{key} gives (Author, year); \textcite{key} gives Author (year). Keys come from refs.bib.
+% The paper starts with the text itself: no "Introduction" heading (the title acts as the Level 1 heading, \S2.27).
+Write the opening paragraph here. State the problem and the questions or hypotheses of the synthesis.
+Sleep supports learning \parencite{grady2019}. According to \textcite{jackson2019}, single studies rarely settle a question.\footnote{Footnotes are optional; write a brief aside here.}
+\section{Method}
+\subsection{Inclusion Criteria}
+% Inclusion criteria: the abstract of a meta-analysis states them (\S3.3): variables and designs for a quantitative one, topic and design for a qualitative one.
+State which studies were eligible and why.
+\subsection{Search Strategy}
+% Search strategy (the skeleton's own suggestion): where and how studies were searched for, and how many were found and kept.
+Describe the sources, the search terms and the dates.
+\subsection{Coding of Studies}
+% Coding of studies (the skeleton's own suggestion, not from the book).
+Describe what was coded from each study and how agreement was checked.
+\subsection{Synthesis}
+% Synthesis: the abstract states the methods of synthesis (\S3.3) and \S3.17 describes the interpretive aggregation of findings in a qualitative meta-analysis.
+Describe how the studies were combined \parencite{aron2019}.
+\section{Results}
+% Results (Findings in a qualitative meta-analysis, \S3.17): the number of studies, participants and data sources and their features, and the main effect sizes and moderators or the main findings (\S3.3). A qualitative meta-analysis may also report the situatedness of the authors of the primary studies (\S3.17).
+Report what the synthesis found.
+\section{Discussion}
+% Discussion (\S1.5 says a quantitative meta-analysis usually has one): the abstract states conclusions, including limitations, and implications for theory, policy or practice (\S3.3).
+Interpret the results, state the limitations and suggest what to do next.
+% The studies included in the meta-analysis (\S1.5, \S9.52): they go in the one reference list, in alphabetical order, each marked with an asterisk at its start. Below the References label, a first paragraph says what the asterisk means: "References marked with an asterisk indicate studies included in the meta-analysis."
+% The class has no helper for the asterisk yet, so add it by hand until one exists.
+See the~\ref{app:a} for the coding manual.
+% The reference list, built by biber from refs.bib. Keep it before the appendices.
+\printreferences
+
+% Appendices: \appendix, then one \section per appendix. \ref{label} prints the word (Appendix); the letter appears only with two or more appendices (Appendix A). Do not type the word yourself.
+\appendix
+\section{Coding Manual}\label{app:a}
+Put material that is too long for the text here (the coding manual, the list of search strings).

@@ -74,16 +74,43 @@ def problems(tasks):
     for n in tasks:
         if not state.get(n):
             visit(n, [n])
-    # ownership overlaps (exact path match; entries with "(...)" are partial ownership and skipped)
+    # ownership overlaps: a file shared by two open tasks is a problem only when neither
+    # depends (transitively) on the other. Done tasks and tasks merged into another are history.
+    # The path is the first word of the entry; "(...)" after it is a comment.
+    def ancestors(n, seen=None):
+        seen = set() if seen is None else seen
+        for d in tasks.get(n, {}).get("depends_on", []):
+            if d in tasks and d not in seen:
+                seen.add(d)
+                ancestors(d, seen)
+        return seen
+
+    def closed(t):
+        st = t.get("status", "")
+        return st == "done" or st.startswith("blocked:merged")
+
+    # Files that several open tasks may extend independently (new strings, new sections, new
+    # test files): tasks only append to them, so they need no ordering (ROADMAP section 6c).
+    shared_append = ("tex/apa7x-lang-en.def", "tex/apa7x-lang-es.def", "docs/ai-guide.tex",
+                     "docs/usage.tex", "docs/known-issues.tex", "docs/api.json",
+                     "tests/recipes/build_recipes.py", "scripts/check_ai_guide.py",
+                     "scripts/check_api.py")
+
+    anc = {n: ancestors(n) for n in tasks}
     owners = {}
     for t in tasks.values():
+        if closed(t):
+            continue
         for f in t.get("owned_files", []):
-            if "(" in f:
+            path = f.split()[0] if f.split() else f
+            if path in shared_append or path.startswith("tests/"):
                 continue
-            owners.setdefault(f, []).append(t["id"])
+            owners.setdefault(path, []).append(t["id"])
     for f, ids in owners.items():
-        if len(ids) > 1:
-            out.append(f"file owned by several tasks: {f} -> {', '.join(ids)}")
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                if a not in anc[b] and b not in anc[a]:
+                    out.append(f"file owned by two unordered open tasks: {f} -> {a}, {b}")
     return out
 
 

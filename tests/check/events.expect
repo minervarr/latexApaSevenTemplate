@@ -1,0 +1,16 @@
+# class events and context flags reach a plugin (P6-12 plugin API v2); all as advisory findings in the report
+build: ok
+tagged: yes
+log-no: ^! 
+script: python3 tests/check/report_has.py events "^advisory\\tR-TEST-4\\t.*\\ttitlepage authors=1 affiliations=1 runninghead=nil authornote=false course=PSI 201: Methods"
+script: python3 tests/check/report_has.py events "\\tabstract words=[0-9]+ paragraphs=[12]\\t" "\\tkeywords count=2 text=memory, sleep\\t"
+script: python3 tests/check/report_has.py events "\\theading level=1 title=Method\\t" "\\theading level=2 title=Procedure\\t"
+script: python3 tests/check/report_has.py events "\\tcaption table 1 title=A table caption\\t" "\\tappendix label=A\\t" "\\theading level=1 title=.*Materials\\t"
+script: python3 tests/check/report_has.py events "\\tcitation key=doe2020 kind=parenthetical\\t" "\\tcitation key=roe2019 kind=narrative\\t" "\\treferences cited=doe2020\\+roe2019\\t"
+script: python3 tests/check/report_has.py events "\\tfinish label=1@[0-9]\\t"
+# flags and languages of the text runs
+script: python3 tests/check/report_has.py events "\\ten \\[abstract\\] PROBEabstract\\t" "\\ten \\[\\] PROBEplain\\t" "\\ten \\[footnote\\] PROBEfoot\\t"
+script: python3 tests/check/report_has.py events "\\ten \\[mono\\] PROBEcode\\t" "\\ten \\[math\\] PROBEmath\\t" "\\tes \\[\\] PROBEspanish\\t"
+script: python3 tests/check/report_has.py events "\\ten \\[quote\\] PROBEblock\\t" "\\ten \\[cell,float\\] PROBEcell\\t"
+# the style tier is off by default
+script: python3 tests/check/report_has.py events --absent "R-TEST-6"

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-CITE-11, R-REF-6 (APA 7 manual 8.18): names up to the one that tells the works apart, then ``et al.'' without comma
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@d509 (Smith, Jones, Lee, et al., 2019)
+text: @@d510 (Smith et al., 2020)
+text: @@d511 (Smith, Jones, Wang, et al., 2019)
+text: @@both (Smith, Jones, Lee, et al., 2019; Smith, Jones, Wang, et al., 2019)
+text: @@narr509 Smith, Jones, Lee, et al. (2019)
+text: @@narr511 Smith, Jones, Wang, et al. (2019)
+text: @@two (Ng & Roe, 2019)
+text: @@three (Ng et al., 2018)
+text: Smith, J., Jones, P., Lee, C., & Park, D. (2019). Four authors.
+text: @@k1 (Kapoor, Bloom, Montez, et al., 2017)
+text: @@k2 (Kapoor, Bloom, Zucker, et al., 2017)
+text: @@k1narr Kapoor, Bloom, Montez, et al. (2017)
+text: @@k2narr Kapoor, Bloom, Zucker, et al. (2017)

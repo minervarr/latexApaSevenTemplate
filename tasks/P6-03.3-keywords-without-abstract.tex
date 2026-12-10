@@ -1,0 +1,60 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-03.3
+% title: Keywords are silently dropped when there is no abstract
+% phase: P6
+% status: done
+% depends_on: [P6-03]
+% owned_files:
+%   - tex/apa7x-abstract.sty
+%   - tests/abs/ (new test files)
+% rules: [R-ABS-5]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03.3 --- Keywords are silently dropped when there is no abstract}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P603-3 of \verb|docs/review/P6-03.tex|. EN \S2.10 / ES \S2.10: the keywords line goes one line below the abstract. The class prints \verb|\keywords{...}| only inside \verb|\apax@typesetabstract|. A paper with \verb|\keywords{a, b}| and no abstract (build/P6-03/t/e1.pdf: man mode, no abstract) prints no keywords and says nothing; the author believes they are in the PDF (they are still in the PDF metadata). Silent loss of text the author wrote is the opposite of the principle of ROADMAP 3b.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-03.tex|, \verb|docs/spec/apa7-rules.tex| (R-ABS-5), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item When keywords are stored and no abstract is typeset, emit one \verb|\ClassWarning{apa7x}| (bilingual rule: text in the language file, key \verb|nokeywordsabs| or similar) saying the keywords are only printed under an abstract and are used in the PDF metadata only. Do not invent a placement the book does not give.
+  \item Student papers: the book says keywords are not required for student papers; the warning stays but says so.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New test in tests/abs/: keywords and no abstract produce the warning (log check); with an abstract, no warning (existing tests nokw, both-en keep passing).
+  \item[$\boxtimes$] Message in EN and ES in apa7x-lang-*.def, no literal strings in the .sty (AGENTS.md 6.6).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-03.3; APAX_TEST_OUT=build/P6-03.3 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-03: created from the review P6-03.
+2026-12-08 worker-p6-03-3: claimed. Added \verb|\apax@keywordsnoabstract| in tex/apa7x-abstract.sty, called once from \verb|\apax@starttext|: if keywords are stored and no abstract, ClassWarning with \verb|nokeywordsabs| (student mode: \verb|nokeywordsabs-stu|, says student papers do not need keywords); strings appended to apa7x-lang-en.def and -es.def. No layout invented (EN/ES 2.10 only places keywords under an abstract). New tests tests/abs/kwnoabs, kwnoabs-stu, kwnoabs-es. They fail before the change since no such warning existed (log-has cannot match). Existing nokw, both-en, both-es, kwdraft pass. T=abs, title, mode-stu, mode-man, mode-jou, check pass (title had one transient failure in one run, passed on rerun). No golden changes. make lint fails only on tex/apa7x-text.sty (other worker); my files clean.
+2026-12-08 worker-p6-03-3: rework after review rejection. The check now runs at \verb|\AtEndDocument| and warns when \verb|\apax@keywords| is set and no mode printed the keywords line (flag \verb|\ifapax@kwprinted|, set in \verb|\apax_keywords_check:|, which man, stu, jou and long all call through their abstract printing). Covers mode=long and mode=jou, keywords in the body and keywords given after the abstract. Message no longer claims PDF metadata; student text says not required unless the instructor or institution asks. New tests: kwnoabs-jou, kwnoabs-long, kwnoabs-body, kwlate (plus the earlier man, stu, es); log-no checks added to nokw, both-en, both-es, none, body, long, kwdraft. T=abs (14), mode-jou, mode-long, mode-man, mode-stu, title all pass. No golden changes.
+2026-12-08 orchestrator (review): rejected once (jou and long silent, metadata claim, student wording); second review approved: warns in every mode exactly when the keywords line is not printed. Minor wording note (keywords given after the abstract: the message says there was no abstract) left for P6-18. Done.
+\end{document}

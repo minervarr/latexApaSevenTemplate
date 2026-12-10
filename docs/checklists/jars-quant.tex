@@ -1,0 +1,77 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x checklist (task P6-10.3): JARS-Quant checklist (Table 3.1, Sections 3.3 to 3.12)
+% Rules: R-JARS-1 (also R-ETH-2, R-ETH-8, R-STAT-3). Plain article source, read as text, never compiled. Each item is \ck{English}{Spanish}{section}{place EN}{place ES}.
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{longtable,array,amssymb}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4\baselineskip}
+\newcommand{\ck}[5]{$\square$ & #1 & #2 & #3 & #4 / #5 \\}
+\newcommand{\ckgroup}[2]{\multicolumn{5}{@{}l}{\textbf{#1 / #2}} \\}
+
+\title{JARS-Quant checklist (Table 3.1, Sections 3.3 to 3.12)}
+\date{}
+
+\begin{document}
+\maketitle
+\section*{Read this first / Lea esto primero}
+\textbf{English.} Quantitative research. Table 3.1 applies to every quantitative study, and each study also uses at least one additional table of the JARS website (\S3.5, Figure~3.1). The three sets of standards (Method, Results, Discussion) may be mixed in the paper. This list is the author's own tool. It does not replace the instructions of the journal, the publisher, the instructor or the institution, and it does not certify anything: the author, not the class, certifies that the requirements are met (\S12.13). Where the information goes in the paper is flexible (\S3.1), except the title page, the abstract and the author note. The items are short paraphrases; the full wording is in the APA manual at the section named in each row.
+
+\textbf{Español.} Investigación cuantitativa. La Tabla 3.1 se aplica a todo estudio cuantitativo, y cada estudio usa además al menos una tabla adicional del sitio web de los JARS (\S3.5, Figura~3.1). Los tres conjuntos de estándares (Método, Resultados, Discusión) pueden mezclarse en el escrito. Esta lista es una herramienta del propio autor. No reemplaza las instrucciones de la revista, de la editorial, del profesor ni de la institución, y no certifica nada: el autor, no la clase, certifica que se cumplen los requisitos (\S12.13). El lugar donde va la información en el escrito es flexible (\S3.1), salvo la página de título, el resumen y la nota del autor. Los puntos son paráfrasis breves; el texto completo está en el manual de la APA, en la sección que indica cada fila.
+
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+ & \textbf{English} & \textbf{Español} & \textbf{\S} & \textbf{Place / Lugar} \\
+\endhead
+\ckgroup{Title and title page (Table 3.1)}{Título y página de título (Tabla 3.1)}
+\ck{The title names the main variables, the theoretical issues and the relations between them.}{El título identifica las variables principales, las cuestiones teóricas y las relaciones entre ellas.}{\S3.5, Table 3.1}{title page}{página de título}
+\ck{The title names the populations studied.}{El título identifica las poblaciones estudiadas.}{\S3.5, Table 3.1}{title page}{página de título}
+\ckgroup{Author note (Table 3.1)}{Nota del autor (Tabla 3.1)}
+\ck{Registration information, if the study was registered.}{Información de registro, si el estudio fue registrado.}{\S3.5, \S2.7}{author note}{nota del autor}
+\ck{Use of data that also appear in earlier publications; earlier report of the core data in a dissertation or conference paper.}{Uso de datos que aparecen en publicaciones anteriores; presentación previa de los datos centrales en una disertación o escrito de conferencia.}{\S3.5, \S1.16}{author note}{nota del autor}
+\ck{Sources of funding or other support.}{Fuentes de financiamiento u otro apoyo.}{\S3.5, \S1.20}{author note}{nota del autor}
+\ck{Relationships or affiliations that may look like conflicts of interest.}{Relaciones o afiliaciones que puedan percibirse como conflictos de intereses.}{\S3.5, \S1.20}{author note}{nota del autor}
+\ck{Previous or current affiliation, if different from where the study was done; contact for the corresponding author; other information the reader needs.}{Afiliación previa o actual si difiere del lugar del estudio; contacto del autor responsable de la correspondencia; otra información importante para el lector.}{\S3.5, \S2.7}{author note}{nota del autor}
+\ckgroup{Abstract (Table 3.1, \S3.3)}{Resumen (Tabla 3.1, \S3.3)}
+\ck{Objectives: the problem and the main hypotheses.}{Objetivos: el problema y las hipótesis principales.}{\S3.3}{abstract}{resumen}
+\ck{Participants (or animal subjects with genus and species) and their relevant characteristics.}{Participantes (o sujetos animales con género y especie) y sus características pertinentes.}{\S3.3}{abstract}{resumen}
+\ck{Study method: design, sample size, materials, outcome measures and data gathering; say so if the data are secondary.}{Método del estudio: diseño, tamaño de la muestra, materiales, medidas de resultado y recolección de datos; indique si son datos secundarios.}{\S3.3}{abstract}{resumen}
+\ck{Findings with effect sizes and confidence intervals or significance levels.}{Hallazgos con tamaños del efecto e intervalos de confianza o niveles de significancia.}{\S3.3}{abstract}{resumen}
+\ck{Conclusions beyond the results, with implications or applications.}{Conclusiones que vayan más allá de los resultados, con implicaciones o aplicaciones.}{\S3.3}{abstract}{resumen}
+\ckgroup{Introduction (\S3.4)}{Introducción (\S3.4)}
+\ck{Why the problem matters, in theory or in practice.}{Por qué importa el problema, en la teoría o en la práctica.}{\S3.4}{Introduction}{Introducción}
+\ck{A short review of relevant work; how this report differs from earlier reports of the same study.}{Una revisión breve de la bibliografía pertinente; en qué difiere este informe de informes anteriores del mismo estudio.}{\S3.4}{Introduction}{Introducción}
+\ck{Specific hypotheses, aims and objectives; how they were derived; primary, secondary and exploratory hypotheses; other planned analyses.}{Hipótesis, metas y objetivos específicos; cómo se derivaron; hipótesis primarias, secundarias y exploratorias; otros análisis planeados.}{\S3.4}{Introduction}{Introducción}
+\ck{How the hypotheses and the research design relate.}{Cómo se relacionan las hipótesis y el diseño de la investigación.}{\S3.4}{Introduction}{Introducción}
+\ckgroup{Method (\S3.6)}{Método (\S3.6)}
+\ck{Who was included or excluded, and why.}{Quién se incluyó o excluyó, y por qué.}{\S3.6}{Method}{Método}
+\ck{Main demographic and topic-specific characteristics of participants; for animals, the identification, number, sex, age and housing.}{Características demográficas y específicas del tema de los participantes; para animales, identificación, número, sexo, edad y alojamiento.}{\S3.6}{Method}{Método}
+\ck{Sampling: how participants were selected, share who took part, self-selection, settings, dates, agreements and payments.}{Muestreo: cómo se seleccionó a los participantes, proporción que participó, autoselección, lugares, fechas, acuerdos y pagos.}{\S3.6}{Method}{Método}
+\ck{Ethics approval, standards followed and safety monitoring (review board).}{Aprobación ética, normas seguidas y vigilancia de la seguridad (comité de revisión).}{\S3.6, \S1.11}{Method}{Método}
+\ck{Intended and achieved sample size, power analysis or precision, interim analyses and stopping rules.}{Tamaño de muestra previsto y logrado, análisis de potencia o precisión, análisis intermedios y reglas de detención.}{\S3.6}{Method}{Método}
+\ck{Every measure and covariate used, also those not reported.}{Todas las medidas y covariables usadas, también las no reportadas.}{\S3.6}{Method}{Método}
+\ck{Data collection methods; quality of measurement (training, reliability of collectors, repeated observations).}{Métodos de recolección de datos; calidad de las mediciones (capacitación, confiabilidad de quienes recolectan, observaciones repetidas).}{\S3.6}{Method}{Método}
+\ck{Instruments (psychometric properties) and, where used, masking and how it was checked.}{Instrumentos (propiedades psicométricas) y, si se usó, el enmascaramiento y cómo se evaluó.}{\S3.6}{Method}{Método}
+\ck{Reliability and validity estimates for the scores analyzed in your own sample.}{Estimaciones de confiabilidad y validez de las puntuaciones analizadas en su propia muestra.}{\S3.6}{Method}{Método}
+\ck{Whether conditions were manipulated or observed, and the design type (random or nonrandom assignment, clinical trial, nonexperimental, longitudinal, N-of-1, replication).}{Si las condiciones se manipularon u observaron, y el tipo de diseño (asignación aleatoria o no, ensayo clínico, no experimental, longitudinal, N de 1, replicación).}{\S3.6, \S3.9, \S3.10}{Method}{Método}
+\ck{Planned data diagnostics: exclusions after collection, missing data and imputation, outliers, transformations.}{Diagnóstico de datos planeado: exclusiones posteriores a la recolección, datos faltantes e imputación, valores atípicos, transformaciones.}{\S3.6}{Method}{Método}
+\ck{Analytic strategy for inferential statistics and protection against error inflation, by primary, secondary and exploratory hypotheses.}{Estrategia analítica para la estadística inferencial y protección contra el error acumulado, por hipótesis primarias, secundarias y exploratorias.}{\S3.6}{Method}{Método}
+\ckgroup{Results (\S3.7)}{Resultados (\S3.7)}
+\ck{Participant flow: numbers per group at each stage, with a flow figure when possible.}{Flujo de participantes: números por grupo en cada etapa, con una figura de flujo cuando sea posible.}{\S3.7}{Results}{Resultados}
+\ck{Dates of recruitment, repeated measures and follow-up.}{Fechas de reclutamiento, mediciones repetidas y seguimiento.}{\S3.7}{Results}{Resultados}
+\ck{Missing data: amount, likely causes, and the method used to handle them.}{Datos faltantes: cantidad, causas probables y método usado para tratarlos.}{\S3.7}{Results}{Resultados}
+\ck{Descriptive statistics for each outcome, for the whole sample and each subgroup.}{Estadísticos descriptivos de cada resultado, para toda la muestra y cada subgrupo.}{\S3.7}{Results}{Resultados}
+\ck{All inferential tests, with exact p values and effect sizes with confidence intervals; primary, secondary and exploratory results kept apart.}{Todas las pruebas inferenciales, con valores p exactos y tamaños del efecto con intervalos de confianza; resultados primarios, secundarios y exploratorios por separado.}{\S3.7}{Results}{Resultados}
+\ck{Models estimated, matrices, software used, estimation problems and other analyses run.}{Modelos estimados, matrices, programa usado, problemas de estimación y otros análisis realizados.}{\S3.7}{Results or supplemental materials}{Resultados o materiales suplementarios}
+\ck{Problems with assumptions or distributions that could affect validity.}{Problemas con los supuestos o las distribuciones que podrían afectar la validez.}{\S3.7}{Results}{Resultados}
+\ckgroup{Discussion (\S3.8)}{Discusión (\S3.8)}
+\ck{Support or nonsupport for every hypothesis, primary and secondary; exploratory results discussed with their error rates.}{Apoyo o falta de apoyo para cada hipótesis, primaria y secundaria; resultados exploratorios discutidos junto con sus tasas de error.}{\S3.8}{Discussion}{Discusión}
+\ck{Similarities and differences with the work of others.}{Similitudes y diferencias con el trabajo de otros.}{\S3.8}{Discussion}{Discusión}
+\ck{Interpretation that weighs bias, threats to validity, imprecise measurement, number of tests and sample adequacy.}{Interpretación que considera sesgos, amenazas a la validez, imprecisión de la medición, número de pruebas y adecuación de la muestra.}{\S3.8}{Discussion}{Discusión}
+\ck{Generalizability to the target population and to other settings, measures and times.}{Generalización a la población objetivo y a otros contextos, medidas y momentos.}{\S3.8}{Discussion}{Discusión}
+\ck{Implications for future research, programs or policy.}{Implicaciones para la investigación futura, los programas o las políticas.}{\S3.8}{Discussion}{Discusión}
+\ckgroup{Additional tables of the JARS website (pointers)}{Tablas adicionales del sitio web de los JARS (referencias)}
+\ck{Choose the additional table or tables with the flowchart of Figure~3.1; see jars-special.tex for the list.}{Elija la tabla o tablas adicionales con el diagrama de flujo de la Figura~3.1; la lista está en jars-special.tex.}{\S3.5, \S3.9--3.12}{any section}{cualquier sección}
+\end{longtable}
+\end{document}

@@ -1,0 +1,4 @@
+# R-CAP-1 (tier style, on by checktiers)
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py style-en "^advisory\\tR-CAP-1\\t.*apa7x" "^advisory\\tR-CAP-1\\t.*iPad"

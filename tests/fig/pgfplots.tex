@@ -1,0 +1,33 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-FIG-5, R-FONT-4: pgfplots numbers, log ticks, scale label, title and negative ticks are
+% sans serif text (no style written in the figure; the named style outside it).
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{apafigure}{Plot Figure}{fig:p}[A line rising from one to four.]
+  \figuregraphic{\figurefont\begin{tikzpicture}
+    \begin{axis}[width=6cm, xtick={1,1.5,2}, xlabel={Dose}, ylabel={Score}, title={Plain axis}]
+      \addplot coordinates {(1,2) (2,4)};
+    \end{axis}
+  \end{tikzpicture}} % chktex 31
+  \figurenote{Figure note text.}
+\end{apafigure}
+\begin{apafigure}{Log Figure}{fig:l}[Log-log line.]
+  \figuregraphic{\figurefont\begin{tikzpicture}
+    \begin{loglogaxis}[width=6cm, title={Log axis}]
+      \addplot coordinates {(1,10) (10,1000) (100,100000)};
+    \end{loglogaxis}
+  \end{tikzpicture}} % chktex 31
+\end{apafigure}
+\begin{apafigure}{Scaled Figure}{fig:s}[Large and negative values.]
+  \figuregraphic{\figurefont\begin{tikzpicture}
+    \begin{axis}[width=6cm, title={Scaled axis}, scaled ticks=true]
+      \addplot coordinates {(-2,-100000) (0,0) (2,400000)};
+    \end{axis}
+  \end{tikzpicture}} % chktex 31
+\end{apafigure}
+\begin{tikzpicture}\begin{axis}[apax figure, width=4cm, xtick={-1,0,1}]\addplot coordinates {(-1,2) (1,4)};\end{axis}\end{tikzpicture}
+\end{document}

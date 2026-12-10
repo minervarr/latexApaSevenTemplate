@@ -1,0 +1,36 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=man,lang=en,check=warn]{apa7x}
+\title{Abbreviations}
+\author{Ana Lopez}
+\begin{abstract}
+Absfirst: \abbr{ADHD}{attention-deficit/hyperactivity disorder} and Abslater: \abbr{ADHD}{attention-deficit/hyperactivity disorder}.
+\end{abstract}
+\begin{document}
+\maketitle
+% R-ABBR-2: first use defines, later uses abbreviate. R-ABBR-3: plural without apostrophe.
+\section{Studying \abbr{ADHD}{attention-deficit/hyperactivity disorder} in school}
+Headingcheck: \abbr{ADHD}{attention-deficit/hyperactivity disorder} appears first.
+Laterone: \abbr{ADHD}{attention-deficit/hyperactivity disorder} again.
+
+Parencheck (see \abbr[paren]{WM}{working memory}) and Parenlater \abbr{WM}{working memory} here.
+
+Wmthird: \abbr{WM}{working memory} once more.
+
+Plurfirst: \abbr*[longplural=intelligence quotients]{IQ}{intelligence quotient} and Plurlater: \abbr*{IQ}{intelligence quotient}.
+
+\begin{apatable}{Scores by group}{t:a}
+\begin{tabular}{@{}lC@{}}\toprule \stubhead{Group} & Mean\\ \midrule A & 1.5\\ \bottomrule\end{tabular}
+\tablenote{Tabfirst: \abbr{ADHD}{attention-deficit/hyperactivity disorder} and Tablater: \abbr{ADHD}{attention-deficit/hyperactivity disorder}.}
+\end{apatable}
+
+\begin{apatable}{Scores for \abbr{BMI}{body mass index}}{t:b}
+\begin{tabular}{@{}lC@{}}\toprule X & Y\\ \midrule A & 1\\ \bottomrule\end{tabular}
+\tablenote{Titlenote: \abbr{BMI}{body mass index}.}
+\end{apatable}
+
+Bodybmi: \abbr{BMI}{body mass index} in the body.
+
+Afterfloat: \abbr{ADHD}{attention-deficit/hyperactivity disorder} in the text.
+\end{document}

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+log-no: ^! 
+# sentencespace=tex keeps TeX's wider gap after end marks (4.0 pt); a normal gap stays 3.0 pt
+apatest: gap-plain = 3.0pt ± 0.01pt
+apatest: gap-period = 4.0pt ± 0.01pt
+apatest: gap-question = 4.0pt ± 0.01pt
+apatest: gap-colon = 4.0pt ± 0.01pt

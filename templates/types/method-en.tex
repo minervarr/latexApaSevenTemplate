@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Skeleton: methodological article (manual \S1.8). Replaces the body of a starter; see scripts/new-paper.sh.
+% The book says what a methodological article presents, not how to head it (\S1.8); the headings below are the skeleton's own suggestion.
+% Abstract (\S2.9, \S3.3): edit it in the preamble. It gives the general class, essential features and range of applications of the method, and its main properties (for example robustness, power or, for qualitative methods, integrity and trustworthiness).
+% Everything from here on is the text of the paper.
+% Level 1 heading: \section. Level 2: \subsection. Level 3: \subsubsection. Levels 4 and 5: \paragraph and \subparagraph.
+% Citations: \parencite{key} gives (Author, year); \textcite{key} gives Author (year). Keys come from refs.bib.
+% The paper starts with the text itself: no "Introduction" heading (the title acts as the Level 1 heading, \S2.27).
+Write the opening paragraph here. State the research problem and why current methods fall short.
+Sleep supports learning \parencite{grady2019}. According to \textcite{jackson2019}, how results are analyzed shapes what they mean.\footnote{Footnotes are optional; write a brief aside here.}
+\section{The Proposed Method}
+% \S1.8: give enough detail for researchers to judge whether the method applies and whether it is feasible for the problem it was built for. Details that readers need to follow the main points stay in the text.
+Describe the approach and its essential features.
+\section{Comparison With Current Methods}
+% \S1.8: let readers compare the proposed method with the methods in use.
+Compare the method with others \parencite{aron2019,kessler2018}.
+\section{Illustration}
+% \S1.8: empirical data (quantitative, qualitative or both), or simulated data, serve only to illustrate how the method works.
+Illustrate the method with data (\textcite{fagan2019} describes a similar sample).
+\section{Discussion}
+% Discussion (the skeleton's own suggestion): limits of the method and suggestions for its use. If people took part, report ethics approval and consent (\S1.11).
+State the limits of the method and when to use it.
+See the~\ref{app:a} for the technical material.
+% The reference list, built by biber from refs.bib. Keep it before the appendices.
+\printreferences
+
+% Appendices: \appendix, then one \section per appendix. \ref{label} prints the word (Appendix); the letter appears only with two or more appendices (Appendix A). Do not type the word yourself.
+\appendix
+\section{Technical Details}\label{app:a}
+% \S1.8: highly technical material (derivations, proofs, data generation, computer code, extensive simulation details) goes in appendices or supplemental materials.
+Put the technical material here (derivations, proofs, code, simulation details).

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-QUOTE-4, R-QUOTE-9: \textcquote and \blockcquote print the citation in parentheses
+log-no: ^! 
+log-no: Warning: (Citation|Reference)
+tagged: yes
+text: @@short “short quote” (Grady et al., 2019, p. 5).
+text: word39. (Grady et al., 2019, p. 5)

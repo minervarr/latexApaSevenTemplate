@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Esqueleto: artículo de revisión de la literatura (manual \S1.6). Sustituye el cuerpo de una plantilla; véase scripts/new-paper.sh.
+% El manual no prescribe secciones de Método, Resultados ni Discusión para una revisión: dice qué hace una revisión, no cómo titularla (\S1.6). Ordene las secciones por conceptos o teorías, por método o por el desarrollo histórico del campo (\S1.6); los encabezados son sugerencia propia del esqueleto.
+% Resumen (\S2.9, \S3.3): edítelo en el preámbulo. Indica el alcance de la literatura y el número de textos, el periodo cubierto y las conclusiones generales.
+% Desde aquí empieza el texto del trabajo.
+% Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
+% Citas: \parencite{clave} da (Autor, año); \textcite{clave} da Autor (año). Las claves vienen de refs.bib.
+% El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1, \S2.27).
+% Apertura (\S1.6): defina y aclare el problema.
+Escriba aquí el párrafo inicial. Defina el problema y diga por qué importa.
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, la evidencia no siempre es coherente.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
+\section{Estado de la investigación}
+% \S1.6: resuma las investigaciones previas para que los lectores conozcan el estado de la investigación. Agrúpelas de una de las formas indicadas arriba.
+\subsection{Primera línea de investigación}
+Resuma y evalúe este grupo de estudios \parencite{garcia2020}.
+\subsection{Segunda línea de investigación}
+Resuma y evalúe este grupo de estudios \parencite{fernandez2018}.
+\section{Relaciones, contradicciones y vacíos}
+% \S1.6: señale las relaciones, contradicciones, vacíos e incoherencias de la literatura.
+Describa en qué coinciden los estudios, dónde se contradicen y qué falta.
+\section{Próximos pasos}
+% \S1.6: sugiera los siguientes pasos para resolver el problema.
+Sugiera qué deberían hacer después la investigación o la práctica.
+Véase el~\ref{app:a} para saber cómo se encontraron las fuentes.
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra (Apéndice); la letra aparece solo con dos o más apéndices (Apéndice A). No escriba usted la palabra.
+\appendix
+\section{Búsqueda y selección de fuentes}\label{app:a}
+Ponga aquí el material demasiado largo para el texto (por ejemplo, cómo encontró las fuentes).

@@ -78,6 +78,19 @@ dedication and title page of its own?
 Language is independent: \verb|lang=en| or \verb|lang=es| in any mode. The starters are
 \verb|templates/<mode>-<lang>/|.
 
+\section{Supplemental materials and what the instructor decides}
+\textbf{Supplemental materials} (APA 7 \S2.15; Spanish manual: ``Materiales suplementarios'') are files published
+online only, next to the article: data sets, code, extra tables, audio or video. The class does not produce them.
+Describe them briefly in the text or in a footnote, and follow the manual's accessibility guidance and file-format
+advice for each file. A table or figure that goes to the supplemental materials is only called out in the text
+(\S7.6); do not typeset it in the paper. Student papers do not usually have any (R-TEXT-5).
+
+\textbf{Student work, theses and dissertations.} APA sets no formal rules for them: the instructor or the institution
+decides (\S1.10). \verb|mode=stu| follows the APA student title page (R-MODE-1); \verb|mode=long| is a convention of
+this class, not an APA mode (R-MODE-4). When the university has its own rules (margins, title page, front matter),
+ask the user for them and put them in \verb|\apaxsetup{...}| as a profile; do not edit the class (R-LONG-8).
+\verb|mode=jou| is a preprint layout and is not for submission to a journal; \verb|mode=man| is the one for that (R-MODE-2).
+
 \section{Write and build a paper}
 \begin{verbatim}
 scripts/new-paper.sh man en ~/papers/sleep     # copy the starter
@@ -126,6 +139,161 @@ all checked by \verb|tests/citations/|). Do not repeat it; read it. The short ve
     \verb|docs/recipes/12-all-citations.tex| cites them all. Copy the entry closest to the new source.
 \end{itemize}
 
+\section{Content rules: quotations, numbers, statistics, abbreviations, footnotes, lists}
+APA section numbers are those of the English manual; the Spanish manual (4th ed.) has the same numbers. A statement
+marked \textbf{[class decision]} is a choice of apa7x where the manuals are silent; it is not an APA rule.
+
+\subsection{Quotations (APA 7, sections 8.25 to 8.33)}
+\begin{itemize}
+  \item \textbf{Never type quotation marks.} Write \verb|\textquote{...}|, \verb|\enquote{...}| (a word or phrase) or
+    \verb|\blockquote{...}|. The class prints the marks of the language (curly marks in EN and ES; \verb|quotes=guillemets|
+    for angle marks) and nests them as section 8.33 asks. Typed straight or TeX-ligature marks are a finding of the conformance
+    checker (R-PUNCT-7).
+  \item \textbf{Length decides the form} (R-QUOTE-1, R-QUOTE-2, sections 8.26 and 8.27): fewer than 40 words stay in the
+    paragraph inside double marks; 40 words or more are a block: no marks, the whole block indented 0.5 in, double spaced, no
+    extra space (further paragraphs get a further 0.5 in). The class sets the csquotes threshold to 40 words, so
+    \verb|\textquote| and \verb|\blockquote| switch by length; still write the form that matches the length.
+  \item \textbf{The locator is always given} (R-QUOTE-9, sections 8.25 and 8.28): author, year and page. Use the
+    bibliographic forms, which print the APA citation: \verb|\textcquote[][5]{key}{text}| gives ``text'' (Author, year, p.~5),
+    and \verb|\blockcquote[][5]{key}{text}| prints the block and the citation after the final punctuation, with no period
+    after the parenthesis (R-QUOTE-4, section 8.27). The first optional argument is the prenote, the second the postnote
+    (the page). Without page numbers give a paragraph number or heading as the locator (section 8.28), for example
+    \verb|[][para.~4]|.
+  \item \textbf{Punctuation} (section 8.26: ``Place periods and commas within closing single or double quotation marks''; section 6.7 and ES section 6.7
+    state the same rule): a period or comma that follows \verb|\textquote| or \verb|\enquote| is moved inside the closing
+    mark; a colon or semicolon stays outside (section 6.7; ES section 6.7); a question or exclamation mark stays inside only when it belongs to the quoted words.
+    With a citation after the quotation the sentence period goes after the citation (section 8.26). Type the period or comma
+    right after the closing brace, as in normal prose; do not move it yourself. Some Spanish examples of the ES manual put
+    a comma outside the mark; the class follows the rule of ES section 6.7 (inside).
+  \item \textbf{Ellipsis, insertions, errors} (sections 8.29 to 8.31, R-QUOTE-6, R-QUOTE-7, R-QUOTE-10): omitted words are
+    shown with three spaced dots (or the ellipsis character with a space on each side), and with a period plus the ellipsis at a sentence
+    break; never at the start or end of the quotation unless the source has one. Insert your own words in square
+    brackets, never parentheses. A source error that could confuse readers is followed by \verb|\sic| (prints [sic], with
+    sic in italic, section 8.29). Italics you add are followed by \verb|\emphadded| (prints [emphasis added]; ES
+    [énfasis añadido], section 8.31). Both macros print one space, whether or not you typed one before them, so write
+    \verb|there\sic{} pets| and \verb|\textit{never}\emphadded|; add the braces when a word follows.
+  \item \textbf{Epigraph} (R-QUOTE-12, section 8.35): \verb|\epigraph{text}{Full Name, \textit{Title}}| before the first line
+    of text. Block indented 0.5 in, no marks; the credit line (em dash, full name, comma, title) is aligned right.
+    \verb|\epigraph[Author, year]{text}{credit}| prints the citation in parentheses at the end of the text instead and not the credit; the
+    optional argument is literal text, not a biblatex command. Its source is not usually in the reference list unless the work is cited elsewhere or is important
+    to the topic, but an epigraph from an academic source (a scholarly book or journal) or a quotation used with permission
+    does get a reference entry (section 8.35).
+  \item Quotations from research participants are formatted like other quotations and are not cited or listed in the references
+    (R-QUOTE-13, section 8.36). Lengthy quotations (usually more than 800 words) of a copyrighted work may need permission
+    (R-QUOTE-11, section 8.34).
+\end{itemize}
+
+\subsection{Numbers and statistics (sections 6.32 to 6.45)}
+\begin{itemize}
+  \item \textbf{Numerals from 10, words below} (R-NUM-1, sections 6.32 and 6.33). Write ``12 students'' and ``nine students'';
+    a number that starts a sentence, title or heading is a word (``Forty-eight percent of the sample\ldots''); common fractions
+    (``one fifth'') and universally accepted usage are words. Numbers before a unit of measurement stay numerals even below 10
+    (``a 5-mg dose'', 6.32); so do statistics, dates, times and ages. Back-to-back modifiers mix both (``ten 7-point scales'', 6.34).
+    The class does not check this; the author does.
+  \item \verb|\apaxnum{1234.5}| prints a number in the format of the language (thousands separator, decimal mark) with a real
+    minus sign. \verb|\apaxnum*{1234}| prints no thousands separator: use it for the exceptions of section 6.38 (page numbers,
+    serial numbers, degrees of freedom); the class never guesses them. Give plain digits with a point as the decimal mark;
+    anything else (a comma, letters) warns and is printed unchanged. The leading zero prints as typed: type \verb|.35| for a
+    value that cannot exceed 1, or use \verb|\stat| and \verb|\pval|.
+  \item \textbf{Statistical symbols} (R-EQ-2, R-NUM-2, R-NUM-3, R-NUM-7, R-STAT-5, sections 6.36, 6.43 and 6.45): symbols are
+    italic (\verb|\M|, \verb|\SD|, \verb|\tstat|, \verb|\Fstat|, \verb|\rstat|, \verb|\Nsize|, \verb|\nsize|, \verb|\statsym{x}|);
+    one space on each side of \verb|=|, \verb|<| and \verb|>|; a value that cannot exceed 1 has no zero before the point
+    (\verb|\stat{0.45}| prints .45, \verb|\pval{0.043}| prints \emph{p} = .043, and below .001 the class prints
+    \emph{p} < .001; the same goes for \emph{r}); a value that can exceed 1 keeps the zero (\emph{t}(20) = 0.86); a negative value
+    uses the real minus sign, with a space before and none after (\verb|\stat{-0.43}| prints $-$.43), never a hyphen
+    (section 6.45).
+  \item \textbf{Symbols that stand for statistics are not defined} (R-STAT-4, section 6.44 and its Table 6.5):
+    \emph{M}, \emph{SD}, \emph{F}, \emph{t}, \emph{df}, \emph{p}, \emph{N}, \emph{n}, \emph{r}, OR and Greek letters. Define the
+    other abbreviations of that table (AIC, ANOVA, BIC, CFA, CI, RMSEA, SEM) at first use with \verb|\abbr|.
+  \item \textbf{Confidence interval} (R-STAT-P604-a, section 6.43): \verb|\ci{95}{.35}{.95}| prints 95\% CI [.35, .95] (ES: IC 95\% [.35, .95]),
+    with the percent sign attached to the number. State the level once; for the next intervals of a series at the same level use
+    \verb|\ci*{LL}{UL}|, which prints [LL, UL] alone. Each limit follows the input rules of \verb|\apaxnum| (plain digits with a point as decimal mark; a typed comma warns) and prints with the decimal mark of the document and a true minus; the zero prints as typed (type \verb|.35| for a limit that cannot exceed 1).
+    \textbf{[class decision]} with \verb|decimal=comma| the limits are separated by a semicolon, because a comma would clash with
+    the decimal mark; the manuals do not cover it.
+  \item \textbf{Equations} (R-EQ-4): number them with the \verb|equation| environment and refer to them with \verb|\eqnref{label}|,
+    which prints ``Equation 3'' (ES ``Ecuación 3'') as a link; \verb|\eqref| prints only (3).
+\end{itemize}
+
+\subsection{Abbreviations (sections 6.24 to 6.26 and 7.15)}
+\begin{itemize}
+  \item \verb|\abbr{ADHD}{attention-deficit/hyperactivity disorder}| prints the full term and the abbreviation in parentheses
+    at first use, then only the abbreviation (R-ABBR-2, section 6.25). Write the same call every time: the class counts.
+    Abbreviate only a term you use three or more times (R-ABBR-1, section 6.24).
+  \item \textbf{Plural} (R-ABBR-3, section 6.26, EN and ES): add a lowercase s without an apostrophe (IQs):
+    \verb|\abbr*{IQ}{intelligence quotient}|; give \verb|\abbr*[longplural=intelligence quotients]{IQ}{intelligence quotient}|
+    when the first use is plural. Siglas that do not change in the plural (the class's own example, ES: la ONG, las ONG) use plain \verb|\abbr|. Unit
+    abbreviations take no s (3 cm) and are not defined (section 6.27).
+  \item \textbf{Inside parentheses} the abbreviation goes in square brackets: use the key, as in
+    \verb|\abbr[paren]{WM}{working memory}|. A macro cannot know that it stands inside parentheses, so you say it
+    (section 6.25).
+  \item \textbf{Headings print the full term}, and the definition waits for the next use in the text (section 6.25); bookmarks get
+    the full term too.
+  \item \textbf{Tables and figures} define their abbreviations again, each in its own scope and also in the title
+    (section 7.15); a definition inside a float does not count for the text, which defines the term at its own first use. \textbf{[class decision]} the abstract has a scope
+    of its own, because it is read apart from the paper: a term defined there is defined again at its first use in the text (section 6.25
+    says only to define at first use).
+\end{itemize}
+
+\subsection{Footnotes (R-FOOT-1 to R-FOOT-3, section 2.13)}
+\begin{itemize}
+  \item Use \verb|\footnote{...}| for a content note (one idea) or a copyright attribution only; the manual's section 2.13 does not say so, but the class recommends citing in the text, not in a footnote.
+    A reproduced table or figure puts its attribution in its own note.
+  \item No callout in a heading (section 2.13: ``Do not place footnote callouts in headings''). No space before the callout:
+    write \verb|text.\footnote{Note.}| with nothing between the punctuation and the command. The class prints the number in
+    superscript, after the punctuation (before a dash).
+  \item Refer to a note again by its number: put a label inside the note (\verb|\footnote{Note.\label{fn:a}}|) and write
+    \verb|Footnote~\ref{fn:a}| in EN (ES: ``véase la nota a pie de página~\verb|\ref{fn:a}|'', ES section 2.13). Never repeat the callout or the note.
+    With \verb|footnotes=end| the notes are on a ``Footnotes'' page after the references.
+\end{itemize}
+
+\subsection{Lists (R-LIST-1 to R-LIST-5, sections 6.49 to 6.52)}
+\begin{itemize}
+  \item \textbf{Inside a sentence} (section 6.50): \verb|\seriation{a; b; c}| prints (a)~a, (b)~b, and (c)~c. Three or more items
+    take a serial comma, or semicolons when an item has commas (section 6.49). Items are parallel.
+  \item \textbf{Separate items}: \verb|enumerate| (Arabic number and period) for complete sentences or steps in a procedure
+    (section 6.51); each starts with a capital and ends with a period. \verb|itemize| when order does not matter
+    (section 6.52). If the items are phrases, use a lettered list (\verb|\seriation|) or \verb|itemize|, not a numbered list
+    (section 6.51); phrases start in lowercase, with either no end punctuation or semicolons and a final period, one option per list.
+\end{itemize}
+
+\subsection{Spaces}
+One space after a period or any end-of-sentence mark, in both languages (R-PUNCT-1, section 6.1: one space after a sentence is
+recommended; follow your institution if it asks otherwise). \verb|\apaxsetup{sentencespace=tex}| in the preamble restores the
+wider TeX space after a period; it is not a class option. Never type two spaces to widen a gap: the class sets the space.
+
+\subsection{Writing style and bias-free language (APA 7, chapters 4 and 5)}
+The class cannot write for you. Use this checklist and recipe \verb|20-style-and-bias.tex|, which has the full list with the
+English and Spanish section numbers (the Spanish chapter 4 is shifted: EN 4.16 is ES 4.15). Chapter 5 has the same numbers in both.
+\begin{itemize}
+  \item \textbf{First person} (R-STYLE-14, section 4.16; ES 4.15): ``I'' for a sole author, ``we'' for coauthors. Never ``we'' for
+    oneself without coauthors, never ``the author(s)'' or ``the researcher(s)''. Third person only for the contribution of one
+    named coauthor.
+  \item \textbf{No editorial ``we''} (R-STYLE-15, section 4.17; ES 4.16): name the group (people, nurses, psychologists).
+  \item \textbf{Singular ``they''} (R-STYLE-16, section 4.18): use it for a person who uses it and for a generic person whose
+    gender is unknown or irrelevant; avoid ``(s)he'', ``s/he'', ``he/she''. Spanish (ES 4.17 and 5.5): a neutral or plural
+    construction, the person's own pronoun, ``elles'' or ``ellxs'' when the pronouns are unknown; avoid ``el/ella''.
+  \item \textbf{Who and that, contractions} (R-STYLE-17 to R-STYLE-19 and R-STYLE-6, sections 4.19 to 4.21 and 4.8; English
+    only): ``who'' for people, no contractions outside a quotation, a language example or an idiom.
+  \item \textbf{Be specific, call people what they call themselves} (R-BIAS-1 and R-BIAS-2, sections 5.1 and 5.2): mention a
+    characteristic only when it is relevant; labels change and group members may disagree.
+  \item \textbf{Age, disability, gender} (R-BIAS-3, R-BIAS-4, R-BIAS-5, sections 5.3 to 5.5): ``older adults'', not ``the elderly''; follow the
+    group's choice, person-first and identity-first language are both correct (section 5.4); do not conflate gender and sex, avoid
+    ``birth sex'' and ``preferred pronouns''.
+  \item \textbf{Participants} (R-BIAS-6, section 5.6): ``participants'' is the usual word; ``subjects'' and ``sample'' stay correct in
+    established terms and are acceptable. Use active verbs for what participants did.
+  \item \textbf{Race, ethnicity, orientation, socioeconomic status} (R-BIAS-7, R-BIAS-8, R-BIAS-9, sections 5.7 to 5.9): be specific;
+    capitalize Black, White, Indigenous; no hyphen in ``Asian American participants''; ``sexual orientation'', not ``sexual
+    preference''; person-first terms for socioeconomic status.
+  \item \textbf{Intersectionality} (R-BIAS-10, section 5.10): be sensitive to the way identities intersect. Judgement of the author.
+\end{itemize}
+The opt-in check is \verb|checktiers={style}| (section 6.1, file \verb|tex/apa7x-check-style.lua|). It prints advisory notes, never an
+error, and \verb|check=strict| does not escalate them. It looks for strings that the book itself prints as a thing to avoid
+(the author(s), (s)he, contractions, wordy phrases, hearing impaired, wheelchair bound, birth sex, Caucasian, sexual preference,
+the homeless and similar), in the running text only: quotation marks, italics, block quotations, code, references, the title page and the
+author note are skipped, and \verb|\apaxcheckignore| silences one passage. It does not check the sole-author ``we'', paragraph length, who versus that,
+singular ``they'' or any judgement (relevance, specificity, intersectionality); it never flags ``subjects'' or ``sample''.
+A quiet log is not proof that the text is bias free: read chapter 5 against your own text.
+
 \section{Recipes}
 Each recipe in \verb|docs/recipes/| is one complete document that compiles (\verb|cd docs/recipes && latexmk <file>|);
 the files \verb|refs.bib| and \verb|sample.png| are shared. Copy the one nearest to your need and edit it.
@@ -139,13 +307,24 @@ File & Shows \\
 \verb|03-landscape-table.tex| & wide table on a landscape page (\verb|apatable*|) \\
 \verb|04-figure-file.tex| & figure from an image file with alt text and note \\
 \verb|05-figure-tikz.tex| & TikZ figure (\verb|\figuregraphic|, works with tagging on) \\
-\verb|06-block-quote.tex| & block quotation of 40 words or more \\
+\verb|06-block-quote.tex| & block quotation of 40 words or more, with \verb|\blockquote| and with \verb|\blockcquote| (citation from the \verb|.bib| file) \\
 \verb|07-seriation.tex| & seriation in a sentence, numbered list \\
 \verb|08-appendix-table.tex| & appendix that contains a table (Table A1) and a table-only appendix (empty title) \\
 \verb|09-authors-affiliations.tex| & several authors and affiliations, author note (\verb|mode=man|) \\
 \verb|10-spanish-paper.tex| & complete Spanish student paper \\
 \verb|11-long-chapter.tex| & long document with front matter, chapters and appendix \\
 \verb|12-all-citations.tex| & cites the 15 source types of \verb|refs.bib| \\
+\verb|13-statistics-quotes.tex| & statistics (\verb|\stat|, \verb|\pval|, \verb|\ci|, \verb|\apaxnum|), quotations (\verb|\textquote|, \verb|\sic|, \verb|\emphadded|, \verb|\epigraph|), \verb|\abbr|, a footnote \\
+\verb|19-thesis-to-article.tex| & a long-mode document turned into a journal manuscript (\verb|mode=man|): commands to delete, \verb|\chapter| to \verb|\section|, author note that names the dissertation (APA 12.1, 2.7) \\
+\verb|20-style-and-bias.tex| & first person, singular they, bias-free language checklist (APA chapters 4 and 5) and the opt-in \verb|checktiers={style}| \\
+\verb|17-legal-references.tex| & the 29 legal examples of APA Chapter 11 (cases, statutes, bills, regulations, patent, constitutions, treaty) from \verb|legal.bib|;
+ court in \verb|organization|, \verb|origdate| for ``1981/1984'', \verb|\isdot| after a title ending in a period, \verb|sortkey| for entries without title;
+ the abbreviations of Table 11.2 are written by hand (APA 11.2) \\
+\verb|legal.bib| & 29 legal entries (\verb|@jurisdiction|, \verb|@legislation|, \verb|@legmaterial|, \verb|@legadminmaterial|, \verb|@patent|, \verb|@constitution|, \verb|@legal|), one for each example of Chapter 11 \\
+\verb|18-legal-es-mexico-colombia.tex| & Spanish legal sources of Mexico and Colombia (ES 11.11, 11.12) from \verb|legal-es.bib|:
+ the manual's whole string in \verb|title| of an \verb|@legal| entry, no final period, \verb|shorttitle| for the in-text name, year in \verb|date|;
+ the reference ends in ``, en <year>.'' (known issue) \\
+\verb|legal-es.bib| & 9 entries (\verb|@legal|), one for each example of ES 11.11 and 11.12 \\
 \verb|refs.bib| & 15 entries: journal article, book, chapter in an edited book, edited book, report, government report,
  webpage, dissertation, conference paper, newspaper article, dataset, software, video, reference work entry, preprint \\
 \bottomrule
@@ -186,6 +365,9 @@ Pass them in \verb|\documentclass[...]{apa7x}|, comma separated (many also work 
   Example: \verb|\documentclass[thousands=point]{apa7x}|
 \item[\texttt{quotes}] Values: curly, guillemets. Default: curly. Modes: all modes. Rules: R-QUOTE-5.
   Example: \verb|\documentclass[quotes=guillemets]{apa7x}|
+\item[\texttt{sentencespace}] Values: one, tex. Default: one. Modes: all modes. Rules: R-PUNCT-1.
+  One space after sentence-end marks; set in the preamble, not as a class option.
+  Example: \verb|\apaxsetup{sentencespace=tex}|
 \item[\texttt{frontnumbers}] Values: roman, arabic. Default: roman. Modes: all modes. Rules: R-LONG-2.
   Example: \verb|\documentclass[frontnumbers=arabic]{apa7x}|
 \item[\texttt{twoside}] Values: true, false. Default: false. Modes: all modes. Rules: R-LONG-5.
@@ -196,6 +378,14 @@ Pass them in \verb|\documentclass[...]{apa7x}|, comma separated (many also work 
   Example: \verb|\documentclass[chapternumbers=true]{apa7x}|
 \item[\texttt{draft}] Values: true, false. Default: false. Modes: all modes. Rules: none.
   Example: \verb|\documentclass[draft=true]{apa7x}|
+\item[\texttt{masked}] Values: true, false. Default: false. Modes: stu, man, jou, long. Rules: R-PUB-5. Masked review: leaves out authors, affiliations, author note, course, instructor and due date on the title page and the PDF Author metadata. The author still masks names, places and self-citations in the text (``(citation omitted)'').
+  Example: \verb|\documentclass[masked=true]{apa7x}|
+\item[\texttt{check}] Values: off, warn, strict. Default: warn. Modes: all modes. Rules: R-NUM-4. Conformance checker: warn lists findings in the log and in the .apax-report file; strict makes them an error at the end (advisory findings never fail); off loads nothing.
+  Example: \verb|\documentclass[check=strict]{apa7x}|
+\item[\texttt{nocheck}] Values: list of rule IDs. Default: empty. Modes: all modes. Rules: R-NUM-4. Switches single checks off by rule ID; repeated use accumulates.
+  Example: \verb|\documentclass[nocheck={R-NUM-4}]{apa7x}|
+\item[\texttt{checktiers}] Values: list of tier names. Default: empty. Modes: all modes. Rules: R-NUM-4. Switches on optional tiers of checks (for example style); their findings are advisory and never an error in check=strict.
+  Example: \verb|\documentclass[checktiers={style}]{apa7x}|
 \item[\texttt{chapterstart}] Values: auto, any, right. Default: auto. Modes: long. Rules: R-LONG-3, R-LONG-5. auto = chapters start on right pages when twoside=true.
   Example: \verb|\documentclass[chapterstart=any]{apa7x}|
 \item[\texttt{tocdepth}] Values: integer. Default: 3. Modes: long. Rules: R-LONG-4.
@@ -223,7 +413,7 @@ Preamble macros set the title page data; the others are used in the text.
   Example: \verb|\course{PSY 201: Research Methods}|
 \item[\texttt{\textbackslash{}instructor}] Signature: \verb|\instructor{text}|. Modes: stu, long. Rules: R-TITLE-6.
   Example: \verb|\instructor{Dr. Jane Smith}|
-\item[\texttt{\textbackslash{}duedate}] Signature: \verb|\duedate{ISO date}|. Modes: all modes. Rules: R-TITLE-7.
+\item[\texttt{\textbackslash{}duedate}] Signature: \verb|\duedate{date}|: an ISO date (YYYY-MM-DD) is printed in the language of the paper; any other text is printed as typed (no formatting commands inside). Modes: all modes. Rules: R-TITLE-7.
   Use: ISO date (YYYY-MM-DD); printed in the language of the paper.
   Example: \verb|\duedate{2026-03-03}|
 \item[\texttt{\textbackslash{}authornote}] Signature: \verb|\authornote{keyval}|. Modes: man, jou, long. Rules: R-TITLE-8.
@@ -272,10 +462,20 @@ Preamble macros set the title page data; the others are used in the text.
 \item[\texttt{\textbackslash{}tablenotemark}] Signature: \verb|\tablenotemark{mark}|. Modes: all modes. Rules: R-TABLE-6.
   Use: Inside the table body, marks the cell for a specific note.
   Example: \verb|Control\tablenotemark{a}|
+\item[\texttt{\textbackslash{}tabref}] Signature: \verb|\tabref{label}|. Modes: all modes. Rules: R-CAP-7.
+  Use: Callout to a table: prints the label word of the document language (Table, Tabla, Figure, Figura), a non-breaking space and the number, as one link. Use it instead of typing the word before \verb|\ref|.
+  Example: \verb|\tabref{tab:means}|
+\item[\texttt{\textbackslash{}figref}] Signature: \verb|\figref{label}|. Modes: all modes. Rules: R-CAP-7.
+  Use: Callout to a figure: prints the label word of the document language (Table, Tabla, Figure, Figura), a non-breaking space and the number, as one link. Use it instead of typing the word before \verb|\ref|.
+  Example: \verb|\figref{fig:means}|
 \item[\texttt{\textbackslash{}stubhead}] Signature: \verb|\stubhead{text}|. Modes: all modes. Rules: R-TABLE-4.
   Use: First cell of the heading row, over an \verb|l| stub column: centers the stub heading while the entries
   below stay flush left. Not for a \verb|c| column. Every table in the starters and recipes uses it.
   Example: \verb|\stubhead{Group} & Mean & $SD$ \\|
+\item[\texttt{\textbackslash{}apaxheaderrows}] Signature: \verb|\apaxheaderrows{n}|. Modes: all modes. Rules: R-A11Y-5.
+  Use: Tables tag their first heading row as header cells (TH) for screen readers. Give \verb|n| when the
+  heading has more rows (decked heading); the setting lasts to the end of the current group.
+  Example: \verb|{\apaxheaderrows{2}\begin{apatable}{Title}{t:x} ... \end{apatable}}|
 \item[\texttt{\textbackslash{}appendix}] Signature: \verb|\appendix|. Modes: all modes. Rules: R-APPX-1, R-APPX-2. Standard LaTeX name that the class redefines.
   Note: Redefined; use \verb|\section{Title}| once per appendix.
   Use: Use after \texttt{\textbackslash printreferences}. One \texttt{\textbackslash section\{Title\}} per appendix; refer to it with \texttt{\textbackslash ref}.
@@ -299,6 +499,24 @@ Preamble macros set the title page data; the others are used in the text.
   Example: \verb|\M{} = 14.2|
 \item[\texttt{\textbackslash{}SD}] Signature: \verb|\SD|. Modes: all modes. Rules: R-EQ-2.
   Example: \verb|\SD{} = 3.1|
+\item[\texttt{\textbackslash{}SE}] Signature: \verb|\SE|. Modes: all modes. Rules: R-EQ-2, R-STAT-4.
+  Use: Spanish documents print the Spanish form (SD: DE, SE: EE, SEM: EEM, LL: LI, UL: LS, CI: IC, df: gl).
+  Example: \verb|\SE{} = 3.1|
+\item[\texttt{\textbackslash{}SEM}] Signature: \verb|\SEM|. Modes: all modes. Rules: R-EQ-2, R-STAT-4.
+  Use: Spanish documents print the Spanish form (SD: DE, SE: EE, SEM: EEM, LL: LI, UL: LS, CI: IC, df: gl).
+  Example: \verb|\SEM{} = 3.1|
+\item[\texttt{\textbackslash{}LL}] Signature: \verb|\LL|. Modes: all modes. Rules: R-EQ-2, R-STAT-4.
+  Use: Spanish documents print the Spanish form (SD: DE, SE: EE, SEM: EEM, LL: LI, UL: LS, CI: IC, df: gl).
+  Example: \verb|\LL{} = 3.1|
+\item[\texttt{\textbackslash{}UL}] Signature: \verb|\UL|. Modes: all modes. Rules: R-EQ-2, R-STAT-4.
+  Use: Spanish documents print the Spanish form (SD: DE, SE: EE, SEM: EEM, LL: LI, UL: LS, CI: IC, df: gl).
+  Example: \verb|\UL{} = 3.1|
+\item[\texttt{\textbackslash{}CI}] Signature: \verb|\CI|. Modes: all modes. Rules: R-EQ-2, R-STAT-4.
+  Use: Roman, not italic (an abbreviation like in \verb|\ci|); Spanish documents print the Spanish form (SD: DE, SE: EE, SEM: EEM, LL: LI, UL: LS, CI: IC, df: gl).
+  Example: \verb|\CI{} = 3.1|
+\item[\texttt{\textbackslash{}df}] Signature: \verb|\df|. Modes: all modes. Rules: R-EQ-2, R-STAT-4.
+  Use: Spanish documents print the Spanish form (SD: DE, SE: EE, SEM: EEM, LL: LI, UL: LS, CI: IC, df: gl).
+  Example: \verb|\df{} = 3.1|
 \item[\texttt{\textbackslash{}tstat}] Signature: \verb|\tstat|. Modes: all modes. Rules: R-EQ-2.
   Example: \verb|\tstat(48) = 2.31|
 \item[\texttt{\textbackslash{}Fstat}] Signature: \verb|\Fstat|. Modes: all modes. Rules: R-EQ-2.
@@ -312,12 +530,39 @@ Preamble macros set the title page data; the others are used in the text.
 \item[\texttt{\textbackslash{}chisq}] Signature: \verb|\chisq|. Modes: all modes. Rules: R-EQ-2.
   Note: Upright Greek chi squared.
   Example: \verb|\chisq(2) = 6.1|
+\item[\texttt{\textbackslash{}apaxnum}] Signature: \verb|\apaxnum{value}|. Modes: all modes. Rules: R-NUM-9, R-LANG-3.
+  Note: Public number formatter: language separators, leading zero kept, real minus. The star form gives no thousands separator (6.38 exceptions). Input: plain digits, point as decimal mark, no commas (else a warning and the text is printed unchanged). The zero prints as typed: type .35 for statistics that cannot exceed 1 (6.36), or use \verb|\stat|/\verb|\pval|.
+  Example: \verb|\apaxnum{1234.5}|
+\item[\texttt{\textbackslash{}apaxunit}] Signature: \verb|\apaxunit*{number}{symbol}|. Modes: all modes. Rules: R-ABBR-4, R-ABBR-5.
+  Note: Number (through \verb|\apaxnum|), a non-breaking space and the unit symbol; no plural, no period. Known symbols: hr or h (hr in English, h in Spanish), in (in. / pulg.; a period typed after it is dropped), deg, degC, degF, pct, ug, um, ohm, angstrom; any other symbol prints as given. Upright in math. The class does not define \verb|\unit|, so \verb|siunitx| keeps its own (APA 7 sections 6.27, 6.28, 6.44).
+  Example: \verb|\apaxunit{3}{in}|
+\item[\texttt{\textbackslash{}ci}] Signature: \verb|\ci{level}{LL}{UL}|. Modes: all modes. Rules: R-STAT-3, R-STAT-P604-a.
+  Note: 95\% CI [LL, UL]; ES IC 95\% [LI, LS]; \verb|\ci*{LL}{UL}| prints the interval alone for a series with the same level. Limits follow the input rules of \verb|\apaxnum| (plain digits, point as decimal mark) and print with the document's decimal mark and a true minus; the zero prints as typed (.35 for a value that cannot exceed 1). Class choice, not APA: with \verb|decimal=comma| the limits are separated by a semicolon.
+  Example: \verb|\ci{95}{0.35}{0.95}|
 \item[\texttt{\textbackslash{}stat}] Signature: \verb|\stat{value}|. Modes: all modes. Rules: R-NUM-2.
   Note: Value that cannot exceed 1: no leading zero, language decimal mark.
   Example: \verb|\stat{.31}|
 \item[\texttt{\textbackslash{}pval}] Signature: \verb|\pval{value}|. Modes: all modes. Rules: R-NUM-3.
   Note: p = .043; below .001 prints p < .001.
   Example: \verb|\pval{.043}|
+\item[\texttt{\textbackslash{}epigraph}] Signature: \verb|\epigraph[citation]{text}{credit}|. Modes: all modes. Rules: R-QUOTE-12.
+  Note: Epigraph block, 0.5 in, no marks; credit flush right after an em dash, or the citation in parentheses after the text.
+  Example: \verb|\epigraph{Text.}{Full Name, \textit{Title}}|
+\item[\texttt{\textbackslash{}orcidid}] Signature: \verb|\orcidid{name}{id}|. Modes: man, jou, long. Rules: R-TITLE-9.
+  Note: One ORCID line for the orcid key of \verb|\authornote|: name, iD symbol and the full https://orcid.org/ URL as one link; one indented paragraph per call.
+  Example: \verb|\authornote{orcid={\orcidid{Ana Lopez}{0000-0002-1825-0097}}}|
+\item[\texttt{\textbackslash{}sic}] Signature: \verb|\sic|. Modes: all modes. Rules: R-QUOTE-10.
+  Note: Prints one space and [sic] with sic in italic; write it right after the source error in a quotation, as \verb|\sic{}| (with braces) when text follows.
+  Example: \verb|care for there\sic{} pets|
+\item[\texttt{\textbackslash{}emphadded}] Signature: \verb|\emphadded|. Modes: all modes. Rules: R-QUOTE-7.
+  Note: Prints one space and [emphasis added] (ES [énfasis añadido]); write it right after the words you italicized in a quotation, as \verb|\emphadded{}| (with braces) when text follows.
+  Example: \verb|\textit{never}\emphadded|
+\item[\texttt{\textbackslash{}eqnref}] Signature: \verb|\eqnref{label}|. Modes: all modes. Rules: R-EQ-4.
+  Note: Full-word reference to a numbered equation (Equation 3; ES Ecuación 3), linked; \verb|\eqref| prints only (3).
+  Example: \verb|\eqnref{eq:one}|
+\item[\texttt{\textbackslash{}abbr}] Signature: \verb|\abbr*[keys]{ABBR}{full term}|. Modes: all modes. Rules: R-ABBR-1, R-ABBR-2, R-ABBR-3.
+  Note: First use prints the full term and (ABBR), later uses print ABBR (section 6.25). The star form (or key \verb|plural|) adds a lowercase s without apostrophe (IQs, EN and ES section 6.26); \verb|longplural=...| gives the long plural for a first use; siglas that do not change in the plural (ES: las ONG) use plain \verb|\abbr|. Key \verb|paren| inside parentheses (square brackets). Each table and figure has its own scope, title included (section 7.15). Class decision: the abstract has a scope of its own. A heading prints the full term. The count is logged as \texttt{abbr-ABBR}.
+  Example: \verb|\abbr{ADHD}{attention-deficit/hyperactivity disorder}|
 \item[\texttt{\textbackslash{}chaptermark}] Signature: \verb|\chaptermark{title}|. Modes: long (exists only there). Rules: R-LONG-3.
   Note: No-op mark hook (running heads are not chapter based).
   Use: Defined only for compatibility; ignore it.
@@ -330,6 +575,22 @@ Preamble macros set the title page data; the others are used in the text.
   Note: Preamble only. Optional PDF /Subject.
   Use: Preamble only.
   Example: \verb|\apaxpdfsubject{Sleep and memory study}|
+\item[\texttt{\textbackslash{}apaxchecksuspend}] Signature: \verb|\apaxchecksuspend|. Modes: all modes. Rules: R-NUM-4.
+  Note: Paragraphs set until \verb|\apaxcheckresume| are not checked (nestable).
+  Use: Put it between paragraphs, e.g. around a quotation that must be wrong on purpose.
+  Example: \verb|\apaxchecksuspend|
+\item[\texttt{\textbackslash{}apaxcheckresume}] Signature: \verb|\apaxcheckresume|. Modes: all modes. Rules: R-NUM-4.
+  Note: Ends one \verb|\apaxchecksuspend|.
+  Use: Put it between paragraphs.
+  Example: \verb|\apaxcheckresume|
+\item[\texttt{\textbackslash{}apaxcheckignore}] Signature: \verb|\apaxcheckignore{text}|. Modes: all modes. Rules: R-NUM-4.
+  Note: Typesets the text as usual; no conformance check reads it.
+  Use: For a mention of a term or an example of a mistake that must stay as written.
+  Example: \verb|\apaxcheckignore{the form 50 \% is wrong}|
+\item[\texttt{\textbackslash{}apaxcheckload}] Signature: \verb|\apaxcheckload{area}|. Modes: all modes. Rules: R-NUM-4.
+  Note: Loads an extra check plugin apa7x-check-AREA.lua.
+  Use: Preamble.
+  Example: \verb|\apaxcheckload{text}|
 \end{description}
 
 \subsection{Environments}
@@ -381,6 +642,8 @@ Keys of \verb|\authornote{key={value},...}| (modes: man, jou, long; ignored with
   Example: \verb|\authornote{disclosures={We have no known conflict of interest to disclose.}}|
 \item[\texttt{correspondence}] Modes: man, jou, long. Rules: R-TITLE-8.
   Example: \verb|\authornote{correspondence={Ana Lopez, University of Somewhere. Email: ana@example.org}}|
+\item[\texttt{email}] Modes: man, jou, long. Rules: R-TITLE-9.
+  Example: \verb|\authornote{correspondence={Ana Lopez, University of Somewhere}, email={ana@example.org}}|
 \end{description}
 
 \section{Errors and fixes}

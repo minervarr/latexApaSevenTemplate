@@ -1,0 +1,45 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 2
+% chktex-file 10
+% chktex-file 17
+% chktex-file 18
+% chktex-file 36
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en,checktiers={style}]{apa7x}
+\addbibresource{tests/check-style/style.bib}
+\begin{document}
+
+\section{Method}
+Same words, legitimate senses. A between-subjects design used a sample of subjects, as did a between-samples estimate. The high school seniors and the college seniors completed the task. Sexual and gender minorities took part, and the model failed to converge. An Oriental rug lay there, with alcoholic beverages, invalid data, the poor quality of the audio, and a write-up. The family-based, early-onset and only-child groups differ. Mr. O'Brien used the student's work for its purpose, and the Smiths' house was far; self-esteem, self-regulation, self-report, self-reported and self-harm scales, opposite-sex twins, a data base rate and the data base rates, the self psychology of the data set and the data indicate that the criteria were met.
+
+The wheelchair user and the person who is hard of hearing joined older adults, Asian American participants, Black and White participants, people experiencing homelessness and mothers who receive TANF benefits. Sex assigned at birth was recorded and they gave their pronouns. Scores between 2.5 and 4.0 were kept, and both the first and the second task were short, with the email on the website in the database; the author of the scale (Doe, 2020) agreed that the authors had said so.
+
+A participant said \enquote{the elderly can't wait; it's the homeless, e-mail, a sum total, at the present time} (Doe, 2020, p. 4). Another said \enquote{we're gonna go, (s)he said, Caucasian, birth sex}.
+
+The title \emph{A Study of the Elderly and the Homeless} and \emph{Can't Stop, E-mail, schizophrenics} are works.
+
+\begin{quote}
+The elderly and the homeless can't wait; it's the gays, Caucasian, homosexual, birth sex, e-mail, at the present time, a sum total, the author(s), between 2.5-4.0, the data is clean, randomly-assigned, and brand™ words stay as the source wrote them here (Doe, 2020, p. 5).
+\end{quote}
+
+Typewriter \texttt{the elderly can't wait, e-mail, he/she, randomly-assigned} and \verb|the homeless, (s)he| are code.
+\begin{verbatim}
+the elderly can't wait; e-mail; he/she; birth sex; a sum total; brand™
+\end{verbatim}
+\apaxcheckignore{The elderly, the gays, can't, e-mail, he/she, birth sex, at the present time, between 2.5-4.0 and brand™.}
+
+\begin{apatable}{Table of the elderly}{tab:silent}
+\begin{tabular}{ll}
+\toprule
+Group & Note \\
+at the present time & don't know e-mail a sum total \\
+\bottomrule
+\end{tabular}
+\tablenote{Style words in a table, e.g., randomly-assigned.}
+\end{apatable}
+
+See Table~\ref{tab:silent} and \parencite{doe2020}.
+
+\printreferences
+\end{document}

@@ -1,0 +1,38 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Esqueleto: artículo de réplica (manual \S1.4, \S3.10). Sustituye el cuerpo de una plantilla; véase scripts/new-paper.sh.
+% Una réplica sigue la estructura de un estudio cuantitativo (\S1.1) y añade una comparación con el estudio original. Los nombres de los encabezados son sugerencias.
+% Resumen (\S2.9, \S3.3): edítelo en el preámbulo. Indica el tipo de réplica (directa, aproximada o conceptual), su alcance, el estudio o estudios originales y las conclusiones generales.
+% Desde aquí empieza el texto del trabajo.
+% Encabezado de nivel 1: \section. Nivel 2: \subsection. Nivel 3: \subsubsection. Niveles 4 y 5: \paragraph y \subparagraph.
+% Citas: \parencite{clave} da (Autor, año); \textcite{clave} da Autor (año). Las claves vienen de refs.bib.
+% El trabajo empieza directamente con el texto: sin encabezado "Introducción" (el título hace de encabezado de nivel 1, \S2.27).
+% Introducción (manual \S3.4): el estudio original, por qué merece una réplica y las hipótesis en tres grupos: primarias planificadas, secundarias planificadas y exploratorias (\S1.12).
+Escriba aquí el párrafo inicial. Nombre el estudio original y diga por qué vale la pena replicarlo.
+El sueño favorece el aprendizaje \parencite{grady2019}. Según \textcite{jackson2019}, las diferencias entre grupos importan para interpretar los resultados.\footnote{Las notas al pie son opcionales; escriba aquí un comentario breve.}
+Otros trabajos relacionados aparecen en \parencite{garcia2020,fernandez2018}.
+\section{Método}
+% Método (manual \S1.4, \S3.10): diga si es una réplica directa (exacta o literal), aproximada o conceptual y describa cada variación respecto del estudio original.
+% Informe la aprobación del comité de ética institucional y el consentimiento informado obtenido (\S1.11).
+\subsection{Tipo de réplica}
+Indique el tipo de réplica y qué se mantuvo o se cambió.
+\subsection{Comparación con el estudio original}
+% \S3.10: compare los procedimientos de reclutamiento, las características de los participantes, la instrumentación (incluidos los cambios en las medidas, como la traducción, y sus propiedades psicométricas) y el modo de administración.
+Compare el estudio original con este (\textcite{ortega2019} describe una muestra similar).
+\subsection{Participantes}
+Describa los participantes, el tamaño de la muestra y el razonamiento de potencia.
+\subsection{Procedimiento}
+Describa lo que hicieron los participantes, en el orden en que ocurrió.
+\section{Resultados}
+% Resultados (manual \S3.7, \S3.10): informe los mismos análisis del estudio original y los análisis adicionales o distintos, con tamaños del efecto e intervalos de confianza. Diga qué reglas usó para decidir hasta qué punto se replicaron los resultados originales.
+Informe primero los resultados de los análisis originales y después los demás.
+\section{Discusión}
+% Discusión (manual \S3.8, \S3.10): diga hasta qué punto se replicaron los hallazgos originales y qué diferencias entre los estudios podrían explicar cualquier divergencia; después las limitaciones y las implicaciones.
+Interprete los resultados frente al estudio original, indique las limitaciones y sugiera qué hacer después.
+Véase el~\ref{app:a} para los materiales.
+% La lista de referencias, generada por biber a partir de refs.bib. Debe ir antes de los apéndices.
+\printreferences
+
+% Apéndices: \appendix y luego un \section por apéndice. \ref{etiqueta} imprime la palabra (Apéndice); la letra aparece solo con dos o más apéndices (Apéndice A). No escriba usted la palabra.
+\appendix
+\section{Materiales}\label{app:a}
+Ponga aquí el material demasiado largo para el texto (instrucciones, tablas adicionales).

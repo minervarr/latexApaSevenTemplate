@@ -1,0 +1,4 @@
+# R-PUNCT-6 (spaced dash, hyphen range), R-PUNCT-1, R-PUNCT-8 warn
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py punct-en "^warn\\tR-PUNCT-6\\t.*as we saw" "^warn\\tR-PUNCT-6\\t.*pp\. 4-7" "^advisory\\tR-PUNCT-1\\t.*good,lovely" "^warn\\tR-PUNCT-8\\t.*Figure 1\) \(see Table 2" "^warn\\tR-PUNCT-8\\t.*full scale"

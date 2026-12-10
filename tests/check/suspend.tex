@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+
+\begin{document}
+Before 1 \% (flagged).
+
+\apaxchecksuspend
+
+Inside, 2 \% is not checked.
+
+\apaxchecksuspend
+
+Nested, 3 \% is not checked.
+
+\apaxcheckresume
+
+
+Still suspended, 4 \% is not checked.
+
+\apaxcheckresume
+
+
+After, 5 \% is flagged.
+\end{document}

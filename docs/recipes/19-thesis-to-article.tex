@@ -1,0 +1,71 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Recipe: turn a long-mode document (thesis, dissertation, report) into a journal manuscript (mode=man) (R-PUB-1, R-PUB-2, R-MODE-2, R-LONG-1).
+% APA 7, section 12.1 (EN and ES): the second strategy reformats the finished work to the scope and style of an article.
+% The class only does the mechanical part; what to cut is the author's decision (checklist of section 12.1 in docs/usage.tex).
+%
+% Changes in the preamble and the front matter:
+%   1. mode=long -> mode=man (use mode=jou if the journal asks for the two-column look of a printed article).
+%   2. Delete the commands that exist only in mode=long: \documenttype, \submissionnote, \duedate, \dedication,
+%      \acknowledgments, \approvalpage, \tableofcontents, \listoftables, \listoffigures (\dedication alone stops
+%      the build in man mode). \frontmatter, \mainmatter, \backmatter and the options chapternumbers, chapterstart,
+%      frontnumbers, headingnumbers, tocdepth, twoside and innermargin go too.
+%   3. Add what a manuscript needs: \shorttitle (running head), \keywords, and an author note with the
+%      disclosure that the article is based on the dissertation (section 2.7; the dissertation is not cited in the text).
+%      Thanks to people go in the author note as plain text, not in \acknowledgments.
+% With headingnumbers off (default) \ref to a section prints nothing in man mode, so write the name of the section in words.
+% Changes in the body:
+%   4. \chapter -> \section (Level 1 in man mode); \section -> \subsection; \subsection -> \subsubsection. Five levels at most.
+%   5. The introduction needs no heading (R-TEXT-3), so the first chapter loses its \chapter line.
+%   6. Drop \include and chapters/: one file, or \input for parts. The folder chapters/ in the output folder is no longer needed.
+%   7. \appendix works the same. If the journal wants tables and figures at the end, add floats=end to the options.
+% The check=... and the bibliography stay as they are; the journal may need a preprint statement or a cover letter,
+% which the class does not print (section 12.23; write it in the preprint server or the cover letter).
+% Build: cd docs/recipes && latexmk 19-thesis-to-article.tex
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=man,lang=en]{apa7x}
+\addbibresource{refs.bib}
+\title{Sleep and Memory in College Students}
+\shorttitle{Sleep and memory}
+\author{Ana Lopez}
+\affiliation{Department of Psychology, University of Somewhere}
+\authornote{disclosures={This article is based on the doctoral dissertation of Ana Lopez, University of Somewhere. We have no known conflict of interest to disclose.}, correspondence={Ana Lopez, Department of Psychology, University of Somewhere. Email: ana@example.org}}
+\keywords{sleep, memory, students}
+\begin{abstract}
+This abstract has one paragraph of 150 to 250 words in a real manuscript. It states the problem, the method, the main results and the conclusion of the one study that the article keeps.
+\end{abstract}
+\begin{document}
+\maketitle
+% The first chapter of the thesis (Introduction) loses its heading; it is shortened to the pertinent references and ends with the aims.
+Sleep supports learning \parencite{grady2019}. \textcite{jackson2019} agrees. This study tests whether one night of sleep improves recall.
+
+\section{Method}
+% Was \chapter{Method}. Short: enough to understand how the data were collected, the rest goes to supplemental materials.
+The next paragraph describes the participants. Table~\ref{tab:art} shows their groups.
+\subsection{Participants}
+% Was \section{Participants}.
+Fifty students took part.
+\begin{apatable}{Participants by Group}{tab:art}
+  \begin{tabular}{@{}lC@{}}
+    \toprule
+    \stubhead{Group} & $n$ \\
+    \midrule
+    Sleep & 25 \\
+    No sleep & 25 \\
+    \bottomrule
+  \end{tabular}
+\end{apatable}
+
+\section{Results}
+% Was \chapter{Results}. Only the results that answer the research questions.
+The sleep group recalled more words than the no-sleep group.
+
+\section{Discussion}
+% Was \chapter{Discussion}; adjusted to the results that remain.
+The interpretation follows the results kept above.
+
+\printreferences
+
+\appendix
+\section{Sample Questionnaire}\label{app:q}
+Material that does not fit in the article goes here or in the supplemental materials.
+\end{document}

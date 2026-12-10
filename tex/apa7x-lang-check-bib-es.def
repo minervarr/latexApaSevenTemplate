@@ -1,0 +1,8 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% apa7x-lang-check-bib-es.def -- Spanish messages of the bibliography checks (P6-16).
+% Rules: R-CITE-3, R-CITE-P616-a, R-CITE-1.
+% Plain text only (the Lua core prints it as it is).
+\ProvidesFile{apa7x-lang-check-bib-es.def}[2026/12/08 v0.1.0 apa7x check strings, bib (es)]
+\apax@defstr{chk-bib-uncited}{Esta entrada está en la lista de referencias pero ninguna cita la usa; toda entrada debe citarse en el texto, así que cítela o quítela de la lista.}
+\apax@defstr{chk-bib-missing}{Esta clave citada no está en ningún archivo .bib, así que la cita no tiene entrada en la lista de referencias; revise la clave o agregue la entrada.}
+\apax@defstr{chk-bib-empty}{La lista de referencias está vacía porque no se cita nada aunque hay un archivo .bib con entradas; cite las obras que usó, o use \string\nocite{} para una obra que cita de otro modo.}

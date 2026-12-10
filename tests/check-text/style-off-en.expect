@@ -1,0 +1,4 @@
+# the style tier is off by default: R-CAP-1 stays silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-text/report_has.py style-off-en --none

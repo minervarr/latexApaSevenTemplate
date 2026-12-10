@@ -1,0 +1,5 @@
+# R-CAP-5 in Spanish: title case copied from English
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py case-es "^advisory\\tR-CAP-5\\t"
+script: python3 tests/check-structure/report_has.py case-es "Efectos De La Intervención"

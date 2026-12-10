@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-11.2
+% title: Recipe and guide text for legal references (Chapter 11)
+% phase: P6
+% status: done
+% depends_on: [P6-11.1, P6-05.3, P6-05.5]
+% owned_files:
+%   - docs/recipes/17-legal-references.tex
+%   - docs/recipes/legal.bib
+%   - docs/citations.tex
+%   - docs/known-issues.tex
+%   - docs/ai-guide.tex
+%   - tests/citations/legal-en.tex
+%   - tests/citations/legal-en.expect
+% rules: [R-LEGAL-1, R-LEGAL-2, R-LEGAL-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11.2 --- Recipe and guide text for legal references (Chapter 11)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Findings F-P611-3 to F-P611-7, F-P611-9 to F-P611-11. biblatex-apa renders legal entries correctly only with the right fields; the docs show one case. Write the verified recipe (A1).
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-11.tex| (findings and evidence); \verb|docs/spec/apa7-rules.tex|
+  \item test documents of the review: \verb|build/P6-11/| (\verb|fin-en.tex|, \verb|fin.bib|, \verb|attr-en.tex|)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item \verb|docs/recipes/17-legal-references.tex| with \verb|legal.bib| covering ex.\ 1--29 of Chapter 11 using the verified fields: court in \verb|organization| and year in \verb|date|; case with appeal via \verb|citation={{563 F. Supp. 322 (D. Kan. 1981)}, {\emph{aff'd}}, {727 F.2d 888}}|, \verb|organization|, \verb|date| and \verb|origdate| (in-text 1981/1984); \verb|origdate|+\verb|date| for 1971 \& rev.\ 2009''; \verb|shorttitle| for the in-text name; \verb|\isdot| after a title ending in a period (Inc.'') so the comma before the year stays; patent with \verb|type={U.S. Patent}| and \verb|publisher={{U.S. Patent and Trademark Office}}|; \verb|source={senate}|, \verb|type={resolution}|; \verb|sortkey| for constitutions; \verb|\_\_\_| for the blank page number; no \verb|citation+an| (ignored by biblatex-apa 9.20).
+  \item Add the same to \verb|docs/citations.tex| and the limits to \verb|docs/known-issues.tex| (narrative forms of constitutions, resolutions and executive orders are written by hand; ES dates; \verb|date={1981/1984}| is a range).
+  \item List the recipe in \verb|docs/ai-guide.tex| (required by \verb|scripts/check_ai_guide.py|) with the Table 11.2 abbreviations.
+  \item Test \verb|tests/citations/legal-en|: reference and in-text strings for the entries above.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The recipe compiles clean and every example prints as in the book (text of the output compared in the test).
+  \item[$\boxtimes$] The test fails without the bib fields (for example without \verb|\isdot| the comma is missing).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-11: created by the review P6-11.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-11-2: claimed. Added docs/recipes/legal.bib (29 entries, one per example of Chapter 11, plus the state constitution string scconst declared in the preamble) and docs/recipes/17-legal-references.tex; section ``Legal references (Chapter 11)'' in docs/citations.tex with the field devices and book comparison; known-issues entries (narrative forms, field devices, constitution warning, state strings, long and short forms, amendment order, space before the semicolon); two rows in docs/ai-guide.tex; entry 17-legal-references in tests/recipes/build_recipes.py (shared append). Changes found while compiling: sortkey with the real name puts entries without title (S. Res., H.R. Rep., constitutions) in their alphabetical place (the numeric sortkey of the task text sorts them as a block); the title needs ``Inc.\isdot'' (with the period); a plain underscore in url (not \_). Parenthetical citations and list entries of all 29 examples print as the book; narrative forms of an executive order and of constitutions differ and are pinned with comments (known issue F-P611-10). Test: tests/citations/legal-en now cites the 29 keys (parenthetical || narrative) and checks the list; without \isdot, organization and origdate (copy of the bib in build/P6-11.2/neg) the checks for ``Inc., 1991'', ``(N.D. Ohio 2001)'' and ``1971 \& rev.\ 2009'' fail. Open: the biblatex warning for empty type of constitutions (documented); no Spanish recipe (tests/citations/legal-es belongs to P6-11.1).
+2026-12-08 worker-p6-11-2: reviewer doc fixes: note on optional URLs, example 24 inconsistency of the book, warning note reworded (R-REF-8), Spanish form of the scconst string, known-issues entry for the missing Spanish legal recipe (P6-11.3). Docs only; chktex clean.
+2026-12-08 orchestrator (review): independent reviewer approved (all 29 entries and parenthetical citations match Chapter 11; differences flagged in three places); five doc notes added after review. Orchestrator ran make test T=citations: 21 tests, 0 failed (one earlier run failed while another worker was editing a shared module). Done.
+\end{document}

@@ -25,6 +25,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# P6-04.8: content macros that must be both defined in tex/ and listed in api.json. The two-way comparison
+# alone would pass if one of them were removed from both places.
+REQUIRED_MACROS = ["epigraph", "sic", "emphadded", "eqnref", "apaxnum", "ci", "abbr", "stat", "pval", "seriation"]
 NAME = r"[A-Za-z]+(?![A-Za-z@_:])\*?"
 
 
@@ -124,6 +128,11 @@ def main():
                 problems.append(f"in api.json but not defined in tex/ [{section}]: {show(n)}")
             if item.get("status") != "implemented" and section not in ("options", "authornote_keys"):
                 problems.append(f"status is '{item.get('status')}', not 'implemented' [{section}]: {show(n)}")
+    for n in REQUIRED_MACROS:
+        if n not in new["macros"]:
+            problems.append(f"required macro not defined in tex/: \\{n}")
+        if "\\" + n not in listed("macros", "name"):
+            problems.append(f"required macro not in api.json: \\{n}")
     if problems:
         print("check_api: docs/api.json and the class have drifted apart:", file=sys.stderr)
         for p in problems:

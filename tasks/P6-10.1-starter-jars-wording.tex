@@ -1,0 +1,85 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-10.1
+% title: Starters teach the wrong abstract advice, wrong Method nesting and no ethics or reporting prompts
+% phase: P6
+% status: done
+% depends_on: [P6-10, P6-06.3]
+% owned_files:
+%   - templates/stu-en/main.tex
+%   - templates/stu-es/main.tex
+%   - templates/man-en/main.tex
+%   - templates/man-es/main.tex
+%   - templates/jou-en/main.tex
+%   - templates/jou-es/main.tex
+%   - templates/long-en/main.tex
+%   - templates/long-es/main.tex
+%   - templates/long-en/chapters/
+%   - templates/long-es/chapters/
+%   - tests/jars/
+% rules: [R-ABS-4, R-HEAD-10, R-JARS-1, R-ETH-2, R-ETH-8]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-10.1 --- Starters: abstract wording, Method nesting, ethics and reporting prompts}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Fix the text of the eight starters so that what they tell the author agrees with the book (findings F-P610-1 to F-P610-5 of \verb|docs/review/P6-10.tex|). The starters are the first thing an author and an agent copy; a wrong sentence in them is repeated in every paper.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-10.tex| (findings and the wording proposed for the rules R-JARS-2 to R-JARS-4)
+  \item Manual \S2.9 (abstract length), \S3.3 (abstract standards), \S2.27 (headings), \S3.4 and \S3.6--3.8 (Introduction, Method, Results, Discussion), \S1.11, \S1.20, \S1.25 (ethics). Spanish: same section numbers.
+  \item Another task may also edit the starters (P6-01 to P6-06 and P5-03.7 list changes to them): do your edit on top of the current files and keep theirs.
+\end{itemize}
+
+\section{Evidence}
+\begin{itemize}
+  \item F-P610-1: the abstract placeholder of \verb|stu|, \verb|man|, \verb|jou| and \verb|long| in English, and \verb|man|, \verb|jou|, \verb|long| in Spanish, ends with ``without citations'' (``sin citas''). \S3.3 (``accurate'') says: if the study extends or replicates earlier research, cite the work with an author--date citation. The class already prints a citation inside the abstract correctly (test document \verb|build/P6-10/t3.tex|, page 2).
+  \item F-P610-2: the same placeholder says ``150 to 250 words''. \S2.9 gives only a maximum (``typically no more than 250 words''); the lower bound is not in the book.
+  \item F-P610-3: in \verb|stu|, \verb|man| and \verb|jou| (EN and ES) \emph{Procedure} is a Level~3 heading (\verb|\subsubsection|) under the Level~2 \emph{Participants}, so the starter teaches that Procedure is a part of Participants and shows a lone Level~3 under a Level~2 without siblings. The \verb|long| starter has Participants and Procedure as sibling headings. \S2.27: subsections of one level are siblings; the first subsection level of a section is Level~2.
+  \item F-P610-4: the starters have no prompt for the content the book asks for in Method, Results and Discussion (institutional review and consent, \S1.11 and \S3.6; effect sizes and confidence intervals, \S3.7; hypotheses grouped as planned primary, planned secondary and exploratory, \S3.4 and \S1.12; limitations, \S3.8).
+  \item F-P610-5: the author-note placeholder says ``We have no known conflict of interest to disclose.'' (it is the sentence of the book's Figure~2.3). It is a statement the author makes; \S1.20 asks the author to decide. A starter that already contains it is easy to leave unchanged.
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Abstract placeholder (all eight starters, EN and ES): ask for ``no more than 250 words'' (``no más de 250 palabras''); list the items of \S3.3 for an empirical paper in the order of the book (problem and main hypotheses; participants or data sources; method: design, analytic strategy, data collection, sample size, measures, secondary-data statement; findings with effect sizes and confidence intervals; conclusions and implications); say that an author--date citation is allowed when the study extends or replicates earlier work. The text stays a placeholder the author replaces. For \verb|stu| keep the comment that the abstract is optional (R-ABS-6).
+  \item Method skeleton (\verb|stu|, \verb|man|, \verb|jou|, EN and ES): \emph{Participants} and \emph{Procedure} are both Level~2 (\verb|\subsection|). Keep one Level~3 example only where it shows a real nesting (for example \emph{Measures} with a Level~3 under it in the Method section), or none; the starter must not skip or invert a level (R-HEAD-10). Keep the number of headings small.
+  \item Add short comments (comments, not printed text; English and Spanish) with the prompts of finding F-P610-4: institutional review board and informed consent in Method; effect size and confidence interval next to each inferential test in Results (R-STAT-3); hypotheses grouped as planned primary, planned secondary and exploratory (post hoc) at the end of the Introduction; limitations and implications in Discussion. Each comment cites the section (\S) so the author can look it up. No literal text is added to the PDF.
+  \item Author-note comment: say that the sentence on conflict of interest is a placeholder the author must confirm or replace, and that study registration, previous publication of the data, funding and acknowledgments also go in the \verb|disclosures| text (\S2.7: separate paragraphs with \verb|\par|). Do not change the \verb|disclosures| text itself.
+  \item Do not add manual spacing (AGENTS \S7). The \verb|long| chapters get the same Method nesting fix and prompts where they apply.
+  \item Tests in \verb|tests/jars/|: build every starter and check with \verb|pdftotext| and the \verb|.expect| format that (a) the abstract text no longer contains ``without citations''/``sin citas'', (b) in the Method section the headings Participants and Procedure are at the same level (compare the heading font size or the bookmark outline), (c) the log has no \verb|apa7x Warning|. Also a plain source check (a small \verb|script:| test, see how \verb|tests/table/check_stub.py| is wired) that fails if a starter contains the string ``without citations'' or ``sin citas''.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] No starter says ``without citations'' or ``150 to 250''; the placeholder follows \S3.3 and \S2.9 in both languages.
+  \item[$\boxtimes$] \emph{Participants} and \emph{Procedure} are siblings in \verb|stu|, \verb|man| and \verb|jou| (EN and ES).
+  \item[$\boxtimes$] The ethics and reporting prompts exist as comments, with \S references, in both languages; the printed PDF of each starter is unchanged apart from the abstract and heading changes.
+  \item[$\boxtimes$] The tests fail on the old starters and pass on the new ones; \verb|make test| and \verb|make lint| pass; golden snapshots updated only where a starter page changed, with the reason in the Log.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-10.1; APAX_TEST_OUT=build/P6-10.1 make test T=jars
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-10: created by the review P6-10.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-07 worker-p6-10-1: all eight starters: abstract placeholder asks for no more than 250 words and lists the items of the abstract section; Procedure is Level 2 beside Participants (stu, man, jou); prompt comments for hypotheses, review board and consent, effect sizes, limitations; author-note comment on the placeholder conflict sentence; long chapters get the same prompts. New test tests/jars/starters (source check, tests/jars/starters.py). It would fail on HEAD, which contains ``150 to 250'' and ``without citations'' (checked with git grep, script not run on HEAD). Passes after. Starters built by hand into build/P6-10.1/ex (all ok, no warnings); make examples shared build/examples was clobbered by a parallel run.
+2026-12-07 worker-p6-10-1: review fixes: secondary-data item added to the abstract placeholder; ``only'' dropped from the citation advice; exemption wording removed from the Method prompt; Introduction prompt no longer fixes a position. Test script extended for all four.
+2026-12-07 orchestrator (review): independent reviewer approved after four wording fixes; orchestrator checked the new text and rebuilt stu-en and man-es (rc 0). Done.
+\end{document}

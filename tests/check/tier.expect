@@ -1,0 +1,4 @@
+# an optional tier is switched on by checktiers; its findings are advisory (the build passes in warn mode)
+build: ok
+log-has: Package apa7x Info: \[R-TEST-6\] Test style tier
+script: python3 tests/check/report_has.py tier "^advisory\\tR-TEST-6\\t" "^warn\\tR-NUM-4\\t"

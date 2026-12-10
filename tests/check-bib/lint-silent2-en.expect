@@ -1,0 +1,4 @@
+# good data and every exception of the linter stay silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/lint_has.py lint-silent2.bib --none

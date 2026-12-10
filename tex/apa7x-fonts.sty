@@ -1,9 +1,13 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
+% chktex-file 18
+% chktex-file 37
 % apa7x-fonts.sty -- text font, size, math font and fallback chain.
 % Owner task: P1-02.
 % Rules implemented: R-FONT-1 (allowed fonts and sizes), R-FONT-2 (one font throughout),
 %   R-FONT-3 (Times-like 12 pt default), R-FONT-5 (footnote size), R-FONT-6 (matching math font),
-%   R-FONT-7 (monospace code at 10 pt: \texttt and verbatim).
+%   R-FONT-7 (monospace code at 10 pt: \texttt and verbatim),
+%   R-FONT-P604-a (characters missing from the text font come from the math font; a character
+%   found in no font gives a class warning at the end of the run).
 %
 % Public results (read by other modules):
 %   \apax@fontsize   the base text size as a length text, e.g. 12pt (P1-01 uses it for line spacing)
@@ -15,6 +19,25 @@
 \ProvidesPackage{apa7x-fonts}[2026/12/05 v0.1.0 apa7x module fonts]
 \RequirePackage{fontspec}
 \RequirePackage{unicode-math}
+
+% R-FONT-P604-a: a character found in no font is collected by the glyph_not_found callback
+% (called when the page is shipped out) and reported once as a class warning after the last
+% page. Plain catcodes here: Lua needs the percent sign (string.char(37)) and the hash sign.
+\directlua{
+  apax_lost = {}
+  apax_lost_list = {}
+  luatexbase.add_to_callback("glyph_not_found",
+    function(id, char)
+      local f = font.getfont(id)
+      local name = (f and (f.fullname or f.name)) or "?"
+      local key = char .. "/" .. name
+      if not apax_lost[key] then
+        apax_lost[key] = true
+        table.insert(apax_lost_list,
+          string.format("U+" .. string.char(37) .. "04X (", char) .. utf8.char(char) .. ") in " .. name)
+      end
+    end, "apax.glyph_not_found")
+}
 
 \ExplSyntaxOn
 
@@ -69,6 +92,42 @@
       }
   }
 
+% R-FONT-P604-a: characters missing from the text font (Greek letters, math signs typed in
+% text) are taken from the matching math font, upright, through the luaotfload fallback
+% feature. The file is found from the first existing family of the math chain.
+\tl_new:N \l__apax_fallback_file_tl
+\tl_new:N \l__apax_fallback_math_tl
+\cs_new_protected:Npn \apax_font_fallback_define:n #1
+  {
+    \tl_clear:N \l__apax_fallback_file_tl
+    \apax_font_find:nN {#1} \l__apax_fallback_math_tl
+    \str_case:VnF \l__apax_fallback_math_tl
+      {
+        { Latin~Modern~Math } { \tl_set:Nn \l__apax_fallback_file_tl { latinmodern-math.otf } }
+        { TeX~Gyre~Termes~Math } { \tl_set:Nn \l__apax_fallback_file_tl { texgyretermes-math.otf } }
+      }
+      { }
+    \tl_if_empty:NF \l__apax_fallback_file_tl
+      {
+        \lua_now:e
+          {
+            luaotfload.add_fallback ( "apaxfb" ,
+              { "file: \l__apax_fallback_file_tl :mode=node" } )
+          }
+      }
+  }
+
+\hook_gput_code:nnn { enddocument/afterlastpage } { apax-fonts }
+  {
+    \tl_set:Nx \l_tmpa_tl
+      { \lua_now:e { tex.sprint ( table.concat ( apax_lost_list , ";\string~" ) ) } }
+    \tl_if_empty:NF \l_tmpa_tl
+      {
+        \ClassWarning { apa7x }
+          { Character~missing~from~the~font~(R-FONT-P604-a):~\l_tmpa_tl . }
+      }
+  }
+
 % Chains per option: text chain, size, math chain, sans chain.
 \cs_new_protected:Npn \apax_fonts_setup:nnnn #1 #2 #3 #4
   {
@@ -77,7 +136,11 @@
     \apax_font_report:nnn {#1} { } { text }
     \tl_if_empty:NF \l__apax_font_found_tl
       {
-        \exp_args:NV \setmainfont \l__apax_font_found_tl [ Ligatures = TeX ]
+        \apax_font_fallback_define:n {#3}
+        \tl_if_empty:NTF \l__apax_fallback_file_tl
+          { \exp_args:NV \setmainfont \l__apax_font_found_tl [ Ligatures = TeX ] }
+          { \exp_args:NV \setmainfont \l__apax_font_found_tl
+              [ Ligatures = TeX , RawFeature = { fallback = apaxfb } ] }
         \tl_gset_eq:NN \apax@fontname \l__apax_font_found_tl
       }
     % --- sans family (figure text, R-FONT-4 consumers) ---

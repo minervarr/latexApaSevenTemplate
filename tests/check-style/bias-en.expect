@@ -1,0 +1,10 @@
+# bias-free language (chapter 5): only the terms the book prints as terms to avoid
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py bias-en "^advisory\\tR-BIAS-11\\t.*\\tthe gays" "^advisory\\tR-BIAS-11\\t.*\\tschizophrenics" "^advisory\\tR-BIAS-11\\t.*\\tdrug users"
+script: python3 tests/check-style/report_has.py bias-en "^advisory\\tR-BIAS-3\\t.*\\tthe elderly" "^advisory\\tR-BIAS-3\\t.*\\tsenile"
+script: python3 tests/check-style/report_has.py bias-en "^advisory\\tR-BIAS-4\\t.*\\thearing-impaired" "^advisory\\tR-BIAS-4\\t.*\\twheelchair bound"
+script: python3 tests/check-style/report_has.py bias-en "^advisory\\tR-BIAS-5\\t.*\\tbirth sex" "^advisory\\tR-BIAS-16\\t.*\\topposite sex" "^advisory\\tR-BIAS-16\\t.*\\tpreferred pronouns"
+script: python3 tests/check-style/report_has.py bias-en "^advisory\\tR-BIAS-7\\t.*\\tcaucasian" "^advisory\\tR-BIAS-7\\t.*\\tasian-american"
+script: python3 tests/check-style/report_has.py bias-en "^advisory\\tR-BIAS-8\\t.*\\thomosexual" "^advisory\\tR-BIAS-9\\t.*\\tthe homeless" "^advisory\\tR-BIAS-9\\t.*\\twelfare mothers"
+script: python3 tests/check-style/report_has.py bias-en "^advisory\\tR-BIAS-12\\t.*\\tpatient management" "^advisory\\tR-BIAS-12\\t.*\\tparticipants were run"

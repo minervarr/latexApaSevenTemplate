@@ -6,7 +6,7 @@ usage: check_pdf.py <test-name> [key=value ...]
   Reads $APAX_TEST_OUT/a11y/<test-name>.pdf (default build/tests/a11y/...).
   Keys: title, author, keywords (substring of the pdfinfo field), lang (/Lang of the catalog),
         outlines=yes (the PDF has bookmarks), displaytitle=yes (DisplayDocTitle true),
-        tagged=yes|no, ua=yes (the XMP metadata declares pdfuaid).
+        tagged=yes|no, th=<n> (at least n TH cells), figcaption=<n> (n Figure elements with a Caption child), ua=yes (the XMP metadata declares pdfuaid).
 Exit code 1 and a message on the first failed check.
 """
 import json, os, re, subprocess, sys
@@ -57,6 +57,25 @@ def main():
                 if "/Metadata" in cat else ""
             if "pdfuaid" not in xmp:
                 sys.exit("XMP metadata has no pdfuaid:part")
+        elif key == "th":
+            # at least <n> table header cells (/S /TH) in the structure tree
+            n = sum(1 for v in objs.values() if isinstance(v.get("value"), dict)
+                    and v["value"].get("/S") == "/TH")
+            if n < int(want):
+                sys.exit(f"{n} TH cells in the structure tree, expected at least {want}")
+        elif key == "figcaption":
+            # R-A11Y-3 (P6-02.7): <n> Caption elements that are children of a Figure with /Alt
+            def deref(r):
+                return objs["obj:" + r]["value"] if isinstance(r, str) and r.endswith(" R") else r
+            n = 0
+            for v in objs.values():
+                v = v.get("value")
+                if isinstance(v, dict) and v.get("/S") == "/Figure" and "/Alt" in v:
+                    kids = deref(v.get("/K"))
+                    kids = kids if isinstance(kids, list) else [kids]
+                    n += sum(1 for c in kids if isinstance(deref(c), dict) and deref(c).get("/S") == "/Caption")
+            if n != int(want):
+                sys.exit(f"{n} Figure elements with a Caption child, expected {want}")
         else:
             sys.exit(f"unknown key {key}")
     print(f"a11y ok: {name}")

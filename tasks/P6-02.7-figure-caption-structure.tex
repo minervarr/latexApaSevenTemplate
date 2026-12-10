@@ -1,0 +1,67 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-02.7
+% title: Figure number and title are not tagged as a Caption
+% phase: P6
+% status: done
+% depends_on: [P6-02, P6-06.2, P6-02.3]
+% owned_files:
+%   - tex/apa7x-floats.sty (taken over from P2-01; shared with P6-01: coordinate)
+%   - tex/apa7x-figures.sty (taken over from P2-02)
+%   - tests/a11y/ (new test)
+% rules: [R-FIG-7, R-A11Y-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-02.7 --- Figure number and title are not tagged as a Caption}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+In the tagged PDF of a figure the number and title lines are plain text and not a Caption structure element (\verb|qpdf --qdf| of \verb|build/P6-02/en.pdf| has \verb|/S /Figure| with \verb|/Alt| but no Caption). PDF/UA expects a figure caption to be tagged as such. This is not a rule of the APA book (limit of the accessibility convention R-A11Y-3); it is low priority and must not change the visible layout.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-02.tex| (finding F-P602-16); \verb|docs/review/method.tex|
+  \item \verb|docs/spec/apa7-rules.tex| $\rightarrow$ R-FIG-7, R-A11Y-3
+\end{itemize}
+
+\section{Evidence (from the review P6-02)}
+\verb|qpdf --qdf --object-streams=disable build/P6-02/en.pdf|; \verb|grep -a '/S /Caption'| finds nothing, \verb|/S /Figure| is found three times.
+
+\section{Steps}
+\begin{enumerate}
+  \item Tag the number and title of a figure as a Caption (\verb|tag=Caption| structure around the two caption lines), placed next to the Figure structure as the tagging model allows; check with \verb|qpdf| and, if available, veraPDF. If the kernel tagging cannot do it without breaking the structure, record that in the Log and close the task as a recorded limit.
+  \item Do the same for tables only if P6-01 asks for it (one engine).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] The tag tree of a figure shows a Caption element with the number and the title (test by \verb|qpdf| in a \verb|script:| check), or the Log records why it is not possible.
+  \item[$\boxtimes$] The visible output is pixel-identical (golden snapshots unchanged).
+  \item[$\boxtimes$] The new test fails without the change; \verb|make test| and \verb|make lint| pass (golden snapshots changed only on purpose, said in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-02.7; APAX_TEST_OUT=build/P6-02.7 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-02: created by the review P6-02.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-02-7: claimed. Tag tree before (build/P6-02.7/before/a11y/noalt.pdf): Figure with Alt nested in a text paragraph, caption lines plain text, no Caption. Now apax@float@typeset opens one Figure element (with the alt text) before the caption of an apafigure that has alt text, the two caption lines are a Caption element (first child), the image or figuregraphic is its content (figureimage then uses tagging-setup mode=off so the kernel does not open a second Figure), and the element is closed after the body box, so the notes stay outside. A figure without alt text keeps the artifact image and gets a Caption element next to it. Tables: not done (the Table element is created inside the tabular by tagpdf, the caption is typeset outside it; no P6-01 request), recorded limit. Test tests/a11y/figcaption (new key figcaption=n in check_pdf.py) fails on the old code (no Caption, count 0), passes now; tree after: Figure[Alt] > Caption > 2 text, text; no tagpdf warnings. Verified T=a11y, fig, table, check, check-floats, appx, mode-jou: 0 failed (golden snapshots unchanged). Open: none.
+2026-12-09 reviewer-p6-02.7: REJECT. Alt figures are correct (probes man/stu floats=end/es/jou/pgfplots: one Figure[Alt] > Caption, notes outside, no tagpdf warning; T=a11y,fig,table,check-floats,mode-long 0 failed, goldens of fig unchanged; tables left untagged is acceptable, no criterion names them). Defect: a figure WITHOUT alt text gets a Caption directly under Document and tagpdf warns ``Parent-Child pdf2:Document --> pdf2:Caption. Relation is not allowed'' (reproduced in all 5 probes, third figure; contradicts the claim of no warnings, and no test covers a no-alt figure so log-no tagpdf Warning passes). Fix: for no-alt figures wrap the caption in a non-Caption element (e.g. Div/P) or a Figure artifact structure, or emit no Caption; add a no-alt figure to tests/a11y/figcaption.tex. Minor: image inside the alt Figure is a text-unit/text MC, not a Figure MC. check_ui_strings.py fails on course/instructor in untouched files (not this task).
+2026-12-09 worker-p6-02-7: rework after rejection. Caption is opened only when a Figure element is open (alt text given); a figure without alt text keeps plain caption text, so no Caption under Document (tagpdf Parent-Child warning gone: 0 in build/P6-02.7/t5/a11y/figcaption.log). tests/a11y/figcaption.tex now also has a figure without alt text (its log-no: Package tagpdf Warning check catches the old defect). T=a11y 8, fig 18, table 19, check-floats 19: 0 failed. Not done (non-blocking): image content inside the alt-text Figure is still text-unit > text, and the pgfplots probe text element without MC.
+2026-12-09 reviewer-p6-02.7: APPROVE (second review). Re-ran 5 probes (man, stu floats=end, es, jou, intext): 0 Parent-Child and 0 tagpdf warnings, each with 2 Figure[Alt] each holding a Caption, no top-level Caption for the no-alt figure; T=a11y (8), fig (18), table (19), check-floats (19): 0 failed. Note for the orchestrator: tests/golden/mode-jou shows 4 modified PNGs (full-en-end-p1, full-en-intext-p1/p2, full-es-intext-p1), not in the fig group and not from this task files; confirm they belong to another task before committing. Tables untagged is an accepted recorded limit.
+2026-12-09 orchestrator: re-review approved (Figure > Caption for figures with alt text; no Caption without a Figure; no tagpdf warnings; T=a11y, fig, table, check-floats pass). Tables keep no Caption element (logged limit). Done.
+\end{document}

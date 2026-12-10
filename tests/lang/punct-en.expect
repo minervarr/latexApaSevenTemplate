@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-QUOTE-5, R-PUNCT-7 (en curly): period and comma go inside the closing mark; : ; ? ! stay outside;
+# a citation after the quote and an ellipsis are unchanged; nested quotes close in order.
+log-no: ^! 
+log-no: Warning
+text: A “a.”
+text: B “b,” c.
+text: C “c”: d.
+text: D “d”; e.
+text: E “e”? F “f”!
+text: G “g” (Smith, 2020, p. 5).
+text: H “h ‘in’.”
+text: I “i,” j.
+text: J “j.”
+text: K “k”: l.
+text: L “l”...
+text: O “o?”.
+text: P “p!”.
+text: N “n” (p. 5), o.

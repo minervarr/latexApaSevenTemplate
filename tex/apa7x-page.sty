@@ -3,7 +3,8 @@
 % Task: P1-01. Rules implemented: R-PAGE-1 (paper), R-PAGE-2 (margins), R-PAGE-3 (page number
 %   top right, also on page 1), R-PAGE-4 (flush left, ragged right), R-PAGE-5 (no hyphenation),
 %   R-PAGE-6 (double spacing), R-PAGE-8 (no paragraph skip), R-PAGE-9 (0.5 in indent),
-%   R-PAGE-10 (widows and orphans).
+%   R-PAGE-10 (widows and orphans),
+%   R-PUNCT-1 (one space after sentence-end marks; P6-08.2).
 % Packages: geometry, ragged2e.
 \ProvidesPackage{apa7x-page}[2026/12/05 v0.1.0 apa7x module page]
 
@@ -84,4 +85,31 @@
   \apax@testlog{hyphenpenalty}{\the\hyphenpenalty}%
   \apax@testlog{widowpenalty}{\the\widowpenalty}%
   \apax@testlog{clubpenalty}{\the\clubpenalty}}
+
+% --- R-PUNCT-1: one space after sentence-end marks (P6-08.2) ----------------
+% APA 6.1 recommends one space after a period or other end mark and defers to the publisher or
+% instructor. Default: \frenchspacing in every mode and language, so the gap after a period,
+% question mark or colon equals a normal word gap. The author's text is not touched.
+% \apaxsetup{sentencespace=tex} keeps TeX's wider gap. The key is declared here because the class
+% file does not list it: set it in the preamble with \apaxsetup, not as a class option.
+\ExplSyntaxOn
+\tl_new:N \g_apax_opt_sentencespace_tl
+\tl_gset:Nn \g_apax_opt_sentencespace_tl { one }
+\DeclareKeys [ apax ]
+  {
+    sentencespace .code =
+      \str_case:nnF {#1}
+        {
+          { one } { \tl_gset:Nn \g_apax_opt_sentencespace_tl { one } }
+          { tex } { \tl_gset:Nn \g_apax_opt_sentencespace_tl { tex } }
+        }
+        { \ClassError { apa7x } { Invalid~sentencespace~value~'#1' } { Use~one~or~tex. } } ,
+  }
+\cs_new_protected:Npn \apax_apply_sentencespace:
+  {
+    \str_if_eq:VnTF \g_apax_opt_sentencespace_tl { tex }
+      { \nonfrenchspacing } { \frenchspacing }
+  }
+\AtBeginDocument { \apax_apply_sentencespace: }
+\ExplSyntaxOff
 \endinput

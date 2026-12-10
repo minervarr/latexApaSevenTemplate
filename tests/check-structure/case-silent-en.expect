@@ -1,0 +1,4 @@
+# proper title case, hyphens, A, all capitals, code, digits, after a colon: silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py case-silent-en --absent "R-CAP-5"

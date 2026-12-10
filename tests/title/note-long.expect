@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# R-TITLE-1, R-TITLE-8 (EN 2.4): a long author note moves the title up; the title page stays one
+# page (title page, then the text page) and the note is complete on page 1.
+log-no: ^! 
+log-no: Overfull
+tagged: yes
+pages: 2
+text-order: A Very Long Title < Author Note < generous help
+apatest: title-note-lowerhalf = false

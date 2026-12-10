@@ -1,0 +1,62 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-03.4
+% title: A long author note overflows the title page instead of moving the title up
+% phase: P6
+% status: done
+% depends_on: [P6-03]
+% owned_files:
+%   - tex/apa7x-titlepage.sty
+%   - tests/title/ (new test files)
+% rules: [R-TITLE-1, R-TITLE-8]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-03.4 --- A long author note overflows the title page instead of moving the title up}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P603-4 of \verb|docs/review/P6-03.tex|. EN \S2.4 Format (``Move the title up to accommodate a longer author note if necessary'') and \S2.7 Format (author note in the bottom half, at least one blank line after the affiliation). The class puts the title three blank lines from the top and starts the author note at the half of the text height at the earliest. With a 14-sentence disclosure (build/P6-03/t/d1.tex, man mode) the note starts at the half page and continues on a second page (3 pages in total: title page, overflow page, text), so the paper has an extra page 2 that the book never shows. The book's answer is to start the title higher.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|, \verb|docs/review/P6-03.tex|, \verb|docs/spec/apa7-rules.tex| (R-TITLE-1, R-TITLE-8), \verb|docs/worker-notes.tex|
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item In \verb|\apax@tp@authornote|: typeset the note in a trial box (or measure with a \verb|\vbox|) to know its height. If label plus note fit below the current position, do nothing (current output unchanged, golden tests stay). If not, remove the extra vertical space first (the gap down to the half page), then reduce the three blank lines above the title one line at a time down to the margin, then keep at least one blank line after the affiliation.
+  \item If it still does not fit on one page, let it flow to the next page (as now) and write a \verb|\ClassWarning|.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] New test: a long note gives a title page of one page (text starts on page 2 or 3 as the abstract dictates, no overflow page); a short note leaves the golden title tests untouched.
+  \item[$\boxtimes$] The label ``Author Note'' is still in the lower half when the note is short (probe \verb|title-note-lowerhalf| true).
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass; golden snapshots updated only on purpose (say why in the Log).
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-03.4; APAX_TEST_OUT=build/P6-03.4 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-06 worker-p6-03: created from the review P6-03.
+2026-12-07 worker-p6-03-4: claimed. In tex/apa7x-titlepage.sty the professional page now sets the title block in a box and the note (label plus paragraphs, tagging stopped) in a trial box. If three blank lines, title block and note do not fit, the space above the title shrinks one line at a time down to the margin; the label starts at the half page or earlier only as far as the long note needs (never less than one blank line below the affiliation). If it still does not fit, ``author note does not fit on the title page'' is warned and the note flows on. Short notes unchanged (title and snapshot golden for professional pass untouched).
+2026-12-07 worker-p6-03-4: tests: tests/title/note-long (14 sentences: pages 2, label above half page) and note-huge (40 sentences: warning). Before the change (HEAD titlepage) note-long compiles to 3 pages, so the test fails there; note-huge has no warning there. After: title group 17 tests, 0 failed; mode-man, mode-stu, mode-jou, smoke run. P6-12 checker hooks kept. No golden updated.
+2026-12-07 worker-p6-03-4: rework after review. Cause of the leftover overflow: \verb|\pagetotal| was stale (the title block had not been contributed to the page yet), so the label position and the fit test were off by 1 to 2 lines. Now a penalty flushes the page before \verb|\pagetotal| is read, and the title block is measured in a box with one line of margin. Order follows the book: the space above the title shrinks first (3 to 0 lines); the label rises above the half page only when the title is already at the top margin. The warning is issued from the real label position plus the measured note height; no warning for notes that fit.
+2026-12-07 worker-p6-03-4: tests: note-long (14), note-s17 and note-s20 (one page, no warning, 2 pages; the old titlepage gives 3 pages for 17 and 20), note-s21 and note-huge (do not fit: warning, as 21 sentences are one line more than the page holds with this two-line title). 23 sentences cannot fit physically, so the 23-sentence case is the warning case. T=title 20 tests ok, mode-man, mode-stu, mode-jou ok. The warning text stays in the module (a message, not a UI string); moving it to the language files was not done.
+2026-12-07 orchestrator (review): second review approved (sweep 1--30 sentences: one-page title page or a warning, never a silent overflow; title moves up first per \S2.4; short notes, stu, jou, long and ES identical to HEAD). Done.
+\end{document}

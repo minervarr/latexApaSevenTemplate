@@ -1,0 +1,3 @@
+# R-CITE-1 in Spanish
+build: ok
+script: python3 tests/check-bib/report_has.py empty-es "^advisory\\tR-CITE-1\\t.*La lista de referencias está vacía"

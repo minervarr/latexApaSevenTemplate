@@ -1,0 +1,4 @@
+# the same words in correct senses, in quotations, italics, code, a block quotation, a table and the references: no finding
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py silent-en --none

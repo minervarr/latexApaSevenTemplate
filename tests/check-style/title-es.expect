@@ -1,0 +1,4 @@
+# R-TITLE-11 en espanol: un estudio de
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py title-es "^advisory\\tR-TITLE-11\\t.*\\tun estudio de"

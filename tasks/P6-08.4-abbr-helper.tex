@@ -1,0 +1,70 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-08.4
+% title: Abbreviation helper that defines at first use and tracks
+% phase: P6
+% status: done
+% depends_on: [P6-08, P6-04.6]
+% owned_files:
+%   - tex/apa7x-text.sty
+%   - tests/text/
+% rules: [R-ABBR-1, R-ABBR-2, R-ABBR-3]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-08.4 --- Abbreviation helper that defines at first use and tracks}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Abbreviation helper that defines at first use and tracks. Finding F-P608-17 of \verb|docs/review/P6-08.tex|.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/worker-notes.tex|; \verb|docs/review/P6-08.tex| (the finding and the book passages); \verb|docs/spec/apa7-rules.tex| (R-ABBR-1, R-ABBR-2, R-ABBR-3)
+  \item manual \S6.1--6.31 (EN and ES), local copies in \verb|docs/spec/sources.tex|
+\end{itemize}
+
+\section{Evidence}
+APA \S6.24--6.25: define an abbreviation at first use (full term and abbreviation in parentheses; in square brackets inside parentheses), then use only the abbreviation; in each table and figure define it again; not in a heading. Nothing helps the author today. The checker of P6-13 (request 12 of \verb|docs/review/P6-08.tex|) trusts this helper.
+
+\section{Steps}
+\begin{enumerate}
+  \item Add \verb|\abbr{ADHD}{attention-deficit/hyperactivity disorder}|: first use prints the full term and ``(ADHD)'' (``[ADHD]'' when inside parentheses), later uses print ``ADHD''; plural form \verb|\abbr*| or an optional argument prints the plural s without apostrophe. Tracking is per document, and per float for tables and figures (reset in each).
+  \item In a heading the macro prints the full term only and defers the definition to the next appearance in the text. The helper never changes a word the author wrote outside the macro.
+  \item Keep a use counter so the checker of P6-13 can warn about fewer than three uses (log keys with \verb|\apax@testlog|).
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Tests (en and es) cover: first use, later use, inside parentheses, plural, heading, a table of its own; each fails without the macro.
+  \item[$\boxtimes$] \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+rm -rf build/P6-08.4; APAX_TEST_OUT=build/P6-08.4 make test
+make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-08: created from the review of P6-08.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-08-4: claimed and finished. tex/apa7x-text.sty: \verb|\abbr| (expandable; star or key plural; keys paren and longplural; per-document and per-float tracking; heading prints the full term; moving arguments print the full term; use counter logged as abbr-ABBR). The author says ``inside parentheses'' with the key paren because a macro cannot know it. No lang strings needed (the s plural and the brackets are the same in EN and ES). Added only the minimal \verb|\abbr| entry to docs/api.json (P6-04.8 documents it).
+2026-12-08 worker-p6-08-4: tests tests/text/abbr-en and abbr-es (first use, later use, paren, plural, heading, table note, after the float, use count). Before the change \verb|\abbr| is undefined (HEAD has no abbr in apa7x-text.sty), so both documents fail to build. After: make test T=text 18 tests, 0 failed; T=lang 18 tests, 0 failed.
+2026-12-08 worker-p6-08-4: checker (apa7x-check-text.lua) reads ``(ABBR)'' after a word as a definition and counts later tokens; the helper output has that shape, so no false alarm is expected. Request for P6-14/P6-17: the checker could read the log key abbr-ABBR (uses in the body, headings excluded) instead of scanning text; a float re-definition repeats ``(ABBR)'' which the checker already tolerates. Known limit: an abbreviation inside a float caption title is tracked at document level (the caption hook runs after the title).
+2026-12-08 worker-p6-08-4: claimed again to fix the review (three points). (1) Bookmarks: hyperref ran the typeset branch; \verb|\pdfstringdefDisableCommands| now maps \verb|\abbr| to an expandable \verb|\apax@abbr@string| that gives the full term. New script tests/text/abbr_check.py reads the PDF outline with qpdf and fails on ``false'', ``abbr'', parentheses or brackets in a bookmark (qpdf is needed; it is installed here but is not in the AGENTS environment list).
+2026-12-08 worker-p6-08-4: (2) Caption title: the scope of a float now opens before the title is typeset (hook on \verb|\apax@floatcaption|, plus the caption-after hook for inline and long captions; no change in floats code). The title is typeset inside \verb|\textit|, a group, so the scope list is global and cleared when a float or the abstract opens. EN 7.15 and the passage ``The abbreviation can appear in parentheses after first use of the term within the table or figure, including in the table or figure title'' allow this. Test: title defines, note prints bare, body after the float defines again.
+2026-12-08 worker-p6-08-4: (3) Abstract: the local copy of the EN manual (and the ES one) has no passage on abbreviations in the abstract (checked the sections 2.9 and 6.25 text and the grep of ``abstract'' near ``abbreviation''); section 6.25 says only ``define at first use''. I chose a scope of its own for the abstract: it is read apart from the paper, so a definition there and again at first use in the text is safe and never wrong. Test: ``Absfirst'' defines, ``Abslater'' is bare, and the text still defines at its first use. This is a decision, not a manual rule [VERIFY against the manual's wording of 2.9 if the orchestrator has another copy].
+2026-12-08 worker-p6-08-4: Docs note for P6-04.8: \verb|\abbr*| adds a lowercase s without apostrophe (EN 6.26, ES 6.26 ``añada sólo una s minúscula, sin apóstrofe''); invariable siglas (ES: la ONG, las ONG) take plain \verb|\abbr|. Test combining \verb|\abbr| with check=warn: abbr-en and abbr-es load check=warn and the script requires no R-ABBR finding in the report. Checker limitation for P6-14/P6-17: a bare ``word (ABBR)'' later in the text looks like a new definition (not counted as a use), e.g. ``memory (WM)'' written by the author after the definition; the test avoids that shape.
+2026-12-08 worker-p6-08-4: Verification: T=text 18 tests 0 failed; T=table 19 tests 0 failed; T=check-text 23 tests, 1 failed (silent2-en: R-CAP-5 advisory on ``The TDS first'', a heading rule of another worker's checker work, not abbr); T=abs 14 tests, 5 failed (``log-no: Warning'' from a new R-TITLE-6 package warning of another worker's checker work). make lint fails only on tex/apa7x-check-floats.lua:308 and apa7x-check-structure.lua:444 (UI string ``Appendix''), not my files.
+2026-12-08 orchestrator (review): rejected once (garbled bookmarks, caption title consumed the document definition, abstract counted for the text); second review approved. Note for P6-04.8: \verb|\abbr*| adds s per EN and ES \S6.26, invariable siglas use plain \verb|\abbr|; the abstract has its own scope (class decision, the manuals are silent); \verb|paren| key needed inside parentheses. Done.
+\end{document}

@@ -1,0 +1,4 @@
+# references, then the appendix with its own heading: silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py order-silent-en --absent "R-TEXT-1|R-HEAD-P604-a"

@@ -1,0 +1,4 @@
+# R-TABLE-19: sub-tables with letters
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py subtable-en "^warn\\tR-TABLE-19\\t.*\\tTable 1A" "^warn\\tR-TABLE-19\\t.*\\tTable 2B"

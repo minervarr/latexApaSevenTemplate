@@ -1,0 +1,4 @@
+# R-CAP-7: lowercase noun before a numeral or capital letter
+build: ok
+log-no: ^! 
+script: python3 tests/check-floats/report_has.py lower-en "^warn\\tR-CAP-7\\t.*\\ttable 2" "^warn\\tR-CAP-7\\t.*\\tfigure 3" "^warn\\tR-CAP-7\\t.*\\tappendix B" "^warn\\tR-CAP-7\\t.*\\tchapter 4"

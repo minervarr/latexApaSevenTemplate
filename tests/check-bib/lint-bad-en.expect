@@ -1,0 +1,4 @@
+# the linter finds every kind of bad data of lint-bad.bib, one entry per check (the key names the check)
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/lint_has.py lint-bad.bib  "\[R-REF-16/hash\]" "\[R-REF-16/pct\]" "\[R-REF-16/pubsplit\]" "\[R-REF-12/doilink\]" "\[R-REF-5/suffix\]" "\[R-REF-16/forthcoming\]" "\[R-REF-8/version\]" "\[R-REF-8/typeno\]" "\[R-REF-8/edition\]" "\[R-REF-8/subtype\]" "\[R-LANG-4/caps\]" "\[R-REF-5/group\]" "\[R-REF-5/allcaps\]" "\[R-REF-5/handle\]" "\[R-REF-15/need-journal\]" "\[R-REF-15/need-booktitle\]" "\[R-REF-15/need-url\]" "\[R-REF-15/nodate-urldate\]" "\[R-REF-15/site\]" "\[R-CITE-6/pcomm\]" "\[R-LEGAL-2/isdot\]" "\[R-LEGAL-3/underscore\]"

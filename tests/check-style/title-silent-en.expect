@@ -1,0 +1,4 @@
+# a title with a study of in the middle is fine
+build: ok
+log-no: ^! 
+script: python3 tests/check-style/report_has.py title-silent-en --none

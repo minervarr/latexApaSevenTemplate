@@ -1,0 +1,4 @@
+# R-APPX-2: first mention of B comes before A
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py appx-order-en "^warn\\tR-APPX-2\\t"

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# P6-08.6 (R-LANG-4): the manual states the Spanish case of float titles.
+log-no: ^! 
+script: python3 scripts/check_doc_titlecase.py

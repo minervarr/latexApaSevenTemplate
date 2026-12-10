@@ -1,0 +1,4 @@
+# R-RHEAD-4 in Spanish
+build: ok
+log-no: ^! 
+script: python3 tests/check-structure/report_has.py rhead4-es "^warn\\tR-RHEAD-4\\t"

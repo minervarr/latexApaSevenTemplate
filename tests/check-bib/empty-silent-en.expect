@@ -1,0 +1,4 @@
+# no \printreferences: the list is absent on purpose, silent
+build: ok
+log-no: ^! 
+script: python3 tests/check-bib/report_has.py empty-silent-en --none

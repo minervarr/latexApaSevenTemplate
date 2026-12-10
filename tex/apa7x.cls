@@ -2,7 +2,7 @@
 % apa7x.cls -- entry point of the apa7x class (APA 7th edition, LuaLaTeX only).
 % Task: P0-03 (owner). Rules: R-MODE-1, R-MODE-2, R-MODE-3, R-MODE-4, R-LANG-1,
 %   R-LANG-3 (decimal, thousands), R-QUOTE-5 (quotes), R-A11Y-3 (tagged), R-LONG-2 (frontnumbers),
-%   R-LONG-8 (\apaxsetup).
+%   R-LONG-8 (\apaxsetup), R-PUB-5 (masked, P6-11.5), check=/nocheck= (conformance checker, P6-12).
 % Public API is frozen in docs/spec/architecture.tex section 3 and docs/api.json.
 \NeedsTeXFormat{LaTeX2e}[2024-06-01]
 \ProvidesClass{apa7x}[2026/12/05 v0.9.0 APA 7th edition class (LuaLaTeX)]
@@ -66,6 +66,13 @@
 \apax@declare@choice { tagged }         { true, false } { true }
 \apax@declare@choice { chapternumbers } { true, false } { false }
 \apax@declare@choice { draft }          { true, false } { false }
+\apax@declare@choice { masked }         { true, false } { false }
+\apax@declare@choice { check }          { off, warn, strict } { warn }
+% nocheck: rule IDs of the conformance checker to switch off (accumulates); see apa7x-check.sty (P6-12).
+\tl_new:N \g_apax_opt_nocheck_tl
+\tl_new:N \g_apax_opt_checktiers_tl
+% Replaced by the checker module (loaded last); harmless while the options are processed.
+\cs_new_protected:Npn \apax@check@sync { }
 
 \DeclareKeys [ apax ]
   {
@@ -84,6 +91,10 @@
     tagged         .code = \apax@set@bool { tagged } {#1} ,
     chapternumbers .code = \apax@set@bool { chapternumbers } {#1} ,
     draft          .code = \apax@set@bool { draft } {#1} ,
+    masked         .code = \apax@set@bool { masked } {#1} ,
+    check          .code = \apax@set@choice { check } {#1} \apax@check@sync ,
+    nocheck        .code = \tl_gput_right:Nn \g_apax_opt_nocheck_tl { ,#1 } \apax@check@sync ,
+    checktiers     .code = \tl_gput_right:Nn \g_apax_opt_checktiers_tl { ,#1 } \apax@check@sync ,
   }
 \ExplSyntaxOff
 \DeclareUnknownKeyHandler [ apax ]
@@ -151,6 +162,7 @@
 \RequirePackage{apa7x-appendix}
 \RequirePackage{apa7x-mode-\apax@opt{mode}}
 \RequirePackage{apa7x-a11y}
+\RequirePackage{apa7x-check}
 
 \apax@testlog{mode}{\apax@opt{mode}}
 \apax@testlog{lang}{\apax@opt{lang}}

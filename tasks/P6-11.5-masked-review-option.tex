@@ -1,0 +1,71 @@
+% ---  TASK HEADER: read by scripts/roadmap_status.py. Keep the "% key: value" format.
+% ---
+% id: P6-11.5
+% title: Masked review option (hide author identity)
+% phase: P6
+% status: done
+% depends_on: [P6-11, P6-12, P6-03.5]
+% owned_files:
+%   - tex/apa7x.cls
+%   - tex/apa7x-titlepage.sty
+%   - tex/apa7x-a11y.sty
+%   - tex/apa7x-lang-en.def
+%   - tex/apa7x-lang-es.def
+%   - docs/usage.tex
+%   - tests/title/masked-en.tex
+%   - tests/title/masked-en.expect
+% rules: [R-PUB-5 (proposed)]
+% ---
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{P6-11.5 --- Masked review option (hide author identity)}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Goal}
+Finding F-P611-15. EN \S12.7 and \S12.10: for masked review the authors must conceal their identity, including the identity of the document creator. The class always prints the author block and always writes the author into the PDF metadata. Add an opt-in option; the class never edits the author's text.
+
+Dependency on P6-12: P6-12 currently owns \verb|tex/apa7x.cls| and adds the option machinery (the checker options); this task adds an option in the same file and must run after it.
+
+\section{Read first}
+\begin{itemize}
+  \item \verb|AGENTS.md|; \verb|docs/review/P6-11.tex| (findings and evidence); \verb|docs/spec/apa7-rules.tex|
+  \item test documents of the review: \verb|build/P6-11/| (\verb|fin-en.tex|, \verb|fin.bib|, \verb|attr-en.tex|)
+\end{itemize}
+
+\section{Steps}
+\begin{enumerate}
+  \item Option \verb|masked=true| (default false): the title page omits author, affiliation, author note, ORCID, course, instructor and date lines that identify authors; the PDF Author metadata is left empty; \verb|\author| is still accepted. Option value validated like the other options.
+  \item Document: the author must still hide names in the text, describe study locations generally and replace self-citations with (citation omitted)'' (\S12.9 of the ES manual, EN \S12.7). Nothing is changed in the text.
+  \item Test: with \verb|masked=true| the PDF text has no author name and the metadata has no Author; without it both are present.
+\end{enumerate}
+
+\section{Acceptance criteria}
+\begin{itemize}
+  \item[$\boxtimes$] Opt-in only; default output unchanged (golden snapshots untouched).
+  \item[$\boxtimes$] The test fails without the option; \verb|make test| and \verb|make lint| pass.
+\end{itemize}
+
+\section{Verification}
+\begin{verbatim}
+make test && make lint
+\end{verbatim}
+
+\section{Log}
+% Newest last. Format: YYYY-MM-DD <agent>: what was done / decided / blocked.
+2026-12-07 worker-p6-11: created by the review P6-11.
+2026-12-07 orchestrator: scheduling: depends\_on set so tasks that edit the same file run one after another (lanes: floats/figures, text/lang, title page, bib, citation guide, starters, user manual); recipe numbers assigned (13--20).
+2026-12-08 worker-p6-11-5: claimed.
+2026-12-08 worker-p6-11-5: added class option masked=true (default false) in tex/apa7x.cls; tex/apa7x-titlepage.sty clears authors, affiliations, author note, course, instructor and due date at \verb|\begin{document}|, so student, professional, long and journal layouts print none of it and apa7x-a11y leaves pdfauthor empty (no change needed there). Text is never edited. docs/usage.tex: option row and subsection Masked review (EN 12.7, 12.10: names, locations, ``(citation omitted)'' stay the author's duty). Rule R-PUB-5 added to apa7-rules.tex; docs/api.json entry for masked added (tests/api needed it; file is shared-append, not owned). New test tests/title/masked-en (+ check_masked.py).
+2026-12-08 worker-p6-11-5: evidence: same document without masked=true prints the name twice and has Author metadata (test would fail); with it, text and metadata are clean. T=title 27 ok, T=check 30 ok (setup-body green), T=api 4 ok, T=smoke 2 ok, make lint ok. Not run: mode-* groups (no change outside the new hook). Open: docs/ai-guide.tex and architecture.tex option table not updated (not owned); request for a task that owns them. No es test (strings none).
+2026-12-08 worker-p6-11-5: claimed again for three doc fixes from the review.
+2026-12-08 worker-p6-11-5: R-PUB-5 now says the reference-list entries are not omitted by the class and that dropping course, instructor and date is class policy; usage.tex Masked review adds the same, the long-mode front pages and other author notes as user text, and that a user \verb|\hypersetup{pdfauthor}| overrides the empty Author. chktex clean. Status back to review.
+2026-12-08 orchestrator (review): independent reviewer approved (no leak in man, jou, stu, long, EN and ES, text and XMP; masked=false output unchanged); the three doc fixes checked. Follow-ups for P6-18: masked in docs/ai-guide.tex and the architecture option table; optional log hint to mask the text. Done.
+\end{document}

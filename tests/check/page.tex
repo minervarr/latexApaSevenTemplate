@@ -1,0 +1,9 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=stu,lang=en]{apa7x}
+\makeatletter\newcount\fillcnt
+\begin{document}
+\@whilenum\fillcnt<70\do{Filler line.\par\advance\fillcnt\@ne}
+Late 7 \% finding after the filler.
+\end{document}

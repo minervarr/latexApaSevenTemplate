@@ -1,0 +1,4 @@
+# tier findings never escalate: check=strict still builds
+build: ok
+log-has: Package apa7x Info: \[R-TEST-6\]
+log-no: ^! 

@@ -1,0 +1,22 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% R-A11Y-5: the heading row of apatable and apalongtable is tagged as TH cells.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\expandafter\def\csname apax@testmode\endcsname{}
+\documentclass[mode=man,lang=en]{apa7x}
+\title{Tables}
+\author{Ana Lopez}
+\begin{document}
+\maketitle
+\begin{apatable}{Means by group}{t:a}
+\begin{tabular}{@{}lC@{}}\toprule \stubhead{Group} & Mean\\ \midrule A & 1.5\\ B & 2\\ \bottomrule\end{tabular}
+\tablenote{A note.}
+\end{apatable}
+\begin{apalongtable}{@{}lC@{}}{Long means}{t:b}
+\toprule Group & Mean\\ \midrule \endhead
+A & 1.5\\ B & 2\\ \bottomrule
+\end{apalongtable}
+{\apaxheaderrows{2}
+\begin{apatable}{Decked heading}{t:c}
+\begin{tabular}{@{}lC@{}}\toprule Group & Score\\  Sub & Mean\\ \midrule A & 1.5\\ \bottomrule\end{tabular}
+\end{apatable}}
+\end{document}
